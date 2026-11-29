@@ -1,0 +1,2252 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="単語帳">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<title>TOEIC 頻出単語帳</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<style>
+/* Layout: phone-first single column (max 560px). Home = today's plan, Words = searchable list, Study = full-screen focus overlay with thumb-zone actions. White by choice (single light theme); one blue accent, green/red only for meaning. */
+:root{
+  color-scheme:light;
+  --bg:#FFFFFF; --panel:#F4F5F7; --line:#E6E8EC; --ink:#14171C; --sub:#5F6672; --hint:#6B7380; --faint:#C3C8D0;
+  --accent:#2546D6; --accent-soft:#EEF1FD; --accent-ink:#FFFFFF;
+  --good:#0E7D4F; --good-soft:#E7F5EE; --mid:#8A5A00; --mid-soft:#FBF3E1; --bad:#CC3333; --bad-soft:#FCECEC;
+  --serif:"Instrument Serif", "Times New Roman", Georgia, serif;
+  --ui:"Inter", "Helvetica Neue", Arial, sans-serif;
+  --ja:"Zen Kaku Gothic New", "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --r:14px;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{background:var(--bg);color:var(--ink)}
+body{font-family:var(--ja);font-size:15px;line-height:1.6;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer;touch-action:manipulation}
+button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.num{font-family:var(--ui);font-variant-numeric:tabular-nums}
+.shell{max-width:560px;margin:0 auto;padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px));padding-block:12px calc(100px + env(safe-area-inset-bottom,0px))}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:44px}
+.brand{font-weight:700;font-size:1rem;letter-spacing:.04em;display:flex;align-items:baseline;gap:8px}
+.brand em{font-family:var(--serif);font-style:italic;font-weight:400;font-size:1.3rem;letter-spacing:0;color:var(--accent)}
+.sync{display:flex;align-items:center;gap:6px;font-size:.75rem;color:var(--sub);background:var(--panel);border-radius:999px;padding:4px 10px 4px 9px;white-space:nowrap}
+.sync i{width:7px;height:7px;border-radius:50%;background:var(--faint)}
+.sync.ok i{background:var(--good)} .sync.wait i{background:#D9A21B}
+.page{display:flex;flex-direction:column;padding-top:8px}
+.block{margin-top:40px}
+h2{font-size:.82rem;font-weight:700;color:var(--sub);letter-spacing:.02em;margin:0 0 12px}
+/* today */
+.today{display:flex;flex-direction:column;gap:20px;padding-top:12px}
+.date{font-size:.85rem;color:var(--sub);display:flex;gap:10px;align-items:center}
+.date .streak{font-family:var(--ui);font-weight:600;color:var(--ink);background:var(--panel);border-radius:999px;padding:1px 9px;font-size:.78rem}
+.headline{font-size:1.7rem;font-weight:700;line-height:1.38;margin:0;text-wrap:balance;letter-spacing:.01em}
+.headline .ph{display:inline-block}
+.headline .n{display:inline-block;text-align:right;font-variant-numeric:tabular-nums;font-family:var(--ui);font-weight:700;color:var(--accent);font-size:1.14em;letter-spacing:-.01em}
+.breakdown{display:flex;gap:2px 18px;font-size:.88rem;color:var(--sub);margin-top:-8px;flex-wrap:wrap}
+.breakdown b{font-family:var(--ui);font-weight:600;color:var(--ink);margin-left:4px}
+.cta{border:0;border-radius:var(--r);background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:1.06rem;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;transition:transform .12s,background-color .12s}
+.cta:active{transform:scale(.985);background:#1D3BBF}
+.cta small{font-weight:500;font-size:.82rem;opacity:.9}
+.cta.ghost{background:var(--panel);color:var(--ink)}
+.subrow{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:-8px}
+.subrow button{border:1px solid var(--line);background:var(--bg);border-radius:12px;min-height:48px;padding:10px 12px;font-weight:700;font-size:.86rem;display:flex;justify-content:space-between;align-items:center;gap:8px}
+.subrow button.weak{color:var(--bad);border-color:color-mix(in srgb,var(--bad) 28%,var(--line))}
+.subrow button b small{display:block;font-weight:500;font-size:.7rem;opacity:.85;text-align:left}
+.subrow button b{text-align:left}
+.subrow button span{font-family:var(--ui);font-weight:600;font-size:.8rem;color:var(--hint)}
+.subrow button.weak span{color:var(--bad)}
+.subrow button:only-child{grid-column:1/-1}
+.subrow:has(.weak){grid-template-columns:1fr}
+.subrow button span{white-space:nowrap}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat{background:var(--panel);border-radius:12px;padding:12px 12px 10px}
+.stat b{display:block;font-family:var(--ui);font-weight:600;font-size:1.3rem;font-variant-numeric:tabular-nums;line-height:1.3}
+.stat small{font-size:.75rem;color:var(--sub)}
+.week{display:grid;grid-template-columns:repeat(14,1fr);gap:4px;align-items:end;height:80px;margin-top:14px}
+.week div{display:flex;flex-direction:column;align-items:center;gap:4px;height:100%;justify-content:flex-end}
+.week span{width:100%;border-radius:3px;background:var(--panel);min-height:3px}
+.week span.on{background:#C5CDDC} .week span.td{background:var(--accent)}
+.week em{font-style:normal;font-size:.68rem;color:var(--hint);font-family:var(--ui)}
+.fold{border-top:1px solid var(--line)}
+.fold:last-of-type{border-bottom:1px solid var(--line)}
+.fold summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;min-height:56px;font-weight:700;font-size:.95rem;gap:12px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary small{font-family:var(--ui);font-weight:500;color:var(--sub);font-size:.8rem;margin-left:auto}
+.fold summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--hint);border-bottom:2px solid var(--hint);transform:rotate(45deg) translateY(-3px);transition:transform .2s;flex:none}
+.fold[open] summary::after{transform:rotate(-135deg) translateY(-1px)}
+.fold .in{padding:0 0 20px}
+.fold p{margin:0 0 10px;font-size:.88rem;color:var(--sub)}
+.ladder{display:flex;gap:4px;flex-wrap:wrap}
+.ladder span{font-family:var(--ui);font-size:.75rem;padding:3px 9px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-weight:600}
+.deck{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}
+.deck:last-child{border-bottom:0}
+.deck .nm{font-weight:700;font-size:.92rem;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.deck .ct{grid-column:1/-1;font-size:.75rem;color:var(--sub)}
+.deck .bar{grid-column:1/-1;display:flex;height:6px;border-radius:3px;overflow:hidden;background:var(--panel)}
+.deck .bar .d{background:var(--good)} .deck .bar .l{background:#9FB0EE}
+.pick{position:relative;border:1px solid var(--line);background:var(--bg);border-radius:999px;font-size:.78rem;min-height:36px;padding:6px 14px;color:var(--sub);white-space:nowrap;font-weight:700}
+.pick::after{content:"";position:absolute;inset:-6px -4px}
+.pick[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+.legend{display:flex;gap:14px;font-size:.75rem;color:var(--sub);margin-bottom:4px}
+.legend i{display:inline-block;width:10px;height:6px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.srow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 0}
+.srow > span{font-size:.9rem}
+.seg{display:flex;background:var(--panel);border-radius:12px;padding:3px}
+.seg button{border:0;background:transparent;min-height:40px;min-width:46px;padding:6px 12px;border-radius:9px;font-family:var(--ui);font-weight:600;font-size:.88rem;color:var(--sub)}
+.seg button[aria-pressed="true"]{background:var(--bg);color:var(--ink);box-shadow:0 1px 3px rgba(20,23,28,.14)}
+.link{border:0;background:none;color:var(--sub);font-size:.85rem;text-decoration:underline;min-height:44px;padding:0;align-self:flex-start;text-align:left}
+.link.armed{color:var(--bad);font-weight:700}
+/* words */
+.search{width:100%;border:1px solid var(--line);background:var(--panel);border-radius:12px;padding:12px 14px;font-size:16px;min-height:48px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0;scrollbar-width:none;margin-top:10px}
+.chips::-webkit-scrollbar{display:none}
+.chips button{flex:none;border:1px solid var(--line);background:var(--bg);border-radius:999px;min-height:40px;padding:6px 14px;font-size:.82rem;color:var(--sub);white-space:nowrap}
+.chips button[aria-pressed="true"]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.wlist{display:flex;flex-direction:column;margin-top:8px}
+.w{border-bottom:1px solid var(--line)}
+.w > button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;width:100%;text-align:left;border:0;background:none;padding:12px 2px;min-height:60px}
+.w .en{font-family:var(--serif);font-size:1.4rem;line-height:1.2;overflow-wrap:anywhere}
+.w .ja{grid-column:1/2;font-size:.86rem;color:var(--sub);overflow-wrap:anywhere}
+.pill{grid-row:1/3;grid-column:2;align-self:center;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:999px;white-space:nowrap}
+.p-new{background:var(--panel);color:var(--hint)} .p-learn{background:var(--accent-soft);color:var(--accent)} .p-done{background:var(--good-soft);color:var(--good)} .p-weak{background:var(--bad-soft);color:var(--bad)}
+.detail{padding:0 2px 16px;display:flex;flex-direction:column;gap:10px}
+.detail .meta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:.8rem;color:var(--sub)}
+.dots{display:inline-flex;gap:3px;vertical-align:middle}
+.dots i{width:7px;height:7px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent)}
+.memo{width:100%;min-height:72px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical;font-size:16px;background:var(--bg)}
+.sbtn{border:1px solid var(--line);background:var(--bg);border-radius:999px;min-height:40px;padding:6px 14px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px}
+.sbtn svg{width:16px;height:16px}
+.more{border:0;background:var(--panel);border-radius:12px;min-height:48px;font-weight:700;color:var(--accent);margin-top:12px;width:100%}
+.empty{padding:40px 10px;text-align:center;color:var(--sub);font-size:.9rem}
+/* nav */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);
+  padding:4px max(18px,env(safe-area-inset-right,0px)) calc(4px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px))}
+.nav div{max-width:560px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.nav button{border:0;background:none;min-height:54px;border-radius:10px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:.75rem;font-weight:700;color:var(--hint)}
+.nav button svg{width:22px;height:22px}
+.nav button[aria-current="page"]{color:var(--accent)}
+/* study overlay */
+.study{position:fixed;inset:0;z-index:20;background:var(--bg);display:flex;flex-direction:column;
+  padding:env(safe-area-inset-top,0px) max(18px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(18px,env(safe-area-inset-left,0px))}
+.s-top{max-width:560px;width:100%;margin:0 auto;display:flex;align-items:center;gap:12px;padding:10px 0 6px}
+.x{border:0;background:var(--panel);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;flex:none}
+.x svg{width:16px;height:16px}
+.s-bar{flex:1;height:6px;background:var(--panel);border-radius:3px;overflow:hidden}
+.s-bar span{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .3s}
+.s-count{font-family:var(--ui);font-size:.82rem;color:var(--sub);font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
+.s-body{flex:1;max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:center;min-height:0;overflow-y:auto;overflow-x:hidden;padding:8px 0}
+.s-foot{max-width:560px;width:100%;margin:0 auto;padding:10px 0 16px;display:flex;flex-direction:column;gap:10px}
+.kind{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--sub);margin-bottom:10px;gap:10px}
+.kind b{font-weight:700;color:var(--accent);letter-spacing:.04em}
+.kind .dots{margin-left:6px}
+.face{position:relative;border:1px solid var(--line);border-radius:20px;padding:30px 22px 24px;text-align:center;min-height:280px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;background:var(--bg);
+  box-shadow:0 1px 0 rgba(20,23,28,.04),0 18px 40px -26px rgba(20,23,28,.35);touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:background-color .15s}
+.face.short{min-height:190px}
+.face.swipeR{background:var(--good-soft)} .face.swipeL{background:var(--bad-soft)}
+.big{font-family:var(--serif);font-size:clamp(2.7rem,12vw,3.8rem);line-height:1.05;letter-spacing:-.005em;overflow-wrap:anywhere}
+.bigja{font-size:clamp(1.35rem,6vw,1.75rem);font-weight:700;line-height:1.45}
+.mean{font-size:1.15rem;font-weight:500;margin-top:12px;line-height:1.5}
+.mean.enans{font-family:var(--serif);font-size:2.2rem;font-weight:400;line-height:1.1}
+.hide{color:transparent!important}
+.reveal-hint{font-size:.82rem;color:var(--hint);margin-top:14px}
+.say{border:1px solid var(--line);background:var(--bg);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:var(--sub);margin-top:8px}
+.say svg{width:19px;height:19px}
+.say.huge{width:96px;height:96px;background:var(--accent-soft);border:0;color:var(--accent)}
+.say.huge svg{width:40px;height:40px}
+.memoline{overflow-wrap:anywhere;font-size:.82rem;color:var(--mid);background:var(--mid-soft);border-radius:8px;padding:6px 10px;margin-top:10px;max-width:100%}
+.answerline{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);width:100%}
+.answerline .pair b{font-family:var(--serif);font-weight:400;font-size:1.45rem;margin-right:8px}
+.answerline .pair{font-size:1rem}
+.choices{display:flex;flex-direction:column;gap:8px}
+.choice{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:13px 16px;font-size:1rem;min-height:56px;transition:border-color .12s,background-color .12s,opacity .12s}
+.choice .k{font-family:var(--ui);font-size:.75rem;font-weight:600;color:var(--hint);width:18px;flex:none}
+.choice .t{flex:1;min-width:0}
+.choice .mk{font-weight:700;font-size:1.05rem;flex:none}
+.choice.enc .t{font-family:var(--serif);font-size:1.35rem}
+.choice.right{border-color:var(--good);background:var(--good);color:#fff}
+.choice.right .k{color:#fff}
+.choice.wrong{border-color:var(--bad);background:var(--bad-soft);color:var(--bad)}
+.choice.dim{opacity:.38}
+.choice:disabled{cursor:default}
+.slot .primary{height:56px;min-height:0;padding-block:0}
+.slot{height:56px;min-height:56px;display:flex;flex-direction:column;justify-content:center}
+.grades{display:grid;grid-template-columns:1fr 1fr 1.35fr;gap:8px}
+.grades button{border-radius:14px;height:68px;min-height:68px;padding:10px 6px;font-weight:700;font-size:.98rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.grades small{font-weight:500;font-size:.75rem;font-family:var(--ja)}
+.g0{background:var(--bg);border:1.5px solid color-mix(in srgb,var(--bad) 45%,var(--line));color:var(--bad)}
+.g1{background:var(--bg);border:1.5px solid var(--line);color:var(--mid)}
+.g2{background:var(--accent);border:0;color:#fff}
+.g2 small{opacity:.9}
+.primary{border:0;border-radius:14px;background:var(--accent);color:#fff;font-weight:700;padding:16px;min-height:56px;font-size:1rem;width:100%}
+.keys{font-size:.75rem;color:var(--hint);text-align:center;font-family:var(--ui)}
+@media (hover:none){.keys{display:none}}
+.toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 66px);z-index:30;background:var(--ink);color:#fff;border-radius:999px;padding:6px 6px 6px 16px;display:flex;gap:10px;align-items:center;font-size:.85rem;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);white-space:nowrap}
+#undo{position:relative}#undo::after{content:"";position:absolute;inset:-5px -2px}
+.toast button{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;min-height:36px;padding:4px 14px;font-weight:700}
+.sum{display:flex;flex-direction:column;gap:20px;text-align:center;align-items:center}
+.sum .ring{width:132px;height:132px}
+.sum h3{margin:0;font-size:1.4rem}
+.sum .stats{width:100%}
+.sum p{margin:0;color:var(--sub);font-size:.9rem}
+
+/* stage (600 → 730 → 860 → 990) */
+.stage{display:flex;align-items:center;gap:16px}
+.sring{width:84px;height:84px;flex:none}
+.arc{transition:stroke-dashoffset .6s cubic-bezier(.2,.7,.2,1)}
+.stage b{display:block;font-size:1.08rem;line-height:1.4}
+.stage span{display:block;font-size:.8rem;color:var(--sub)}
+.goalline{font-size:.78rem;color:var(--sub);margin-bottom:-12px}
+.goalline b{font-weight:600;color:var(--accent)}
+.deckgrp{font-size:.75rem;color:var(--hint);font-weight:700;margin:16px 0 0}
+.sum .sumnote{color:var(--ink);font-weight:700}
+.road{display:flex;align-items:flex-start;margin-top:18px}
+.rail{flex:1;height:4px;border-radius:2px;background:var(--panel);margin-top:13px;overflow:hidden}
+.rail b{display:block;height:100%;background:var(--accent);border-radius:2px;transition:width .5s .1s cubic-bezier(.2,.7,.2,1)}
+.stop{display:flex;flex-direction:column;align-items:center;gap:4px;width:44px;flex:none}
+.stop span{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--panel);color:var(--hint);font-size:.8rem;font-weight:700;position:relative}
+.stop span svg{width:13px;height:13px}
+.stop small{font-size:.65rem;font-weight:700;color:var(--good);line-height:1}
+.stop em{font-style:normal;font-family:var(--ui);font-size:.75rem;font-weight:600;color:var(--hint)}
+.stop.on span{background:var(--accent-soft);box-shadow:inset 0 0 0 2px var(--accent)}
+.stop.on span::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.stop.on em,.stop.done em{color:var(--ink)}
+.stop.done span{background:var(--good);color:#fff}
+.stop.cur span::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:ping 2.4s 3}
+.roadnote{font-size:.8rem;color:var(--sub);margin:12px 0 0}
+.combo{font-family:var(--ja);font-size:.75rem;font-weight:700;color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:2px 9px;white-space:nowrap}
+.gain{display:flex;justify-content:center;align-items:center;gap:8px;font-size:.78rem;color:var(--sub);margin-top:8px;min-height:1.4em}
+.dots i.pop{animation:dotPop .5s .08s cubic-bezier(.3,1.6,.5,1) backwards}
+#fx{position:fixed;inset:0;z-index:40;pointer-events:none;width:100%;height:100%}
+/* motion */
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes cardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes fade{from{opacity:0}}
+@keyframes pop{0%{transform:scale(1)}45%{transform:scale(1.04)}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-7px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
+@keyframes ansIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes dotPop{0%{transform:scale(0)}60%{transform:scale(1.9)}100%{transform:scale(1)}}
+@keyframes grow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes sheetIn{from{transform:translateY(100%)}to{transform:none}}
+@keyframes sheetOut{from{transform:none}to{transform:translateY(100%)}}
+@keyframes toastIn{from{opacity:0;transform:translate(-50%,-10px)}to{opacity:1;transform:translate(-50%,0)}}
+@keyframes chipPop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.14)}100%{transform:scale(1);opacity:1}}
+@keyframes ping{0%{transform:scale(.8);opacity:.6}70%,100%{transform:scale(1.35);opacity:0}}
+@keyframes nudge{0%,70%,100%{transform:none}85%{transform:translateX(4px)}}
+.cta small{animation:nudge 2.6s 1.2s 3}
+.in-study #home *,.in-study #home *::after{animation-play-state:paused!important}
+.study.open{animation:sheetIn .34s cubic-bezier(.2,.8,.2,1) backwards}
+.study.closing{animation:sheetOut .24s cubic-bezier(.5,0,.9,.4) both}
+.face.in,.face.back{animation:cardIn .2s ease-out backwards}
+.mean.show{animation:ansIn .22s ease-out backwards}
+.choice{animation:fade .12s linear backwards}
+.choice.right{animation:fade .12s linear backwards,pop .36s ease}
+.choice.wrong{animation:fade .12s linear backwards,shake .38s ease}
+.choice.dim{animation:fade .12s linear backwards}
+.grades button{animation:fade .12s linear backwards}
+#sBody.leaving,#sFoot.leaving{opacity:0;transition:opacity .12s linear}
+.memohold{visibility:hidden;width:100%;display:flex;justify-content:center}.memohold.on{visibility:visible}
+.answerline.pre{visibility:hidden}
+.grades button:active,.primary:active,.choice:not(:disabled):active{transform:scale(.975)}
+.answerline.show{animation:ansIn .22s ease-out backwards}
+.toast{animation:toastIn .25s cubic-bezier(.2,.8,.2,1) backwards}
+.combo{animation:chipPop .35s cubic-bezier(.3,1.5,.5,1) backwards}
+.fold.anim[open] .in,.detail.anim{animation:up .28s cubic-bezier(.2,.7,.2,1) backwards}
+.nav button[aria-current="page"] svg{animation:pop .3s ease}
+@media (hover:hover){.choice:not(:disabled):hover{border-color:var(--hint)}}
+@media (min-width:700px){.shell{padding-top:28px}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* PWA only */
+.shell{padding-top:calc(12px + env(safe-area-inset-top,0px))}
+@media (min-width:700px){.shell{padding-top:calc(28px + env(safe-area-inset-top,0px))}}
+html,body{overscroll-behavior-y:none}
+</style>
+</head>
+<body>
+
+<div class="shell">
+  <div class="top">
+    <div class="brand">TOEIC <em>vocabulary</em></div>
+    <div class="sync" id="sync"><i></i><span>この端末に保存</span></div>
+  </div>
+  <section class="page" id="home"></section>
+  <section class="page" id="words" hidden>
+    <input class="search" id="q" type="search" placeholder="英語・日本語で探す" autocomplete="off">
+    <div class="chips" id="fStat"></div>
+    <div class="chips" id="fDeck"></div>
+    <div class="wlist" id="wlist"></div>
+  </section>
+</div>
+
+<nav class="nav" aria-label="画面の切り替え"><div>
+  <button id="nav-home" data-page="home" aria-current="page"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>きょう</button>
+  <button id="nav-words" data-page="words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>単語</button>
+</div></nav>
+
+<div class="study" id="study" hidden role="dialog" aria-label="学習">
+  <div class="s-top"><button class="x" id="sClose" aria-label="学習をやめる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="s-bar"><span id="sBar"></span></div><span class="combo" id="combo" hidden></span><span class="s-count" id="sCount"></span></div>
+  <div class="s-body" id="sBody"></div>
+  <div class="s-foot" id="sFoot"></div>
+</div>
+<canvas id="fx" hidden></canvas>
+<div class="toast" id="toast" hidden><span>判定しました</span><button id="undo">元に戻す</button></div>
+
+<script>
+const RAW = `
+#600|600点レベル|助走の400語
+anyway|とにかく、それはそうと
+following|〜の後で、〜に続いて
+refer|参照する、言及する、紹介する
+employee|従業員、社員
+offer|申し出る、提供する
+likely|おそらく、多分、〜しそうである
+provide|提供する、供給する
+available|入手できる、利用できる、都合がつく
+conference|会議、協議会
+purchase|購入する、購入品
+include|含む
+department|部、売場
+contact|連絡する、連絡先
+according to|〜によれば、〜に従って
+client|顧客、取引先、クライアント
+review|見直す、再検討する、レビューする
+indicate|示す
+attend|出席する、対応する
+local|地元の、地方の
+repair|修理する
+article|記事
+update|更新する、最新情報を伝える
+advertise|宣伝する、広告する
+equipment|機器、装備
+increase|増える、増やす、増加
+opening|空き、開業、オープニング
+ship|発送する、出荷する
+expect|予期する、期待する
+recently|最近
+delivery|配達、配達物
+supply|用品、供給
+feature|呼び物にする、特集する、特徴
+require|必要とする、要求する
+process|過程、プロセス、処理する
+construction|建設、工事
+charge|料金、責任、請求する
+material|材料、資料
+survey|アンケート調査、調査する
+submit|提出する
+create|創造する、作り出す
+budget|予算
+appointment|予約、約束、任命
+additional|追加の
+application|申し込み、応募、アプリ
+production|生産、制作
+fee|料金
+recommend|薦める、推薦する
+award|賞、授与する
+delay|遅らせる、遅延
+policy|規定、方針、保険証券
+contract|契約、契約書
+industry|業界、産業
+facility|施設、設備
+payment|支払い
+detail|詳細、細部
+concern|懸念、関心
+option|選択肢、オプション
+annual|年1回の、例年の
+suggestion|提案、示唆
+confirm|確認する
+note|注意する、述べる、気づく
+package|小包、パッケージ
+document|文書、書類
+mail|郵便
+extra|追加の、余分の
+firm|事務所、会社
+publish|出版する、公表する
+located|位置している
+broadcast|放送する
+management|管理、経営
+resource|資源、財産、資料
+base|拠点を置く、基礎
+currently|現在
+rate|料金、割合、レート
+financial|財政上の、財務の、金融の
+consider|考える、検討する
+install|設置する、インストールする
+allow|許す、可能にする
+colleague|同僚
+arrange|手配する、並べる
+reduce|減らす、下げる
+replace|取り替える、取って代わる
+register|登録する
+focus|集中する、重点を置く
+proposal|提案、提案書
+introduce|紹介する、導入する
+prefer|好む
+promote|昇進させる、販売促進する
+opportunity|機会、チャンス
+clothing|衣類
+exhibit|展示する、展示物
+property|物件、不動産、資産
+expand|拡大する、進出する
+host|主催する、司会する
+reserve|予約する、取っておく
+pleased|喜んだ、嬉しい
+instruction|指示、取扱説明書
+latest|最新の
+bill|請求書、法案
+development|開発、進展
+accounting|会計、経理
+benefit|手当、恩恵、特典
+rent|賃貸する、家賃
+agency|代理店、機関
+upcoming|今度の、間もなくやってくる
+accept|受け入れる、受け取る
+representative|担当者、代表者
+author|著者、作者
+deadline|締め切り、期限
+resident|住民、居住者
+candidate|候補者、志望者
+organize|準備する、手配する、組織する
+laboratory|実験室、研究所
+release|発売する、公表する
+conduct|行う
+participate|参加する
+corporate|法人の、企業の
+feedback|意見、感想
+committee|委員会
+advance|前進、進歩、事前に
+encourage|奨励する、促す
+approve|承認する、賛成する
+expense|経費、費用
+renovation|改修、リノベーション
+excellent|素晴らしい、優秀な
+fund|資金、基金
+operate|運営する、操作する
+resume|履歴書
+reschedule|予定を変更する
+describe|説明する、描写する
+inform|知らせる
+volunteer|進んで申し出る、ボランティア
+executive|幹部、役員
+transportation|交通機関、輸送
+branch|支店、支部
+refund|返金
+successful|成功した
+merchandise|商品
+remind|思い出させる、念を押す
+estimate|見積もり
+launch|開始する、売り出す
+appreciate|感謝する、価値を認める
+track|追跡する
+unfortunately|残念ながら
+editor|編集者
+previous|前の、以前の
+commercial|商業用の
+reference|推薦、参照
+invitation|招待、招待状
+original|元の、最初の、独創的な
+selection|品揃え、選択
+attract|引きつける
+handle|対処する、扱う
+memo|社内連絡、メモ
+attach|添付する
+correct|訂正する、正確な
+council|議会
+suppose|〜することになっている
+regular|通常の、定期的な
+quarter|四半期
+respond|返答する、反応する
+manufacturer|メーカー、製造業者
+cause|引き起こす、原因
+device|機器、装置
+warehouse|倉庫
+contain|含む
+individual|個々の、個人の
+permit|許可する、許可証
+transfer|転勤させる、移動する
+task|仕事、任務
+intend|〜するつもりである
+directly|直接に
+brochure|パンフレット
+competition|競技会、コンテスト、競争
+limited|限られた
+consumer|消費者
+procedure|手順、手続き
+potential|潜在的な、可能性
+downtown|中心街の、ダウンタウン
+headquarters|本社
+further|さらなる、さらに
+assistance|支援、援助
+distribute|配布する、流通させる
+raise|集める、上げる、育てる
+impress|感心させる、感銘を与える
+seek|探し求める
+region|地域
+apologize|詫びる、謝罪する
+cafeteria|食堂、カフェテリア
+solution|解決策
+range|範囲
+luggage|手荷物
+avoid|避ける
+effective|効果的な、有効な
+investment|投資
+general|一般的な、全体的な
+degree|学位、程度
+entire|全体の、全部の
+crew|チーム、乗務員
+comfortable|快適な、心地よい
+search|検索、捜索
+photography|写真撮影
+maintain|維持する、主張する
+demand|需要、要求
+involve|巻き込む、伴う
+improvement|改良、改善
+postpone|延期する
+advise|勧める、助言する
+obtain|得る、手に入れる
+immediately|すぐに、直ちに
+electronic|電子の
+highly|非常に、とても
+deal|取引、扱う
+regarding|〜に関して
+determine|特定する、決定する
+complaint|苦情、不満
+division|部門、分割
+retire|退職する、引退する
+method|方法
+agreement|契約、合意
+modern|現代の、最新式の
+standard|基準
+responsible|責任がある
+enclose|同封する、囲む
+specific|特定の、具体的な
+renew|更新する
+definitely|絶対に、間違いなく
+destination|目的地、行き先
+district|地区
+leading|一流の、主要な
+regulation|規則、規制
+mayor|市長
+ability|能力
+temporary|臨時の、一時的な
+architect|建築家
+affect|影響する
+efficient|効率的な
+statement|明細書、声明
+tip|ヒント、助言、チップ
+admission|入場、入会
+arrival|到着
+profit|利益
+complex|複合施設、複雑な
+insurance|保険
+guarantee|保証する
+finalize|仕上げる、最終決定する
+related|関連した
+entry|エントリー、入場、入力
+establish|設立する、確立する
+recognize|認める、表彰する
+demonstrate|実演する、示す
+landscaping|造園
+tax|税金
+grant|助成金、授与する
+earn|得る、稼ぐ
+full-time|常勤の、フルタイムの
+deposit|保証金、預金
+monitor|監視する、チェックする
+journal|専門誌
+reward|報酬、褒美
+status|状況、地位
+nearly|ほとんど、もう少しで
+approach|手法、接近する
+content|中身、内容
+flyer|チラシ
+customer|顧客、利用客
+vehicle|乗り物、自動車
+frequently|頻繁に
+various|様々な
+electric|電気の、電動の
+particular|特定の、好みがうるさい
+legal|法律の、合法の
+willing|喜んで〜する、〜しても構わない
+properly|きちんと、適切に
+claim|主張する、請求する
+drawing|抽選、くじ引き、デッサン
+flavor|味、風味
+graduate|卒業する
+familiar|よく知っている、親しい
+exactly|正確に、まさしく
+ideal|理想的な
+neighborhood|地域、近所
+traditional|伝統的な
+explore|探索する、調べる
+appropriate|適切な
+departure|出発
+minimum|最低限、最小限
+identify|特定する
+satisfied|満足した
+environmental|環境の
+former|元の、以前の
+decade|10年間
+mostly|ほとんど、主に
+initial|最初の、初めの
+significant|かなりの、重要な
+educational|教育の
+decline|断る、減少する
+preparation|準備、支度
+suitable|適した、ふさわしい
+priority|優先順位
+brief|簡潔な、短時間の
+reasonable|手頃な、妥当な
+setting|設定、環境
+forecast|予報、予測
+fuel|燃料
+campus|敷地、キャンパス
+found|設立する、創立する
+agricultural|農業の
+donation|寄付
+anniversary|周年記念日
+clerk|店員、事務員
+aware|気づいている、承知している
+progress|進行、進歩
+overall|全体の、全般的な
+delighted|大いに喜んで
+emphasize|強調する
+vote|投票する
+worth|〜の価値がある
+cooperation|協力
+structure|構造、建造物
+combine|組み合わせる
+automatically|自動的に
+contribute|貢献する、寄付する
+institute|研究所、専門学校
+completely|完全に
+achieve|達成する
+function|機能する、機能
+duty|職務、義務、関税
+fare|運賃
+prevent|妨げる、防ぐ
+confident|自信がある、確信している
+enable|可能にする
+athletic|運動の、競技の
+impact|影響、衝撃
+locate|見つける、位置する
+background|経歴、背景
+shortly|すぐに、間もなく
+diet|食事
+income|収入、所得
+proof|証明、証拠
+occasion|行事、機会
+measure|測る、評価する、対策
+basis|基準、基礎
+occur|起こる、生じる
+complicated|複雑な
+emergency|緊急事態
+analyze|分析する
+physical|身体の、物理的な
+praise|褒める、称賛する
+observe|観察する、遵守する
+reputation|評判
+aspect|側面
+appearance|外観、出演
+accompany|伴う、同行する
+generous|寛大な、気前の良い
+labor|労働
+valuable|貴重な
+extremely|非常に、極めて
+soil|土
+relatively|比較的
+appeal|訴える、興味を引く
+eager|熱望している
+storm|嵐
+lack|不足、欠如
+essential|不可欠の、極めて重要な
+reflect|反映する、映す
+surround|囲む
+afterward|後で
+closely|密接に、注意深く
+permanent|永久の、常設の
+deserve|〜に値する
+existing|既存の
+regret|残念に思う、後悔する
+treatment|処理、処置、治療
+dozen|1ダース（12個）
+proceed|進む、続ける
+connection|接続、関係
+rush|急ぎの
+preserve|保護する、保存する
+crop|収穫高、作物
+aim|狙う、目指す
+normally|普通は、いつもは
+attempt|試み、試みる
+factor|要因、要素
+election|選挙、当選
+promising|前途有望な
+accurate|正確な
+finding|結果、発見
+slightly|わずかに、少し
+native|固有の、母国の
+economic|経済の
+settle|落ち着く、解決する
+practical|実践的な、実用的な
+scholarship|奨学金
+import|輸入する
+atmosphere|雰囲気、大気
+#730|730点レベル|加速の300語
+supervisor|上司、監督者、管理者
+storage|保管、貯蔵
+invoice|請求書
+associate|関連付ける、仲間
+revise|修正する、改定する
+appliance|家電製品
+ensure|確実にする、保証する
+cater|ケータリングする、要求に応じる
+inventory|在庫、棚卸し
+warranty|保証、保証書
+specialize|専門にする
+retail|小売り
+strategy|戦略
+consult|相談する、調べる
+beverage|飲み物
+notify|知らせる、通知する
+agenda|議題、協議事項
+trail|小道、跡
+subscription|定期購読、サブスクリプション
+vendor|販売業者、露天商
+inspection|点検、検査、視察
+grocery|食料雑貨
+fabric|生地、織物
+paperwork|書類、手続き文書
+personnel|スタッフ、職員、人事
+inquire|問い合わせる、尋ねる
+experienced|経験豊富な
+lease|賃貸借契約、リースする
+multiple|複数の、多数の
+assign|割り当てる、任命する
+recruit|新規採用する、募る
+banquet|晩餐会、宴会
+venue|会場、開催地
+complimentary|無料の、称賛する
+conclude|締めくくる、結論付ける
+sculpture|彫刻
+in person|対面で、直接
+relocate|移転させる、引越しする
+ingredient|食材、成分
+anticipate|予想する、期待する
+extension|内線、延長
+contractor|請負業者
+certificate|証明書、修了証
+expire|期限が切れる
+assembly|組み立て、集会
+eligible|資格のある
+hardware|金物類、ハードウェア
+itinerary|旅程、予定表
+highlight|強調する、目玉
+payroll|給与、給料支払い名簿
+affordable|手頃な
+administrative|管理の、行政の
+enroll|登録する、入会する
+innovative|革新的な
+exceed|超える
+valid|有効な
+refreshments|飲食物、軽食
+merger|合併
+craft|工芸、技術
+alternative|代わりの、選択肢
+historic|歴史的な
+negotiate|交渉する
+qualified|適任の、資格のある
+receptionist|受付係
+pick up|引き取る、車で拾う
+evaluate|評価する
+remodel|改築する
+patron|利用客、常連客
+generate|生み出す
+overnight|翌日配達の、一泊の
+revenue|収入、収益
+summary|要約、概要
+questionnaire|アンケート調査
+tourism|観光
+prior|前の、事前の
+household|家庭の
+acquire|得る、獲得する、買収する
+pharmacy|薬局
+oversee|監督する
+outline|概要を説明する
+approximately|約、およそ
+productivity|生産性
+outstanding|素晴らしい、未払いの
+implement|実行する、導入する
+publicity|宣伝、広報
+aisle|通路
+audience|観客、聴衆
+capacity|容量、収容能力
+selection|選抜、品揃え
+fundraising|募金、資金調達
+predict|予測する
+reopen|再開する
+machinery|機械類
+dealership|販売代理店
+hallway|廊下
+initiative|新しい取り組み、主導権
+talented|才能のある
+via|〜経由で
+resolve|解決する
+undergo|受ける、経験する
+packet|小包、書類一式
+biography|伝記、経歴
+engage|従事する、関与する
+inspire|鼓舞する、着想を与える
+relevant|関連がある
+remind|思い出させる
+tenant|賃借人、居住者
+coverage|報道、補償範囲
+aircraft|航空機
+restore|修復する、回復させる
+primarily|主に
+typically|通常は、典型的に
+reliable|信頼できる
+quote|見積もり、引用
+overtime|残業
+manuscript|原稿
+recipient|受領者、受賞者
+wildlife|野生動物
+flexible|柔軟な、融通の利く
+transaction|取引
+numerous|数多くの
+motivate|動機を与える、やる気にさせる
+dedicated|献身的な、専念した
+enhance|高める、向上させる
+commute|通勤する
+coordinate|調整する、コーディネートする
+accessible|利用できる、行ける
+accommodation|宿泊施設
+equip|装備させる
+exceptional|非常に優れた、例外的な
+long-term|長期の
+challenging|やりがいのある、困難な
+county|郡
+hesitate|躊躇する、ためらう
+routine|いつもの、日課
+protective|保護用の
+input|意見、入力
+expo|展示会、博覧会
+mechanical|機械の
+comprehensive|総合的な、包括的な
+prescription|処方箋
+inform|知らせる
+authorized|公認の、権限を与えられた
+usage|使用量、使い方
+disappointed|がっかりした
+reveal|明らかにする
+outlet|コンセント、直売店
+utility|公共サービス、有用性
+substantial|かなりの、頑丈な
+internal|内部の、社内の
+loyal|常連の、忠実な
+cookware|調理器具
+boost|高める、促進する
+knowledgeable|知識が豊富な
+committed|熱心に取り組んでいる
+commission|委員会、歩合、依頼
+section|部門、セクション
+timeline|予定表、タイムライン
+souvenir|お土産
+exclusive|独占的な、限定の
+exterior|外観、外部の
+tune|合わせる、調律する
+assure|保証する、請け負う
+recall|回収する、思い出す
+duplicate|複製、重複する
+patience|忍耐、我慢
+sightseeing|観光
+gear|装備、用具
+thrilled|ワクワクして興奮した
+transition|移行、変化
+mission|使命、任務
+tailor|合わせる、仕立てる
+nutrition|栄養
+outdated|時代遅れの
+reject|却下する、拒絶する
+component|部品、構成要素
+urban|都市の
+adjustment|調整、修正
+promptly|迅速に、即座に
+accomplishment|業績、達成
+forum|討論会、フォーラム
+domestic|国内の
+round-trip|往復の
+calculate|計算する
+popularity|人気
+remote|リモートの、遠く離れた
+encounter|遭遇する
+convert|変換する、転換する
+videoconference|テレビ会議
+postal|郵便の
+prohibit|禁止する
+assess|評価する、査定する
+clarify|明確にする
+independent|独立した
+urgent|緊急の
+skilled|熟練した
+remark|発言、コメント
+weekday|平日
+personalized|個人に合わせた、名前入りの
+stain|シミ、汚れ
+pursue|追及する、推進する
+seasonal|季節の
+presence|存在、出席
+portion|一部分、1人前
+retain|保持する、維持する
+visible|目に見える
+thoroughly|徹底的に、完全に
+belongings|所持品
+paycheck|給与小切手、給与
+delete|削除する
+dairy|酪農の、乳製品
+collaborate|協力する、コラボする
+stream|配信する、流れる
+consist|〜から構成される
+assume|引き受ける、想定する
+profession|職業
+crucial|極めて重要な
+entitle|権利を与える、タイトルをつける
+expand|拡大する
+partnership|提携、パートナーシップ
+scratch|ひっかき傷
+compensation|報酬、補償
+steady|安定した、着実な
+enthusiastic|熱心な、乗り気である
+faith|信仰、信頼
+differ|異なる
+critical|批判的な、重大な
+physician|医師
+consistently|常に、一貫して
+sector|部門、分野
+workload|仕事量
+fulfill|満たす、果たす
+cite|引用する、挙げる
+diverse|多様な
+hopefully|できれば、望むらくは
+lately|最近
+brand-new|新品の
+informal|非公式の
+shortage|不足
+portrait|肖像画
+fairly|かなり、公平に
+disturb|邪魔をする
+modify|修正する、変更する
+transform|一変させる
+eliminate|排除する、取り除く
+removal|除去、撤去
+ownership|所有権
+interact|交流する、相互作用する
+eventual|最終的な
+strive|努力する
+circumstance|状況、事情
+adapt|順応する、適合させる
+luxury|高級、贅沢
+surprisingly|驚くほど
+suspend|一時停止する
+statistics|統計学、統計数値
+poll|世論調査、アンケート
+resign|辞任する
+gratitude|感謝
+exposure|さらすこと、露出
+housekeeping|客室清掃
+vacant|空いている
+premise|敷地、前提
+owe|おかげである、負う
+ease|容易さ、和らげる
+urge|強く勧める
+kindly|親切に、どうぞ
+artificial|人工の
+illustrate|説明する、イラストを描く
+accordingly|それに応じて
+restrict|制限する
+substitute|代用する、代わりに用いる
+favorable|好ましい、好意的な
+asset|資産、財産
+manner|やり方、マナー
+relief|安心、安堵
+occupied|使用中の、塞がっている
+alike|同様に
+heavily|大量に、大いに
+outcome|結果、成果
+persuade|説得する
+confusing|紛らわしい
+dispose|処分する
+prominent|有名な、目立った
+faculty|教員、学部
+in-house|社内の
+rapidly|急速に
+investigate|調査する
+apparently|見たところ、どうやら
+capture|捕らえる、捉える
+sufficient|十分な
+separately|別々に
+seldom|滅多に〜ない
+concentrate|集中する
+abandon|放棄する、断念する
+objective|目的、目標
+partial|一部の、部分的な
+ambitious|野心的な
+caution|用心、注意
+#860|860点レベル|飛躍の200語
+local|現地の、現場の
+inconvenience|不便、ご迷惑
+advisor|顧問、相談役
+directory|案内板、名簿
+container|容器、コンテナ
+expertise|専門知識、専門技術
+renowned|有名な、高名な
+showcase|披露する、展示する
+garment|衣服
+plumbing|配管、配管工事
+spokesperson|報道担当者、広報
+verify|確認する、証明する
+state-of-the-art|最新式の、最先端の
+reimburse|払い戻す、精算する
+cuisine|料理
+discontinue|生産を中止する
+culinary|料理の、調理の
+pottery|陶器
+defective|欠陥のある
+portfolio|作品集、有価証券一覧
+browse|見て回る、閲覧する
+pastry|焼き菓子
+durable|耐久性のある
+disruption|混乱、中断
+transit|輸送、交通
+textile|繊維、織物
+landmark|名所、画期的な出来事
+fleet|保有車両、保有航空機
+overview|概要
+slot|時間枠
+leak|漏れ
+projection|予測、投影
+confidential|秘密の
+lodging|宿泊、宿
+misplace|置き忘れる
+voucher|引き換え券、クーポン
+compliance|遵守
+designate|指定する、指名する
+cargo|貨物
+scenic|景色の良い
+specification|仕様、スペック
+insight|洞察、見識
+massive|大量な、巨大な
+medication|薬剤
+compartment|仕切られた部屋、区画
+facilitate|促進する、容易にする
+nationwide|全国的な
+shareholder|株主
+informative|有益な情報に富んだ
+botanical|植物の
+simplify|単純化する
+prime|最高の、主要な
+bid|入札
+duration|期間
+tuition|授業料
+wholesale|卸売りの
+ongoing|進行中の
+blueprint|設計図
+entrepreneur|起業家
+acclaimed|高く評価されている
+malfunction|故障、不調
+restart|再起動する
+retreat|社員研修旅行、保養所
+incorporate|取り入れる
+spacious|広々とした
+closure|閉鎖、廃業
+webinar|ウェブセミナー
+cardboard|段ボール
+last-minute|直前の、間際の
+hands-on|実地での、体験型の
+mandatory|義務的な、必須の
+checkup|健康診断
+resistant|耐性のある
+fragile|壊れやすい
+dimension|寸法、次元
+prospective|見込みのある
+fitting|適合、試着
+suite|スイートルーム
+segment|区分、部分
+activate|有効化する
+logistics|物流、計画
+managerial|管理の、経営の
+detergent|洗剤
+solicit|求める、募る
+audit|会計監査
+preview|試写、プレビュー
+proceeds|収益、売上金
+conservation|保護、保存
+screening|上映、選考
+interruption|中断
+discard|捨てる
+introductory|入門の、発売特別価格の
+sustainable|持続可能な
+thrive|繁栄する
+frustrated|イライラした
+respectively|それぞれ
+spectacular|壮観な、目を見張る
+compile|まとめる、編集する
+surplus|余剰、黒字
+prestigious|名声のある、一流の
+instrumental|重要な役割を果たす
+congestion|渋滞、混雑
+respected|評判の高い
+incur|（負債・費用を）負う
+lengthy|長時間の
+convey|伝える、運ぶ
+resume|再開する
+dining|飲食、レストラン
+notable|注目すべき
+boast|誇る
+tremendous|ものすごい、莫大な
+preliminary|予備の、事前の
+surpass|上回る
+municipal|市の、自治体の
+excursion|小旅行
+texture|手触り、食感
+memorable|記憶に残る
+courtyard|中庭
+proficiency|高い運用能力、熟達
+polite|礼儀正しい
+retrieve|取り戻す、回収する
+timber|材木
+fascinating|魅力的な
+perspective|観点、見方
+cutting-edge|最先端の
+situated|位置している
+perfume|香水
+comparable|比較できる、同等の
+utilize|利用する
+correspond|やり取りする、一致する
+quota|ノルマ、割り当て
+trip|小旅行
+flaw|欠陥
+rigorous|厳格な、厳しい
+recyclables|リサイクル可能なもの
+vital|極めて重要な
+undertake|引き受ける、着手する
+seasoned|経験豊富な、熟練した
+overwhelm|圧倒する
+dedicated|献身的な
+shed|物置き
+outgoing|社交的な、退任する
+supplement|補足、サプリメント
+fertilizer|肥料
+withstand|耐える
+authentic|本物の、本格的な
+landlord|家主
+refrain|控える
+allocate|割り当てる
+transcript|文字起こし、成績証明書
+trustee|理事、受託者
+adjacent|隣接した
+novice|初心者
+subsidiary|子会社
+periodic|定期的な
+assortment|盛り合わせ、詰め合わせ
+understaffed|人手不足の
+modest|控えめな、適度の
+accumulate|蓄積する
+consent|同意、合意
+optimistic|楽観的な
+intensive|集中的な
+effort|努力
+adhere|忠実に従う、固執する
+dispatch|派遣する、発送する
+ample|十分な
+procedure|手順
+unveil|公表する
+artisan|職人
+top-notch|一流の、最高の
+distraction|邪魔、気を散らすもの
+autograph|サイン
+influential|影響力のある
+attribute|〜に帰因させる
+dominate|支配する、そびえ立つ
+breakdown|内訳、故障
+advanced|高度な
+publicized|宣伝された
+outlook|見通し、展望
+privilege|特権
+remainder|残り
+patent|特許
+devise|考案する
+subsequently|その後
+evenly|均等に
+moderate|適度な
+humidity|湿度
+tentative|仮の、暫定的な
+compromise|損なう、妥協する
+fraction|わずか、分数
+appraisal|査定、評価
+coincidence|偶然の一致
+straightforward|分かりやすい、正直な
+interim|暫定の、仮の
+controversial|議論を呼ぶ
+acquaintance|知人
+transparent|透明な
+#990|990点レベル|頂点の100語
+core value|価値観、基本方針
+blackout|停電
+expedite|早める、促進する
+repave|再舗装する
+artifact|工芸品、人工物
+tutorial|個別指導、チュートリアル
+attire|服装
+dose|1回分、服用量
+top tier|一流の、トップ層の
+motivation|動機、やる気
+irrigation|灌漑、水引き
+crate|木箱
+detour|迂回路
+raffle|くじ引き
+cubicle|個人用小部屋、スペース
+redeem|引き換える
+stunning|驚くほど美しい
+outreach|奉仕活動、支援活動
+waive|適用免除する、放棄する
+rafting|川下り
+refill|補充
+sturdy|頑丈な
+commemorate|祝う、記念する
+plaque|盾、プレート
+insulation|断熱、防音
+itemize|項目別に分ける
+compatible|互換性のある
+compose|構成する
+congratulations|祝辞
+pattern|模様
+mural|壁画
+centerpiece|中心物、目玉
+endorsement|推薦、支持
+credentials|資格、証明書
+debris|瓦礫、残骸
+overdue|期限の過ぎた
+reunion|同窓会、再会
+feasible|実現可能な
+kiosk|売店、情報端末
+relocate|移転する
+streamline|合理化する
+anecdote|逸話
+attest|証明する、証言する
+intermission|休憩時間
+obstruction|障害物
+footage|映像
+refurbish|改修する、磨き直す
+sanitize|消毒する、衛生的にする
+testimonial|推薦の声、感謝状
+turnout|人出、参加者数
+valance|カーテン飾り
+errand|用事、使い走り
+advocate|提唱者、支持者
+offset|相殺する、埋め合わせる
+high-profile|注目を集める
+groundbreaking|画期的な
+chronicle|年代順に記録する
+carpool|相乗りする
+aspiring|〜を目指す、意欲的な
+entail|伴う
+slate|予定する
+apprenticeship|見習い期間
+sizable|かなり大きな
+vicinity|近所、付近
+installment|1回分（分割払いの）
+perishable|傷みの早い
+bustling|賑わっている
+ventilation|換気
+demolish|解体する、取り壊す
+eager|熱心な
+delegate|委任する
+turnover|離職率、売上高
+anonymous|匿名の
+intact|無傷の
+compliment|褒め言葉
+reproduce|複製する、再現する
+embark|乗り出す
+compelling|人を引きつける
+consecutive|連続した
+faucet|蛇口
+imperative|絶対に必要な
+inaugural|初回の、就任の
+rectangular|長方形の
+ergonomic|人間工学に基づいた
+bolster|強化する
+landfill|埋め立て地
+hone|磨きをかける
+quarry|石切り場
+repurpose|転用する
+upholstery|椅子張り用品
+effortlessly|難なく
+lucrative|利益の上がる
+versatile|多彩な、万能の
+intuitive|直感的な
+sequel|続編
+replenish|補充する
+commensurate|見合った
+onboarding|新人研修
+resilience|回復力
+reinvent|再構築する
+exponentially|飛躍的に
+#s1|選択肢の表現|設問・選択肢によく出る語
+according to|〜によれば
+advise|勧める
+appear|現れる、〜のようだ
+best|最もよく
+belong|属する
+concerned|心配して、関係して
+conclude|結論付ける
+excerpt|抜粋
+imply|ほのめかす
+in common|共通の
+indicate|示す
+infer|推測する
+intend|意図する
+invite|求める
+mainly|主に
+mention|述べる
+most likely|おそらく
+state|明記する
+suggest|提案する、示唆する
+take place|行われる
+enable|可能にする
+warn|警告する
+justify|正当化する
+misleading|誤解を招きやすい
+misunderstanding|誤解
+profile|紹介する
+publicize|宣伝する
+reassure|安心させる
+#s2|Part 1 重要語|写真描写の動作・物の名前
+place|置く
+wear|身につけている
+face|向く
+sign|標識、サインする
+reach|手を伸ばす
+hand|渡す
+water|水をやる
+point|指し示す
+side by side|並んで
+board|乗り込む
+post|掲示する
+line up|並ぶ
+lay out|広げる
+lead to|〜に続く
+glove|手袋
+page through|ページをめくる
+remove|取り除く
+rest|休ませる、置く
+crowded|混雑した
+spread out|広げる
+hang|かかる、かける
+row|列
+examine|詳しく調べる
+arrange|並べる
+position|位置を合わせる
+button|ボタンを留める
+load|積み込む
+pour|注ぐ
+polish|磨く
+wipe|拭く
+exit|退出する
+greet|挨拶する
+weigh|重さを測る
+bend|かがむ
+cast|（影を）投げかける
+fold|折りたたむ
+sweep|掃く
+stock|満たす、在庫する
+glance|ちらっと見る
+adjust|調整する
+hold on to|〜をしっかり掴む
+scattered|散らばっている
+overlook|見下ろす、見渡す
+suspend|吊るす
+disembark|降りる
+refuel|給油する
+crosswalk|横断歩道
+stack|積み重ねる
+kneel|膝をつく
+stir|かき混ぜる
+unload|下ろす
+crouch|しゃがむ
+trim|刈り込む
+pave|舗装する
+dig|掘る
+lean|寄りかかる
+stroll|散歩する
+prop|立てかける
+ceiling|天井
+light bulb|電球
+in the distance|遠くに
+platform|台、プラットフォーム
+display|陳列、展示
+item|品物
+vehicle|乗り物、車
+brick|レンガ
+instrument|楽器、器具
+scale|秤
+bush|低木
+hammer|ハンマー
+shelf|棚
+pile|山
+rail|手すり
+walkway|歩道
+diner|食事客
+lawn|芝生
+workstation|仕事場
+handbag|ハンドバッグ
+shovel|シャベル
+watering can|ジョウロ
+drawer|引き出し
+ladder|はしご
+container|容器
+shelving unit|棚ユニット
+column|柱
+stove|コンロ
+bookshelf|本棚
+deck|ウッドデッキ
+jar|瓶
+bucket|バケツ
+artwork|芸術作品
+backpack|リュック
+scarf|スカーフ
+lid|蓋
+frame|額縁、機体
+bookcase|本箱
+pillow|枕
+spectator|観客
+doorway|出入り口
+fountain|噴水
+pavement|歩道
+staircase|階段
+server|給仕係
+briefcase|書類カバン
+pedestrian|歩行者
+intersection|交差点
+couch|ソファ
+laptop|ノートPC
+cashier|レジ係
+stool|スツール、腰掛け
+driveway|車道、私道
+patio|中庭、テラス
+rug|絨毯
+broom|ほうき
+microscope|顕微鏡
+skyscraper|超高層ビル
+rake|熊手
+utensil|調理器具
+binoculars|双眼鏡
+shoreline|海岸線
+pier|埠頭、桟橋
+ramp|スロープ
+runway|滑走路
+hose|ホース
+fixture|照明設備、固定物
+podium|演壇
+lamppost|街灯柱
+curb|縁石
+wheelbarrow|手押し車
+awning|日よけ
+windowpane|窓ガラス
+plaza|広場
+lawn mower|芝刈り機
+window sill|窓台
+canopy|天幕
+#s3|部署・職業・学問|ビジネス文脈の名前
+board of directors|取締役会
+accounting department|経理部
+administrative department|管理部
+advertising department|宣伝部
+customer service department|顧客サービス部
+finance department|財務部
+general affairs department|総務部
+human resources department|人事部
+IT department|IT部
+legal department|法務部
+marketing department|マーケティング部
+payroll department|給与部
+public relations department|広報部
+purchasing department|購買部
+sales department|営業部
+security department|保安部
+technology department|技術部
+carpenter|大工
+civil engineer|土木技師
+electrician|電気技師
+mason|石工
+mechanic|整備士
+mechanical engineer|機械技師
+optician|眼鏡士
+plumber|配管工
+safety inspector|安全検査官
+surveyor|測量士
+technician|技術者
+welder|溶接工
+dentist|歯科医
+eye doctor|眼科医
+health inspector|衛生検査官
+nurse|看護師
+nutritionist|栄養士
+pediatrician|小児科医
+pharmacist|薬剤師
+physical therapist|理学療法士
+physician|医師
+surgeon|外科医
+veterinarian|獣医師
+appliance store|家電店
+courier|宅配業者
+cleaner's|クリーニング店
+florist|花屋
+grocer|食料品店
+hardware store|ホームセンター
+locksmith|鍵屋
+moving company|引越し業者
+stationery store|文具店
+concierge|コンシェルジュ
+flight attendant|客室乗務員
+tour guide|ツアーガイド
+accountant|会計士
+archaeologist|考古学者
+auditor|会計検査官
+biologist|生物学者
+botanist|植物学者
+chemist|化学者
+economist|経済学者
+geologist|地質学者
+historian|歴史家
+lawyer / attorney|弁護士
+meteorologist|気象学者
+critic|評論家
+editor|編集者
+journalist|ジャーナリスト
+proofreader|校正者
+reporter|記者
+spokesperson|広報担当者
+accounting|会計学
+agriculture|農学
+archaeology|考古学
+architecture|建築学
+astronomy|天文学
+biology|生物学
+botany|植物学
+chemistry|化学
+civil engineering|土木工学
+economics|経済学
+finance|財政学
+geology|地質学
+horticulture|園芸学
+linguistics|言語学
+literature|文学
+robotics|ロボット工学
+statistics|統計学
+#s4|つなぎ言葉|前置詞・接続詞・接続副詞
+because of|〜が理由で（前置詞・理由）
+due to|〜が理由で（前置詞・理由）
+owing to|〜が理由で（前置詞・理由）
+because|〜なので（接続詞・理由）
+since|〜なので（接続詞・理由）
+as|〜なので（接続詞・理由）
+despite|〜にもかかわらず（前置詞・譲歩）
+in spite of|〜にもかかわらず（前置詞・譲歩）
+although|〜だが（接続詞・譲歩）
+though|〜だが（接続詞・譲歩）
+even though|〜にもかかわらず（接続詞・譲歩）
+while|〜の一方で（接続詞・対比）
+whereas|〜の一方で（接続詞・対比）
+however|しかしながら（接続副詞）
+nonetheless|それにもかかわらず（接続副詞）
+in contrast|対照的に（接続副詞）
+on the contrary|それどころか（接続副詞）
+conversely|逆に（接続副詞）
+if|もし〜なら（接続詞・条件）
+unless|〜しない限り（接続詞・条件）
+in case|〜の場合に備えて（接続詞）
+as long as|〜する限り（接続詞・条件）
+provided that|〜という条件で（接続詞）
+so that|〜するために（接続詞・目的）
+in addition to|〜に加えて（前置詞）
+except for|〜を除いて（前置詞）
+regardless of|〜に関係なく（前置詞）
+therefore|従って（接続副詞・結果）
+moreover|その上、さらに（接続副詞）
+furthermore|その上、さらに（接続副詞）
+as a result|結果として（接続副詞）
+thereby|それによって（接続副詞）
+#s5|カタカナ英語|ビジネスでの意味に注意
+accessory|付属品、アクセサリー
+amenity|アメニティ、快適設備
+app|アプリ
+apparel|衣料品、アパレル
+archive|記録文書、保存する
+brainstorm|ブレインストーミングをする
+compact|小型の、コンパクトな
+condominium|分譲マンション
+customize|カスタマイズする
+draft|草案、下書き
+follow-up|フォローアップ、追跡調査
+freelance|フリーランスの
+incentive|動機付け、報奨金
+infrastructure|インフラ、社会基盤
+intern|実習生、インターン
+networking|人脈作り、ネットワーク
+nominate|指名する、推薦する
+organic|有機栽培の、オーガニックの
+orientation|新入社員説明会
+paperless|ペーパーレスの
+partition|間仕切り、パーテーション
+podcast|ポッドキャスト
+provider|提供業者、プロバイダー
+rehearsal|リハーサル、予行演習
+shuttle|定期往復便、シャトルバス
+symposium|討論会、シンポジウム
+terminal|ターミナル、終点
+timely|タイムリーな、タイミングが良い
+workshop|研修会、作業場
+#s6|多義語|文脈で意味が変わる語
+accommodate|収容する ／（要望に）応じる
+account|口座 ／ 説明する（account for）
+address|対処する、取り組む ／ 演説する ／ 住所
+air|放送する ／ 空気
+apply|応募する（apply for）／ 適用する（apply to）
+balance|残高、残金 ／ バランス
+board|取締役会 ／ 乗り込む ／ 掲示板
+book|予約する ／ 本
+capital|資本 ／ 首都
+carry|（商品を）扱っている、置いている ／ 運ぶ
+cover|報道する ／ 扱う ／ 保険で補償する
+credit|信用、功績 ／ クレジット
+deliver|配達する ／（スピーチなどを）行う
+direct|指図する ／ 直行の、直接の
+due|期限が来た ／ 〜する予定である
+extend|延長する ／ 差し出す、差し上げる
+facility|施設、設備
+field|（質問を）上手くさばく ／ 分野、畑
+figure|数字 ／ 人物 ／ 思う（figure out）
+file|提出する ／ ファイル
+flat|一律の、均一の ／ 平らな
+issue|発行する ／ 問題、課題 ／（雑誌の）号
+land|着陸する ／（仕事などを）獲得する
+last|続く ／ 最後の
+meet|（要求・条件を）満たす ／ 会う
+minute|議事録（minutes）／ 分
+party|当事者、グループ ／ パーティー
+plant|工場 ／ 植物 ／ 植える
+present|提示する、発表する ／ 出席している ／ 贈り物
+record|記録、実績 ／ 記録する
+reserve|予約する ／ 取っておく
+run|運営する、経営する ／ 走る
+secure|確保する、手に入れる ／ 安全な
+serve|（食事を）出す ／ 役立つ、勤務する
+subject|〜を受けやすい、〜に左右される ／ 主題
+term|期間 ／ 用語 ／ 条件（terms）
+work|作動する、効く ／ 仕事、作品
+#s7|定型表現|長文・会話でそのまま出る句
+a couple of|2〜3の
+a number of|いくつかの、多数の
+a round of applause|盛大な拍手
+above all|とりわけ
+account balance|口座残高
+advance notice|事前通知
+ahead of schedule|予定より早く
+all sales are final|返品・返金不可
+along with|〜と一緒に
+among other things|とりわけ、何よりも
+as a token of appreciation|感謝の印として
+as early as|早ければ〜にも
+as of|〜の時点で
+at all times|常時、常に
+at your earliest convenience|ご都合がつき次第
+baggage claim|手荷物受け取り所
+behind schedule|予定より遅れて
+benefits package|福利厚生
+business hours|営業時間
+clearance sale|在庫一掃セール
+company retreat|社員旅行、研修旅行
+cordially invite|謹んで招待する
+could use|〜があるとありがたい
+customer satisfaction|顧客満足度
+depend on|〜次第である、頼る
+dress code|服装規定
+expiration date|有効期限
+fiscal year|会計年度
+flagship store|旗艦店
+for immediate release|即時解禁（プレスリリース）
+get to work|出勤する、仕事に取りかかる
+go out of business|廃業する、閉店する
+have yet to do|まだ〜していない
+in an effort to|〜しようとして
+in detail|詳細に
+in person|対面で、直接
+in progress|進行中で
+in stock|在庫あり
+in the long run|長期的には
+in the meantime|その間
+information packet|情報一式
+interest rate|金利、利息
+job opening|求人、欠員
+just in case|万一に備えて
+just so you know|ちなみに
+lost and found|遺失物取扱所
+money back guarantee|返金保証
+no later than|遅くとも〜までに
+not only X but Y|XだけでなくYも
+on a budget|限られた予算で
+on back order|入荷待ちで
+on behalf of|〜を代表して
+on short notice|急なお知らせで
+on the other hand|その一方で
+on time|時間通りに
+open to the public|一般公開されている
+out of order|故障中で
+out of stock|在庫切れで
+packing slip|納品明細書
+paid vacation|有給休暇
+pay off|実を結ぶ、完済する
+performance evaluation|業績評価
+press release|プレスリリース、報道発表
+rain date|（雨天順延の）予備日
+reach out to|〜に連絡する
+report to work|出勤する
+right away|直ちに
+sales pitch|営業トーク
+sign up for|〜に申し込む
+so far|今までのところ
+stay tuned|チャンネルはそのままで
+take advantage of|〜を利用する
+take effect|有効になる、発効する
+take part in|〜に参加する
+terms and conditions|利用規約、条件
+time sheet|勤怠管理表
+to whom it may concern|ご担当者様
+trade show|見本市、展示会
+turnaround time|所要時間、処理時間
+up and running|順調に稼働して
+welcome aboard|ようこそ（チーム・会社へ）
+when it comes to|〜に関して言えば
+`;
+
+/* ================= data ================= */
+const DECKS=[];let _d=null;
+RAW.split('\n').forEach(l=>{l=l.trim();if(!l)return;
+  if(l[0]==='#'){const [id,name,sub]=l.slice(1).split('|');_d={id,name,sub,items:[]};DECKS.push(_d);return}
+  const i=l.indexOf('|');_d.items.push({en:l.slice(0,i).trim(),ja:l.slice(i+1).trim(),key:_d.id+':'+_d.items.length,deck:_d})});
+const ALL=DECKS.flatMap(d=>d.items);const BYKEY=Object.fromEntries(ALL.map(w=>[w.key,w]));
+// meanings split into tokens, used to keep 4-choice options from having two right answers
+const toks=s=>s.replace(/（[^）]*）|\([^)]*\)/g,'').split(/[、，,／\/]/).map(x=>x.replace(/^〜|する$|な$|の$/g,'').trim()).filter(x=>x.length>=1);
+ALL.forEach(w=>{w.tk=toks(w.ja)});
+const overlap=(a,b)=>a.tk.some(x=>b.tk.some(y=>x===y||(x.length>=2&&y.length>=2&&(x.includes(y)||y.includes(x)))));
+
+/* ================= time ================= */
+const DAY=86400000;
+const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/DAY);
+const dkey=n=>new Date(n*DAY).toISOString().slice(0,10);
+const INT=[0,1,3,7,14,30,60,120]; // days until next review per strength level
+const MAXB=7, DONE=4, REVCAP=45;
+
+/* ================= state ================= */
+const LKEY='toeic-tango-v2';
+const fresh=()=>({v:2,resetAt:0,cards:{},days:{},memo:{},set:{goal:20,decks:['600'],auto:true,cleared:[],t:0}});
+const norm=s=>{const f=fresh();const o=Object.assign(f,s||{});o.set=Object.assign(fresh().set,(s||{}).set||{});o.cards=o.cards||{};o.days=o.days||{};o.memo=o.memo||{};o.resetAt=o.resetAt||0;if(!Array.isArray(o.set.cleared))o.set.cleared=[];return o};
+let S=fresh();
+function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}}
+try{const s=JSON.parse(localStorage.getItem(LKEY)||'null');if(s&&s.v===2)S=norm(s)}catch(e){}
+try{const o=JSON.parse(localStorage.getItem('toeic-tango-v1')||'null');
+  if(o&&o.status&&!Object.keys(S.cards).length){const t=today(),now=Date.now();for(const [k,v] of Object.entries(o.status)){if(!BYKEY[k])continue;S.cards[k]=v==='k'?{b:3,d:t+3,l:0,n:1,t:now}:{b:1,d:t,l:0,n:1,t:now}}}
+  if(o){saveLocal();localStorage.removeItem('toeic-tango-v1')}}catch(e){}
+function save(){saveLocal();schedulePush()}
+function day(n=today()){const k=dkey(n);return S.days[k]||(S.days[k]={r:0,c:0,nw:0,a:0})}
+const peekDay=(n=today())=>S.days[dkey(n)]||{r:0,c:0,nw:0,a:0};
+function st(w){const c=S.cards[w.key];if(!c)return'new';if(c.b>=DONE)return'done';if(c.l>=3)return'weak';return'learn'}
+const STL={new:'未学習',learn:'学習中',done:'定着',weak:'要注意'};
+
+/* ================= sync (db, private per viewer) ================= */
+let dbDoc=null,ready=false,pushT=null,inflight=false,again=false,syncTries=0,pendingRender=false;
+function setSync(kind,txt){const el=document.getElementById('sync');el.className='sync '+kind;el.querySelector('span').textContent=txt}
+function schedulePush(ms=2500){if(!dbDoc||!ready)return;clearTimeout(pushT);pushT=setTimeout(push,ms)}
+async function push(){if(!dbDoc||!ready)return;if(inflight){again=true;return}inflight=true;again=false;
+  try{await dbDoc.set(JSON.parse(JSON.stringify(S)));setSync('ok','スマホとPCで同期')}
+  catch(e){setSync('wait','同期できていません');inflight=false;schedulePush(15000);return}
+  inflight=false;if(again)schedulePush()}
+function merge(R){ // newest-wins per card / memo / settings; per-day max; a newer reset wipes the older side
+  R=norm(R);
+  if(R.resetAt>S.resetAt){S=R;return{changed:true,localNewer:false}}
+  let changed=false,localNewer=S.resetAt>R.resetAt;const lc=(S.set.cleared||[]).slice();
+  const fresher=(a,b)=>(a.t||0)>(b.t||0);
+  for(const f of['cards','memo']){
+    for(const [k,r] of Object.entries(R[f])){if((r.t||0)<S.resetAt)continue;const l=S[f][k];if(!l||fresher(r,l)){S[f][k]=Object.assign({},r);changed=true}}
+    for(const [k,l] of Object.entries(S[f])){const r=R[f][k];if(!r||fresher(l,r))localNewer=true}}
+  if(!(S.resetAt>R.resetAt)){
+    for(const [k,rd] of Object.entries(R.days)){const ld=S.days[k]||(S.days[k]={r:0,c:0,nw:0,a:0});for(const f of['r','c','nw','a']){if((rd[f]||0)>(ld[f]||0)){ld[f]=rd[f];changed=true}}}}
+  for(const [k,ld] of Object.entries(S.days)){const rd=R.days[k]||{};if(['r','c','nw','a'].some(f=>(ld[f]||0)>(rd[f]||0)))localNewer=true}
+  if(fresher(R.set,S.set)){const keep=S.resetAt>R.resetAt?S.set.cleared:null;S.set=Object.assign(fresh().set,R.set);if(keep)S.set.cleared=keep;changed=true} // after a local reset, keep the wiped cleared listelse if(fresher(S.set,R.set))localNewer=true;
+  if(!(S.resetAt>R.resetAt)){const rc=R.set.cleared||[],u=[...new Set([...lc,...rc])];if(u.length!==(S.set.cleared||[]).length){S.set.cleared=u;changed=true}if(u.length!==rc.length)localNewer=true}
+  return {changed,localNewer};
+}
+async function connect(){
+  if(!window.claude||!window.claude.use)return;
+  try{
+    const [db,user]=await Promise.all([claude.use('db'),claude.use('user')]);
+    if(!db||!user)return;
+    const id=await user.id();if(!id)return;
+    dbDoc=db.collection('data/users/'+id).doc('tango');ready=false;
+    setSync('wait','同期の準備中');
+    const tm=setTimeout(()=>setSync('wait','同期先に届きません'),10000);
+    dbDoc.onSnapshot(snap=>{
+      const real=!snap.metadata.fromCache;let needPush=false;
+      if(snap.exists){const {changed,localNewer}=merge(snap.data()||{});if(changed){saveLocal();safeRender()}needPush=localNewer}
+      else needPush=!!(Object.keys(S.cards).length||Object.keys(S.memo).length||S.resetAt);
+      if(real){clearTimeout(tm);syncTries=0;ready=true;if(needPush)schedulePush(500);else if(!inflight)setSync('ok','スマホとPCで同期')}
+    },()=>{clearTimeout(tm);dbDoc=null;ready=false;setSync('wait','同期が止まりました');
+      if(syncTries++<4)setTimeout(connect,5000*syncTries);else setSync('','この端末に保存')});
+  }catch(e){}
+}
+connect();
+let srT=null;
+function safeRender(){ // never redraw under the user's fingers
+  const a=document.activeElement;if(studying||(a&&(a.tagName==='TEXTAREA'||a.tagName==='INPUT'))){pendingRender=true;return}
+  const wait=introUntil-Date.now();if(wait>0){pendingRender=true;clearTimeout(srT);srT=setTimeout(()=>{if(pendingRender)safeRender()},wait+20);return}
+  rememberFolds();renderAll()}
+document.addEventListener('focusout',()=>{if(pendingRender&&!studying)setTimeout(()=>{const a=document.activeElement;if(pendingRender&&!(a&&/TEXTAREA|INPUT/.test(a.tagName))){rememberFolds();renderAll()}},50)});
+let shownDay=today();
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){flushMemos();if(dbDoc&&ready){clearTimeout(pushT);push()}}
+  else if(today()!==shownDay&&!studying){rememberFolds();renderAll()}
+});
+
+/* ================= helpers ================= */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+let voice=null,hasEn=false;
+function pickVoice(){try{const all=speechSynthesis.getVoices();const vs=all.filter(v=>/^en[-_]US/i.test(v.lang));hasEn=all.some(v=>/^en/i.test(v.lang));voice=vs.find(v=>/Samantha|Google US|Aria|Jenny/i.test(v.name))||vs[0]||null}catch(e){}}
+try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+const canListen=()=>hasEn;
+function speak(t){try{const u=new SpeechSynthesisUtterance(t.split(' / ')[0].replace(/\b[XY]\b/g,'something'));u.lang='en-US';if(voice)u.voice=voice;u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+const ago=d=>{const n=d-today();return n<=0?'今日':n===1?'明日':n<30?`${n}日後`:`${Math.round(n/30)}か月後`};
+const dotsHTML=(b,pop)=>`<span class="dots" aria-label="記憶の強さ ${b}/${MAXB}">${Array.from({length:MAXB},(_,i)=>`<i class="${i<b?'on':''}${pop&&i===b-1?' pop':''}"></i>`).join('')}</span>`;
+try{document.documentElement.lang='ja'}catch(e){}
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+function whenLive(fn){ // B1: only animate when the clock really runs; otherwise everything stays in its final state
+  if(RM.matches||document.visibilityState!=='visible')return;requestAnimationFrame(()=>requestAnimationFrame(()=>{if(document.visibilityState==='visible')fn()}))}
+function countUp(el,to,ms=600,suf='',delay=0){if(!el)return;if(RM.matches||!to){el.textContent=to+suf;return}const t0=performance.now()+delay;el.textContent='0'+suf;
+  const f=t=>{const p=Math.max(0,Math.min(1,(t-t0)/ms));el.textContent=Math.round(to*(1-Math.pow(1-p,3)))+suf;if(p<1&&el.isConnected)requestAnimationFrame(f)};requestAnimationFrame(f)}
+function drawIn(arc,delay=0){if(!arc||RM.matches)return;const to=arc.getAttribute('stroke-dashoffset');arc.style.transition='none';arc.setAttribute('stroke-dashoffset',arc.getAttribute('stroke-dasharray'));arc.getBoundingClientRect();
+  setTimeout(()=>{arc.style.transition='';arc.setAttribute('stroke-dashoffset',to)},delay)}
+let fxRun=0;
+function confetti(){if(RM.matches||document.visibilityState!=='visible')return;const run=++fxRun,c=$('#fx'),x=c.getContext('2d'),W=innerWidth,H=innerHeight,dpr=Math.min(2,window.devicePixelRatio||1);
+  const cs=getComputedStyle(document.documentElement),cols=[cs.getPropertyValue('--accent').trim(),cs.getPropertyValue('--good').trim(),'#9FB0EE'];
+  const P=Array.from({length:36},()=>({x:W/2+(Math.random()-.5)*80,y:H*.36,vx:(Math.random()-.5)*620,vy:-(Math.random()*480+260),r:Math.random()*4+3,c:cols[Math.random()*3|0],a:Math.random()*6,va:(Math.random()-.5)*14}));
+  const D=1800;let last=null,el=0;
+  requestAnimationFrame(function f(t){if(run!==fxRun)return;
+    if(last===null){last=t;c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);c.hidden=false}
+    const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;el+=dt*1000;x.clearRect(0,0,W,H);
+    const al=el<D*.6?1:Math.max(0,1-(el-D*.6)/(D*.4));
+    P.forEach(p=>{p.vy+=1100*dt;p.vx*=Math.pow(.4,dt);p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.va*dt;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.globalAlpha=al;x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});
+    if(el<D)requestAnimationFrame(f);else{x.clearRect(0,0,W,H);c.hidden=true}})}
+const learnedCount=()=>ALL.reduce((n,w)=>n+(S.cards[w.key]?1:0),0);
+
+/* ================= scheduling ================= */
+function dueList(){const t=today();return ALL.filter(w=>{const c=S.cards[w.key];return c&&c.d<=t})}
+function newPool(){return S.set.decks.flatMap(id=>(DECKS.find(d=>d.id===id)||{items:[]}).items).filter(w=>!S.cards[w.key])}
+function newToday(due){ // fewer new words when reviews pile up
+  let n=Math.max(0,S.set.goal-peekDay().nw);if(due>REVCAP)n=0;else if(due>30)n=Math.min(n,5);return Math.min(n,newPool().length)}
+function streak(){let n=0,t=today();const act=d=>(d.a||d.r||0)>0;if(!act(peekDay(t)))t--;while(act(peekDay(t))){n++;t--}return n}
+
+/* ================= stage: perfect 600 first, then step up ================= */
+const STAGES=['600','730','860','990'];
+const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
+function deckStat(id){const d=DECKS.find(x=>x.id===id);let dn=0,ln=0;d.items.forEach(w=>{const s=st(w);if(s==='done')dn++;else if(s!=='new')ln++});const n=d.items.length;return{n,dn,ln,nw:n-dn-ln,pct:dn/n}}
+function checkCleared(){ // 95% settled = mastered; recorded once, never taken back
+  const cl=S.set.cleared||(S.set.cleared=[]);const add=STAGES.filter(id=>!cl.includes(id)&&deckStat(id).pct>=.95);
+  if(add.length){S.set.cleared=[...cl,...add];S.set.t=Date.now();save()}return add}
+function stageNow(){const stats=STAGES.map(deckStat),cl=S.set.cleared||[],sel=id=>S.set.decks.includes(id);
+  const gi=STAGES.findIndex(id=>sel(id)&&!cl.includes(id));           // current goal: first selected, not yet mastered
+  const ni=gi>=0&&gi+1<STAGES.length&&!sel(STAGES[gi+1])?gi+1:-1;      // next level, not added yet
+  const offer=ni>0&&stats[gi].pct>=.8;                                 // unlock at 80% settled
+  const startI=gi<0?STAGES.findIndex(id=>!cl.includes(id)&&!sel(id)):-1;
+  const lastCl=STAGES.reduce((a,id,i)=>cl.includes(id)?i:a,-1);
+  return{stats,gi,ni,offer,startI,lastCl,anySel:STAGES.some(sel)}}
+function ringGoal(s){const C=2*Math.PI*34,L=s.dn+s.ln,arc=(f,col)=>`<circle class="arc" cx="42" cy="42" r="34" fill="none" stroke="${col}" stroke-width="8" stroke-linecap="round" transform="rotate(-90 42 42)" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-f)).toFixed(1)}"/>`;
+  return `<svg viewBox="0 0 84 84" class="sring" role="img" aria-label="学習した語 ${L} / ${s.n}、定着 ${s.dn}"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--panel)" stroke-width="8"/>${arc(L/s.n,'#9FB0EE')}${arc(s.dn/s.n,'var(--accent)')}<text x="42" y="45" text-anchor="middle" font-family="Inter, sans-serif" font-size="19" font-weight="600" fill="var(--ink)">${L}</text><text x="42" y="58" text-anchor="middle" font-family="Inter, sans-serif" font-size="9" fill="var(--sub)">/ ${s.n}</text></svg>`}
+const RING_DONE='<svg viewBox="0 0 84 84" class="sring" role="img" aria-label="達成"><circle cx="42" cy="42" r="34" fill="var(--good-soft)" stroke="var(--good)" stroke-width="8"/><text x="42" y="51" text-anchor="middle" font-size="26" font-weight="700" fill="var(--good)">✓</text></svg>';
+const RING_NONE='<svg viewBox="0 0 84 84" class="sring" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--panel)" stroke-width="8"/></svg>';
+function goalLine(sn){const {stats,gi,startI,lastCl,anySel}=sn;
+  if(gi>=0){const s=stats[gi];return `<div class="goalline">${STAGES[gi]}点レベル · 学習した語 <b class="num">${s.dn+s.ln}</b> / ${s.n}</div>`}
+  if(startI<0)return `<div class="goalline">990点レベルまで達成</div>`;
+  if(anySel&&lastCl>=0)return `<div class="goalline">${STAGES[lastCl]}点レベル 達成</div>`;return ''}
+function stageHTML(sn,active){
+  const {stats,gi,ni,offer,startI,lastCl,anySel}=sn,cl=S.set.cleared||[];
+  const road=STAGES.map((id,i)=>{const x=stats[i],state=cl.includes(id)?'done':S.set.decks.includes(id)?'on':'lock';
+    const prev=STAGES[i-1],rw=i?(cl.includes(prev)?100:Math.round(stats[i-1].pct*100)):0;
+    return `${i?`<i class="rail"><b style="width:${rw}%"></b></i>`:''}<div class="stop ${state}${i===gi&&active?' cur':''}" title="${id}点レベル：学習した語 ${x.dn+x.ln} / ${x.n}・定着 ${x.dn}"><span>${state==='done'?'✓':state==='lock'?LOCK:''}</span><em>${id}点</em>${state==='done'?'<small>達成</small>':''}</div>`}).join('');
+  let hero,foot='';
+  if(gi>=0){const s=stats[gi],id=STAGES[gi],L=s.dn+s.ln,pct=Math.floor(s.pct*100),later=STAGES.slice(gi+1).find(x=>S.set.decks.includes(x));
+    hero=`${ringGoal(s)}<div><b>${id}点レベルを完璧に</b><span class="num">学習した語 ${L} / ${s.n}</span><span class="num">定着 ${s.dn}（1週間あけても正解できた語）</span></div>`;
+    foot=`<p class="roadnote">${s.nw>0?`このペースで、${id}点の語をひととおり学ぶまで あと約 <b class="num">${Math.ceil(s.nw/S.set.goal)}</b> 日`:'新しい語は出終わりました。あとは復習で定着させます'}</p>`
+      +(later&&s.nw>0?`<p class="roadnote">${later}点の新しい語は、${id}点の新しい語が出終わってから出ます</p>`:'')
+      +(offer?`<button class="cta" id="nextStage" data-id="${STAGES[ni]}" data-unlock="1" style="margin-top:16px"><span>${STAGES[ni]}点レベルへ進む</span><small>→</small></button>`
+        :ni>0?`<p class="roadnote">定着が80%になると、${STAGES[ni]}点レベルへ進めます（いま ${pct}%）。</p>`:'');
+  }else if(startI<0){hero=`${RING_DONE}<div><b>990点レベルまで達成</b><span>復習で維持しましょう</span></div>`}
+  else if(!anySel){hero=`${RING_NONE}<div><b>レベルが選ばれていません</b><span>いまは補助の単語だけから新しい語が出ます。</span></div>`;
+    foot=`<button class="cta" id="nextStage" data-id="${STAGES[startI]}" style="margin-top:16px"><span>${STAGES[startI]}点レベルを始める</span><small>→</small></button>`}
+  else{const L=STAGES[lastCl],s=stats[lastCl];hero=`${RING_DONE}<div><b>${L}点レベル 達成</b><span class="num">定着 ${s.dn} / ${s.n}</span></div>`;
+    foot=`<button class="cta" id="nextStage" data-id="${STAGES[startI]}" data-unlock="1" style="margin-top:16px"><span>${STAGES[startI]}点レベルを始める</span><small>→</small></button>`}
+  return `<div class="block"><h2>いまの目標</h2><div class="stage">${hero}</div><div class="road" aria-label="レベルの道のり">${road}</div>${foot}</div>`}
+let animateHome=true,homeDelay=0,introUntil=0;
+function introHome(delay=0){whenLive(()=>{ // whole intro within ~0.7s after `delay`
+  introUntil=Date.now()+1200;
+  [...document.querySelectorAll('#home .today>*, #home .block')].forEach((el,i)=>{el.style.animation=`up .4s cubic-bezier(.2,.7,.2,1) ${delay+i*35}ms backwards`});
+  document.querySelectorAll('#home .week span').forEach((el,i)=>{el.style.transformOrigin='bottom';el.style.animation=`grow .3s cubic-bezier(.2,.7,.2,1) ${delay+150+i*12}ms backwards`});
+  document.querySelectorAll('#home [data-count]').forEach(el=>countUp(el,+el.dataset.count,500,'',delay));
+  document.querySelectorAll('#home .arc').forEach(a=>drawIn(a,delay+100));
+  document.querySelectorAll('#home .rail b').forEach(b=>{const w=b.style.width;b.style.transition='none';b.style.width='0';b.getBoundingClientRect();setTimeout(()=>{b.style.transition='';b.style.width=w},delay+100)});
+})}
+
+/* ================= home ================= */
+function renderHome(){
+  shownDay=today();
+  const newly=checkCleared();
+  const dueAll=dueList().length,due=Math.min(dueAll,REVCAP),nl=newToday(dueAll),td=peekDay();
+  const want=Math.min(Math.max(0,S.set.goal-td.nw),newPool().length);
+  const mins=Math.max(1,Math.round((due*7+nl*22)/60));
+  const now=new Date();const wd='日月火水木金土'[now.getDay()];
+  const acc=td.r?Math.round(td.c/td.r*100):null;
+  const weak=ALL.filter(w=>st(w)==='weak').length;
+  const totalDone=ALL.filter(w=>st(w)==='done').length;
+  const sk=streak(),learned=learnedCount(),sn=stageNow();
+  const tomorrow=ALL.filter(w=>{const c=S.cards[w.key];return c&&c.d<=today()+1}).length;
+  const N=v=>`<span class="n" data-count="${v}" style="min-width:${String(v).length}ch">${v}</span>`;
+  const P=t=>`<span class="ph">${t}</span>`; // wrap by phrase, never mid-word
+  const head=due+nl>0?`${P(`今日は ${N(due+nl)} 語。`)}<br>${P(`約${mins}分で`)}${P('終わります。')}`
+    :`${P('今日の分は')}${P('おわりました。')}<br>${P(`明日は ${N(tomorrow)} 語の`)}${P('復習です。')}`;
+  let bars='';const max=Math.max(10,...Array.from({length:14},(_,i)=>peekDay(today()-13+i).r));
+  for(let i=0;i<14;i++){const n=today()-13+i,r=peekDay(n).r;bars+=`<div title="${dkey(n)}：${r}回"><span class="${i===13?'td':r?'on':''}" style="height:${Math.max(3,r/max*58)}px"></span><em>${new Date(n*DAY).getUTCDate()}</em></div>`}
+  const sub=[];
+  if(due+nl>8)sub.push(`<button id="goMini"><b>少しだけ</b><span>10問 →</span></button>`);
+  if(weak)sub.push(`<button class="weak" id="goWeak"><b>要注意を練習<small>3回以上まちがえた語</small></b><span>${weak}語 →</span></button>`);
+  const deckRow=d=>{const n=d.items.length;let dn=0,ln=0;d.items.forEach(w=>{const s=st(w);if(s==='done')dn++;else if(s!=='new')ln++});
+      const on=S.set.decks.includes(d.id);
+      return `<div class="deck"><div class="nm">${esc(d.name)}</div>
+      <button class="pick" data-deck="${d.id}" aria-pressed="${on}">${on?'✓ 新しい語を出す':'新しい語を出さない'}</button>
+      <div class="bar"><span class="d" style="width:${dn/n*100}%"></span><span class="l" style="width:${ln/n*100}%"></span></div>
+      <div class="ct num">定着 ${dn}・学習中 ${ln}・未学習 ${n-dn-ln}</div></div>`};
+  $('#home').innerHTML=`
+  <div class="today">
+    ${goalLine(sn)}
+    <div class="date"><span>${now.getMonth()+1}月${now.getDate()}日（${wd}）</span>${sk?`<span class="streak">${sk}日連続</span>`:''}</div>
+    <h1 class="headline">${head}</h1>
+    ${due+nl>0?`<div class="breakdown"><span>復習<b>${due}</b></span><span>新しい語<b>${nl}</b></span>${nl<want?`<span>復習が多いので新しい語は${nl}語</span>`:''}${dueAll>REVCAP?`<span>残り${dueAll-REVCAP}語は明日以降</span>`:''}</div>`:''}
+    ${due+nl>0?`<button class="cta" id="go"><span>学習をはじめる</span><small>${due?'復習から':'新しい語から'} →</small></button>`
+      :newPool().length?`<button class="cta ghost" id="goExtra"><span>新しい語をあと10語</span><small>→</small></button>`:''}
+    ${sub.length?`<div class="subrow">${sub.join('')}</div>`:''}
+  </div>
+  ${stageHTML(sn,due+nl>0)}
+  <div class="block">
+    <h2>記録</h2>
+    <div class="stats">
+      <div class="stat"><b data-count="${learned}">${learned}</b><small>学習した語（累計）</small></div>
+      <div class="stat"><b data-count="${td.r}">${td.r}</b><small>今日の回答</small></div>
+      <div class="stat"><b>${acc===null?'—':acc+'%'}</b><small>今日の正答率</small></div>
+    </div>
+    <div class="week" aria-label="直近14日の回答数">${bars}</div>
+  </div>
+  <div class="block">
+  <details class="fold"><summary>レベルと補助の単語<small>定着 ${totalDone} / ${ALL.length}</small></summary><div class="in">
+    <p>「新しい語を出す」にしたものから、新しい語が順に出ます。レベルは 600 → 730 → 860 → 990 の順です。</p>
+    <div class="legend"><span><i style="background:var(--good)"></i>定着</span><span><i style="background:#9FB0EE"></i>学習中</span><span><i style="background:var(--panel)"></i>未学習</span></div>
+    <h3 class="deckgrp">レベル</h3>${DECKS.filter(d=>STAGES.includes(d.id)).map(deckRow).join('')}
+    <h3 class="deckgrp">補助の単語</h3>${DECKS.filter(d=>!STAGES.includes(d.id)).map(deckRow).join('')}</div></details>
+  <details class="fold"><summary>覚え方のしくみ</summary><div class="in">
+    <p>答えられた語は、忘れかけるころにもう一度出ます。正解するたびに間隔がのび、1週間あけても答えられたら「定着」です（その次は2週間後）。同じ日に何度正解しても、間隔は1段しか進みません。</p>
+    <p>新しい語は「見る → 数問あとに4択で確かめる」。覚えたての語は4択で客観的に、慣れた語は「思い出す・英語を選ぶ・音だけで聞く」を入れ替えて出します。まちがえた語はその場でもう一度出て、強さが半分に下がります。</p>
+    <p>レベルの定着が80%になると次のレベルへ進め、95%で「マスター」です。</p>
+    <div class="ladder"><span>明日</span><span>3日後</span><span>1週間後</span><span>2週間後</span><span>1か月後</span><span>2か月後</span><span>4か月後</span></div></div></details>
+  <details class="fold"><summary>設定</summary><div class="in">
+    <div class="srow"><span>1日に新しく覚える語</span><div class="seg" id="goal">${[10,20,30,50].map(g=>`<button data-g="${g}" aria-pressed="${S.set.goal===g}">${g}</button>`).join('')}</div></div>
+    <div class="srow"><span>英語を自動で読み上げ</span><div class="seg" id="auto"><button data-a="1" aria-pressed="${S.set.auto}">オン</button><button data-a="0" aria-pressed="${!S.set.auto}">オフ</button></div></div>
+    <button class="link" id="reset">学習の記録を消す</button></div></details>
+  </div>`;
+  const g=$('#go');if(g)g.onclick=()=>startStudy({});
+  const gm=$('#goMini');if(gm)gm.onclick=()=>startStudy({mini:true});
+  const ge=$('#goExtra');if(ge)ge.onclick=()=>startStudy({extra:10});
+  const gw=$('#goWeak');if(gw)gw.onclick=()=>startStudy({weak:true});
+  const ns=$('#nextStage');if(ns)ns.onclick=()=>{const id=ns.dataset.id,unlock=ns.dataset.unlock==='1';if(!S.set.decks.includes(id)){S.set.decks=DECKS.map(d=>d.id).filter(x=>x===id||S.set.decks.includes(x));S.set.t=Date.now();save()}rememberFolds();renderHome();if(unlock)confetti()};
+  if(openFolds){const ds=document.querySelectorAll('#home details');openFolds.forEach(i=>{if(ds[i])ds[i].open=true});openFolds=null}
+  let anim=false;if(animateHome){animateHome=false;const d=homeDelay;homeDelay=0;if(!RM.matches){anim=true;introHome(d)}}
+  if(newly.length)setTimeout(confetti,anim?700:0);
+}
+let openFolds=null;
+document.addEventListener('click',e=>{const sm=e.target.closest('.fold>summary');if(sm)sm.parentElement.classList.add('anim')});
+function rememberFolds(){const ds=document.querySelectorAll('#home details');if(ds.length)openFolds=[...ds].map((d,i)=>d.open?i:-1).filter(i=>i>=0)}
+$('#home').addEventListener('click',e=>{
+  const p=e.target.closest('.pick');
+  if(p){const id=p.dataset.deck;const s=new Set(S.set.decks);if(s.has(id)){if(s.size>1)s.delete(id)}else s.add(id);
+    S.set.decks=DECKS.map(d=>d.id).filter(x=>s.has(x));S.set.t=Date.now();save();rememberFolds();renderHome();return}
+  const gb=e.target.closest('#goal button');if(gb){S.set.goal=+gb.dataset.g;S.set.t=Date.now();save();rememberFolds();renderHome();return}
+  const ab=e.target.closest('#auto button');if(ab){S.set.auto=ab.dataset.a==='1';S.set.t=Date.now();save();rememberFolds();renderHome();return}
+  const r=e.target.closest('#reset');
+  if(r){const armedAt=+(r.dataset.armed||0);
+    if(armedAt&&Date.now()-armedAt>800){const keep=S.set;keep.cleared=[];S=fresh();S.set=keep;S.resetAt=Date.now();S.set.t=S.resetAt;save();rememberFolds();renderAll()}
+    else if(!armedAt){r.dataset.armed=Date.now();r.classList.add('armed');r.textContent='本当に消しますか？もう一度押すと全端末から消えます';
+      setTimeout(()=>{if(r.isConnected){delete r.dataset.armed;r.classList.remove('armed');r.textContent='学習の記録を消す'}},5000)}}
+});
+
+/* ================= words ================= */
+let fStat='all',fDeck='all',limit=80,openKey=null;
+function renderWords(){
+  const counts={all:ALL.length,new:0,learn:0,done:0,weak:0};ALL.forEach(w=>counts[st(w)]++);
+  $('#fStat').innerHTML=[['all','すべて'],['weak','要注意'],['learn','学習中'],['done','定着'],['new','未学習']].map(([k,l])=>`<button data-s="${k}" aria-pressed="${fStat===k}">${l} <span class="num">${counts[k]}</span></button>`).join('');
+  $('#fDeck').innerHTML=[['all','全レベル'],...DECKS.map(d=>[d.id,d.name])].map(([k,l])=>`<button data-d="${k}" aria-pressed="${fDeck===k}">${esc(l)}</button>`).join('');
+  fillWords();
+}
+function fillWords(){
+  const q=$('#q').value.trim().toLowerCase();
+  let items=ALL.filter(w=>(fDeck==='all'||w.deck.id===fDeck)&&(fStat==='all'||st(w)===fStat)&&(!q||w.en.toLowerCase().includes(q)||w.ja.includes(q)));
+  const box=$('#wlist');
+  if(!items.length){box.innerHTML=`<div class="empty">${q?'見つかりませんでした':'この条件の語はまだありません'}</div>`;return}
+  box.innerHTML=items.slice(0,limit).map(wordRow).join('')+(items.length>limit?`<button class="more" id="more">続きを表示（残り ${items.length-limit} 語）</button>`:'');
+}
+function wordRow(w){const s=st(w),c=S.cards[w.key],open=openKey===w.key,m=S.memo[w.key],mid='memo-'+w.key.replace(':','-');
+  return `<div class="w" data-key="${w.key}"><button class="row" aria-expanded="${open}"><span class="en">${esc(w.en)}</span><span class="pill p-${s}">${STL[s]}</span><span class="ja">${esc(w.ja)}</span></button>
+  ${open?`<div class="detail"><div class="meta">${c?`${dotsHTML(c.b)}<span>次の復習：${ago(c.d)}</span><span>まちがい ${c.l}回</span>`:'<span>まだ学習していません</span>'}<span>${esc(w.deck.name)}</span></div>
+  <div><button class="sbtn" data-act="say">${SPK}発音を聞く</button></div>
+  <label style="font-size:.8rem;color:var(--sub)" for="${mid}">自分の覚え方メモ（学習中にも表示されます）</label>
+  <textarea class="memo" id="${mid}" maxlength="300" placeholder="例：ex（外へ）+ pire（息）→ 息が切れる → 期限が切れる">${esc(m&&m.x?m.x:'')}</textarea></div>`:''}</div>`}
+$('#fStat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fStat=b.dataset.s;limit=80;renderWords()});
+$('#fDeck').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fDeck=b.dataset.d;limit=80;renderWords()});
+$('#q').addEventListener('input',()=>{limit=80;fillWords()});
+$('#wlist').addEventListener('click',e=>{
+  if(e.target.id==='more'){limit+=200;fillWords();return}
+  const row=e.target.closest('.w');if(!row)return;const w=BYKEY[row.dataset.key];
+  if(e.target.closest('[data-act="say"]')){speak(w.en);return}
+  if(e.target.closest('.row')){flushMemos();openKey=openKey===w.key?null:w.key;const y=row.getBoundingClientRect().top;fillWords();
+    const nr=document.querySelector(`.w[data-key="${w.key}"]`);if(nr){window.scrollBy(0,nr.getBoundingClientRect().top-y);const dt=nr.querySelector('.detail');if(dt)dt.classList.add('anim')}
+    if(openKey&&S.set.auto)speak(w.en)}
+});
+const memoPend=new Map();let memoT=null;
+function flushMemos(){clearTimeout(memoT);if(!memoPend.size)return;const now=Date.now();
+  for(const [k,v] of memoPend){S.memo[k]=v.trim()?{x:v.slice(0,300),t:now}:{t:now}}memoPend.clear();save()}
+$('#wlist').addEventListener('input',e=>{if(!e.target.classList.contains('memo'))return;memoPend.set(e.target.closest('.w').dataset.key,e.target.value);clearTimeout(memoT);memoT=setTimeout(flushMemos,600)});
+$('#wlist').addEventListener('focusout',e=>{if(e.target.classList&&e.target.classList.contains('memo'))flushMemos()});
+
+/* ================= nav ================= */
+let page='home';
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{flushMemos();rememberFolds();page=b.dataset.page;renderAll();window.scrollTo(0,0)}));
+function renderAll(){
+  pendingRender=false;
+  document.querySelectorAll('.nav button').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
+  $('#home').hidden=page!=='home';$('#words').hidden=page!=='words';
+  if(page==='home')renderHome();else renderWords();
+}
+
+/* ================= study ================= */
+let Q=[],qi=0,studying=false,sess=null,cur=null,autoT=null,undoSnap=null,toastT=null,advT=null,gradeT=null,closeT=null,sumFxT=null;
+function reviewKind(w){const b=S.cards[w.key].b,r=Math.random();
+  if(b<=1)return'check';                       // fresh words: objective 4-choice
+  if(b===2)return r<.55?'rev':(canListen()?'listen':'check');
+  if(b===3)return r<.5?'flip':'rev';
+  return r<.35?'flipr':r<.6?'flip':r<.8?'rev':(canListen()?'listen':'flip')}
+function startStudy(opt){
+  let q=[];
+  if(opt.weak){q=shuffle(ALL.filter(w=>st(w)==='weak')).slice(0,30).map(w=>({w,kind:Math.random()<.5?'check':'rev',drill:true}))}
+  else{
+    const dueAll=dueList(),due=dueAll.sort((a,b)=>S.cards[a.key].d-S.cards[b.key].d).slice(0,REVCAP);
+    const nn=opt.extra?Math.min(opt.extra,newPool().length):newToday(dueAll.length);
+    const nw=newPool().slice(0,nn);
+    const rev=shuffle(due).map(w=>({w,kind:reviewKind(w)}));
+    let r=0;const lead=Math.min(rev.length,Math.max(5,rev.length-nw.length*2));
+    while(r<lead)q.push(rev[r++]);              // overdue reviews first: they matter most if the session is cut short
+    const pend=[];
+    nw.forEach(w=>{q.push({w,kind:'intro'});pend.push(w);if(pend.length>=3)q.push({w:pend.shift(),kind:'check'});if(r<rev.length)q.push(rev[r++])});
+    while(pend.length){if(r<rev.length)q.push(rev[r++]);q.push({w:pend.shift(),kind:'check'})}
+    while(r<rev.length)q.push(rev[r++]);
+    if(opt.mini){q=q.slice(0,10); // drop intros whose check fell outside the 10, and checks whose intro did
+      const intro=new Set(q.filter(x=>x.kind==='intro').map(x=>x.w.key)),checked=new Set(q.filter(x=>x.kind==='check').map(x=>x.w.key));
+      q=q.filter(x=>!(x.kind==='intro'&&!checked.has(x.w.key))&&!(x.kind==='check'&&!S.cards[x.w.key]&&!intro.has(x.w.key)))}
+  }
+  if(!q.length)return;
+  const sn=stageNow();
+  Q=q;qi=0;studying=true;sess={n:0,ok:0,up:0,newn:0,tries:{},combo:0,l0:learnedCount(),stage:sn.gi>=0?{id:STAGES[sn.gi],dn:sn.stats[sn.gi].dn}:null};undoSnap=null;cardDir='in';
+  clearTimeout(closeT);const el=$('#study');el.classList.remove('closing');el.classList.add('open');el.hidden=false;document.body.style.overflow='hidden';document.body.classList.add('in-study');showCombo();showItem();
+}
+let cardDir='in';
+function showCombo(){const el=$('#combo'),n=sess?sess.combo||0:0;if(n>=3){el.textContent=n+'連続';el.hidden=false;el.style.animation='none';void el.offsetWidth;el.style.animation=''}else el.hidden=true}
+function endStudy(){if(!studying)return;const el=$('#study');studying=false;
+  clearTimeout(autoT);clearTimeout(advT);clearTimeout(gradeT);clearTimeout(sumFxT);hideToast();undoSnap=null;
+  document.body.style.overflow='';document.body.classList.remove('in-study');try{speechSynthesis.cancel()}catch(e){}
+  animateHome=true;homeDelay=RM.matches?0:360;rememberFolds();renderAll();
+  clearTimeout(closeT);
+  if(RM.matches){el.hidden=true;el.classList.remove('open');return}
+  el.classList.remove('open');el.classList.add('closing');closeT=setTimeout(()=>{if(!studying){el.hidden=true;el.classList.remove('closing')}},240)}
+$('#sClose').onclick=endStudy;
+function progress(){$('#sBar').style.width=(qi/Q.length*100)+'%';$('#sCount').textContent=`${Math.min(qi+1,Q.length)} / ${Q.length}`}
+function requeue(item,gap){const k=item.w.key;sess.tries[k]=(sess.tries[k]||0)+1;if(sess.tries[k]>2)return;
+  Q.splice(Math.min(qi+1+gap,Q.length),0,item)}
+
+function grade(item,g){ // 0 = 分からない/不正解, 1 = あやふや, 2 = 分かった/正解
+  const t=today(),w=item.w,now=Date.now(),D=day();
+  D.a=(D.a||0)+1;
+  if(!item.retry){D.r++;sess.n++;if(g===2){D.c++;sess.ok++;sess.combo=(sess.combo||0)+1}else sess.combo=0;showCombo()}
+  let c=S.cards[w.key];
+  if(!c){ // first check of a new word
+    c=S.cards[w.key]={b:1,d:t+1,l:0,n:0,t:now};D.nw++;sess.newn++;
+    if(g!==2)requeue({w,kind:'check',retry:true},3);
+  }else if(item.retry){
+    if(g!==2)requeue({w,kind:'check',retry:true},4);
+    c.d=Math.max(c.d,t+1);
+  }else if(c.ld===t||(item.drill&&c.d>t)){ // already moved today, or extra practice before it's due: no promotion
+    if(g===0){if(c.ld!==t)c.l++;c.d=Math.min(c.d,t+1);requeue({w,kind:'check',retry:true},4)}
+  }else if(g===2){const was=c.b;c.b=Math.min(MAXB,c.b+1);c.d=t+INT[c.b];if(was<DONE&&c.b>=DONE){sess.up++;c.l=0}}
+  else if(g===1){c.d=t+Math.max(1,Math.round(INT[c.b]/2));c.u=(c.u||0)+1;if(c.u>=2){c.u=0;requeue({w,kind:'check',retry:true},5)}}
+  else{c.l++;c.b=Math.max(1,Math.floor(c.b/2));c.d=t+1;requeue({w,kind:'check',retry:true},4)}
+  if(g===2)c.u=0;
+  if(!item.retry)c.ld=t;
+  c.n++;c.t=now;save();
+}
+function memoLine(w){const m=S.memo[w.key];return m&&m.x?`<div class="memoline">メモ：${esc(m.x)}</div>`:''}
+function kindLabel(item){const map={intro:'新しい語',check:'意味を選ぶ',rev:'英語を選ぶ',listen:'聞いて選ぶ',flip:'意味を思い出す',flipr:'英語を思い出す'};
+  const c=S.cards[item.w.key];
+  return `<div class="kind"><b style="${item.kind==='intro'?'color:var(--ink)':''}">${item.retry?'もう一度 · ':''}${map[item.kind]}</b><span>${esc(item.w.deck.name)}${c?' · '+dotsHTML(c.b):''}</span></div>`}
+
+function bumpBar(){$('#sBar').style.width=Math.min(100,(qi+1)/Q.length*100)+'%'} // A6: the bar moves when you answer
+const alineHTML=(w,b,pop,msg,memo,pre)=>`<div class="answerline ${pre?'pre':'show'}"${pre?' aria-hidden="true"':''}><div class="pair"><b>${esc(w.en)}</b>${esc(w.ja)}</div><div class="gain">${dotsHTML(b,pop)}<span>${msg}</span></div>${memoLine(w)?`<div class="memohold${memo?' on':''}">${memoLine(w)}</div>`:''}</div>`;
+function showItem(){
+  clearTimeout(autoT);clearTimeout(advT);undoSnap=null;hideToast();const dir=cardDir;cardDir='in';
+  $('#sBody').classList.remove('leaving');$('#sFoot').classList.remove('leaving');
+  if(qi>=Q.length)return showSummary();
+  progress();cur=Q[qi];const w=cur.w,k=cur.kind,body=$('#sBody'),foot=$('#sFoot');
+  if(k==='intro'){
+    body.innerHTML=kindLabel(cur)+`<div class="face ${dir}"><div class="big">${esc(w.en)}</div><div class="mean">${esc(w.ja)}</div>${memoLine(w)}<button class="say" id="say" aria-label="発音を聞く">${SPK}</button></div>`;
+    foot.innerHTML=`<button class="primary" id="nx">覚えた、次へ</button><div class="keys">Enter で次へ</div>`;
+    $('#nx').onclick=next;$('#say').onclick=()=>speak(w.en);if(S.set.auto)speak(w.en);
+  }else if(k==='flip'||k==='flipr'){
+    const en=k==='flip';cur.revealed=false;cur.graded=false;
+    body.innerHTML=kindLabel(cur)+`<div class="face ${dir}" id="face">${en?`<div class="big">${esc(w.en)}</div>`:`<div class="bigja">${esc(w.ja)}</div>`}
+      <div id="ans" class="mean ${en?'':'enans'} hide" aria-hidden="true">${esc(en?w.ja:w.en)}</div><div id="memo" class="memohold">${memoLine(w)}</div>
+      <div class="reveal-hint" id="hint">頭の中で答えてから、タップ</div><button class="say" id="say" aria-label="発音を聞く" ${en?'':'style="visibility:hidden"'}>${SPK}</button></div>`;
+    foot.innerHTML=`<button class="primary" id="rv" style="height:68px">答えを見る</button><div class="keys">Space で答え · 1 2 3 で判定</div>`;
+    $('#rv').onclick=reveal;$('#say').onclick=e=>{e.stopPropagation();speak(w.en)};
+    bindSwipe($('#face'));if(en&&S.set.auto)speak(w.en);
+  }else{ // check / rev / listen : 4 choices
+    const toEn=k==='rev';const ch=choicesFor(w,toEn);cur.ch=ch;cur.done=false;
+    const prompt=k==='listen'?`<button class="say huge" id="say" aria-label="もう一度聞く">${SPK}</button><div class="reveal-hint">音を聞いて意味を選ぶ</div>`
+      :toEn?`<div class="bigja">${esc(w.ja)}</div>`:`<div class="big">${esc(w.en)}</div><button class="say" id="say" aria-label="発音を聞く">${SPK}</button>`;
+    body.innerHTML=kindLabel(cur)+`<div class="face short ${dir}" id="face">${prompt}<div id="aline" style="width:100%">${alineHTML(w,0,false,'数問あとにもう一度',false,true)}</div></div>`;
+    foot.innerHTML=`<div class="choices">${ch.map((c,i)=>`<button class="choice ${toEn?'enc':''}" data-i="${i}"><span class="k">${i+1}</span><span class="t">${esc(toEn?c.en:c.ja)}</span><span class="mk"></span></button>`).join('')}</div><div class="slot" id="slot"></div>`;
+    foot.querySelectorAll('.choice').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+    const sb=$('#say');if(sb)sb.onclick=()=>speak(w.en);
+    if(k==='listen')setTimeout(()=>{if(cur&&cur.w===w)speak(w.en)},150);else if(k==='check'&&S.set.auto)speak(w.en);
+  }
+}
+function next(){qi++;showItem()}
+function advance(){ // leave a 4-choice item: short fade, then the next card
+  if(!studying||!cur||cur.leaving)return;cur.leaving=true;clearTimeout(autoT);if(RM.matches){next();return}
+  $('#sBody').classList.add('leaving');$('#sFoot').classList.add('leaving');const it=cur;advT=setTimeout(()=>{if(studying&&cur===it)next()},120)}
+const tapNext=e=>{if(!cur||!cur.ch||!cur.done||!cur.ok||e.target.closest('.choice,.say,#nx'))return;advance()};
+$('#sBody').addEventListener('click',tapNext);$('#sFoot').addEventListener('click',tapNext);
+function reveal(){if(!cur||cur.revealed)return;cur.revealed=true;const w=cur.w;
+  const a=$('#ans');a.classList.remove('hide');a.classList.add('show');a.removeAttribute('aria-hidden');$('#memo').classList.add('on');$('#hint').textContent='左右にスワイプでも判定できます';
+  if(cur.kind==='flipr'){$('#say').style.visibility='';if(S.set.auto)speak(w.en)}
+  $('#sFoot').innerHTML=`<div class="grades"><button class="g0" data-g="0">分からない<small>明日もう一度</small></button><button class="g1" data-g="1">あやふや<small>早めに復習</small></button><button class="g2" data-g="2">分かった<small>${nextLabel(w)}</small></button></div><div class="keys">1 · 2 · 3 で判定</div>`;
+  $('#sFoot').querySelectorAll('.grades button').forEach(b=>b.onclick=()=>selfGrade(+b.dataset.g));
+}
+function nextLabel(w){const c=S.cards[w.key];if(!c||cur.retry||c.ld===today())return'次は明日以降';const b=Math.min(MAXB,c.b+1);return '次は'+ago(today()+INT[b])}
+function snapshot(){const k=cur.w.key,dk=dkey(today());return{qi,Q:Q.slice(),k,card:S.cards[k]?JSON.parse(JSON.stringify(S.cards[k])):null,day:S.days[dk]?Object.assign({},S.days[dk]):null,dk,sess:JSON.parse(JSON.stringify(sess))}}
+function selfGrade(g){if(!cur||!cur.revealed||cur.graded)return;cur.graded=true;if(g===0)buzz(30);
+  const item=cur,face=$('#face'),snap=snapshot();grade(item,g);bumpBar(); // B4: recorded at once; only the card change waits
+  const done=()=>{if(!studying||cur!==item)return;qi++;showItem();if(studying&&qi<Q.length){undoSnap=snap;showToast(['分からない','あやふや','分かった'][g])}};
+  if(RM.matches||!face){done();return}
+  face.classList.remove('in','back');face.classList.toggle('swipeR',g===2);face.classList.toggle('swipeL',g===0);
+  face.style.transition='transform .18s cubic-bezier(.4,0,1,1),opacity .18s,background-color .1s';face.style.opacity='0';
+  face.style.transform=g===2?'translateX(110%) rotate(8deg)':g===0?'translateX(-110%) rotate(-8deg)':'translateY(24px)';
+  gradeT=setTimeout(done,170)}
+function showToast(label){const t=$('#toast');t.querySelector('span').textContent=`「${label}」にしました`;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(hideToast,5000)}
+function hideToast(){clearTimeout(toastT);$('#toast').hidden=true}
+$('#undo').onclick=()=>{const u=undoSnap;if(!u||!studying)return;undoSnap=null;hideToast();
+  if(u.card)S.cards[u.k]=Object.assign(u.card,{t:Date.now()});else delete S.cards[u.k];
+  if(u.day)S.days[u.dk]=u.day;else delete S.days[u.dk];sess=u.sess;Q=u.Q;qi=u.qi;save();cardDir='back';showCombo();showItem()};
+function pick(i){if(!cur||cur.done||!cur.ch||!cur.ch[i])return;cur.done=true;undoSnap=null;hideToast();const w=cur.w,ok=cur.ch[i]===w;cur.ok=ok;
+  $('#sFoot').querySelectorAll('.choice').forEach((b,j)=>{b.disabled=true;const mk=b.querySelector('.mk');
+    if(cur.ch[j]===w){b.classList.add('right');mk.textContent='✓'}else if(j===i){b.classList.add('wrong');mk.textContent='✕'}else b.classList.add('dim')});
+  const b0=(S.cards[w.key]||{b:0}).b;grade(cur,ok?2:0);const b1=S.cards[w.key].b,up=ok&&b1>b0;bumpBar();
+  if(cur.kind!=='check'||!S.set.auto)speak(w.en);
+  $('#aline').innerHTML=alineHTML(w,b1,up,up?'記憶の強さ +1':b1<b0?'強さが下がりました':ok?'今日はここまで（次は明日以降）':'数問あとにもう一度',!ok,false);
+  if(ok){autoT=setTimeout(()=>{if(studying&&cur&&cur.w===w&&cur.done)advance()},up?900:600)}
+  else{buzz([20,40,20]);$('#slot').innerHTML=`<button class="primary" id="nx">次へ<span style="font-weight:500;font-size:.82rem;opacity:.85">（数問あとにもう一度）</span></button>`;$('#nx').onclick=advance;$('#nx').focus()}
+}
+function choicesFor(w,toEn){
+  let picks=[];const ok=x=>x!==w&&x.en.toLowerCase()!==w.en.toLowerCase()&&x.ja!==w.ja&&!overlap(x,w)&&!picks.some(p=>p.en===x.en||p.ja===x.ja);
+  if(toEn){const t=w.en.toLowerCase();
+    const sc=ALL.map(x=>{const s=x.en.toLowerCase();let p=0;while(p<s.length&&p<t.length&&s[p]===t[p])p++;
+      return [p*2+(s.slice(-3)===t.slice(-3)?2:0)-Math.abs(s.length-t.length)*.35+Math.random()*1.6,x]}).sort((a,b)=>b[0]-a[0]);
+    for(const [,x] of sc){if(picks.length>=3)break;if(ok(x))picks.push(x)}
+  }else{ // similar-looking meanings first: same ending (〜する／〜な・の／名詞) and similar length
+    const end=s=>/する$/.test(s)?'v':/[なの]$/.test(s)?'a':'n';const e=end(w.ja.split('、')[0]),L=w.ja.length;
+    const pool=(w.deck.items.length>=12?w.deck.items:ALL).map(x=>[(end(x.ja.split('、')[0])===e?3:0)-Math.abs(x.ja.length-L)*.25+Math.random()*2.5,x]).sort((a,b)=>b[0]-a[0]);
+    for(const [,x] of pool){if(picks.length>=3)break;if(ok(x))picks.push(x)}
+    if(picks.length<3)for(const x of shuffle(ALL)){if(picks.length>=3)break;if(ok(x))picks.push(x)}}
+  return shuffle([w,...picks]);
+}
+function bindSwipe(el){let x0=null,dx=0,id=null;
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('.say'))return;x0=e.clientX;dx=0;id=e.pointerId});
+  el.addEventListener('pointermove',e=>{if(x0===null||e.pointerId!==id)return;dx=e.clientX-x0;if(!cur||!cur.revealed)return;
+    el.style.transform=`translateX(${dx*.6}px) rotate(${dx*.02}deg)`;el.classList.toggle('swipeR',dx>60);el.classList.toggle('swipeL',dx<-60)});
+  const end=e=>{if(x0===null)return;const moved=Math.abs(dx);el.style.transform='';el.classList.remove('swipeR','swipeL');x0=null;
+    if(e.type==='pointercancel'||!cur)return;
+    if(!cur.revealed){if(moved<10)reveal();return}
+    if(dx>90)selfGrade(2);else if(dx<-90)selfGrade(0)};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
+}
+function showSummary(){
+  cur=null;hideToast();$('#combo').hidden=true;$('#sBar').style.width='100%';$('#sCount').textContent='完了';
+  const sg=sess.stage,dn1=sg?deckStat(sg.id).dn:0;
+  const newly=checkCleared(),l1=learnedCount(),mile=Math.floor(l1/50)>Math.floor((sess.l0||0)/50)?Math.floor(l1/50)*50:0;
+  const perfect=sess.n>=10&&sess.ok===sess.n;
+  const acc=sess.n?Math.round(sess.ok/sess.n*100):0,C=2*Math.PI*56;
+  const tomorrow=ALL.filter(w=>{const c=S.cards[w.key];return c&&c.d<=today()+1}).length;
+  const notes=[...newly.map(id=>`${id}点マスター達成`),...(mile?[`学習した語が ${mile} 語を超えました`]:[]),...(perfect?['全問正解']:[])];
+  $('#sBody').innerHTML=`<div class="sum">
+    <svg class="ring" viewBox="0 0 132 132" role="img" aria-label="正答率 ${acc}%"><circle cx="66" cy="66" r="56" fill="none" stroke="var(--panel)" stroke-width="12"/><circle class="arc" cx="66" cy="66" r="56" fill="none" stroke="var(--good)" stroke-width="12" stroke-linecap="round" transform="rotate(-90 66 66)" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-acc/100)).toFixed(1)}"/><text x="66" y="72" text-anchor="middle" font-family="Inter, sans-serif" font-size="28" font-weight="600" fill="var(--ink)" id="accT">${acc}%</text><text x="66" y="92" text-anchor="middle" font-family="Zen Kaku Gothic New, sans-serif" font-size="11" fill="var(--sub)">正答率</text></svg>
+    <h3>おつかれさまでした</h3>
+    ${notes.length?`<p class="sumnote">${notes.join('<br>')}</p>`:''}
+    <div class="stats"><div class="stat"><b data-count="${sess.n}">${sess.n}</b><small>回答</small></div><div class="stat"><b data-count="${sess.newn}">${sess.newn}</b><small>新しく覚えた</small></div><div class="stat"><b data-count="${sess.up}">${sess.up}</b><small>定着に到達</small></div></div>
+    <p>${sg&&dn1!==sg.dn?`${sg.id}点レベルの定着：${sg.dn} → <b style="color:var(--ink)">${dn1}</b> 語<br>`:''}明日の復習は ${tomorrow} 語です。</p></div>`;
+  const sum=$('#sBody .sum');
+  whenLive(()=>{if(!sum.isConnected)return;[...sum.children].forEach((el,i)=>{el.style.animation=`up .4s cubic-bezier(.2,.7,.2,1) ${i*60}ms backwards`});
+    drawIn($('#sBody .arc'),60);countUp($('#accT'),acc,700,'%');sum.querySelectorAll('[data-count]').forEach(el=>countUp(el,+el.dataset.count,600))});
+  if(newly.length||mile||perfect){clearTimeout(sumFxT);sumFxT=setTimeout(()=>{if(studying)confetti()},350)}
+  $('#sFoot').innerHTML=`<button class="primary" id="fin">ホームへ</button>`;$('#fin').onclick=endStudy;
+}
+document.addEventListener('keydown',e=>{
+  if(!studying||e.metaKey||e.ctrlKey||e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT')return;
+  if(e.key==='Escape'){endStudy();return}
+  if(!cur){if(e.key==='Enter'&&$('#fin')){e.preventDefault();endStudy()}return}
+  const k=cur.kind;
+  if(k==='intro'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();next()}
+  else if(k==='flip'||k==='flipr'){if(e.key===' '||e.key==='Enter'){e.preventDefault();reveal()}else if(cur.revealed&&/^[123]$/.test(e.key))selfGrade(+e.key-1)}
+  else{if(/^[1-4]$/.test(e.key))pick(+e.key-1);else if((e.key==='Enter'||e.key===' ')&&cur.done&&(cur.ok||$('#nx'))){e.preventDefault();advance()}}
+});
+
+renderAll();
+</script>
+<script>
+// PWA only: offline cache. Failure must never affect the app.
+try{if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})})}catch(e){}
+</script>
+</body>
+</html>
