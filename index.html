@@ -2716,7 +2716,7 @@ const pct=r=>Math.round(r*100);
 const FADE=.85;            // below this: "忘れかけ"
 /* same-day short reviews (Ebbinghaus: ~40% forgotten after 20 min, ~half after 1 hour): new and missed words come back
    about 20 min later, then about 1 hour after learning. c.h = time of the next short review (ms), c.hs = step (1 or 2). */
-const SH1=20*MIN,SH2=40*MIN,LEARNMAX=8;
+const SH1=20*MIN,SH2=40*MIN,LEARNMAX=8,LEARNMAX_EN=16; // 英単語だけ: words move faster, so more can be half-learned at once
 const shortLive=(c,now=Date.now())=>!!(c&&c.h&&now-c.h<6*HOUR); // left over for 6h+: dropped, the next-day review takes over
 const shortDue=(c,now=Date.now())=>shortLive(c,now)&&c.h<=now;
 const learningN=(now=Date.now())=>{let n=0;for(const k in S.cards)if(shortLive(S.cards[k],now))n++;return n};
@@ -3054,8 +3054,8 @@ function renderHome(){
   <details class="fold"><summary>覚え方のしくみ</summary><div class="in">
     <p>人は覚えたことを、20分で約4割、1時間で約半分忘れると言われます。そこで、新しく覚えた語とまちがえた語は、約20分後と約1時間後にもう一度出ます。</p>
     <p>そのあとは「覚えている見込み」が約90%に下がるころに復習が来ます。正解するたびに間隔がのびます。1週間あけても答えられたら「定着」です。予定より早く出た語は、見込みがまだ90%以上なら間隔を進めません。</p>
-    <p>「ひたすら覚える」は終わりがありません。時間が来た短い復習 → 今日の復習 → 忘れかけの語 → 新しい語 の順に出します。覚えかけの語が8語あるあいだは、新しい語は少し待ちます。20問ごとに区切りがあります。</p>
-    <p>学び方は2つ。「英単語だけ」は英単語だけを見て意味を思い出し、めくって自分で判定します（訳・例文・音は出ません）。「訳・例文・音声つき」は4択・例文・穴埋め（TOEIC Part 5 の形）・聞き取りも出ます。記録はどちらも同じ語に入ります。</p>
+    <p>「ひたすら覚える」は終わりがありません。時間が来た短い復習 → 今日の復習 → 忘れかけの語 → 新しい語 の順に出します。覚えかけの語が8語あるあいだは、新しい語は少し待ちます（英単語だけでは、間違えた語のやり直しを先に出すだけで、新しい語はどんどん出ます）。20問ごとに区切りがあります。</p>
+    <p>学び方は2つ。「英単語だけ」は新しい語もいきなり英単語だけで出ます。意味を思い出し、めくって自分で判定します（訳・例文・音は出ません）。初めて見て分かった語は、すぐ次へ進みます。「訳・例文・音声つき」は4択・例文・穴埋め（TOEIC Part 5 の形）・聞き取りも出ます。記録はどちらも同じ語に入ります。</p>
     <p>レベルの定着が80%になると次のレベルへ進め、95%で「マスター」です。</p>
     <div class="ladder"><span>20分後</span><span>1時間後</span><span>明日</span><span>3日後</span><span>1週間後</span><span>2週間後</span><span>1か月後</span><span>2か月後</span><span>4か月後</span></div></div></details>
   <details class="fold"><summary>設定</summary><div class="in">
@@ -3312,7 +3312,8 @@ function startStudy(opt){
     let r=0;const lead=Math.min(rev.length,Math.max(5,rev.length-nw.length*2));
     while(r<lead)q.push(rev[r++]);              // overdue reviews first: they matter most if the session is cut short
     const pend=[];
-    nw.forEach(w=>{q.push({w,kind:'intro'});pend.push(w);if(pend.length>=3)q.push({w:pend.shift(),kind:'check'});if(r<rev.length)q.push(rev[r++])});
+    const enM=S.set.mode==='en';
+    nw.forEach(w=>{if(enM){q.push({w,kind:'flip',isNew:true});if(r<rev.length)q.push(rev[r++]);return}q.push({w,kind:'intro'});pend.push(w);if(pend.length>=3)q.push({w:pend.shift(),kind:'check'});if(r<rev.length)q.push(rev[r++])});
     while(pend.length){if(r<rev.length)q.push(rev[r++]);q.push({w:pend.shift(),kind:'check'})}
     while(r<rev.length)q.push(rev[r++]);
     if(opt.mini){q=q.slice(0,10); // drop intros whose check fell outside the 10, and checks whose intro did
@@ -3344,8 +3345,11 @@ function nextAuto(){
   const rs=learned.filter(w=>!shortLive(S.cards[w.key],now)).map(w=>[recall(S.cards[w.key],now),w]).filter(x=>x[0]<FADE).sort((a,b)=>a[0]-b[0]);
   if(rs.length)return{w:rs[0][1],kind:reviewKind(rs[0][1])};
   let busy=L.filter(x=>!S.cards[x.k]).length;for(const k in S.cards)if(shortLive(S.cards[k],now)&&(ST[k]||0)<2)busy++;
-  const newOne=()=>{const nw=newPool().find(w=>!held.has(w.key)&&!recent.has(w.key));if(!nw)return null;L.push({k:nw.key,kind:'check',retry:false,at:qi+3});return{w:nw,kind:'intro'}};
-  let it;if(busy<LEARNMAX&&(it=newOne()))return it;
+  const en=sess.mode==='en';
+  const newOne=()=>{const nw=newPool().find(w=>!held.has(w.key)&&!recent.has(w.key));if(!nw)return null;
+    if(en)return{w:nw,kind:'flip',isNew:true}; // 英単語だけ: the English word straight away, no intro card
+    L.push({k:nw.key,kind:'check',retry:false,at:qi+3});return{w:nw,kind:'intro'}};
+  let it;if(busy<(en?LEARNMAX_EN:LEARNMAX)&&(it=newOne()))return it;
   if(L.length){L.sort((a,b)=>a.at-b.at);if(L[0].at<=qi+2)return fromL(0)}
   if((it=newOne()))return it; // only practice that moves nothing would be left: bring in a new word
   if(L.length)return fromL(0);
@@ -3382,7 +3386,8 @@ function grade(item,g){ // 0 = 分からない/不正解, 1 = あやふや, 2 = 
   if(!c){ // first check of a new word
     c=S.cards[w.key]={b:1,d:t+1,l:0,n:0,t:now};D.nw++;sess.newn++;isNew=true;c.h=now+SH1;c.hs=1;
     if(g!==2)requeue({w,kind:'check',retry:true},3);
-    else if(sess.endless)sess.later.push({k:w.key,kind:sess.mode==='en'?'flip':'rev',retry:true,again:true,at:qi+6}); // second check a little later
+    else if(sess.mode==='en'){if(sess.st)sess.st[w.key]=2} // 英単語だけ: known at first sight → no extra check now (the 20-min review still comes)
+    else if(sess.endless)sess.later.push({k:w.key,kind:'rev',retry:true,again:true,at:qi+6}); // second check a little later
   }else if(item.retry){
     if(g!==2)requeue({w,kind:'check',retry:true},4);
     c.d=Math.max(c.d,t+1);
@@ -3402,7 +3407,7 @@ function memoLine(w){const m=S.memo[w.key];return m&&m.x?`<div class="memoline">
 function kindLabel(item){const map={intro:'新しい語',check:'意味を選ぶ',rev:'英語を選ぶ',listen:'聞いて選ぶ',flip:'意味を思い出す',flipr:'英語を思い出す',cloze:'空欄に入る語'};
   const c=S.cards[item.w.key];
   const pre=item.again?'確かめ · ':item.retry?'もう一度 · ':item.short?'短い復習 · ':item.extra?'見直し · ':item.isNew?'新しい語 · ':'';
-  return `<div class="kind"><b style="${item.kind==='intro'?'color:var(--ink)':''}">${pre}${map[item.kind]}</b><span>${esc(item.w.deck.name)}${c?' · '+dotsHTML(c.b):''}</span></div>`}
+  return `<div class="kind"><b style="${item.kind==='intro'?'color:var(--ink)':''}">${pre}${map[item.kind]}</b><span>${sess&&sess.mode==='en'&&!/^\d/.test(item.w.deck.name)?'':esc(item.w.deck.name)}${c?(sess&&sess.mode==='en'&&!/^\d/.test(item.w.deck.name)?'':' · ')+dotsHTML(c.b):''}</span></div>`}
 
 function bumpBar(){if(sess.endless){$('#sBar').style.width=((sess.q%20||20)/20*100)+'%';$('#sCount').textContent=`${sess.q%20||20} / 20`;return}
   $('#sBar').style.width=Math.min(100,(qi+1)/Q.length*100)+'%'} // A6: the bar moves when you answer
@@ -3417,7 +3422,7 @@ function showItem(){
     else{const more=sess.lateN<40?shortNowList().filter(w=>!Q.slice(qi-3).some(x=>x.w===w)):[]; // short reviews that came due during the session
       if(!more.length)return showSummary();sess.lateN+=more.length;Q.push(...more.map(w=>({w,kind:reviewKind(w),short:true})))}}
   progress();cur=Q[qi];
-  if(sess.mode==='en'&&cur.kind!=='flip'&&cur.kind!=='intro')cur.kind='flip'; // 英単語だけ: first time 覚える, then only "see the English word → recall the meaning"
+  if(sess.mode==='en'&&cur.kind!=='flip'){if(cur.kind==='intro')cur.isNew=true;cur.kind='flip'} // 英単語だけ: always "see the English word → recall the meaning", new words too
 const w=cur.w,body=$('#sBody'),foot=$('#sFoot');let k=cur.kind,cz=null;
   const seen=sess.exSeen||(sess.exSeen={}),cc=S.cards[w.key];
   if(k==='cloze'&&(seen[w.key]||(cur.drill&&cc&&cc.ld===today())))cur.kind=k='rev'; // the sentence (and its answer) was already shown: ask the word instead
@@ -3469,7 +3474,7 @@ function nextLabel(w){const c=S.cards[w.key],now=Date.now(),t=today();if(!c)retu
   if(cur.retry)return '次は'+ago(Math.max(c.d,t+1));
   if(c.ld===t||(c.d>t&&recall(c,now)>=.9))return '次は'+ago(c.d);
   return '次は'+ago(t+INT[Math.min(MAXB,c.b+1)])}
-const gradeCaps=w=>['数問あとにもう一度','約20分後にもう一度',nextLabel(w)];
+const gradeCaps=w=>S.cards[w.key]?['数問あとにもう一度','約20分後にもう一度',nextLabel(w)]:['数問あとにもう一度','数問あとにもう一度',nextLabel(w)]; // a brand-new word: あやふや also comes back in a few questions
 const shortCap=t=>t.replace('にもう一度','');
 function snapshot(){const k=cur.w.key,dk=dkey(today());return{qi,Q:Q.slice(),k,card:S.cards[k]?JSON.parse(JSON.stringify(S.cards[k])):null,day:S.days[dk]?Object.assign({},S.days[dk]):null,dk,sess:JSON.parse(JSON.stringify(sess))}}
 function selfGrade(g){if(!cur||!cur.revealed||cur.graded||Date.now()<(cur.lock||0))return;cur.graded=true;if(g===0)buzz(30);
