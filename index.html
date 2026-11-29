@@ -13,7 +13,7 @@
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
 <title>TOEIC 頻出単語帳</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap">
 <style>
 /* Layout: phone-first single column (max 560px). Home = today's plan, Words = searchable list, Study = full-screen focus overlay with thumb-zone actions. White by choice (single light theme); one blue accent, green/red only for meaning. */
 :root{
@@ -265,6 +265,11 @@ h2{font-size:.82rem;font-weight:700;color:var(--sub);letter-spacing:.02em;margin
 @media (hover:hover){.choice:not(:disabled):hover{border-color:var(--hint)}}
 @media (min-width:700px){.shell{padding-top:28px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* PWA only: bundled latin fonts so English words keep their typeface offline */
+@font-face{font-family:"Instrument Serif";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Instrument Serif";font-style:italic;font-weight:400;font-display:swap;src:url(fonts/instrument-serif-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"Inter";font-style:normal;font-weight:400 700;font-display:swap;src:url(fonts/inter-latin-var.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 
 /* PWA only */
 .shell{padding-top:calc(12px + env(safe-area-inset-top,0px))}
@@ -2245,8 +2250,23 @@ document.addEventListener('keydown',e=>{
 renderAll();
 </script>
 <script>
-// PWA only: offline cache. Failure must never affect the app.
-try{if('serviceWorker' in navigator)addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})})}catch(e){}
+// PWA only: offline cache + auto-reload when a new version takes over. Failure must never affect the app.
+try{if('serviceWorker' in navigator){
+  const hadCtrl=!!navigator.serviceWorker.controller; // first install also fires controllerchange: ignore it
+  let reloading=false;
+  const reload=()=>{if(reloading)return;
+    try{const t=+sessionStorage.getItem('tango-sw-reload')||0;if(Date.now()-t<10000)return;sessionStorage.setItem('tango-sw-reload',String(Date.now()))}catch(e){}
+    reloading=true;location.reload()};
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(!hadCtrl||reloading)return;
+    const study=document.getElementById('study');
+    if(!study||study.hidden){reload();return}
+    // studying: wait until the study sheet closes
+    const mo=new MutationObserver(()=>{if(study.hidden){mo.disconnect();reload()}});
+    mo.observe(study,{attributes:true,attributeFilter:['hidden']});
+  });
+  addEventListener('load',()=>{navigator.serviceWorker.register('./sw.js').catch(()=>{})});
+}}catch(e){}
 </script>
 </body>
 </html>
