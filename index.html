@@ -127,6 +127,21 @@ h2{font-size:.82rem;font-weight:700;color:var(--sub);letter-spacing:.02em;margin
 .sbtn{border:1px solid var(--line);background:var(--bg);border-radius:999px;min-height:40px;padding:6px 14px;font-size:.82rem;display:inline-flex;align-items:center;gap:6px}
 .sbtn svg{width:16px;height:16px}
 .more{border:0;background:var(--panel);border-radius:12px;min-height:48px;font-weight:700;color:var(--accent);margin-top:12px;width:100%}
+/* record move (export / import) */
+.mvrow{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 10px}
+.mvrow .sbtn{font-weight:700;min-height:44px}
+#mvCancel,#mvBack{min-width:44px}
+.mvbox{width:100%;min-height:96px;max-height:180px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;resize:vertical;font-family:var(--ui);font-size:16px;line-height:1.4;background:var(--bg);word-break:break-all;overflow-wrap:anywhere}
+.mvbox[readonly]{background:var(--panel)}
+.mvmsg{font-size:.82rem!important;margin:0 0 10px!important}
+.mvmsg.ok{color:var(--good)!important}.mvmsg.err{color:var(--bad)!important}
+#mvPre{scroll-margin-bottom:96px}
+.mvt{display:grid;grid-template-columns:minmax(5.5em,1fr) auto auto;gap:6px 12px;background:var(--panel);border-radius:12px;padding:12px 14px;margin:4px 0 12px;font-size:.84rem;align-items:baseline}
+.mvt .h{font-size:.72rem;color:var(--sub);font-weight:700;text-align:right}
+.mvt .v{font-family:var(--ui);font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.mvt .tot{grid-column:1/-1;border-top:1px solid var(--line);padding-top:8px;color:var(--sub);font-size:.8rem}
+.mvt .tot b{font-family:var(--ui);color:var(--ink)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .empty{padding:40px 10px;text-align:center;color:var(--sub);font-size:.9rem}
 /* nav */
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:5;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);
@@ -204,7 +219,8 @@ h2{font-size:.82rem;font-weight:700;color:var(--sub);letter-spacing:.02em;margin
 .primary{border:0;border-radius:14px;background:var(--accent);color:#fff;font-weight:700;padding:16px;min-height:56px;font-size:1rem;width:100%}
 .keys{font-size:.75rem;color:var(--hint);text-align:center;font-family:var(--ui)}
 @media (hover:none){.keys{display:none}}
-.toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 66px);z-index:30;background:var(--ink);color:#fff;border-radius:999px;padding:6px 6px 6px 16px;display:flex;gap:10px;align-items:center;font-size:.85rem;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);white-space:nowrap}
+.toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 66px);z-index:30;background:var(--ink);color:#fff;border-radius:999px;padding:6px 6px 6px 16px;display:flex;gap:10px;align-items:center;font-size:.85rem;box-shadow:0 10px 24px -10px rgba(0,0,0,.5);white-space:nowrap;width:max-content;max-width:calc(100vw - 32px)}
+.toast span{white-space:normal;min-width:0;line-height:1.35}.toast button{flex:none;white-space:nowrap}
 #undo{position:relative}#undo::after{content:"";position:absolute;inset:-5px -2px}
 .toast button{border:0;background:rgba(255,255,255,.16);color:#fff;border-radius:999px;min-height:36px;padding:4px 14px;font-weight:700}
 .sum{display:flex;flex-direction:column;gap:20px;text-align:center;align-items:center}
@@ -322,6 +338,7 @@ html,body{overscroll-behavior-y:none}
 <div class="toast" id="toast" hidden><span>判定しました</span><button id="undo">元に戻す</button></div>
 
 <script>
+const APP_BUILD=true; // build_pwa.py sets true for the home-screen app: file save / file pick only there (claude.ai has no download permission)
 const RAW = `
 #600|600点レベル|助走の400語
 anyway|とにかく、それはそうと
@@ -2185,16 +2202,17 @@ try{const s=JSON.parse(localStorage.getItem(LKEY)||'null');if(s&&s.v===2)S=norm(
 try{const o=JSON.parse(localStorage.getItem('toeic-tango-v1')||'null');
   if(o&&o.status&&!Object.keys(S.cards).length){const t=today(),now=Date.now();for(const [k,v] of Object.entries(o.status)){if(!BYKEY[k])continue;S.cards[k]=v==='k'?{b:3,d:t+3,l:0,n:1,t:now}:{b:1,d:t,l:0,n:1,t:now}}}
   if(o){saveLocal();localStorage.removeItem('toeic-tango-v1')}}catch(e){}
-function save(){saveLocal();schedulePush()}
+function save(){if(mvUndo)hideToast();saveLocal();schedulePush()} // any other change ends the import's undo window
 function day(n=today()){const k=dkey(n);return S.days[k]||(S.days[k]={r:0,c:0,nw:0,a:0})}
 const peekDay=(n=today())=>S.days[dkey(n)]||{r:0,c:0,nw:0,a:0};
 function st(w){const c=S.cards[w.key];if(!c)return'new';if(c.b>=DONE)return'done';if(c.l>=3)return'weak';return'learn'}
 const STL={new:'未学習',learn:'学習中',done:'定着',weak:'要注意'};
 
 /* ================= sync (db, private per viewer) ================= */
-let dbDoc=null,ready=false,pushT=null,inflight=false,again=false,syncTries=0,pendingRender=false;
+let mvUndo=null,dbDoc=null,ready=false,pushT=null,inflight=false,again=false,syncTries=0,pendingRender=false;
 function setSync(kind,txt){const el=document.getElementById('sync');el.className='sync '+kind;el.querySelector('span').textContent=txt}
-function schedulePush(ms=2500){if(!dbDoc||!ready)return;clearTimeout(pushT);pushT=setTimeout(push,ms)}
+function schedulePush(ms=2500){if(!dbDoc||!ready||mvUndo)return; // mvUndo: an import is still undoable; hideToast pushes after
+  clearTimeout(pushT);pushT=setTimeout(push,ms)}
 async function push(){if(!dbDoc||!ready)return;if(inflight){again=true;return}inflight=true;again=false;
   try{await dbDoc.set(JSON.parse(JSON.stringify(S)));setSync('ok','スマホとPCで同期')}
   catch(e){setSync('wait','同期できていません');inflight=false;schedulePush(15000);return}
@@ -2210,7 +2228,8 @@ function merge(R){ // newest-wins per card / memo / settings; per-day max; a new
   if(!(S.resetAt>R.resetAt)){
     for(const [k,rd] of Object.entries(R.days)){const ld=S.days[k]||(S.days[k]={r:0,c:0,nw:0,a:0});for(const f of['r','c','nw','a']){if((rd[f]||0)>(ld[f]||0)){ld[f]=rd[f];changed=true}}}}
   for(const [k,ld] of Object.entries(S.days)){const rd=R.days[k]||{};if(['r','c','nw','a'].some(f=>(ld[f]||0)>(rd[f]||0)))localNewer=true}
-  if(fresher(R.set,S.set)){const keep=S.resetAt>R.resetAt?S.set.cleared:null;S.set=Object.assign(fresh().set,R.set);if(keep)S.set.cleared=keep;changed=true} // after a local reset, keep the wiped cleared listelse if(fresher(S.set,R.set))localNewer=true;
+  if(fresher(R.set,S.set)){const keep=S.resetAt>R.resetAt?S.set.cleared:null;S.set=Object.assign(fresh().set,R.set);if(keep)S.set.cleared=keep;changed=true} // after a local reset, keep the wiped cleared list
+  else if(fresher(S.set,R.set))localNewer=true;
   if(!(S.resetAt>R.resetAt)){const rc=R.set.cleared||[],u=[...new Set([...lc,...rc])];if(u.length!==(S.set.cleared||[]).length){S.set.cleared=u;changed=true}if(u.length!==rc.length)localNewer=true}
   return {changed,localNewer};
 }
@@ -2241,7 +2260,7 @@ function safeRender(){ // never redraw under the user's fingers
 document.addEventListener('focusout',()=>{if(pendingRender&&!studying)setTimeout(()=>{const a=document.activeElement;if(pendingRender&&!(a&&/TEXTAREA|INPUT/.test(a.tagName))){rememberFolds();renderAll()}},50)});
 let shownDay=today();
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){flushMemos();if(dbDoc&&ready){clearTimeout(pushT);push()}}
+  if(document.hidden){flushMemos();if(mvUndo)hideToast();if(dbDoc&&ready){clearTimeout(pushT);push()}}
   else if(today()!==shownDay&&!studying){rememberFolds();renderAll()}
 });
 
@@ -2410,6 +2429,7 @@ function renderHome(){
     <div class="srow"><span>1日に新しく覚える語</span><div class="seg" id="goal">${[10,20,30,50].map(g=>`<button data-g="${g}" aria-pressed="${S.set.goal===g}">${g}</button>`).join('')}</div></div>
     <div class="srow"><span>英語を自動で読み上げ</span><div class="seg" id="auto"><button data-a="1" aria-pressed="${S.set.auto}">オン</button><button data-a="0" aria-pressed="${!S.set.auto}">オフ</button></div></div>
     <button class="link" id="reset">学習の記録を消す</button></div></details>
+  ${mvHTML()}
   </div>`;
   const g=$('#go');if(g)g.onclick=()=>startStudy({});
   const gm=$('#goMini');if(gm)gm.onclick=()=>startStudy({mini:true});
@@ -2435,6 +2455,149 @@ $('#home').addEventListener('click',e=>{
     else if(!armedAt){r.dataset.armed=Date.now();r.classList.add('armed');r.textContent='本当に消しますか？もう一度押すと全端末から消えます';
       setTimeout(()=>{if(r.isConnected){delete r.dataset.armed;r.classList.remove('armed');r.textContent='学習の記録を消す'}},5000)}}
 });
+
+/* ================= record move: export / import ================= */
+// One line: TANGO2:<fnv8>:<base64url(deflate-raw(JSON))>  (TANGO2J = uncompressed JSON). The check value covers the payload.
+// Import never deletes: per card / memo the newer t wins, days take the max, cleared is a union; resetAt is ignored.
+const CAN_FILE=APP_BUILD&&!window.claude;
+let mvSeq=0,mvT=null;
+const mv={paste:'',msg:'',msgKind:'',out:'',pre:null,err:'',bkErr:''};
+const own=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const fnv=s=>{let h=0x811c9dc5;for(let i=0;i<s.length;i++){h^=s.charCodeAt(i);h=Math.imul(h,0x01000193)>>>0}return h.toString(16).padStart(8,'0')};
+const b64u=u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const unb64u=s=>{const b=atob(s.replace(/-/g,'+').replace(/_/g,'/')+'==='.slice((s.length+3)%4));const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+async function streamBytes(u8,ts,max){const r=new Blob([u8]).stream().pipeThrough(ts).getReader(),parts=[];let n=0;
+  for(;;){const {done,value}=await r.read();if(done)break;n+=value.length;if(n>max){try{r.cancel()}catch(e){}throw new Error('big')}parts.push(value)}
+  const out=new Uint8Array(n);let o=0;for(const p of parts){out.set(p,o);o+=p.length}return out}
+async function mvEncode(){flushMemos();const raw=new TextEncoder().encode(JSON.stringify(S));
+  try{if(window.CompressionStream){const p=b64u(await streamBytes(raw,new CompressionStream('deflate-raw'),1<<24));return `TANGO2:${fnv(p)}:${p}`}}catch(e){}
+  const p=b64u(raw);return `TANGO2J:${fnv(p)}:${p}`}
+const MVERR={empty:'貼り付け欄が空です。',
+  other:'単語帳の記録ではないようです。書き出した文字を、最後まで貼り付けてください。',
+  broken:'文字が途中で切れているか、一部が変わっています。書き出した側でもう一度コピーし直してください。',
+  version:'この単語帳より新しい版で書き出された記録です。単語帳を最新にしてから取り込んでください。',
+  support:'このブラウザは、この形式を読めません。別のブラウザで試してください。',
+  big:'記録が大きすぎて読み込めません。'};
+const mvFail=k=>{const e=new Error(k);e.mv=k;return e};
+async function mvDecode(txt){
+  if(txt.length>4e6)throw mvFail('big');
+  const s=txt.replace(/\s+/g,'');if(!s)throw mvFail('empty');
+  const m=/^TANGO(\d+)(J?):([0-9a-f]{8}):([A-Za-z0-9_-]+)$/.exec(s);
+  if(!m)throw mvFail(/^TANGO\d+J?:/.test(s)?'broken':'other');
+  if(m[1]!=='2')throw mvFail(+m[1]>2?'version':'other');
+  if(fnv(m[4])!==m[3])throw mvFail('broken');
+  let u8;try{u8=unb64u(m[4])}catch(e){throw mvFail('broken')}
+  if(!m[2]){let ds;try{ds=new DecompressionStream('deflate-raw')}catch(e){throw mvFail('support')}
+    try{u8=await streamBytes(u8,ds,1<<24)}catch(e){throw mvFail(e&&e.message==='big'?'big':'broken')}}
+  let o;try{o=JSON.parse(new TextDecoder('utf-8',{fatal:true}).decode(u8))}catch(e){throw mvFail('broken')}
+  const R=mvClean(o);if(!R)throw mvFail('other');return R}
+// trust nothing: keep only known keys with values of the right type and range
+function mvClean(o){
+  if(!o||typeof o!=='object'||Array.isArray(o)||o.v!==2)return null;
+  const isObj=x=>x&&typeof x==='object'&&!Array.isArray(x),int=(x,lo,hi)=>Number.isInteger(x)&&x>=lo&&x<=hi,tm=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
+  const now=Date.now(),R={v:2,cards:{},days:{},memo:{},set:{}};
+  if(isObj(o.cards))for(const k of Object.keys(o.cards)){const c=o.cards[k];if(!own(BYKEY,k)||!isObj(c)||!int(c.b,0,MAXB)||!int(c.d,0,1e6)||!tm(c.t))continue;
+    const x={b:c.b,d:c.d,l:int(c.l,0,1e6)?c.l:0,n:int(c.n,0,1e7)?c.n:0,t:Math.min(c.t,now)};if(int(c.ld,0,1e6))x.ld=c.ld;if(int(c.u,0,1e6))x.u=c.u;R.cards[k]=x}
+  const realDay=k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&!isNaN(Date.parse(k+'T00:00:00Z'))&&new Date(k+'T00:00:00Z').toISOString().slice(0,10)===k&&k<=dkey(today());
+  if(isObj(o.days))for(const k of Object.keys(o.days).filter(realDay).sort().reverse().slice(0,3000)){const d=o.days[k];if(!isObj(d))continue;
+    const x={};for(const f of['r','c','nw','a'])x[f]=int(d[f],0,1e6)?d[f]:0;if(x.r||x.c||x.nw||x.a)R.days[k]=x}
+  if(isObj(o.memo))for(const k of Object.keys(o.memo)){const m=o.memo[k];if(!own(BYKEY,k)||!isObj(m)||!tm(m.t))continue;
+    const x={t:Math.min(m.t,now)};if(typeof m.x==='string'&&m.x.trim())x.x=m.x.slice(0,300);R.memo[k]=x}
+  const s=isObj(o.set)?o.set:{};
+  R.set.t=tm(s.t)?Math.min(s.t,now):0;
+  if([10,20,30,50].includes(s.goal))R.set.goal=s.goal;
+  if(typeof s.auto==='boolean')R.set.auto=s.auto;
+  if(Array.isArray(s.decks)){const d=DECKS.map(x=>x.id).filter(id=>s.decks.includes(id));if(d.length)R.set.decks=d}
+  R.set.cleared=Array.isArray(s.cleared)?STAGES.filter(id=>s.cleared.includes(id)):[];
+  return R}
+// merged copy of base + R; never removes anything from base
+function mvMerge(base,R){
+  const o=JSON.parse(JSON.stringify(base)),floor=o.resetAt||0;let add=0,rp=0;
+  for(const f of['cards','memo'])for(const k of Object.keys(R[f])){const r=R[f][k],l=o[f][k];
+    if(!l||r.t>(l.t||0)){o[f][k]=Object.assign({},r,{t:Math.max(r.t,floor+1)});if(f==='cards'){if(l)rp++;else add++}}} // t above the local reset, so sync keeps it
+  for(const k of Object.keys(R.days)){const rd=R.days[k],ld=o.days[k]||(o.days[k]={r:0,c:0,nw:0,a:0});for(const f of['r','c','nw','a'])ld[f]=Math.max(ld[f]||0,rd[f]||0)}
+  const cl=[...new Set([...(o.set.cleared||[]),...R.set.cleared])];
+  if(R.set.t>(o.set.t||0)){const r=Object.assign({},R.set);delete r.cleared;o.set=Object.assign(fresh().set,o.set,r)}
+  o.set.cleared=STAGES.filter(id=>cl.includes(id));
+  return {s:o,n:add+rp,add,rep:rp}}
+function mvSum(s){let w=0,dn=0,days=0,last='';
+  for(const k of Object.keys(s.cards))if(own(BYKEY,k)){w++;if(s.cards[k].b>=DONE)dn++}
+  for(const [k,d] of Object.entries(s.days))if((d.a||d.r||0)>0){days++;if(k>last)last=k}
+  return {w,dn,days,last}}
+const mvDate=k=>{if(!k)return'—';const [y,m,d]=k.split('-').map(Number);return (y!==new Date().getFullYear()?y+'年':'')+m+'月'+d+'日'};
+function mvOutHTML(){return (mv.msg?`<p class="mvmsg ${mv.msgKind}" role="status">${esc(mv.msg)}</p>`:'')
+  +(mv.out?`<label class="sr" for="mvOut">書き出した記録</label><textarea class="mvbox" id="mvOut" readonly rows="4">${esc(mv.out)}</textarea>`:'')}
+function mvPreHTML(){
+  if(mv.err)return `<p class="mvmsg err" role="alert">${esc(mv.err)}</p>`;
+  const p=mv.pre;if(!p)return'';
+  const a=p.inS,b=p.curS,c=p.mergedS,row=(l,x,y)=>`<span>${l}</span><span class="v">${x}</span><span class="v">${y}</span>`;
+  const what=p.add||p.rep?`新しく加わる語 ${p.add}・置き換わる語 ${p.rep}。`:'この端末より新しい語はありません。';
+  const none=!a.w&&!a.days&&!Object.keys(p.R.memo).length;
+  return `<div class="mvt"><span></span><span class="h">取り込む</span><span class="h">この端末</span>
+    ${row('学習した語',a.w+'語',b.w+'語')}${row('定着',a.dn+'語',b.dn+'語')}${row('学習した日数',a.days+'日',b.days+'日')}${row('最後に学習した日',mvDate(a.last),mvDate(b.last))}
+    <span class="tot">合わせたあと：学習した語 <b>${c.w}</b> 語・定着 <b>${c.dn}</b> 語</span></div>
+    ${none?'<p class="mvmsg">この記録には、まだ学習した語がありません。</p>':`<p class="mvmsg">語ごとに新しい方を残します。取り込む記録の方が新しい語・メモは置き換わります。${what}</p>${S.resetAt>0?'<p class="mvmsg">この端末は記録を消したあとです。取り込むと、消した記録が戻ります。</p>':''}<button class="cta" id="mvDo"><span>取り込む</span><small>→</small></button>`}
+    <button class="link" id="mvCancel">やめる</button>`}
+function mvHTML(){return `<details class="fold" id="mvFold"><summary>記録の引っ越し・控え</summary><div class="in">
+    <p>学習の記録を1行の文字にして、ほかの端末やアプリ版へ移せます。機種変更の前の控えにも。</p>
+    <h3 class="deckgrp">書き出す</h3>
+    <div class="mvrow"><button class="sbtn" id="mvCopy">文字にしてコピー</button>${CAN_FILE?'<button class="sbtn" id="mvSave">ファイルに保存</button>':''}</div>
+    <div id="mvOutBox">${mvOutHTML()}</div>
+    <h3 class="deckgrp">取り込む</h3>
+    <p>書き出した文字を貼り付けると、取り込む前に中身を確かめられます。</p>
+    <label class="sr" for="mvIn">取り込む記録の文字</label>
+    <textarea class="mvbox" id="mvIn" rows="3" placeholder="書き出した文字を貼り付け" autocomplete="off" autocapitalize="off" spellcheck="false">${esc(mv.paste)}</textarea>
+    ${CAN_FILE?'<div class="mvrow"><label class="sbtn" for="mvFile">ファイルから読み込む</label><input type="file" id="mvFile" accept=".txt,text/plain" class="sr"></div>':''}
+    <div id="mvPre" aria-live="polite">${mvPreHTML()}</div>${mvBkHTML()}</div></details>`}
+function mvBkHTML(){const bk=mvBackup();const d=bk?new Date(bk.at):null;
+  return (mv.bkErr?`<p class="mvmsg err" role="alert">${esc(mv.bkErr)}</p>`:'')+(bk?`<button class="link" id="mvBack">取り込む前に戻す（${d.getMonth()+1}月${d.getDate()}日の取り込み）</button>`:'')}
+const mvPaint=()=>{const o=$('#mvOutBox');if(o)o.innerHTML=mvOutHTML();const p=$('#mvPre');if(p)p.innerHTML=mvPreHTML()};
+async function mvCheck(){const seq=++mvSeq,txt=mv.paste;
+  if(!txt.trim()){mv.pre=null;mv.err='';mvPaint();return}
+  try{const R=await mvDecode(txt);if(seq!==mvSeq)return;const m=mvMerge(S,R);mv.err='';mv.pre={R,n:m.n,add:m.add,rep:m.rep,inS:mvSum(R),curS:mvSum(S),mergedS:mvSum(m.s)}}
+  catch(e){if(seq!==mvSeq)return;mv.pre=null;mv.err=MVERR[e.mv]||MVERR.broken}
+  mvPaint();const pe=$('#mvPre');if(pe&&(mv.pre||mv.err))pe.scrollIntoView({block:'nearest',behavior:RM.matches?'auto':'smooth'})}
+const MVBK='toeic-tango-v2-before-import';
+function mvBackup(){try{const o=JSON.parse(localStorage.getItem(MVBK)||'null');return o&&o.s&&o.s.v===2&&typeof o.at==='number'?o:null}catch(e){return null}}
+function mvRestore(){const bk=mvBackup();if(!bk)return;if(mvUndo){mvUndo=null;clearTimeout(toastT);$('#toast').hidden=true}
+  S=norm(bk.s);if(dbDoc)S.resetAt=Date.now(); // with sync: a newer reset makes every device take this state as a whole
+  saveLocal();try{localStorage.removeItem(MVBK)}catch(e){}mv.bkErr='';clearTimeout(pushT);schedulePush(300);rememberFolds();renderAll();showNote('取り込む前に戻しました',3000,false)}
+function mvImport(){const p=mv.pre;if(!p)return;
+  const before=JSON.stringify(S),m=mvMerge(S,p.R);  // recompute against the current S
+  if(JSON.stringify(m.s)===before){mv.paste='';mv.pre=null;mv.err='';rememberFolds();renderAll();showNote('新しい記録はありません',4000,false);return} // nothing changes: no backup, no undo
+  mv.bkErr='';try{localStorage.setItem(MVBK,JSON.stringify({at:Date.now(),s:JSON.parse(before)}))}catch(e){mv.bkErr='取り込む前の記録を、この端末に残せませんでした（保存容量が足りません）。通知の「元に戻す」は使えます。'}
+  if(mvUndo){mvUndo=null;clearTimeout(toastT);$('#toast').hidden=true}
+  S=norm(m.s);checkCleared();saveLocal();clearTimeout(pushT); // checkCleared now, so the redraw below doesn't save() and close the undo window
+  mv.paste='';mv.pre=null;mv.err='';mv.msg='';mv.out='';
+  mvUndo=()=>{S=norm(JSON.parse(before));saveLocal();try{localStorage.removeItem(MVBK)}catch(e){}rememberFolds();renderAll();schedulePush(300);showNote('取り込む前に戻しました',2500,false)};
+  rememberFolds();renderAll();
+  showNote(m.n?`${m.n}語を取り込みました`:'新しい語はありません',9000)} // push waits until the toast closes (undo window)
+async function mvCopy(){const p=mvEncode();let ok=false;
+  try{if(window.ClipboardItem&&navigator.clipboard&&navigator.clipboard.write){await navigator.clipboard.write([new ClipboardItem({'text/plain':p.then(s=>new Blob([s],{type:'text/plain'}))})]);ok=true}}catch(e){}
+  if(!ok)try{await navigator.clipboard.writeText(await p);ok=true}catch(e){}
+  const s=await p;
+  if(ok){mv.out='';mv.msg=`コピーしました（${s.length.toLocaleString()}文字）。移したい先の「取り込む」に貼り付けてください。`;mv.msgKind='ok';mvPaint()}
+  else{mv.out=s;mv.msg='自動でコピーできませんでした。下の文字はすべて選んであります。長押し（PCは ⌘C / Ctrl+C）でコピーしてください。';mv.msgKind='';mvPaint();
+    const ta=$('#mvOut');if(ta){ta.focus({preventScroll:true});ta.select();ta.setSelectionRange(0,ta.value.length)}}}
+async function mvSave(){const s=await mvEncode(),name=`toeic-tango-${dkey(today())}.txt`,blob=new Blob([s+'\n'],{type:'text/plain'});
+  try{if(navigator.standalone&&navigator.canShare){const f=new File([blob],name,{type:'text/plain'});if(navigator.canShare({files:[f]})){await navigator.share({files:[f]});mv.out='';mv.msg='ファイルを渡しました。';mv.msgKind='ok';mvPaint();return}}}catch(e){if(e&&e.name==='AbortError')return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+  mv.out='';mv.msg=`「${name}」の保存を始めました。見当たらなければ「文字にしてコピー」を使ってください。`;mv.msgKind='';mvPaint()}
+$('#home').addEventListener('click',e=>{
+  if(e.target.closest('#mvCopy')){mvCopy();return}
+  if(e.target.closest('#mvSave')){mvSave();return}
+  if(e.target.closest('#mvDo')){mvImport();return}
+  const bb=e.target.closest('#mvBack');
+  if(bb){const armedAt=+(bb.dataset.armed||0),label=bb.textContent;
+    if(armedAt&&Date.now()-armedAt>800){mvRestore();return}
+    if(!armedAt){bb.dataset.armed=Date.now();bb.classList.add('armed');bb.textContent=dbDoc?'もう一度押すと戻します（同期している端末もこの状態になります）':'もう一度押すと、取り込む前の記録に戻します';
+      setTimeout(()=>{if(bb.isConnected){delete bb.dataset.armed;bb.classList.remove('armed');bb.textContent=label}},5000)}return}
+  if(e.target.closest('#mvCancel')){mv.paste='';mv.pre=null;mv.err='';const i=$('#mvIn');if(i)i.value='';mvPaint()}});
+$('#home').addEventListener('input',e=>{if(e.target.id!=='mvIn')return;mv.paste=e.target.value;clearTimeout(mvT);mvT=setTimeout(mvCheck,250)});
+$('#home').addEventListener('change',async e=>{if(e.target.id!=='mvFile')return;const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
+  if(f.size>4e6){mv.pre=null;mv.err=MVERR.big;mvPaint();return}
+  let txt='';try{txt=await f.text()}catch(err){mv.pre=null;mv.err=MVERR.broken;mvPaint();return}
+  mv.paste=txt.trim();const i=$('#mvIn');if(i)i.value=mv.paste;mvCheck()});
 
 /* ================= words ================= */
 let fStat='all',fDeck='all',limit=80,openKey=null;
@@ -2605,9 +2768,11 @@ function selfGrade(g){if(!cur||!cur.revealed||cur.graded)return;cur.graded=true;
   face.style.transition='transform .18s cubic-bezier(.4,0,1,1),opacity .18s,background-color .1s';face.style.opacity='0';
   face.style.transform=g===2?'translateX(110%) rotate(8deg)':g===0?'translateX(-110%) rotate(-8deg)':'translateY(24px)';
   gradeT=setTimeout(done,170)}
-function showToast(label){const t=$('#toast');t.querySelector('span').textContent=`「${label}」にしました`;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(hideToast,5000)}
-function hideToast(){clearTimeout(toastT);$('#toast').hidden=true}
-$('#undo').onclick=()=>{const u=undoSnap;if(!u||!studying)return;undoSnap=null;hideToast();
+function showToast(label){const t=$('#toast');$('#undo').hidden=false;t.querySelector('span').textContent=`「${label}」にしました`;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(hideToast,5000)}
+function hideToast(){clearTimeout(toastT);$('#toast').hidden=true;if(mvUndo){mvUndo=null;schedulePush(300)}}
+function showNote(text,ms,undo=true){const t=$('#toast');$('#undo').hidden=!undo;t.querySelector('span').textContent=text;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(hideToast,ms)}
+$('#undo').onclick=()=>{if(mvUndo){const f=mvUndo;mvUndo=null;clearTimeout(toastT);$('#toast').hidden=true;f();return}
+  const u=undoSnap;if(!u||!studying)return;undoSnap=null;hideToast();
   if(u.card)S.cards[u.k]=Object.assign(u.card,{t:Date.now()});else delete S.cards[u.k];
   if(u.day)S.days[u.dk]=u.day;else delete S.days[u.dk];sess=u.sess;Q=u.Q;qi=u.qi;save();cardDir='back';showCombo();showItem()};
 function pick(i){if(!cur||cur.done||!cur.ch||!cur.ch[i])return;cur.done=true;undoSnap=null;hideToast();const w=cur.w,ok=cur.ch[i]===w;cur.ok=ok;
