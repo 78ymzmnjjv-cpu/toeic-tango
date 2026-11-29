@@ -167,6 +167,7 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .seg{display:flex;background:var(--panel);border-radius:14px;padding:3px}
 .seg button{border:0;background:transparent;min-height:44px;min-width:46px;padding:6px 12px;border-radius:11px;font-weight:700;font-size:.88rem;color:var(--sub)}
 .seg button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(27,36,64,.16)}
+.primary.alt{background:#fff;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--navy)}
 .link{border:0;background:none;color:var(--sub);font-size:.85rem;text-decoration:underline;min-height:44px;padding:0;align-self:flex-start;text-align:left}
 .link.armed{color:var(--bad);font-weight:700}
 /* words */
@@ -3054,7 +3055,7 @@ function renderHome(){
   <details class="fold"><summary>覚え方のしくみ</summary><div class="in">
     <p>人は覚えたことを、20分で約4割、1時間で約半分忘れると言われます。そこで、新しく覚えた語とまちがえた語は、約20分後と約1時間後にもう一度出ます。</p>
     <p>そのあとは「覚えている見込み」が約90%に下がるころに復習が来ます。正解するたびに間隔がのびます。1週間あけても答えられたら「定着」です。予定より早く出た語は、見込みがまだ90%以上なら間隔を進めません。</p>
-    <p>「ひたすら覚える」は終わりがありません。時間が来た短い復習 → 今日の復習 → 忘れかけの語 → 新しい語 の順に出します。覚えかけの語が8語あるあいだは、新しい語は少し待ちます（英単語だけでは、間違えた語のやり直しを先に出すだけで、新しい語はどんどん出ます）。20問ごとに区切りがあります。</p>
+    <p>「ひたすら覚える」は終わりがありません。時間が来た短い復習 → 今日の復習 → 忘れかけの語 → 新しい語 の順に出します。覚えかけの語が8語あるあいだは、新しい語は少し待ちます（英単語だけでは、間違えた語のやり直しを先に出すだけで、新しい語はどんどん出ます）。20問ごとに区切りがあります。区切りと最後の画面で「間違えた語をもう1周」を押すと、「分からない」「あやふや」にした語だけをすぐにもう一度出します。</p>
     <p>学び方は2つ。「英単語だけ」は新しい語もいきなり英単語だけで出ます。意味を思い出し、めくって自分で判定します（訳・例文・音は出ません）。初めて見て分かった語は、すぐ次へ進みます。「訳・例文・音声つき」は4択・例文・穴埋め（TOEIC Part 5 の形）・聞き取りも出ます。記録はどちらも同じ語に入ります。</p>
     <p>レベルの定着が80%になると次のレベルへ進め、95%で「マスター」です。</p>
     <div class="ladder"><span>20分後</span><span>1時間後</span><span>明日</span><span>3日後</span><span>1週間後</span><span>2週間後</span><span>1か月後</span><span>2か月後</span><span>4か月後</span></div></div></details>
@@ -3379,7 +3380,8 @@ function grade(item,g){ // 0 = 分からない/不正解, 1 = あやふや, 2 = 
   const t=today(),w=item.w,now=Date.now(),D=day();
   D.a=(D.a||0)+1;sess.q=(sess.q||0)+1;
   if(sess.st)sess.st[w.key]=g===2?(sess.st[w.key]||0)+1:0;
-  if(!item.retry){D.r++;sess.n++;if(g===2){D.c++;sess.ok++;sess.combo=(sess.combo||0)+1}else sess.combo=0;showCombo()}
+  if(g<2)(sess.miss||(sess.miss={}))[w.key]=1; // for 「間違えた語だけもう1周」
+  if(!item.retry||item.round){D.r++;sess.n++;if(g===2){D.c++;sess.ok++;sess.combo=(sess.combo||0)+1}else sess.combo=0;showCombo()}
   let c=S.cards[w.key],isNew=false;
   if(c&&c.h&&!shortLive(c,now)){delete c.h;delete c.hs}
   const early=!!c&&c.d>t&&recall(c,now)>=.9; // before its day and still well remembered: practice only
@@ -3406,7 +3408,7 @@ function grade(item,g){ // 0 = 分からない/不正解, 1 = あやふや, 2 = 
 function memoLine(w){const m=S.memo[w.key];return m&&m.x?`<div class="memoline">メモ：${esc(m.x)}</div>`:''}
 function kindLabel(item){const map={intro:'新しい語',check:'意味を選ぶ',rev:'英語を選ぶ',listen:'聞いて選ぶ',flip:'意味を思い出す',flipr:'英語を思い出す',cloze:'空欄に入る語'};
   const c=S.cards[item.w.key];
-  const pre=item.again?'確かめ · ':item.retry?'もう一度 · ':item.short?'短い復習 · ':item.extra?'見直し · ':item.isNew?'新しい語 · ':'';
+  const pre=item.round?'もう1周 · ':item.again?'確かめ · ':item.retry?'もう一度 · ':item.short?'短い復習 · ':item.extra?'見直し · ':item.isNew?'新しい語 · ':'';
   return `<div class="kind"><b style="${item.kind==='intro'?'color:var(--ink)':''}">${pre}${map[item.kind]}</b><span>${sess&&sess.mode==='en'&&!/^\d/.test(item.w.deck.name)?'':esc(item.w.deck.name)}${c?(sess&&sess.mode==='en'&&!/^\d/.test(item.w.deck.name)?'':' · ')+dotsHTML(c.b):''}</span></div>`}
 
 function bumpBar(){if(sess.endless){$('#sBar').style.width=((sess.q%20||20)/20*100)+'%';$('#sCount').textContent=`${sess.q%20||20} / 20`;return}
@@ -3417,6 +3419,7 @@ function showItem(){
   clearTimeout(autoT);clearTimeout(advT);undoSnap=null;hideToast();stopEx();const dir=cardDir;cardDir='in';
   $('#sBody').classList.remove('leaving');$('#sFoot').classList.remove('leaving');
   if(sess.endless&&sess.q>0&&sess.q%20===0&&sess.brk!==sess.q){sess.brk=sess.q;return showBreak()}
+  if(qi>=Q.length&&sess.roundEnd){sess.roundEnd=false;return showSummary()} // a round started from the summary ends back there
   if(qi>=Q.length){
     if(sess.endless){const it=nextAuto();if(!it)return showSummary();Q.push(it)}
     else{const more=sess.lateN<40?shortNowList().filter(w=>!Q.slice(qi-3).some(x=>x.w===w)):[]; // short reviews that came due during the session
@@ -3542,6 +3545,13 @@ function bindSwipe(el){let x0=null,dx=0,id=null;
 function sparkle(el){if(!el||RM.matches||document.visibilityState!=='visible')return;const cols=['var(--c1)','var(--c4)','#fff','var(--c2)','var(--c5)','#fff'];
   for(let j=0;j<8;j++){const a=j/8*Math.PI*2+.3,d=26+(j%3)*8,sp=document.createElement('i');sp.className='spark';
     sp.style.cssText=`--x:${30+(j%4)*8}px;--c:${cols[j%cols.length]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d*.7}px`;el.appendChild(sp);setTimeout(()=>sp.remove(),700)}}
+const missKeys=()=>Object.keys(sess.miss||{}).filter(k=>BYKEY[k]&&S.cards[k]);
+function startRound(fromSum){ // 「間違えた語だけもう1周」: every word missed (分からない/あやふや) since the last round, once more, right now
+  const ks=shuffle(missKeys());if(!ks.length)return;sess.miss={};const kset=new Set(ks);
+  if(sess.later)sess.later=sess.later.filter(x=>!kset.has(x.k)); // the round covers these: don't ask them twice in a row
+  Q.splice(qi,0,...ks.map(k=>({w:BYKEY[k],kind:sess.mode==='en'?'flip':'check',retry:true,round:true})));
+  sess.roundEnd=sess.roundEnd||!!fromSum;cardDir='in';showItem()}
+const missBtn=()=>{const n=missKeys().length;return n?`<button class="primary" id="missR">間違えた ${n}語をもう1周</button>`:''};
 function showBreak(){ // 「ひたすら覚える」: a small pause every 20 questions
   cur=null;$('#sBody').classList.remove('low');hideToast();$('#combo').hidden=true;$('#sBar').style.width='100%';$('#sCount').textContent='区切り';
   const b=sess.blk,n=sess.n-b.n,ok=sess.ok-b.ok,nw=sess.newn-b.newn;sess.blk={n:sess.n,ok:sess.ok,newn:sess.newn};
@@ -3553,7 +3563,8 @@ function showBreak(){ // 「ひたすら覚える」: a small pause every 20 que
     <p>${soon||'ひと息ついたら、続けましょう。'}</p></div>`;
   const sum=$('#sBody .sum');
   whenLive(()=>{if(!sum.isConnected)return;sum.style.animation='land .7s var(--spring) backwards';drawIn($('#sBody .arc'),120);countUp($('#accT'),acc,700,'%');sum.querySelectorAll('[data-count]').forEach(el=>countUp(el,+el.dataset.count,600))});
-  $('#sFoot').innerHTML=`<button class="primary" id="cont">続ける</button><button class="link" id="stopE">ここでやめる</button>`;
+  const mb=missBtn();$('#sFoot').innerHTML=`${mb}<button class="primary${mb?' alt':''}" id="cont">続ける</button><button class="link" id="stopE">ここでやめる</button>`;
+  if(mb)$('#missR').onclick=()=>startRound(false);
   $('#cont').onclick=()=>{cardDir='in';showItem()};$('#stopE').onclick=showSummary;$('#cont').focus({preventScroll:true})}
 function showSummary(){
   cur=null;$('#sBody').classList.remove('low');hideToast();$('#combo').hidden=true;$('#sBar').style.width='100%';$('#sCount').textContent='完了';
@@ -3573,13 +3584,13 @@ function showSummary(){
   whenLive(()=>{if(!sum.isConnected)return;[...sum.children].forEach((el,i)=>{el.style.animation=`up .4s cubic-bezier(.2,.7,.2,1) ${i*60}ms backwards`});
     drawIn($('#sBody .arc'),60);countUp($('#accT'),acc,700,'%');sum.querySelectorAll('[data-count]').forEach(el=>countUp(el,+el.dataset.count,600))});
   if(newly.length||mile||perfect){clearTimeout(sumFxT);sumFxT=setTimeout(()=>{if(studying)confetti()},350)}
-  $('#sFoot').innerHTML=`<button class="primary" id="fin">ホームへ</button>`;$('#fin').onclick=endStudy;
+  const mb=missBtn();$('#sFoot').innerHTML=`${mb}<button class="primary${mb?' alt':''}" id="fin">ホームへ</button>`;$('#fin').onclick=endStudy;if(mb)$('#missR').onclick=()=>startRound(true);
 }
 document.addEventListener('keydown',e=>{
   if(!studying||e.metaKey||e.ctrlKey||e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT')return;
   if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.exen'))return;
   if(e.key==='Escape'){endStudy();return}
-  if(!cur){if(e.key==='Enter'&&$('#cont')&&e.target.id!=='stopE'){e.preventDefault();showItem();return}if(e.key==='Enter'&&$('#fin')){e.preventDefault();endStudy()}return}
+  if(!cur){if(e.key==='Enter'&&$('#cont')&&e.target.id!=='stopE'&&e.target.id!=='missR'){e.preventDefault();showItem();return}if(e.key==='Enter'&&$('#fin')&&e.target.id!=='missR'){e.preventDefault();endStudy()}return}
   const k=cur.kind;
   if(k==='intro'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();next()}
   else if(k==='flip'||k==='flipr'){if(e.target.closest&&e.target.closest('.grades,#rv')&&(e.key===' '||e.key==='Enter'))return;if(e.key===' '||e.key==='Enter'){e.preventDefault();reveal()}else if(cur.revealed&&/^[123]$/.test(e.key))selfGrade(+e.key-1)}
