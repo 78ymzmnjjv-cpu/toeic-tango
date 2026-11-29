@@ -196,6 +196,18 @@ h2{font-size:.82rem;font-weight:700;color:var(--sub);letter-spacing:.02em;margin
 .answerline{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);width:100%}
 .answerline .pair b{font-family:var(--serif);font-weight:400;font-size:1.45rem;margin-right:8px}
 .answerline .pair{font-size:1rem}
+/* cloze (Part 5): the blank is a grid holding all four options in one cell, so its width is the widest option
+   (never the answer's own length) and filling it in cannot re-wrap the sentence */
+.czen{font-size:1.12rem;line-height:1.8;text-align:center;text-wrap:pretty}
+.czen:disabled{cursor:default}
+.czen:disabled .exsp{visibility:hidden}
+.czen .nw{white-space:nowrap}
+.czb{position:relative;display:inline-grid;vertical-align:baseline;min-width:4.5em;margin:0 3px;border-bottom:2px solid var(--ink);line-height:1.25;text-align:center}
+.czo{grid-area:1/1;visibility:hidden;font-weight:700;color:var(--accent);padding:0 2px}
+.czb.fill{border-bottom-color:transparent}
+.czb.fill .czo.on{visibility:visible}
+.answerline .czja{margin-top:0;margin-bottom:8px}
+.answerline .czja .exja{font-size:.95rem;color:var(--sub)}
 .choices{display:flex;flex-direction:column;gap:8px}
 .choice{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:13px 16px;font-size:1rem;min-height:56px;transition:border-color .12s,background-color .12s,opacity .12s}
 .choice .k{font-family:var(--ui);font-size:.75rem;font-weight:600;color:var(--hint);width:18px;flex:none}
@@ -288,6 +300,7 @@ h2{font-size:.82rem;font-weight:700;color:var(--sub);letter-spacing:.02em;margin
 .answerline.pre{visibility:hidden}
 .grades button:active,.primary:active,.choice:not(:disabled):active{transform:scale(.975)}
 .answerline.show{animation:ansIn .22s ease-out backwards}
+.czb.fill .czo.on{animation:ansIn .22s ease-out backwards}
 .memohold.on .ex{animation:ansIn .22s ease-out backwards}
 .toast{animation:toastIn .25s cubic-bezier(.2,.8,.2,1) backwards}
 .combo{animation:chipPop .35s cubic-bezier(.3,1.5,.5,1) backwards}
@@ -2171,6 +2184,403 @@ const EX = `600:0|The train was late, but we arrived at the meeting on time **an
 600:394|The company **imports** coffee beans from South America.|その会社は南米からコーヒー豆を【輸入して】います。
 600:395|The café has a relaxed **atmosphere** that is good for meetings.|そのカフェには打ち合わせに向いた落ち着いた【雰囲気】があります。
 `;
+const CZ = `600:0|nationwide|beforehand|overnight
+600:1|Opposing|Lacking|Rejecting
+600:2|belong|commute|relocate
+600:3|pastry|pebble|tomato
+600:4|exports|lends|weighs
+600:5|kindly|separately|lately
+600:6|attend|delete|consult
+600:7|durable|perishable|rectangular
+600:8|faucet|crate|rug
+600:9|sweep|polish|stir
+600:10|greets|wipes|bends
+600:11|receipt|pitch|slip
+600:12|sanitize|weigh|demolish
+600:13|Instead of|Next to|Away from
+600:14|invoice|cubicle|detergent
+600:15|discard|bake|pave
+600:16|regret|pretend|complain
+600:17|spill|refill|unload
+600:18|punctual|confidential|overdue
+600:19|elect|nominate|greet
+600:20|elevator|aisle|oven
+600:21|water|fold|stack
+600:22|bury|vacuum|knit
+600:23|address|lobby|hallway
+600:24|forget|lose|misplace
+600:25|wedding|ceiling|sightseeing
+600:26|interview|appoint|recruit
+600:27|teach|remind|warn
+600:28|loudly|brightly|rudely
+600:29|Humidity|Pottery|Sunshine
+600:30|visitors|landlords|shareholders
+600:31|attends|bakes|sweeps
+600:32|borrows|invites|unloads
+600:33|faucet|souvenir|lawn
+600:34|Sunset|Patience|Gratitude
+600:35|author|tenant|novice
+600:36|fountains|skyscrapers|pedestrians
+600:37|nap|stroll|errand
+600:38|invite|hire|bend
+600:39|attend|greet|wipe
+600:40|humidity|applause|courtyard
+600:41|license|diploma|broom
+600:42|Delicious|Edible|Talkative
+600:43|holiday|souvenir|harvest
+600:44|Furniture|Gratitude|Literature
+600:45|list|form|kiosk
+600:46|iron|install|sanitize
+600:47|invoice|ocean|auditor
+600:48|elected|painted|nominated
+600:49|trip|visit|errand
+600:50|lunch|traffic|scenery
+600:51|suitcase|itinerary|voucher
+600:52|injury|score|spectator
+600:53|Scenery|Luggage|Laughter
+600:54|holidays|guests|tenants
+600:55|weekend|ladder|curb
+600:56|kitchen|airport|lobby
+600:57|obvious|absent|edible
+600:58|salary|passport|luggage
+600:59|paint|stir|peel
+600:60|pretend|doubt|deny
+600:61|sunset|staircase|rainbow
+600:62|driveway|lawn|stove
+600:63|silence|ladder|broom
+600:64|hungry|thirsty|loyal
+600:65|degree|exam|textbook
+600:66|hire|elect|mow
+600:67|hired|promoted|nominated
+600:68|eaten|stolen|forgotten
+600:69|furniture|pavement|humidity
+600:70|delays|accidents|leaks
+600:71|elected|invited|interviewed
+600:72|politely|deeply|fluently
+600:73|accident|delay|injury
+600:74|delicious|furry|sleepy
+600:75|park|wrap|mop
+600:76|invite|congratulate|applaud
+600:77|elects|begs|appoints
+600:78|budget|desk|policy
+600:79|publish|interview|delete
+600:80|attend|congratulate|applaud
+600:81|cook|bake|fry
+600:82|apologize|cry|sneeze
+600:83|sit|step|knock
+600:84|vacation|birthday|weekend
+600:85|repair|unload|rinse
+600:86|hire|kick|iron
+600:87|delayed|canceled|repaired
+600:88|delay|nuisance|accident
+600:89|spelling|wedding|sightseeing
+600:90|cook|fry|peel
+600:91|salary|recipe|budget
+600:92|bump|crash|fall
+600:93|repair|borrow|chew
+600:94|elect|publish|nominate
+600:95|annoyed|bored|canceled
+600:96|holidays|kitchens|pedestrians
+600:97|rudest|hungriest|laziest
+600:98|cable|switch|outlet
+600:99|color|size|aroma
+600:100|swimming|sleeping|smiling
+600:101|risks|problems|centers
+600:102|address|schedule|elevator
+600:103|pillow|wallet|scarf
+600:104|missing|sleeping|falling
+600:105|paint|bake|water
+600:106|tax|figure|receipt
+600:107|bookshelf|podium|stapler
+600:108|salary|kitchen|garage
+600:109|trees|buildings|roads
+600:110|holidays|desks|sidewalks
+600:111|repair|borrow|paint
+600:112|holiday|mattress|weekend
+600:113|sew|interview|invite
+600:114|cook|sew|chop
+600:115|result|sink|slip
+600:116|hungry|tasty|sleepy
+600:117|luggage|furniture|weather
+600:118|sunshine|schedule|weather
+600:119|danger|silence|trouble
+600:120|chop|grill|sue
+600:121|hired|painted|invited
+600:122|delays|destinations|habits
+600:123|sunshine|thunder|mattress
+600:124|punctual|hungry|tall
+600:125|headache|recipe|dessert
+600:126|cooks|elects|interviews
+600:127|vacation|curtain|lunch
+600:128|grill|attach|deliver
+600:129|roast|toast|park
+600:130|accuse|rob|suspect
+600:131|complained|sneezed|yawned
+600:132|chart|counter|stapler
+600:133|opinion|holiday|applause
+600:134|envelope|signature|umbrella
+600:135|meal|battery|haircut
+600:136|muddy|juicy|furry
+600:137|advice|homework|wildlife
+600:138|carry|wrap|lift
+600:139|umbrella|orange|apron
+600:140|swallow|slice|rinse
+600:141|melt|dig|trim
+600:142|wrap|carry|kick
+600:143|Loudly|Hungrily|Cheerfully
+600:144|calendar|stapler|escalator
+600:145|nervous|curious|juicy
+600:146|jealous|sleepy|grumpy
+600:147|traffic|rainfall|wildlife
+600:148|umbrella|curtain|sneeze
+600:149|polite|bald|sweaty
+600:150|smile|road|shoulder
+600:151|print|rinse|mop
+600:152|fry|roast|knit
+600:153|sandwich|chair|bouquet
+600:154|boil|slice|wash
+600:155|park|sweep|chew
+600:156|tree|toaster|map
+600:157|baked|knitted|ironed
+600:158|waterproof|rusty|juicy
+600:159|finger|toaster|staircase
+600:160|walk|swim|jog
+600:161|calendar|weather|landfill
+600:162|cooked|borrowed|applauded
+600:163|receipts|signatures|tickets
+600:164|breakfast|sunset|forecast
+600:165|paints|borrows|chews
+600:166|rainy|muddy|thirsty
+600:167|delivered|polished|peeled
+600:168|washed|boiled|sliced
+600:169|vehicle|scarf|bouquet
+600:170|sleep|dance|yawn
+600:171|hungrily|sleepily|jealously
+600:172|ladder|sandwich|kettle
+600:173|frame|paper|caption
+600:174|painted|married|bored
+600:175|umbrellas|ceilings|bicycles
+600:176|helmet|belt|net
+600:177|plastic|wooden|leafy
+600:178|jealous|shy|thirsty
+600:179|logos|curtains|salaries
+600:180|waterproof|muddy|lazy
+600:181|noise|thunder|gossip
+600:182|toast|chew|swallow
+600:183|repaired|ironed|peeled
+600:184|parked|folded|boiled
+600:185|cooking|washing|frying
+600:186|breakfast|pillow|kettle
+600:187|dance|jog|swim
+600:188|elevator|restroom|closet
+600:189|blanket|kettle|cushion
+600:190|hobby|kitchen|tunnel
+600:191|chalk|scenery|traffic
+600:192|borrow|squeeze|knit
+600:193|circular|oval|itchy
+600:194|sandwich|neighbor|blender
+600:195|circular|bald|furry
+600:196|bicycle|blanket|scarf
+600:197|polite|lazy|honest
+600:198|cloth|bucket|brush
+600:199|jealous|nervous|polite
+600:200|lunch|shoe|jewelry
+600:201|Thunder|Retirement|Geography
+600:202|wash|squeeze|mash
+600:203|fever|mountain|voice
+600:204|enjoys|dislikes|imagines
+600:205|napkin|cushion|bouquet
+600:206|hugged|borrowed|knitted
+600:207|wash|sprinkle|peel
+600:208|sprinkle|plant|scrub
+600:209|deeply|hungrily|sleepily
+600:210|angry|icy|ancient
+600:211|loudly|warmly|sadly
+600:212|napkin|noise|cake
+600:213|excluding|throwing|sneezing
+600:214|scrub|unpack|iron
+600:215|haircut|vase|blanket
+600:216|tax|receipt|price
+600:217|swim|cough|melt
+600:218|vase|fog|apron
+600:219|candle|balloon|wildlife
+600:220|oval|dizzy|shy
+600:221|helmets|belts|glasses
+600:222|rainy|wooden|plastic
+600:223|cooked|washed|baked
+600:224|rainy|leafy|metal
+600:225|unpack|fold|slice
+600:226|evenly|deeply|fluently
+600:227|candle|dentist|balloon
+600:228|cart|bag|list
+600:229|sleeping|swimming|crying
+600:230|helmets|gloves|shoes
+600:231|ribbon|sweater|raincoat
+600:232|ribbon|sweater|garage
+600:233|hollow|dizzy|bald
+600:234|raincoat|sneaker|cushion
+600:235|unwrap|tie|sip
+600:236|noisy|humid|foggy
+600:237|sneaker|robber|crayon
+600:238|umbrellas|sandwiches|ladders
+600:239|Fog|Retirement|Rainfall
+600:240|bath|homework|piano
+600:241|logo|founder|uniform
+600:242|chair|desk|printer
+600:243|time|pillow|bag
+600:244|complain|pretend|forget
+600:245|unwrap|tie|lick
+600:246|married|boiled|knitted
+600:247|tax|refund|insurance
+600:248|cooked|borrowed|peeled
+600:249|parked|washed|scrubbed
+600:250|hide|wonder|forget
+600:251|swimming|snoring|camping
+600:252|snowfall|homework|retirement
+600:253|jacket|haircut|headache
+600:254|lick|sniff|sip
+600:255|low-fat|sugar-free|duty-free
+600:256|jacket|bicycle|rainfall
+600:257|cooks|paints|washes
+600:258|checkup|bill|mask
+600:259|cough|headache|delay
+600:260|bus|circus|virus
+600:261|shyly|politely|jealously
+600:262|necktie|cough|neighbor
+600:263|snowfall|necktie|apron
+600:264|tunnel|passenger|helmet
+600:265|pocket|harvest|lawn
+600:266|opinions|salaries|invoices
+600:267|tightly|heavily|sharply
+600:268|snowy|leafy|edible
+600:269|spicy|snowy|stormy
+600:270|wooden|liquid|metal
+600:271|frozen|sunny|cloudy
+600:272|melting|shining|barking
+600:273|joyfully|sleepily|noisily
+600:274|sniff|sweep|vacuum
+600:275|clothing|parking|ceiling
+600:276|lawyer|plumber|carpenter
+600:277|suffer|recover|differ
+600:278|stormy|woolen|spicy
+600:279|freshly|brightly|noisily
+600:280|crispy|humid|cloudy
+600:281|bathtub|breakfast|wallet
+600:282|angry|nervous|lazy
+600:283|lick|mop|throw
+600:284|delicious|talkative|drowsy
+600:285|toothpaste|bathtub|gravity
+600:286|spoon|wallet|faucet
+600:287|pour|spill|sip
+600:288|hugged|melted|sneezed
+600:289|humid|crispy|fluffy
+600:290|woolen|liquid|cloudy
+600:291|spoon|tablecloth|staircase
+600:292|lazily|cheerfully|thirstily
+600:293|salty|cotton|fluffy
+600:294|tropical|leather|windy
+600:295|salty|ceramic|silk
+600:296|throw|pour|vacuum
+600:297|tablecloth|cereal|garage
+600:298|hairy|rusty|sugary
+600:299|cereal|muffin|bagel
+600:300|dusty|spicy|frozen
+600:301|drowsy|grumpy|shy
+600:302|clothing|frying|wedding
+600:303|muffin|rug|stool
+600:304|gravity|advice|jewelry
+600:305|recipe|bagel|stove
+600:306|vacuumed|poured|melted
+600:307|bitter|cheerful|honest
+600:308|pizza|tunnel|doorbell
+600:309|pizza|ankle|orchestra
+600:310|pocket|shelf|entrance
+600:311|proud|upset|furious
+600:312|omelet|sidewalk|curb
+600:313|sugary|crispy|talkative
+600:314|folded|ironed|mopped
+600:315|pinch|wipe|dust
+600:316|laugh|yawn|sneeze
+600:317|across|behind|inside
+600:318|puddle|pocket|nap
+600:319|opinion|nap|fever
+600:320|bury|dust|polish
+600:321|clumsily|politely|angrily
+600:322|giggle|jog|snore
+600:323|stool|driveway|sidewalk
+600:324|greedily|lazily|rudely
+600:325|climb|hug|pour
+600:326|giggle|jump|laugh
+600:327|rug|hammer|shovel
+600:328|opinion|stroll|lid
+600:329|climb|wipe|trim
+600:330|sorry|upset|angry
+600:331|boil|dust|trim
+600:332|grumpy|creamy|crunchy
+600:333|omelet|stool|lid
+600:334|refunded|invoiced|postponed
+600:335|lettuce|cabbage|hammer
+600:336|cheerfully|freshly|tightly
+600:337|helmet|doorway|kiosk
+600:338|lobby|logo|carpet
+600:339|oxygen|laughter|moonlight
+600:340|shovel|tomato|rake
+600:341|mow|boil|stir
+600:342|jeans|lens|gas
+600:343|yawn|jump|bark
+600:344|hammered|sewed|mopped
+600:345|envelope|onion|oven
+600:346|drill|mow|glue
+600:347|crunchy|chewy|sour
+600:348|sewed|chopped|poured
+600:349|drill|glue|polish
+600:350|banana|hose|curb
+600:351|banana|lemon|jar
+600:352|fever|lemon|laughter
+600:353|tape|scrub|water
+600:354|rusty|stormy|sour
+600:355|oxygen|appetite|puddle
+600:356|greasy|frozen|ripe
+600:357|gently|greedily|angrily
+600:358|gratitude|applause|literature
+600:359|carelessly|bravely|wisely
+600:360|snore|shiver|bark
+600:361|sad|furious|upset
+600:362|toothbrush|jar|carpet
+600:363|lid|bucket|brick
+600:364|dusty|fluffy|raw
+600:365|hug|tape|staple
+600:366|chopped|toasted|grilled
+600:367|backward|upward|downward
+600:368|crisply|freshly|thirstily
+600:369|raw|crunchy|hairy
+600:370|bakes|peels|pours
+600:371|melting|crying|barking
+600:372|shiver|staple|sweat
+600:373|moonlight|appetite|chalk
+600:374|gallon|mile|liter
+600:375|bleed|feed|breed
+600:376|bush|drawer|jar
+600:377|dizzy|hairy|sweaty
+600:378|kick|swallow|sniff
+600:379|necktie|drawer|lawyer
+600:380|swims|barks|melts
+600:381|playfully|lazily|noisily
+600:382|couch|backpack|bucket
+600:383|broom|couch|hose
+600:384|backpack|briefcase|handbag
+600:385|boiling|sneezing|yawning
+600:386|sweaty|barefoot|noisy
+600:387|pillows|tunnels|pockets
+600:388|sweetly|warmly|thirstily
+600:389|barefoot|noisy|shiny
+600:390|shiny|sticky|slippery
+600:391|grilled|mopped|baked
+600:392|sticky|slippery|silk
+600:393|briefcase|handbag|keyboard
+600:394|invites|hires|elects
+600:395|parcel|carpet|invoice
+`;
 
 /* ================= data ================= */
 const DECKS=[];let _d=null;
@@ -2180,6 +2590,10 @@ RAW.split('\n').forEach(l=>{l=l.trim();if(!l)return;
 const ALL=DECKS.flatMap(d=>d.items);const BYKEY=Object.fromEntries(ALL.map(w=>[w.key,w]));
 // example sentences: key|English with **word**|Japanese with 【word】 (keys must match RAW's deck:index keys)
 const EXK={};EX.split('\n').forEach(l=>{l=l.trim();if(!l||l[0]==='#')return;const a=l.split('|');if(a.length<3||!BYKEY[a[0].trim()])return;EXK[a[0].trim()]={en:a[1].trim(),ja:a.slice(2).join('|').trim()}});
+// fill-in-the-blank wrong options, hand-picked: key|wrong1|wrong2|wrong3 (same form / part of speech as the answer). Only these words get a cloze.
+const CZD={};CZ.split('\n').forEach(l=>{l=l.trim();if(!l||l[0]==='#')return;const a=l.split('|').map(s=>s.trim()),k=a[0],x=EXK[k];if(!x||a.length<4)return;
+  const m=x.en.match(/\*\*(.+?)\*\*/);if(!m)return;const ws=a.slice(1,4),all=[m[1].trim(),...ws].map(s=>s.toLowerCase());
+  if(ws.some(s=>!s)||new Set(all).size!==4)return;CZD[k]=ws});
 // meanings split into tokens, used to keep 4-choice options from having two right answers
 const toks=s=>s.replace(/（[^）]*）|\([^)]*\)/g,'').split(/[、，,／\/]/).map(x=>x.replace(/^〜|する$|な$|の$/g,'').trim()).filter(x=>x.length>=1);
 ALL.forEach(w=>{w.tk=toks(w.ja)});
@@ -2422,7 +2836,7 @@ function renderHome(){
     <h3 class="deckgrp">補助の単語</h3>${DECKS.filter(d=>!STAGES.includes(d.id)).map(deckRow).join('')}</div></details>
   <details class="fold"><summary>覚え方のしくみ</summary><div class="in">
     <p>答えられた語は、忘れかけるころにもう一度出ます。正解するたびに間隔がのび、1週間あけても答えられたら「定着」です（その次は2週間後）。同じ日に何度正解しても、間隔は1段しか進みません。</p>
-    <p>新しい語は「見る → 数問あとに4択で確かめる」。覚えたての語は4択で客観的に、慣れた語は「思い出す・英語を選ぶ・音だけで聞く」を入れ替えて出します。まちがえた語はその場でもう一度出て、強さが半分に下がります。</p>
+    <p>新しい語は「見る → 数問あとに4択で確かめる」。覚えたての語は4択で客観的に、慣れた語は「思い出す・英語を選ぶ・音だけで聞く」を入れ替えて出します。例文のある600点の語は、慣れてきたら約3割で「例文の空欄に入る語を選ぶ」問題（TOEIC Part 5 の形）でも出ます。まちがえた語はその場でもう一度出て、強さが半分に下がります。</p>
     <p>レベルの定着が80%になると次のレベルへ進め、95%で「マスター」です。</p>
     <div class="ladder"><span>明日</span><span>3日後</span><span>1週間後</span><span>2週間後</span><span>1か月後</span><span>2か月後</span><span>4か月後</span></div></div></details>
   <details class="fold"><summary>設定</summary><div class="in">
@@ -2648,15 +3062,17 @@ function renderAll(){
 }
 
 /* ================= study ================= */
+const CZRATE=.3;
 let Q=[],qi=0,studying=false,sess=null,cur=null,autoT=null,undoSnap=null,toastT=null,advT=null,gradeT=null,closeT=null,sumFxT=null;
 function reviewKind(w){const b=S.cards[w.key].b,r=Math.random();
   if(b<=1)return'check';                       // fresh words: objective 4-choice
+  if(CZD[w.key]&&Math.random()<CZRATE)return'cloze'; // words with an example: ~30% fill-in-the-blank, the rest keep their old mix
   if(b===2)return r<.55?'rev':(canListen()?'listen':'check');
   if(b===3)return r<.5?'flip':'rev';
   return r<.35?'flipr':r<.6?'flip':r<.8?'rev':(canListen()?'listen':'flip')}
 function startStudy(opt){
   let q=[];
-  if(opt.weak){q=shuffle(ALL.filter(w=>st(w)==='weak')).slice(0,30).map(w=>({w,kind:Math.random()<.5?'check':'rev',drill:true}))}
+  if(opt.weak){q=shuffle(ALL.filter(w=>st(w)==='weak')).slice(0,30).map(w=>({w,kind:S.cards[w.key].b>=2&&CZD[w.key]&&S.cards[w.key].ld!==today()&&Math.random()<CZRATE?'cloze':Math.random()<.5?'check':'rev',drill:true}))}
   else{
     const dueAll=dueList(),due=dueAll.sort((a,b)=>S.cards[a.key].d-S.cards[b.key].d).slice(0,REVCAP);
     const nn=opt.extra?Math.min(opt.extra,newPool().length):newToday(dueAll.length);
@@ -2712,17 +3128,22 @@ function grade(item,g){ // 0 = 分からない/不正解, 1 = あやふや, 2 = 
   c.n++;c.t=now;save();
 }
 function memoLine(w){const m=S.memo[w.key];return m&&m.x?`<div class="memoline">メモ：${esc(m.x)}</div>`:''}
-function kindLabel(item){const map={intro:'新しい語',check:'意味を選ぶ',rev:'英語を選ぶ',listen:'聞いて選ぶ',flip:'意味を思い出す',flipr:'英語を思い出す'};
+function kindLabel(item){const map={intro:'新しい語',check:'意味を選ぶ',rev:'英語を選ぶ',listen:'聞いて選ぶ',flip:'意味を思い出す',flipr:'英語を思い出す',cloze:'空欄に入る語'};
   const c=S.cards[item.w.key];
   return `<div class="kind"><b style="${item.kind==='intro'?'color:var(--ink)':''}">${item.retry?'もう一度 · ':''}${map[item.kind]}</b><span>${esc(item.w.deck.name)}${c?' · '+dotsHTML(c.b):''}</span></div>`}
 
 function bumpBar(){$('#sBar').style.width=Math.min(100,(qi+1)/Q.length*100)+'%'} // A6: the bar moves when you answer
-const alineHTML=(w,b,pop,msg,memo,pre)=>`<div class="answerline ${pre?'pre':'show'}"${pre?' aria-hidden="true"':''}><div class="pair"><b>${esc(w.en)}</b>${esc(w.ja)}</div><div class="gain">${dotsHTML(b,pop)}<span>${msg}</span></div>${pre?exHTML(w).replace('<button','<button tabindex="-1"'):exHTML(w)}${memoLine(w)?`<div class="memohold${memo?' on':''}">${memoLine(w)}</div>`:''}</div>`;
+const czjaHTML=w=>`<div class="ex czja"><div class="exja">${esc(EXK[w.key].ja).replace(/【(.+?)】/,'<b>$1</b>').replace(/[【】]/g,'')}</div></div>`;
+const alineHTML=(w,b,pop,msg,memo,pre,cz)=>`<div class="answerline ${pre?'pre':'show'}"${pre?' aria-hidden="true"':''}>${cz?czjaHTML(w):''}<div class="pair"><b>${esc(w.en)}</b>${esc(w.ja)}</div><div class="gain">${dotsHTML(b,pop)}<span>${msg}</span></div>${cz?'':pre?exHTML(w).replace('<button','<button tabindex="-1"'):exHTML(w)}${memoLine(w)?`<div class="memohold${memo?' on':''}">${memoLine(w)}</div>`:''}</div>`;
 function showItem(){
   clearTimeout(autoT);clearTimeout(advT);undoSnap=null;hideToast();stopEx();const dir=cardDir;cardDir='in';
   $('#sBody').classList.remove('leaving');$('#sFoot').classList.remove('leaving');
   if(qi>=Q.length)return showSummary();
-  progress();cur=Q[qi];const w=cur.w,k=cur.kind,body=$('#sBody'),foot=$('#sFoot');
+  progress();cur=Q[qi];const w=cur.w,body=$('#sBody'),foot=$('#sFoot');let k=cur.kind,cz=null;
+  const seen=sess.exSeen||(sess.exSeen={}),cc=S.cards[w.key];
+  if(k==='cloze'&&(seen[w.key]||(cur.drill&&cc&&cc.ld===today())))cur.kind=k='rev'; // the sentence (and its answer) was already shown: ask the word instead
+  if(k==='cloze'){cz=clozeFor(w);if(!cz)cur.kind=k='rev'}
+  if(EXK[w.key])seen[w.key]=1; // every kind shows this word's example (at once or after answering)
   if(k==='intro'){
     body.innerHTML=kindLabel(cur)+`<div class="face ${dir}"><div class="big">${esc(w.en)}</div><div class="mean">${esc(w.ja)}</div>${exHTML(w)}${memoLine(w)}<button class="say" id="say" aria-label="発音を聞く">${SPK}</button></div>`;
     foot.innerHTML=`<button class="primary" id="nx">覚えた、次へ</button><div class="keys">Enter で次へ</div>`;
@@ -2736,11 +3157,11 @@ function showItem(){
     $('#rv').onclick=reveal;$('#say').onclick=e=>{e.stopPropagation();speak(w.en)};
     bindSwipe($('#face'));if(en&&S.set.auto)speak(w.en);
   }else{ // check / rev / listen : 4 choices
-    const toEn=k==='rev';const ch=choicesFor(w,toEn);cur.ch=ch;cur.done=false;
-    const prompt=k==='listen'?`<button class="say huge" id="say" aria-label="もう一度聞く">${SPK}</button><div class="reveal-hint">音を聞いて意味を選ぶ</div>`
+    const toEn=k==='rev'||!!cz;const ch=cz?cz.opts:choicesFor(w,toEn);cur.ch=ch;cur.done=false;
+    const prompt=cz?czHTML(w,cz):k==='listen'?`<button class="say huge" id="say" aria-label="もう一度聞く">${SPK}</button><div class="reveal-hint">音を聞いて意味を選ぶ</div>`
       :toEn?`<div class="bigja">${esc(w.ja)}</div>`:`<div class="big">${esc(w.en)}</div><button class="say" id="say" aria-label="発音を聞く">${SPK}</button>`;
-    body.innerHTML=kindLabel(cur)+`<div class="face short ${dir}" id="face">${prompt}<div id="aline" style="width:100%">${alineHTML(w,0,false,'数問あとにもう一度',false,true)}</div></div>`;
-    foot.innerHTML=`<div class="choices">${ch.map((c,i)=>`<button class="choice ${toEn?'enc':''}" data-i="${i}"><span class="k">${i+1}</span><span class="t">${esc(toEn?c.en:c.ja)}</span><span class="mk"></span></button>`).join('')}</div><div class="slot" id="slot"></div>`;
+    body.innerHTML=kindLabel(cur)+`<div class="face short ${dir}" id="face">${prompt}<div id="aline" style="width:100%">${alineHTML(w,0,false,'数問あとにもう一度',false,true,!!cz)}</div></div>`;
+    foot.innerHTML=`<div class="choices">${ch.map((c,i)=>`<button class="choice ${toEn?'enc':''}" data-i="${i}"><span class="k">${i+1}</span><span class="t"${cz?' lang="en"':''}>${esc(cz?c.t:toEn?c.en:c.ja)}</span><span class="mk"></span></button>`).join('')}</div><div class="slot" id="slot"></div>`;
     foot.querySelectorAll('.choice').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
     const sb=$('#say');if(sb)sb.onclick=()=>speak(w.en);
     if(k==='listen')setTimeout(()=>{if(cur&&cur.w===w)speak(w.en)},150);else if(k==='check'&&S.set.auto)speak(w.en);
@@ -2775,15 +3196,26 @@ $('#undo').onclick=()=>{if(mvUndo){const f=mvUndo;mvUndo=null;clearTimeout(toast
   const u=undoSnap;if(!u||!studying)return;undoSnap=null;hideToast();
   if(u.card)S.cards[u.k]=Object.assign(u.card,{t:Date.now()});else delete S.cards[u.k];
   if(u.day)S.days[u.dk]=u.day;else delete S.days[u.dk];sess=u.sess;Q=u.Q;qi=u.qi;save();cardDir='back';showCombo();showItem()};
-function pick(i){if(!cur||cur.done||!cur.ch||!cur.ch[i])return;cur.done=true;undoSnap=null;hideToast();const w=cur.w,ok=cur.ch[i]===w;cur.ok=ok;
+function pick(i){if(!cur||cur.done||!cur.ch||!cur.ch[i])return;cur.done=true;undoSnap=null;hideToast();const w=cur.w,cz=cur.kind==='cloze',isOk=j=>cz?cur.ch[j].ok:cur.ch[j]===w,ok=isOk(i);cur.ok=ok;
   $('#sFoot').querySelectorAll('.choice').forEach((b,j)=>{b.disabled=true;const mk=b.querySelector('.mk');
-    if(cur.ch[j]===w){b.classList.add('right');mk.textContent='✓'}else if(j===i){b.classList.add('wrong');mk.textContent='✕'}else b.classList.add('dim')});
+    if(isOk(j)){b.classList.add('right');mk.textContent='✓'}else if(j===i){b.classList.add('wrong');mk.textContent='✕'}else b.classList.add('dim')});
   const b0=(S.cards[w.key]||{b:0}).b;grade(cur,ok?2:0);const b1=S.cards[w.key].b,up=ok&&b1>b0;bumpBar();
-  if(cur.kind!=='check'||!S.set.auto)speak(w.en);
-  $('#aline').innerHTML=alineHTML(w,b1,up,up?'記憶の強さ +1':b1<b0?'強さが下がりました':ok?'今日はここまで（次は明日以降）':'数問あとにもう一度',!ok,false);
-  if(ok){autoT=setTimeout(()=>{if(studying&&cur&&cur.w===w&&cur.done)advance()},(up?900:600)+(EXK[w.key]?1200:0))}
+  if(cur.kind!=='check'||!S.set.auto)speak(cz?cur.ch.find(c=>c.ok).t:w.en);
+  $('#aline').innerHTML=alineHTML(w,b1,up,up?'記憶の強さ +1':b1<b0?'強さが下がりました':ok?'今日はここまで（次は明日以降）':'数問あとにもう一度',!ok,false,cz);
+  if(cz)czFill(cur.ch.findIndex(c=>c.ok));
+  if(ok){autoT=setTimeout(()=>{if(studying&&cur&&cur.w===w&&cur.done)advance()},(up?900:600)+(EXK[w.key]?1200:0)+(cz?600:0))}
   else{buzz([20,40,20]);$('#slot').innerHTML=`<button class="primary" id="nx">次へ<span style="font-weight:500;font-size:.82rem;opacity:.85">（数問あとにもう一度）</span></button>`;$('#nx').onclick=advance;$('#nx').focus()}
 }
+/* ---- cloze (TOEIC Part 5): blank out the **form** in the example; wrong options are forms used in other examples ---- */
+function clozeFor(w){const x=EXK[w.key],ws=CZD[w.key];if(!x||!ws)return null;const m=x.en.match(/^(.*?)\*\*(.+?)\*\*(.*)$/);if(!m)return null;
+  const pre=m[1],form=m[2].trim(),post=m[3].replace(/\*\*/g,''),start=!pre.trim(),cap=s=>start?s[0].toUpperCase()+s.slice(1):s;
+  return{pre,post,form,start,opts:shuffle([{t:form,ok:true},...ws.map(s=>({t:cap(s),ok:false}))])}}
+// the sentence is the same .exen button as other examples, disabled until answered (no speech / no tap that would give it away)
+function czHTML(w,cz){const tail=cz.post.match(/^(\S*)([\s\S]*)$/);
+  return `<button type="button" class="exen czen" id="czen" data-ex="${w.key}" disabled tabindex="-1" lang="en">${esc(cz.pre)}<span class="nw"><span class="czb" id="czb"><span class="sr">blank</span>${cz.opts.map(o=>`<span class="czo">${esc(o.t)}</span>`).join('')}</span>${esc(tail[1])}</span>${esc(tail[2])}<span class="exsp" aria-hidden="true">${SPK}</span></button>`}
+function czFill(i){const b=$('#czb'),e=$('#czen');if(!b||!e)return;b.classList.add('fill');const s=b.querySelector('.sr');if(s)s.remove();
+  b.querySelectorAll('.czo').forEach((o,j)=>{if(j===i)o.classList.add('on');else o.setAttribute('aria-hidden','true')});
+  e.disabled=false;e.removeAttribute('tabindex')}
 function choicesFor(w,toEn){
   let picks=[];const ok=x=>x!==w&&x.en.toLowerCase()!==w.en.toLowerCase()&&x.ja!==w.ja&&!overlap(x,w)&&!picks.some(p=>p.en===x.en||p.ja===x.ja);
   if(toEn){const t=w.en.toLowerCase();
