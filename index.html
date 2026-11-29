@@ -144,7 +144,8 @@ h2{font-size:.82rem;font-weight:700;color:var(--sub);letter-spacing:.02em;margin
 .s-bar{flex:1;height:6px;background:var(--panel);border-radius:3px;overflow:hidden}
 .s-bar span{display:block;height:100%;background:var(--accent);border-radius:3px;transition:width .3s}
 .s-count{font-family:var(--ui);font-size:.82rem;color:var(--sub);font-variant-numeric:tabular-nums;min-width:52px;text-align:right}
-.s-body{flex:1;max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:center;min-height:0;overflow-y:auto;overflow-x:hidden;padding:8px 0}
+.s-body{flex:1;max-width:560px;width:100%;margin:0 auto;display:flex;flex-direction:column;justify-content:flex-start;min-height:0;overflow-y:auto;overflow-x:hidden;padding:8px 0}
+.s-body > *{flex-shrink:0}.s-body > :first-child{margin-top:auto}.s-body > :last-child{margin-bottom:auto}
 .s-foot{max-width:560px;width:100%;margin:0 auto;padding:10px 0 16px;display:flex;flex-direction:column;gap:10px}
 .kind{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--sub);margin-bottom:10px;gap:10px}
 .kind b{font-weight:700;color:var(--accent);letter-spacing:.04em}
@@ -163,6 +164,19 @@ h2{font-size:.82rem;font-weight:700;color:var(--sub);letter-spacing:.02em;margin
 .say svg{width:19px;height:19px}
 .say.huge{width:96px;height:96px;background:var(--accent-soft);border:0;color:var(--accent)}
 .say.huge svg{width:40px;height:40px}
+/* example sentence: shown on intro, in the word list, and only after answering in quizzes */
+.ex{width:100%;margin-top:12px;display:flex;flex-direction:column;gap:3px}
+.face > .ex{margin-top:16px;padding-top:12px;border-top:1px dashed var(--line)}
+.detail .ex{margin-top:0;text-align:left}
+.exen{position:relative;display:block;width:100%;border:0;background:none;padding:0;margin:0;text-align:inherit;font-family:var(--ui);font-size:.98rem;line-height:1.5;color:var(--ink);overflow-wrap:break-word;cursor:pointer}
+.exen::after{content:"";position:absolute;inset:-11px -4px} /* tap area >= 44px without changing the look */
+.exen b{color:var(--accent);font-weight:700}
+.exen .exsp{display:inline-block;width:15px;height:15px;margin-left:5px;vertical-align:-2px;color:var(--accent);opacity:.65}
+.exen .exsp svg{width:100%;height:100%;display:block}
+.noen .exen{cursor:default}.noen .exen::after{display:none}.noen .exen .exsp{display:none}
+@media (hover:hover){.exen:hover .exsp{opacity:1}}
+.exja{font-size:.88rem;line-height:1.55;color:var(--hint);overflow-wrap:break-word;word-break:auto-phrase}
+.exja b{color:var(--ink);font-weight:700}
 .memoline{overflow-wrap:anywhere;font-size:.82rem;color:var(--mid);background:var(--mid-soft);border-radius:8px;padding:6px 10px;margin-top:10px;max-width:100%}
 .answerline{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);width:100%}
 .answerline .pair b{font-family:var(--serif);font-weight:400;font-size:1.45rem;margin-right:8px}
@@ -171,7 +185,7 @@ h2{font-size:.82rem;font-weight:700;color:var(--sub);letter-spacing:.02em;margin
 .choice{display:flex;align-items:center;gap:12px;text-align:left;border:1.5px solid var(--line);background:var(--bg);border-radius:14px;padding:13px 16px;font-size:1rem;min-height:56px;transition:border-color .12s,background-color .12s,opacity .12s}
 .choice .k{font-family:var(--ui);font-size:.75rem;font-weight:600;color:var(--hint);width:18px;flex:none}
 .choice .t{flex:1;min-width:0}
-.choice .mk{font-weight:700;font-size:1.05rem;flex:none}
+.choice .mk{font-weight:700;font-size:1.05rem;flex:none;width:1.1em;text-align:center} /* room for ✓/✕ kept from the start so long meanings do not re-wrap when answered */
 .choice.enc .t{font-family:var(--serif);font-size:1.35rem}
 .choice.right{border-color:var(--good);background:var(--good);color:#fff}
 .choice.right .k{color:#fff}
@@ -258,6 +272,7 @@ h2{font-size:.82rem;font-weight:700;color:var(--sub);letter-spacing:.02em;margin
 .answerline.pre{visibility:hidden}
 .grades button:active,.primary:active,.choice:not(:disabled):active{transform:scale(.975)}
 .answerline.show{animation:ansIn .22s ease-out backwards}
+.memohold.on .ex{animation:ansIn .22s ease-out backwards}
 .toast{animation:toastIn .25s cubic-bezier(.2,.8,.2,1) backwards}
 .combo{animation:chipPop .35s cubic-bezier(.3,1.5,.5,1) backwards}
 .fold.anim[open] .in,.detail.anim{animation:up .28s cubic-bezier(.2,.7,.2,1) backwards}
@@ -1742,6 +1757,403 @@ up and running|順調に稼働して
 welcome aboard|ようこそ（チーム・会社へ）
 when it comes to|〜に関して言えば
 `;
+const EX = `600:0|The train was late, but we arrived at the meeting on time **anyway**.|電車は遅れましたが、【とにかく】会議には時間どおりに着きました。
+600:1|**Following** the presentation, lunch will be served in the main hall.|発表【の後で】、メインホールで昼食が出されます。
+600:2|Please **refer** to the user guide for more information.|詳しくは利用ガイドを【参照して】ください。
+600:3|The **employee** handbook is on the shared drive.|【従業員】ハンドブックは共有ドライブにあります。
+600:4|The hotel **offers** free breakfast to all guests staying this week.|そのホテルは今週の宿泊客全員に無料の朝食を【提供しています】。
+600:5|It will **likely** rain tomorrow, so the picnic may be canceled.|明日は【おそらく】雨なので、ピクニックは中止になるかもしれません。
+600:6|We **provide** free parking for all visitors to our office.|当社はオフィスへの来客全員に無料駐車場を【提供しています】。
+600:7|Is Mr. Lee **available** for a short meeting this afternoon?|リーさんは今日の午後、短い打ち合わせの【都合がつきます】か。
+600:8|The annual sales **conference** will be held in Osaka next month.|年次営業【会議】は来月大阪で開かれます。
+600:9|You can **purchase** tickets online or at the front desk.|チケットはオンラインか受付で【購入できます】。
+600:10|The price **includes** tax and delivery to your home.|価格には税金とご自宅への配送料が【含まれています】。
+600:11|Ms. Tanaka works in the sales **department** on the third floor.|タナカさんは3階の営業【部】で働いています。
+600:12|Please **contact** our customer service team if you have any questions.|ご質問があれば、カスタマーサービスに【ご連絡】ください。
+600:13|**According to** the report, sales rose by ten percent last year.|報告書【によれば】、昨年の売上は10パーセント伸びました。
+600:14|Mr. Kim is meeting an important **client** at the airport today.|キムさんは今日、空港で大切な【顧客】と会います。
+600:15|Please **review** the contract carefully before you sign it.|署名する前に契約書を注意深く【見直して】ください。
+600:16|The survey results **indicate** that customers want longer store hours.|調査結果は、客がもっと長い営業時間を望んでいることを【示しています】。
+600:17|All managers must **attend** the meeting on Friday morning.|管理職は全員、金曜の朝の会議に【出席し】なければなりません。
+600:18|The restaurant uses fresh vegetables from **local** farms.|そのレストランは【地元の】農場の新鮮な野菜を使っています。
+600:19|A technician will come to **repair** the printer this afternoon.|今日の午後、技術者がプリンターを【修理し】に来ます。
+600:20|I read an **article** about our company in the newspaper.|新聞で当社についての【記事】を読みました。
+600:21|Please **update** your contact information on the website.|ウェブサイトで連絡先情報を【更新して】ください。
+600:22|The store will **advertise** its summer sale on local radio.|その店は地元のラジオで夏のセールを【宣伝します】。
+600:23|The new office **equipment** will arrive next Monday.|新しい事務【機器】は来週の月曜日に届きます。
+600:24|We hope to **increase** sales by hiring more staff.|スタッフを増やして売上を【増やしたい】と考えています。
+600:25|There is a job **opening** for a sales assistant at Brightline Inc.|ブライトライン社に営業アシスタントの【空き】があります。
+600:26|We will **ship** your order within two business days.|ご注文は2営業日以内に【発送します】。
+600:27|We **expect** the new store to open in early May.|新店舗は5月上旬に開店すると【見込んで】います。
+600:28|Mr. Brown **recently** moved to our Tokyo office.|ブラウンさんは【最近】東京事務所に異動しました。
+600:29|**Delivery** is free for orders over fifty dollars.|50ドルを超える注文は【配達】無料です。
+600:30|We need to order more office **supplies** this week.|今週、事務【用品】をもっと注文する必要があります。
+600:31|This month's magazine **features** an interview with a famous chef.|今月の雑誌は有名シェフのインタビューを【特集しています】。
+600:32|This job **requires** at least three years of experience.|この仕事は少なくとも3年の経験を【必要とします】。
+600:33|The hiring **process** usually takes about two weeks.|採用の【過程】はふつう約2週間かかります。
+600:34|**Construction** of the new library will begin in April.|新しい図書館の【建設】は4月に始まります。
+600:35|There is no extra **charge** for gift wrapping.|ギフト包装に追加【料金】はかかりません。
+600:36|Please bring the training **materials** to the meeting room.|研修【資料】を会議室に持ってきてください。
+600:37|Customers are asked to fill out a short **survey** after shopping.|お客様は買い物の後、短い【アンケート調査】に記入するよう求められます。
+600:38|Please **submit** your report to Ms. Garcia by Friday.|金曜日までに報告書をガルシアさんに【提出して】ください。
+600:39|Our team will **create** a new design for the website.|私たちのチームがウェブサイトの新しいデザインを【作り出します】。
+600:40|The **budget** for the event is five thousand dollars.|イベントの【予算】は5000ドルです。
+600:41|I have a dentist **appointment** at three o'clock today.|今日3時に歯医者の【予約】があります。
+600:42|**Additional** chairs will be needed for the meeting.|会議には【追加の】椅子が必要になります。
+600:43|Please send your job **application** to the human resources office.|【応募】書類を人事部に送ってください。
+600:44|**Production** at the factory will stop for two days next week.|来週、工場の【生産】が2日間止まります。
+600:45|The membership **fee** is twenty dollars per month.|【会費】は月20ドルです。
+600:46|I **recommend** the fish dish at this restaurant.|このレストランでは魚料理を【薦めます】。
+600:47|Ms. Sato won an **award** for her excellent sales work.|サトウさんは優れた営業成績で【賞】を受けました。
+600:48|The flight was **delayed** because of bad weather.|悪天候のため、その便は【遅れました】。
+600:49|Our return **policy** allows refunds within thirty days.|当店の返品【規定】では30日以内なら返金できます。
+600:50|Both companies signed the **contract** yesterday afternoon in Tokyo.|両社は昨日の午後、東京で【契約書】に署名しました。
+600:51|She has worked in the travel **industry** for ten years.|彼女は旅行【業界】で10年間働いています。
+600:52|The sports **facility** is open to all employees for free.|そのスポーツ【施設】は全従業員が無料で使えます。
+600:53|**Payment** is due at the end of each month.|【支払い】は毎月末が期限です。
+600:54|Please see the attached file for more **details**.|【詳細】は添付ファイルをご覧ください。
+600:55|Several customers raised a **concern** about the long wait times.|何人かの客が長い待ち時間について【懸念】を示しました。
+600:56|You have the **option** of paying by card or cash.|カードか現金で支払う【選択肢】があります。
+600:57|The company holds an **annual** party for all staff in December.|その会社は毎年12月に全社員向けの【年1回の】パーティーを開きます。
+600:58|Thank you for your **suggestion** about the new menu.|新しいメニューについての【提案】をありがとうございます。
+600:59|Please call the hotel to **confirm** your reservation.|ホテルに電話して予約を【確認して】ください。
+600:60|Please **note** that the office will be closed on Monday.|月曜日は事務所が休みになることに【注意して】ください。
+600:61|A **package** arrived for you at the front desk.|あなた宛ての【小包】が受付に届きました。
+600:62|Please sign the **document** and return it by email.|【書類】に署名して、メールで返送してください。
+600:63|The invoice will be sent to you by **mail**.|請求書は【郵便】でお送りします。
+600:64|We can bring **extra** chairs if more people come.|もっと人が来たら、【余分の】椅子を持ってこられます。
+600:65|Mr. Davis works for a law **firm** in the city center.|デイビスさんは市の中心部にある法律【事務所】で働いています。
+600:66|The company will **publish** its sales report next week.|その会社は来週、売上報告を【公表します】。
+600:67|Our office is **located** next to the train station.|当社のオフィスは駅の隣に【位置しています】。
+600:68|The game will be **broadcast** live on Channel 5.|その試合は5チャンネルで生【放送され】ます。
+600:69|The hotel is under new **management** this year.|そのホテルは今年から新しい【経営】になりました。
+600:70|The library has many useful **resources** for job seekers.|その図書館には求職者に役立つ【資料】がたくさんあります。
+600:71|Greenfield Foods is **based** in Chicago but has offices in Asia.|グリーンフィールド食品はシカゴに【拠点を置いて】いますが、アジアにも事務所があります。
+600:72|Ms. Ito is **currently** on a business trip to Singapore.|イトウさんは【現在】シンガポールに出張中です。
+600:73|The hotel offers a special **rate** for long stays.|そのホテルは長期滞在向けに特別【料金】を用意しています。
+600:74|The **financial** report shows a strong year for the company.|【財務の】報告書は会社にとって好調な1年を示しています。
+600:75|We will **consider** your idea at the next meeting.|あなたの案は次の会議で【検討します】。
+600:76|A worker will **install** the new air conditioner tomorrow.|明日、作業員が新しいエアコンを【設置します】。
+600:77|The new system **allows** staff to work from home.|新しいシステムは社員が在宅で働くことを【可能にします】。
+600:78|I had lunch with a **colleague** from the marketing team.|マーケティング部の【同僚】と昼食をとりました。
+600:79|My assistant will **arrange** a taxi to the airport.|アシスタントが空港までのタクシーを【手配します】。
+600:80|The company wants to **reduce** its paper use this year.|その会社は今年、紙の使用量を【減らしたい】と考えています。
+600:81|We need to **replace** the old printer in the office.|事務所の古いプリンターを【取り替える】必要があります。
+600:82|Please **register** for the workshop by March 10.|3月10日までに講習会に【登録して】ください。
+600:83|This year we will **focus** on online sales.|今年はオンライン販売に【重点を置きます】。
+600:84|Mr. Wilson sent his **proposal** to the client yesterday.|ウィルソンさんは昨日、顧客に【提案書】を送りました。
+600:85|Let me **introduce** our new team leader, Ms. Park.|新しいチームリーダーのパクさんを【紹介します】。
+600:86|I **prefer** a window seat on long flights.|長いフライトでは窓側の席を【好みます】。
+600:87|Ms. Clark was **promoted** to sales manager last month.|クラークさんは先月、営業部長に【昇進しました】。
+600:88|This job is a great **opportunity** to learn new skills.|この仕事は新しい技能を学ぶ絶好の【機会】です。
+600:89|The store sells **clothing** for men and women.|その店は男性用と女性用の【衣類】を売っています。
+600:90|The museum will **exhibit** paintings by local artists.|その美術館は地元の画家の絵を【展示します】。
+600:91|The real estate agent showed us a **property** near the park.|不動産業者が公園近くの【物件】を案内してくれました。
+600:92|The company plans to **expand** into Asian markets next year.|その会社は来年アジア市場へ【進出する】予定です。
+600:93|Our city will **host** an international food festival in June.|私たちの市は6月に国際フードフェスティバルを【主催します】。
+600:94|I would like to **reserve** a table for four at seven.|7時に4人用のテーブルを【予約し】たいのですが。
+600:95|We are **pleased** to welcome you to our team.|あなたをチームに迎えられて【嬉しい】です。
+600:96|Please read the **instructions** before using the machine.|機械を使う前に【取扱説明書】を読んでください。
+600:97|Our **latest** model will be sold in stores next month.|当社の【最新の】モデルは来月店頭で発売されます。
+600:98|I forgot to pay the electricity **bill** last month.|先月、電気代の【請求書】を払い忘れました。
+600:99|The **development** of the new app took one year.|新しいアプリの【開発】には1年かかりました。
+600:100|Please send all receipts to the **accounting** department.|領収書はすべて【経理】部に送ってください。
+600:101|Full-time workers receive health **benefits** and paid vacation.|正社員は健康保険などの【福利厚生】と有給休暇を受けられます。
+600:102|The **rent** for this office is two thousand dollars a month.|この事務所の【家賃】は月2000ドルです。
+600:103|We booked our trip through a travel **agency**.|私たちは旅行【代理店】を通して旅行を予約しました。
+600:104|Please prepare the slides for the **upcoming** meeting.|【今度の】会議用のスライドを準備してください。
+600:105|We **accept** all major credit cards at the front desk.|フロントでは主要なクレジットカードをすべて【受け付けて】います。
+600:106|A sales **representative** will call you tomorrow to confirm your order.|ご注文の確認のため、明日、営業【担当者】からお電話します。
+600:107|The **author** will sign copies of her new book at the store.|【著者】が店で新刊にサインをします。
+600:108|The **deadline** for the report is next Friday.|報告書の【締め切り】は来週の金曜日です。
+600:109|Local **residents** are invited to the opening of the new park.|地元の【住民】は新しい公園の開園式に招待されています。
+600:110|We interviewed five **candidates** for the manager position.|部長職について5人の【候補者】を面接しました。
+600:111|Ms. Lopez will **organize** the company picnic this year.|今年はロペスさんが会社のピクニックを【準備します】。
+600:112|The scientists work in a **laboratory** on the second floor.|科学者たちは2階の【実験室】で働いています。
+600:113|The company will **release** its new phone in September.|その会社は9月に新しい電話を【発売します】。
+600:114|We will **conduct** a customer survey next month.|来月、顧客調査を【行います】。
+600:115|All staff are invited to **participate** in the training session.|全スタッフが研修会に【参加する】よう招かれています。
+600:116|The **corporate** office is located in New York.|【企業の】本社はニューヨークにあります。
+600:117|We welcome your **feedback** on our new service.|新しいサービスへのご【意見】をお待ちしています。
+600:118|The **committee** will meet next Tuesday to discuss the plan.|【委員会】は来週の火曜日に計画を話し合います。
+600:119|Please buy your tickets in **advance** to get a discount.|割引を受けるにはチケットを【事前に】購入してください。
+600:120|We **encourage** all employees to take their vacation days.|全従業員に休暇を取ることを【奨励しています】。
+600:121|The manager **approved** the budget for the new project.|部長は新しいプロジェクトの予算を【承認しました】。
+600:122|Travel **expenses** will be paid by the company.|出張【経費】は会社が支払います。
+600:123|The hotel lobby is closed for **renovation** until May.|ホテルのロビーは5月まで【改修】のため閉鎖中です。
+600:124|The new restaurant received **excellent** reviews from customers last month.|その新しいレストランは先月、お客様から【素晴らしい】評価を受けました。
+600:125|The city set up a **fund** to support small businesses.|市は小さな会社を支援する【資金】を設けました。
+600:126|Mr. Hall **operates** three coffee shops in the area.|ホールさんはその地域で喫茶店を3軒【運営しています】。
+600:127|Please attach your **resume** to the application form.|応募用紙に【履歴書】を添付してください。
+600:128|Can we **reschedule** our meeting to Thursday afternoon?|打ち合わせを木曜の午後に【予定を変更して】もいいですか。
+600:129|Please **describe** your past work experience in detail.|これまでの職務経験を詳しく【説明して】ください。
+600:130|We will **inform** you of the results by email.|結果はメールで【お知らせします】。
+600:131|Ms. Young **volunteered** to help at the charity event.|ヤングさんは慈善イベントの手伝いを【進んで申し出ました】。
+600:132|The sales **executive** will visit our Osaka office next Monday.|営業【幹部】が来週の月曜日に大阪オフィスを訪問します。
+600:133|Public **transportation** is the easiest way to get to the conference center.|会議場へ行くには公共【交通機関】が一番簡単です。
+600:134|Ms. Tanaka will manage the new **branch** in Nagoya starting in April.|田中さんは4月から名古屋の新しい【支店】を担当します。
+600:135|You can get a full **refund** if you return the item within 30 days.|30日以内に商品を返品すれば、全額【返金】を受けられます。
+600:136|The product launch was very **successful**, and sales doubled last month.|製品の発売は大いに【成功し】、先月の売上は2倍になりました。
+600:137|All **merchandise** on this shelf is 20 percent off this weekend.|この棚の【商品】はすべて今週末20パーセント引きです。
+600:138|Please **remind** Mr. Lee about the meeting at three o'clock.|リーさんに3時の会議のことを【念押しして】ください。
+600:139|The contractor sent us an **estimate** for the office repairs.|業者が事務所の修理の【見積もり】を送ってきました。
+600:140|Brightline Inc. will **launch** a new advertising campaign next month.|ブライトライン社は来月、新しい広告キャンペーンを【開始します】。
+600:141|We really **appreciate** your help with the event last weekend.|先週末のイベントでのご協力に心から【感謝します】。
+600:142|You can **track** your package online with this number.|この番号でオンラインで荷物を【追跡する】ことができます。
+600:143|**Unfortunately**, the flight to Seoul has been canceled due to bad weather.|【残念ながら】、悪天候のためソウル行きの便は欠航になりました。
+600:144|The **editor** asked me to make the article a little shorter.|【編集者】は私に記事を少し短くするよう頼みました。
+600:145|Our **previous** office was much smaller than this one.|私たちの【以前の】オフィスはここよりずっと狭かったです。
+600:146|The city plans to build a new **commercial** building near the station.|市は駅の近くに新しい【商業用の】ビルを建てる予定です。
+600:147|Please bring a letter of **reference** from your previous employer.|前の雇用主からの【推薦】状を持ってきてください。
+600:148|Thank you very much for your **invitation** to the opening party.|オープニングパーティーへのご【招待】、本当にありがとうございます。
+600:149|The **original** plan was to hold the meeting on Friday.|【元の】計画では金曜日に会議を開く予定でした。
+600:150|The store has a wide **selection** of office furniture.|その店はオフィス家具の【品揃え】が豊富です。
+600:151|The new menu is expected to **attract** more young customers.|新しいメニューはより多くの若い客を【引きつける】と期待されています。
+600:152|Mr. Kim will **handle** all customer questions while I am away.|私が不在の間、キムさんがお客様からの質問すべてに【対処します】。
+600:153|The manager sent a **memo** about the new parking rules.|部長が新しい駐車規則について【社内連絡】を送りました。
+600:154|Please **attach** your resume when you send the application form.|応募用紙を送る際は履歴書を【添付して】ください。
+600:155|Could you **correct** the date on the report before sending it?|送る前に報告書の日付を【訂正して】もらえますか。
+600:156|The city **council** approved the plan for a new library.|市【議会】は新しい図書館の計画を承認しました。
+600:157|The package is **supposed** to arrive at our office by Friday.|その荷物は金曜日までに事務所に届く【ことになっています】。
+600:158|Our **regular** business hours are from 9 a.m. to 6 p.m.|当店の【通常の】営業時間は午前9時から午後6時までです。
+600:159|Sales increased by 10 percent in the third **quarter**.|第3【四半期】に売上が10パーセント増えました。
+600:160|Please **respond** to the customer's e-mail by the end of the day.|今日中にお客様のメールに【返答して】ください。
+600:161|The **manufacturer** will replace the broken printer for free.|【メーカー】が壊れたプリンターを無料で交換してくれます。
+600:162|Heavy snow **caused** delays on the train line this morning.|今朝、大雪が電車の遅れを【引き起こしました】。
+600:163|Please turn off all electronic **devices** during the presentation.|発表の間はすべての電子【機器】の電源を切ってください。
+600:164|The new shelves will be delivered to the **warehouse** on Tuesday.|新しい棚は火曜日に【倉庫】へ配送されます。
+600:165|The report **contains** sales data from the last three years.|その報告書には過去3年間の売上データが【含まれています】。
+600:166|Ms. Sato will have **individual** meetings with each new staff member.|佐藤さんは新しいスタッフ一人ひとりと【個別】面談を行います。
+600:167|Smoking is not **permitted** anywhere in the building.|建物内ではどこでも喫煙は【許可されて】いません。
+600:168|Mr. Brown will be **transferred** to the London office next month.|ブラウンさんは来月ロンドン支社に【転勤になります】。
+600:169|My first **task** this morning is to check the schedule for the event.|今朝の私の最初の【仕事】は、イベントの予定を確認することです。
+600:170|We **intend** to open two more stores next year.|私たちは来年さらに2店舗を開く【つもりです】。
+600:171|Please send the documents **directly** to the head office.|書類は本社へ【直接】送ってください。
+600:172|You can find more information about our tours in this **brochure**.|ツアーの詳しい情報はこの【パンフレット】に載っています。
+600:173|Our team won first prize in the photo **competition**.|私たちのチームは写真【コンテスト】で1位になりました。
+600:174|This special offer is available for a **limited** time only.|この特別価格は【限られた】期間のみのご提供です。
+600:175|The survey asked **consumers** about their favorite snack brands.|その調査では【消費者】に好きなお菓子のブランドを尋ねました。
+600:176|Please follow the safety **procedure** when you use the machine.|機械を使うときは安全【手順】に従ってください。
+600:177|We will meet with a **potential** client from Brightline Inc. tomorrow.|明日はブライトライン社の【潜在】顧客と会います。
+600:178|The hotel is located in the **downtown** area, close to the station.|そのホテルは駅に近い【中心街の】エリアにあります。
+600:179|The company's **headquarters** will move from Tokyo to Osaka next year.|その会社の【本社】は来年、東京から大阪へ移ります。
+600:180|For **further** information, please contact our customer service desk.|【さらに】詳しい情報は、カスタマーサービス窓口にお問い合わせください。
+600:181|If you need any **assistance**, please ask the staff at the front desk.|何か【支援】が必要でしたら、受付のスタッフにお声がけください。
+600:182|Please **distribute** these handouts to everyone before the meeting.|会議の前に、この資料を全員に【配布して】ください。
+600:183|The charity event **raised** over 5,000 dollars for the local hospital.|そのチャリティーイベントは地元の病院のために5,000ドル以上を【集めました】。
+600:184|The interviewer was **impressed** by her clear answers.|面接官は彼女の分かりやすい答えに【感心しました】。
+600:185|The company is **seeking** an experienced sales manager.|その会社は経験豊富な営業部長を【探し求めています】。
+600:186|Our products are popular in the northern **region** of the country.|当社の製品は国の北部【地域】で人気があります。
+600:187|We **apologize** for the delay in shipping your order.|ご注文の発送が遅れましたことを【お詫びします】。
+600:188|Lunch is served in the **cafeteria** on the second floor from noon.|昼食は正午から2階の【食堂】で出されます。
+600:189|We need to find a **solution** to the parking problem soon.|私たちは駐車場の問題の【解決策】を早く見つける必要があります。
+600:190|The price **range** for these laptops is 500 to 900 dollars.|これらのノートパソコンの価格の【範囲】は500ドルから900ドルです。
+600:191|Please keep your **luggage** with you at all times in the airport.|空港では常に【手荷物】を手元に置いておいてください。
+600:192|Leave early to **avoid** heavy traffic on the highway.|高速道路の渋滞を【避ける】ために早めに出発してください。
+600:193|The new online ads were very **effective** in attracting young customers.|新しいネット広告は若い客を集めるのにとても【効果的】でした。
+600:194|Buying new computers was a good **investment** for our office.|新しいコンピューターの購入は、私たちの事務所にとって良い【投資】でした。
+600:195|This guide gives **general** information about the company's history.|このガイドには会社の歴史についての【一般的な】情報が載っています。
+600:196|Applicants must have a **degree** in business or marketing.|応募者は経営学またはマーケティングの【学位】が必要です。
+600:197|The **entire** building will be closed for cleaning on Sunday.|日曜日は清掃のため建物【全体】が閉鎖されます。
+600:198|The cleaning **crew** comes to the office every evening at seven.|清掃【チーム】が毎晩7時にオフィスに来ます。
+600:199|The new chairs in the meeting room are very **comfortable**.|会議室の新しい椅子はとても【快適】です。
+600:200|Type the product name into the **search** box at the top of the page.|ページ上部の【検索】ボックスに商品名を入力してください。
+600:201|**Photography** is not allowed inside the museum during the special exhibition.|特別展の期間中、美術館内での【写真撮影】は禁止されています。
+600:202|It is important to **maintain** good relationships with our customers.|お客様と良い関係を【維持する】ことが大切です。
+600:203|There is a high **demand** for electric cars in this area.|この地域では電気自動車の【需要】が高いです。
+600:204|The job **involves** traveling to other countries several times a year.|その仕事は年に数回の海外出張を【伴います】。
+600:205|We have seen a big **improvement** in customer service this year.|今年は顧客サービスに大きな【改善】が見られました。
+600:206|The outdoor concert was **postponed** because of the rain.|屋外コンサートは雨のため【延期されました】。
+600:207|We **advise** passengers to arrive at the airport two hours early.|乗客の皆様には2時間前に空港へ到着することを【お勧めします】。
+600:208|You need to **obtain** a parking permit from the front desk.|受付で駐車許可証を【手に入れる】必要があります。
+600:209|Please call the front desk **immediately** if there is a problem with your room.|お部屋に問題があれば【すぐに】フロントにお電話ください。
+600:210|Customers can now receive an **electronic** receipt by e-mail.|お客様は今では【電子】レシートをメールで受け取れます。
+600:211|Ms. Ito is a **highly** skilled designer with ten years of experience.|伊藤さんは10年の経験がある【非常に】腕の良いデザイナーです。
+600:212|We made a **deal** with a local farm to buy fresh vegetables.|私たちは新鮮な野菜を買うため、地元の農場と【取引】をまとめました。
+600:213|I am writing **regarding** your order from last week.|先週のご注文【に関して】ご連絡しております。
+600:214|The team is trying to **determine** the cause of the system problem.|チームはシステム障害の原因を【特定しよう】としています。
+600:215|We received a **complaint** about the noise from the construction work.|工事の騒音について【苦情】を受けました。
+600:216|Mr. Park works in the sales **division** of Brightline Inc.|パクさんはブライトライン社の営業【部門】で働いています。
+600:217|Mr. Suzuki will **retire** next March after 35 years with the company.|鈴木さんは35年間勤めた会社を来年3月に【退職します】。
+600:218|The new **method** of payment is faster and easier for customers.|新しい支払い【方法】はお客様にとってより速く簡単です。
+600:219|Both companies signed the **agreement** at the meeting yesterday.|両社は昨日の会議で【契約】書に署名しました。
+600:220|The new office has **modern** equipment and a large meeting room.|新しいオフィスには【最新式の】設備と大きな会議室があります。
+600:221|All our products must meet high safety **standards**.|当社の製品はすべて高い安全【基準】を満たさなければなりません。
+600:222|Ms. Mori is **responsible** for planning the company picnic.|森さんは会社のピクニックの計画に【責任があります】。
+600:223|I have **enclosed** a copy of my resume with this letter.|この手紙に履歴書のコピーを【同封しました】。
+600:224|Please tell us your **specific** needs so we can help you better.|よりよくお手伝いできるよう、【具体的な】ご要望をお知らせください。
+600:225|You need to **renew** your gym membership before the end of the month.|月末までにジムの会員資格を【更新する】必要があります。
+600:226|I will **definitely** attend the workshop next week.|来週のワークショップには【間違いなく】参加します。
+600:227|Hawaii is a popular **destination** for summer vacations.|ハワイは夏休みに人気の【行き先】です。
+600:228|Our new store will open in the shopping **district** next month.|新しい店は来月、ショッピング【地区】にオープンします。
+600:229|Brightline Inc. is a **leading** maker of office furniture in Asia.|ブライトライン社はアジアで【一流の】オフィス家具メーカーです。
+600:230|All visitors must follow the safety **regulations** in the factory.|工場内ではすべての訪問者が安全【規則】に従わなければなりません。
+600:231|The **mayor** will give a speech at the opening of the new park.|【市長】が新しい公園の開園式でスピーチをします。
+600:232|We are looking for someone with the **ability** to speak English and Chinese.|英語と中国語を話す【能力】のある人を探しています。
+600:233|The shop is in a **temporary** location while the building is repaired.|建物の修理中、その店は【一時的な】場所で営業しています。
+600:234|The **architect** showed us the plans for the new library.|【建築家】が新しい図書館の設計図を見せてくれました。
+600:235|The bad weather may **affect** the delivery schedule this week.|悪天候が今週の配送予定に【影響する】かもしれません。
+600:236|The new ordering system makes our work faster and more **efficient**.|新しい注文システムで仕事がより速く【効率的】になります。
+600:237|Your monthly bank **statement** will be sent to you by e-mail.|毎月の銀行の【明細書】はメールで送られます。
+600:238|Our manager gave us some useful **tips** for talking with customers.|部長がお客様と話すための役に立つ【ヒント】をくれました。
+600:239|**Admission** to the museum is free on the first Sunday of every month.|毎月第1日曜日は美術館への【入場】が無料です。
+600:240|Please call us when you know your **arrival** time at the airport.|空港への【到着】時刻が分かったらお電話ください。
+600:241|The company's **profit** rose by 15 percent this year.|会社の【利益】は今年15パーセント増えました。
+600:242|The new office **complex** will have a gym and three restaurants.|新しいオフィス【複合施設】にはジムとレストラン3軒が入ります。
+600:243|Does your travel **insurance** cover lost luggage on business trips?|あなたの旅行【保険】は出張中の手荷物の紛失を補償しますか。
+600:244|We **guarantee** that your order will arrive within three days.|ご注文の品が3日以内に届くことを【保証します】。
+600:245|We need to **finalize** the schedule for the conference by Friday.|金曜日までに会議の日程を【最終決定する】必要があります。
+600:246|Please send me any documents **related** to the new project.|新しいプロジェクトに【関連した】書類があれば送ってください。
+600:247|Please send your **entry** form by May 31 to join the photo contest.|写真コンテストに参加するには、5月31日までに【エントリー】用紙を送ってください。
+600:248|The company was **established** in Kyoto in 1985 by two brothers.|その会社は1985年に2人の兄弟によって京都で【設立されました】。
+600:249|Mr. Ota was **recognized** for his excellent work at the awards dinner.|太田さんは授賞式の夕食会で優れた仕事ぶりを【表彰されました】。
+600:250|The salesperson will **demonstrate** how to use the new coffee machine.|販売員が新しいコーヒーマシンの使い方を【実演します】。
+600:251|We hired a company to do the **landscaping** around the new office.|新しいオフィスの周りの【造園】を業者に依頼しました。
+600:252|The price on the tag does not include **tax**.|値札の価格には【税金】が含まれていません。
+600:253|The museum received a **grant** from the city to repair its roof.|美術館は屋根の修理のため市から【助成金】を受け取りました。
+600:254|Members **earn** points every time they shop at our stores.|会員は当店で買い物をするたびにポイントを【得られます】。
+600:255|We are hiring a **full-time** receptionist for our downtown office.|中心街のオフィスで【常勤の】受付係を募集しています。
+600:256|A **deposit** of 100 dollars is required to reserve the room.|部屋の予約には100ドルの【保証金】が必要です。
+600:257|The store manager **monitors** the sales numbers every week.|店長は毎週売上の数字を【チェックしています】。
+600:258|Her article was published in a famous medical **journal** last month.|彼女の記事は先月、有名な医学【専門誌】に掲載されました。
+600:259|Employees who reach their sales goals will receive a **reward**.|売上目標を達成した社員は【報酬】を受け取ります。
+600:260|You can check the **status** of your order on our website.|当社のウェブサイトでご注文の【状況】を確認できます。
+600:261|The project is **nearly** finished, so we can start the next one soon.|プロジェクトは【ほとんど】終わっているので、すぐに次を始められます。
+600:262|We need a new **approach** to attract younger customers.|若い客を引きつけるには新しい【手法】が必要です。
+600:263|The **content** of the website will be updated every Monday.|ウェブサイトの【内容】は毎週月曜日に更新されます。
+600:264|Please put a **flyer** for the summer sale on every desk.|夏のセールの【チラシ】を全員の机に置いてください。
+600:265|Our **customer** service desk is open until 8 p.m. today.|当店のお【客様】相談窓口は本日午後8時まで開いています。
+600:266|Employees may park their **vehicles** in the lot behind the building.|従業員は建物の裏の駐車場に【自動車】を止めることができます。
+600:267|Mr. Lee **frequently** travels to Osaka to meet with clients.|リーさんは顧客に会うために【頻繁に】大阪へ出張します。
+600:268|The store sells **various** kinds of office supplies at low prices.|その店は【様々な】種類の事務用品を安い価格で売っています。
+600:269|Brightline Inc. plans to replace its delivery trucks with **electric** ones.|ブライトライン社は配送トラックを【電動の】ものに替える予定です。
+600:270|Is there a **particular** date that works best for the meeting?|会議に一番都合のよい【特定の】日はありますか。
+600:271|We need **legal** advice before we sign the new contract.|新しい契約に署名する前に【法律の】助言が必要です。
+600:272|Ms. Tanaka is **willing** to work on weekends during the busy season.|田中さんは繁忙期には週末に働いても【構いません】。
+600:273|Make sure the printer is **properly** connected before you use it.|使う前にプリンターが【きちんと】接続されているか確認してください。
+600:274|You can **claim** your travel expenses by filling out this form.|この用紙に記入すれば出張費を【請求する】ことができます。
+600:275|Everyone who attends the event can enter the prize **drawing**.|イベントに参加した人は全員、賞品の【抽選】に参加できます。
+600:276|The new coffee **flavor** will be available in stores next month.|コーヒーの新しい【風味】は来月から店頭で買えます。
+600:277|Ms. Park will **graduate** from college and join our team in April.|パクさんは大学を【卒業し】、4月に私たちのチームに加わります。
+600:278|Are you **familiar** with our new online ordering system?|当社の新しいオンライン注文システムのことは【よく知って】いますか。
+600:279|Please tell me **exactly** how many chairs we need for the event.|イベントに椅子がいくつ必要か【正確に】教えてください。
+600:280|This quiet office is **ideal** for small team meetings.|この静かなオフィスは少人数のチーム会議に【理想的】です。
+600:281|A new bakery has opened in our **neighborhood** this week.|今週、【近所】に新しいパン屋が開店しました。
+600:282|The restaurant serves **traditional** Japanese food in a modern room.|そのレストランは現代的な部屋で【伝統的な】和食を出しています。
+600:283|The team will **explore** new ways to reduce office costs.|チームはオフィスの費用を減らす新しい方法を【調べる】予定です。
+600:284|Please wear **appropriate** clothing when you visit the factory.|工場を訪問する際は【適切な】服装をしてください。
+600:285|Your flight's **departure** time has been changed to 3:30 p.m.|お客様の便の【出発】時刻は午後3時30分に変更されました。
+600:286|A **minimum** of two years of sales experience is required for this job.|この仕事には【最低限】2年間の営業経験が必要です。
+600:287|We need to **identify** the cause of the delivery delays.|配送遅延の原因を【特定する】必要があります。
+600:288|Most customers were **satisfied** with the quick delivery service.|ほとんどの顧客が迅速な配送サービスに【満足して】いました。
+600:289|The company is working hard to reduce its **environmental** impact.|会社は【環境】への影響を減らすために努力しています。
+600:290|Mr. Kim is a **former** manager of our Tokyo branch.|キムさんは東京支店の【元】マネージャーです。
+600:291|Brightline Inc. has been in business for more than a **decade**.|ブライトライン社は【10年間】以上にわたって営業しています。
+600:292|Our customers are **mostly** small businesses in the city.|当社の顧客は【主に】市内の中小企業です。
+600:293|The **initial** plan was changed after the meeting with the client.|【最初の】計画は顧客との会議の後に変更されました。
+600:294|Sales showed a **significant** increase in the last quarter.|前四半期に売上は【かなりの】増加を見せました。
+600:295|The museum offers **educational** programs for children on weekends.|博物館は週末に子ども向けの【教育】プログラムを提供しています。
+600:296|Ms. Ito had to **decline** the job offer because of the long commute.|伊藤さんは通勤時間が長いため、その仕事の申し出を【断ら】なければなりませんでした。
+600:297|The **preparation** for the trade show will take about two weeks.|見本市の【準備】には約2週間かかります。
+600:298|We are looking for a **suitable** room for the training session.|研修に【適した】部屋を探しています。
+600:299|Customer safety is always our top **priority** at every store.|全店舗で、お客様の安全が常に【優先順位】の一番上にあります。
+600:300|Mr. Chen gave a **brief** speech at the opening of the event.|チェンさんはイベントの開会で【簡潔な】スピーチをしました。
+600:301|The hotel near the airport offers rooms at **reasonable** prices.|空港近くのホテルは【手頃な】価格で部屋を提供しています。
+600:302|You can change the language **setting** from the main menu.|メインメニューから言語の【設定】を変更できます。
+600:303|The weather **forecast** says it will rain during the outdoor event.|天気【予報】によると、屋外イベントの間に雨が降るそうです。
+600:304|The new delivery vans use less **fuel** than the old ones.|新しい配送用バンは古いものより【燃料】の使用量が少ないです。
+600:305|The company's new **campus** has three office buildings and a gym.|会社の新しい【敷地】にはオフィスビル3棟とジムがあります。
+600:306|Mr. Sato **founded** the company with two friends in 2010.|佐藤さんは2010年に友人2人とその会社を【設立しました】。
+600:307|The fair will show the latest **agricultural** machines from many countries.|その見本市では多くの国の最新の【農業】機械が展示されます。
+600:308|Thank you for your generous **donation** to the city library.|市立図書館への寛大な【寄付】をありがとうございます。
+600:309|We will hold a party to celebrate our tenth **anniversary** next month.|来月、創業10【周年】を祝うパーティーを開きます。
+600:310|Ask the store **clerk** if you need help finding your size.|サイズ探しに手助けが必要なら、【店員】に聞いてください。
+600:311|Please be **aware** that the parking lot will be closed tomorrow.|明日は駐車場が閉鎖されることを【承知して】おいてください。
+600:312|The manager asked for a report on the project's **progress**.|マネージャーはプロジェクトの【進行】状況に関する報告を求めました。
+600:313|The **overall** cost of the event was lower than expected.|イベントの【全体の】費用は予想より低かったです。
+600:314|We are **delighted** to welcome Ms. Lopez to our sales team.|ロペスさんを営業チームに【大いに喜んで】お迎えします。
+600:315|The speaker will **emphasize** the importance of good customer service.|講演者は良い顧客サービスの重要性を【強調する】予定です。
+600:316|Employees can **vote** online for the best new product idea.|従業員はオンラインで最高の新製品アイデアに【投票する】ことができます。
+600:317|The new software is expensive, but it is **worth** the price.|新しいソフトは高価ですが、その値段の【価値があります】。
+600:318|Thank you for your **cooperation** during the office renovation.|オフィス改装中のご【協力】に感謝いたします。
+600:319|The old **structure** next to the station will be removed next year.|駅の隣の古い【建造物】は来年取り壊されます。
+600:320|We decided to **combine** the two weekly meetings into one.|週2回の会議を【組み合わせて】1つにすることにしました。
+600:321|The lights turn off **automatically** when everyone leaves the room.|全員が部屋を出ると、照明は【自動的に】消えます。
+600:322|Good teamwork will **contribute** to the success of the project.|良いチームワークはプロジェクトの成功に【貢献する】でしょう。
+600:323|Dr. Hill works as a researcher at a local science **institute**.|ヒル博士は地元の科学【研究所】で研究員として働いています。
+600:324|The new branch office is now **completely** ready for business.|新しい支店は営業の準備が【完全に】整いました。
+600:325|The sales team worked hard to **achieve** its monthly goal.|営業チームは月間目標を【達成する】ために懸命に働きました。
+600:326|The copy machine on the third floor does not **function** properly.|3階のコピー機は正常に【機能し】ません。
+600:327|Checking the safety equipment is an important **duty** of every guard.|安全設備の点検は、すべての警備員の大切な【職務】です。
+600:328|The bus **fare** from the airport to the city center is ten dollars.|空港から市の中心部までのバス【運賃】は10ドルです。
+600:329|Please close the windows to **prevent** rain from getting inside.|雨が入るのを【防ぐ】ために窓を閉めてください。
+600:330|Mr. Ross is **confident** that the new product will sell well.|ロスさんは新製品がよく売れると【確信して】います。
+600:331|The new app will **enable** customers to order food online.|新しいアプリは顧客がオンラインで食事を注文することを【可能にする】でしょう。
+600:332|Hotel guests can use the **athletic** facilities for free.|ホテルの宿泊客は【運動】施設を無料で使えます。
+600:333|The new road had a big **impact** on local businesses.|新しい道路は地元の店に大きな【影響】を与えました。
+600:334|Our main office is **located** right next to Central Station.|本社は中央駅のすぐ隣に【位置して】います。
+600:335|Applicants with a **background** in marketing are welcome to apply.|マーケティングの【経歴】がある方の応募を歓迎します。
+600:336|The meeting will begin **shortly**, so please take your seats.|会議は【間もなく】始まりますので、ご着席ください。
+600:337|A healthy **diet** helps employees stay active at work.|健康的な【食事】は、従業員が仕事で元気に過ごす助けになります。
+600:338|The company's **income** rose by ten percent this year.|今年、会社の【収入】は10%増えました。
+600:339|Please bring **proof** of purchase if you want to return an item.|商品を返品したい場合は、購入の【証明】をお持ちください。
+600:340|This restaurant is perfect for a special **occasion** like a birthday.|このレストランは誕生日のような特別な【行事】にぴったりです。
+600:341|Please **measure** the size of the room before ordering the desks.|机を注文する前に部屋の大きさを【測って】ください。
+600:342|Customer feedback is the **basis** for our new product design.|顧客の意見は新製品のデザインの【基礎】です。
+600:343|Please report any problems that **occur** during the system update.|システム更新中に【起こる】問題はすべて報告してください。
+600:344|The instructions for the new copy machine are too **complicated**.|新しいコピー機の説明書は【複雑】すぎます。
+600:345|In an **emergency**, please use the stairs, not the elevator.|【緊急事態】の際は、エレベーターではなく階段を使ってください。
+600:346|Our team will **analyze** the survey results next week.|私たちのチームは来週、調査結果を【分析する】予定です。
+600:347|The job requires some **physical** work, such as lifting boxes.|この仕事には、箱を持ち上げるなどの【身体的な】作業があります。
+600:348|The manager **praised** the staff for their hard work.|マネージャーはスタッフの努力を【褒めました】。
+600:349|All visitors must **observe** the safety rules in the factory.|すべての訪問者は工場内の安全規則を【遵守し】なければなりません。
+600:350|The hotel has a good **reputation** for its friendly service.|そのホテルは親切なサービスで【評判】が良いです。
+600:351|Price is an important **aspect** of our marketing plan.|価格は私たちのマーケティング計画の重要な【側面】です。
+600:352|The **appearance** of the store was improved after the renovation.|改装後、店の【外観】が良くなりました。
+600:353|Ms. Green will **accompany** the clients on their factory tour.|グリーンさんが顧客の工場見学に【同行する】予定です。
+600:354|Thanks to a **generous** gift, the library bought new computers.|【気前の良い】寄贈のおかげで、図書館は新しいコンピューターを買いました。
+600:355|The **labor** costs for the project were higher than planned.|そのプロジェクトの【労働】コストは計画より高くなりました。
+600:356|Thank you for your **valuable** comments on the new design.|新しいデザインへの【貴重な】ご意見をありがとうございます。
+600:357|The new product has been **extremely** popular with young customers.|新製品は若い顧客に【非常に】人気があります。
+600:358|These plants grow best in wet **soil** and need little sunlight.|これらの植物は湿った【土】でよく育ち、日光はあまり必要ありません。
+600:359|The hotel is **relatively** cheap for such a convenient location.|そのホテルは便利な場所の割に【比較的】安いです。
+600:360|The new menu is designed to **appeal** to young families.|新しいメニューは若い家族の【興味を引く】ように作られています。
+600:361|The new staff members are **eager** to start their training.|新しいスタッフは研修を始めることを【熱望して】います。
+600:362|The outdoor concert was canceled because of the **storm**.|屋外コンサートは【嵐】のため中止されました。
+600:363|The project was delayed because of a **lack** of staff.|スタッフの【不足】のため、プロジェクトは遅れました。
+600:364|Good communication skills are **essential** for this sales position.|この営業職には良いコミュニケーション能力が【不可欠】です。
+600:365|The new prices **reflect** the rising cost of materials.|新しい価格は材料費の上昇を【反映して】います。
+600:366|The hotel is **surrounded** by beautiful gardens and a lake.|そのホテルは美しい庭園と湖に【囲まれて】います。
+600:367|The meeting ends at noon, and lunch will be served **afterward**.|会議は正午に終わり、その【後で】昼食が出ます。
+600:368|Our team works **closely** with the design department.|私たちのチームはデザイン部と【密接に】協力しています。
+600:369|The museum's **permanent** collection is free for all visitors.|博物館の【常設の】展示は、すべての来館者が無料で見られます。
+600:370|The team **deserves** a bonus for finishing the project early.|チームはプロジェクトを早く終えたので、ボーナスに【値します】。
+600:371|The new software works well with our **existing** computers.|新しいソフトは【既存の】コンピューターでうまく動きます。
+600:372|We **regret** to inform you that the event has been canceled.|イベントが中止になったことをお知らせするのを【残念に思います】。
+600:373|The hospital offers **treatment** for sports injuries on weekends.|その病院は週末にスポーツによるけがの【治療】を行っています。
+600:374|Please order a **dozen** pens for the new staff members.|新しいスタッフ用にペンを【1ダース】注文してください。
+600:375|Passengers for Flight 205 should **proceed** to Gate 12 now.|205便のお客様は、ただ今12番ゲートへ【進んで】ください。
+600:376|The hotel offers a free internet **connection** in every room.|そのホテルは全室で無料のインターネット【接続】を提供しています。
+600:377|We received a **rush** order from a client this morning.|今朝、顧客から【急ぎの】注文を受けました。
+600:378|The city is working to **preserve** its old buildings.|市は古い建物を【保護する】ために取り組んでいます。
+600:379|The farm expects a large **crop** of apples this year.|その農場は今年、リンゴの【収穫高】が多いと見込んでいます。
+600:380|The new program **aims** to help small businesses grow.|新しいプログラムは中小企業の成長を助けることを【目指して】います。
+600:381|The office **normally** closes at six, but it is open late today.|事務所は【普通は】6時に閉まりますが、今日は遅くまで開いています。
+600:382|This is our first **attempt** to sell our products online.|これは当社の製品をオンラインで売る初めての【試み】です。
+600:383|Price is the main **factor** when customers choose a hotel.|顧客がホテルを選ぶとき、価格が主な【要因】です。
+600:384|The **election** for the new club president will be held next week.|新しいクラブ会長の【選挙】は来週行われます。
+600:385|Ms. Diaz is a **promising** young designer on our team.|ディアスさんは私たちのチームの【前途有望な】若手デザイナーです。
+600:386|Please make sure that all the numbers in the report are **accurate**.|報告書の数字がすべて【正確】であることを確認してください。
+600:387|The **findings** of the customer survey will be shared on Friday.|顧客調査の【結果】は金曜日に共有されます。
+600:388|The train arrived **slightly** later than scheduled this morning.|今朝、電車は予定より【少し】遅れて到着しました。
+600:389|The hotel garden is full of plants **native** to this area.|ホテルの庭はこの地域【固有の】植物でいっぱいです。
+600:390|The city's **economic** growth has brought many new businesses.|市の【経済の】成長は多くの新しい企業を呼び込みました。
+600:391|The two companies finally **settled** the problem after long talks.|2社は長い話し合いの末、ついに問題を【解決しました】。
+600:392|The workshop offers **practical** tips for writing business emails.|その講習会ではビジネスメールを書くための【実践的な】コツを学べます。
+600:393|Ms. Young received a **scholarship** to study business abroad.|ヤングさんは海外でビジネスを学ぶための【奨学金】を受けました。
+600:394|The company **imports** coffee beans from South America.|その会社は南米からコーヒー豆を【輸入して】います。
+600:395|The café has a relaxed **atmosphere** that is good for meetings.|そのカフェには打ち合わせに向いた落ち着いた【雰囲気】があります。
+`;
 
 /* ================= data ================= */
 const DECKS=[];let _d=null;
@@ -1749,6 +2161,8 @@ RAW.split('\n').forEach(l=>{l=l.trim();if(!l)return;
   if(l[0]==='#'){const [id,name,sub]=l.slice(1).split('|');_d={id,name,sub,items:[]};DECKS.push(_d);return}
   const i=l.indexOf('|');_d.items.push({en:l.slice(0,i).trim(),ja:l.slice(i+1).trim(),key:_d.id+':'+_d.items.length,deck:_d})});
 const ALL=DECKS.flatMap(d=>d.items);const BYKEY=Object.fromEntries(ALL.map(w=>[w.key,w]));
+// example sentences: key|English with **word**|Japanese with 【word】 (keys must match RAW's deck:index keys)
+const EXK={};EX.split('\n').forEach(l=>{l=l.trim();if(!l||l[0]==='#')return;const a=l.split('|');if(a.length<3||!BYKEY[a[0].trim()])return;EXK[a[0].trim()]={en:a[1].trim(),ja:a.slice(2).join('|').trim()}});
 // meanings split into tokens, used to keep 4-choice options from having two right answers
 const toks=s=>s.replace(/（[^）]*）|\([^)]*\)/g,'').split(/[、，,／\/]/).map(x=>x.replace(/^〜|する$|な$|の$/g,'').trim()).filter(x=>x.length>=1);
 ALL.forEach(w=>{w.tk=toks(w.ja)});
@@ -1837,10 +2251,21 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 const SPK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
 let voice=null,hasEn=false;
-function pickVoice(){try{const all=speechSynthesis.getVoices();const vs=all.filter(v=>/^en[-_]US/i.test(v.lang));hasEn=all.some(v=>/^en/i.test(v.lang));voice=vs.find(v=>/Samantha|Google US|Aria|Jenny/i.test(v.name))||vs[0]||null}catch(e){}}
-try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
+function pickVoice(){try{const all=speechSynthesis.getVoices();const vs=all.filter(v=>/^en[-_]US/i.test(v.lang));hasEn=all.some(v=>/^en/i.test(v.lang));document.documentElement.classList.toggle('noen',!hasEn);voice=vs.find(v=>/Samantha|Google US|Aria|Jenny/i.test(v.name))||vs[0]||null}catch(e){}}
+document.documentElement.classList.add('noen');try{pickVoice();speechSynthesis.onvoiceschanged=pickVoice}catch(e){}
 const canListen=()=>hasEn;
 function speak(t){try{const u=new SpeechSynthesisUtterance(t.split(' / ')[0].replace(/\b[XY]\b/g,'something'));u.lang='en-US';if(voice)u.voice=voice;u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}}
+const exPlain=w=>EXK[w.key]?EXK[w.key].en.replace(/\*\*/g,''):'';
+// escape first, then turn the single **word** / 【word】 markers into <b>
+const exHTML=w=>{const x=EXK[w.key];if(!x)return'';
+  const en=esc(x.en).replace(/\*\*(.+?)\*\*/,'<b>$1</b>').replace(/\*\*/g,''),ja=esc(x.ja).replace(/【(.+?)】/,'<b>$1</b>').replace(/[【】]/g,'');
+  return `<div class="ex"><button type="button" class="exen" data-ex="${w.key}" title="タップで読み上げ" lang="en">${en}<span class="exsp" aria-hidden="true">${SPK}</span></button><div class="exja">${ja}</div></div>`};
+let exPlaying=false;
+function speakEx(key){const w=BYKEY[key];if(!w||!hasEn||!EXK[key])return;try{const u=new SpeechSynthesisUtterance(exPlain(w));u.lang='en-US';if(voice)u.voice=voice;u.rate=.92;u.onend=u.onerror=()=>{exPlaying=false};speechSynthesis.cancel();speechSynthesis.speak(u);exPlaying=true}catch(e){hasEn=false;document.documentElement.classList.add('noen')}}
+function stopEx(){if(!exPlaying)return;exPlaying=false;try{speechSynthesis.cancel()}catch(e){}}
+// one listener for every example: speak, and never let the tap reach "next" / reveal / swipe handlers
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.exen');if(!b)return;e.stopPropagation();speakEx(b.dataset.ex);
+  if(studying&&cur&&cur.ch&&cur.done&&cur.ok&&!cur.manual){cur.manual=true;clearTimeout(autoT);const sl=$('#slot');if(sl&&!$('#nx')){sl.innerHTML='<button class="primary" id="nx">次へ</button>';$('#nx').onclick=advance}}},true);
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 const ago=d=>{const n=d-today();return n<=0?'今日':n===1?'明日':n<30?`${n}日後`:`${Math.round(n/30)}か月後`};
 const dotsHTML=(b,pop)=>`<span class="dots" aria-label="記憶の強さ ${b}/${MAXB}">${Array.from({length:MAXB},(_,i)=>`<i class="${i<b?'on':''}${pop&&i===b-1?' pop':''}"></i>`).join('')}</span>`;
@@ -2029,7 +2454,7 @@ function fillWords(){
 function wordRow(w){const s=st(w),c=S.cards[w.key],open=openKey===w.key,m=S.memo[w.key],mid='memo-'+w.key.replace(':','-');
   return `<div class="w" data-key="${w.key}"><button class="row" aria-expanded="${open}"><span class="en">${esc(w.en)}</span><span class="pill p-${s}">${STL[s]}</span><span class="ja">${esc(w.ja)}</span></button>
   ${open?`<div class="detail"><div class="meta">${c?`${dotsHTML(c.b)}<span>次の復習：${ago(c.d)}</span><span>まちがい ${c.l}回</span>`:'<span>まだ学習していません</span>'}<span>${esc(w.deck.name)}</span></div>
-  <div><button class="sbtn" data-act="say">${SPK}発音を聞く</button></div>
+  ${exHTML(w)}<div><button class="sbtn" data-act="say">${SPK}発音を聞く</button></div>
   <label style="font-size:.8rem;color:var(--sub)" for="${mid}">自分の覚え方メモ（学習中にも表示されます）</label>
   <textarea class="memo" id="${mid}" maxlength="300" placeholder="例：ex（外へ）+ pire（息）→ 息が切れる → 期限が切れる">${esc(m&&m.x?m.x:'')}</textarea></div>`:''}</div>`}
 $('#fStat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fStat=b.dataset.s;limit=80;renderWords()});
@@ -2129,20 +2554,20 @@ function kindLabel(item){const map={intro:'新しい語',check:'意味を選ぶ'
   return `<div class="kind"><b style="${item.kind==='intro'?'color:var(--ink)':''}">${item.retry?'もう一度 · ':''}${map[item.kind]}</b><span>${esc(item.w.deck.name)}${c?' · '+dotsHTML(c.b):''}</span></div>`}
 
 function bumpBar(){$('#sBar').style.width=Math.min(100,(qi+1)/Q.length*100)+'%'} // A6: the bar moves when you answer
-const alineHTML=(w,b,pop,msg,memo,pre)=>`<div class="answerline ${pre?'pre':'show'}"${pre?' aria-hidden="true"':''}><div class="pair"><b>${esc(w.en)}</b>${esc(w.ja)}</div><div class="gain">${dotsHTML(b,pop)}<span>${msg}</span></div>${memoLine(w)?`<div class="memohold${memo?' on':''}">${memoLine(w)}</div>`:''}</div>`;
+const alineHTML=(w,b,pop,msg,memo,pre)=>`<div class="answerline ${pre?'pre':'show'}"${pre?' aria-hidden="true"':''}><div class="pair"><b>${esc(w.en)}</b>${esc(w.ja)}</div><div class="gain">${dotsHTML(b,pop)}<span>${msg}</span></div>${pre?exHTML(w).replace('<button','<button tabindex="-1"'):exHTML(w)}${memoLine(w)?`<div class="memohold${memo?' on':''}">${memoLine(w)}</div>`:''}</div>`;
 function showItem(){
-  clearTimeout(autoT);clearTimeout(advT);undoSnap=null;hideToast();const dir=cardDir;cardDir='in';
+  clearTimeout(autoT);clearTimeout(advT);undoSnap=null;hideToast();stopEx();const dir=cardDir;cardDir='in';
   $('#sBody').classList.remove('leaving');$('#sFoot').classList.remove('leaving');
   if(qi>=Q.length)return showSummary();
   progress();cur=Q[qi];const w=cur.w,k=cur.kind,body=$('#sBody'),foot=$('#sFoot');
   if(k==='intro'){
-    body.innerHTML=kindLabel(cur)+`<div class="face ${dir}"><div class="big">${esc(w.en)}</div><div class="mean">${esc(w.ja)}</div>${memoLine(w)}<button class="say" id="say" aria-label="発音を聞く">${SPK}</button></div>`;
+    body.innerHTML=kindLabel(cur)+`<div class="face ${dir}"><div class="big">${esc(w.en)}</div><div class="mean">${esc(w.ja)}</div>${exHTML(w)}${memoLine(w)}<button class="say" id="say" aria-label="発音を聞く">${SPK}</button></div>`;
     foot.innerHTML=`<button class="primary" id="nx">覚えた、次へ</button><div class="keys">Enter で次へ</div>`;
     $('#nx').onclick=next;$('#say').onclick=()=>speak(w.en);if(S.set.auto)speak(w.en);
   }else if(k==='flip'||k==='flipr'){
     const en=k==='flip';cur.revealed=false;cur.graded=false;
     body.innerHTML=kindLabel(cur)+`<div class="face ${dir}" id="face">${en?`<div class="big">${esc(w.en)}</div>`:`<div class="bigja">${esc(w.ja)}</div>`}
-      <div id="ans" class="mean ${en?'':'enans'} hide" aria-hidden="true">${esc(en?w.ja:w.en)}</div><div id="memo" class="memohold">${memoLine(w)}</div>
+      <div id="ans" class="mean ${en?'':'enans'} hide" aria-hidden="true">${esc(en?w.ja:w.en)}</div>${EXK[w.key]?`<div id="exh" class="memohold" aria-hidden="true">${exHTML(w).replace('<button','<button tabindex="-1"')}</div>`:''}<div id="memo" class="memohold">${memoLine(w)}</div>
       <div class="reveal-hint" id="hint">頭の中で答えてから、タップ</div><button class="say" id="say" aria-label="発音を聞く" ${en?'':'style="visibility:hidden"'}>${SPK}</button></div>`;
     foot.innerHTML=`<button class="primary" id="rv" style="height:68px">答えを見る</button><div class="keys">Space で答え · 1 2 3 で判定</div>`;
     $('#rv').onclick=reveal;$('#say').onclick=e=>{e.stopPropagation();speak(w.en)};
@@ -2162,10 +2587,10 @@ function next(){qi++;showItem()}
 function advance(){ // leave a 4-choice item: short fade, then the next card
   if(!studying||!cur||cur.leaving)return;cur.leaving=true;clearTimeout(autoT);if(RM.matches){next();return}
   $('#sBody').classList.add('leaving');$('#sFoot').classList.add('leaving');const it=cur;advT=setTimeout(()=>{if(studying&&cur===it)next()},120)}
-const tapNext=e=>{if(!cur||!cur.ch||!cur.done||!cur.ok||e.target.closest('.choice,.say,#nx'))return;advance()};
+const tapNext=e=>{if(!cur||!cur.ch||!cur.done||!cur.ok||e.target.closest('.choice,.say,#nx,.exen'))return;advance()};
 $('#sBody').addEventListener('click',tapNext);$('#sFoot').addEventListener('click',tapNext);
 function reveal(){if(!cur||cur.revealed)return;cur.revealed=true;const w=cur.w;
-  const a=$('#ans');a.classList.remove('hide');a.classList.add('show');a.removeAttribute('aria-hidden');$('#memo').classList.add('on');$('#hint').textContent='左右にスワイプでも判定できます';
+  const a=$('#ans');a.classList.remove('hide');a.classList.add('show');a.removeAttribute('aria-hidden');$('#memo').classList.add('on');const xh=$('#exh');if(xh){xh.classList.add('on');xh.removeAttribute('aria-hidden');const xb=xh.querySelector('.exen');if(xb)xb.removeAttribute('tabindex')}$('#hint').textContent='左右にスワイプでも判定できます';
   if(cur.kind==='flipr'){$('#say').style.visibility='';if(S.set.auto)speak(w.en)}
   $('#sFoot').innerHTML=`<div class="grades"><button class="g0" data-g="0">分からない<small>明日もう一度</small></button><button class="g1" data-g="1">あやふや<small>早めに復習</small></button><button class="g2" data-g="2">分かった<small>${nextLabel(w)}</small></button></div><div class="keys">1 · 2 · 3 で判定</div>`;
   $('#sFoot').querySelectorAll('.grades button').forEach(b=>b.onclick=()=>selfGrade(+b.dataset.g));
@@ -2191,7 +2616,7 @@ function pick(i){if(!cur||cur.done||!cur.ch||!cur.ch[i])return;cur.done=true;und
   const b0=(S.cards[w.key]||{b:0}).b;grade(cur,ok?2:0);const b1=S.cards[w.key].b,up=ok&&b1>b0;bumpBar();
   if(cur.kind!=='check'||!S.set.auto)speak(w.en);
   $('#aline').innerHTML=alineHTML(w,b1,up,up?'記憶の強さ +1':b1<b0?'強さが下がりました':ok?'今日はここまで（次は明日以降）':'数問あとにもう一度',!ok,false);
-  if(ok){autoT=setTimeout(()=>{if(studying&&cur&&cur.w===w&&cur.done)advance()},up?900:600)}
+  if(ok){autoT=setTimeout(()=>{if(studying&&cur&&cur.w===w&&cur.done)advance()},(up?900:600)+(EXK[w.key]?1200:0))}
   else{buzz([20,40,20]);$('#slot').innerHTML=`<button class="primary" id="nx">次へ<span style="font-weight:500;font-size:.82rem;opacity:.85">（数問あとにもう一度）</span></button>`;$('#nx').onclick=advance;$('#nx').focus()}
 }
 function choicesFor(w,toEn){
@@ -2208,7 +2633,7 @@ function choicesFor(w,toEn){
   return shuffle([w,...picks]);
 }
 function bindSwipe(el){let x0=null,dx=0,id=null;
-  el.addEventListener('pointerdown',e=>{if(e.target.closest('.say'))return;x0=e.clientX;dx=0;id=e.pointerId});
+  el.addEventListener('pointerdown',e=>{if(e.target.closest('.say,.exen'))return;x0=e.clientX;dx=0;id=e.pointerId});
   el.addEventListener('pointermove',e=>{if(x0===null||e.pointerId!==id)return;dx=e.clientX-x0;if(!cur||!cur.revealed)return;
     el.style.transform=`translateX(${dx*.6}px) rotate(${dx*.02}deg)`;el.classList.toggle('swipeR',dx>60);el.classList.toggle('swipeL',dx<-60)});
   const end=e=>{if(x0===null)return;const moved=Math.abs(dx);el.style.transform='';el.classList.remove('swipeR','swipeL');x0=null;
@@ -2239,6 +2664,7 @@ function showSummary(){
 }
 document.addEventListener('keydown',e=>{
   if(!studying||e.metaKey||e.ctrlKey||e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT')return;
+  if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.exen'))return;
   if(e.key==='Escape'){endStudy();return}
   if(!cur){if(e.key==='Enter'&&$('#fin')){e.preventDefault();endStudy()}return}
   const k=cur.kind;
