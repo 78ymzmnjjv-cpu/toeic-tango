@@ -189,6 +189,7 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .legend{display:flex;gap:14px;font-size:.75rem;color:var(--sub);margin-bottom:4px}
 .legend i{display:inline-block;width:10px;height:6px;border-radius:2px;margin-right:5px;vertical-align:middle}
 .srow{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:6px 0}
+.setnote{font-size:.78rem;color:var(--sub);margin:0 0 6px;line-height:1.55}
 .srow > span{font-size:.9rem}
 .seg{display:flex;background:var(--panel);border-radius:14px;padding:3px}
 .seg button{border:0;background:transparent;min-height:44px;min-width:46px;padding:6px 12px;border-radius:11px;font-weight:700;font-size:.88rem;color:var(--sub)}
@@ -8271,15 +8272,57 @@ const overlap=(a,b)=>a.tk.some(x=>b.tk.some(y=>x===y||(x.length>=2&&y.length>=2&
 const DAY=86400000;
 const today=()=>Math.floor((Date.now()-new Date().getTimezoneOffset()*60000)/DAY);
 const dkey=n=>new Date(n*DAY).toISOString().slice(0,10);
-const INT=[0,1,3,7,14,30,60,120]; // days until next review per strength level
+const INT=[0,1,3,7,14,30,60,120]; // strength dots: the gap (days) each level starts at; also the starting stability of a card from before FSRS
 const MAXB=7, DONE=4, REVCAP=45;
-/* forgetting curve: R = 0.9^(days since last answer / H). H = the gap of the word's strength level (when R reaches 90%);
+/* old forgetting curve, still used for cards that have no s yet: R = 0.9^(days since last answer / H). H = the gap of the word's strength level (when R reaches 90%);
    level 1 (just learned) is shorter. Computed from the card's b and t only (t in whole hours), so old records work as they are. */
 const MIN=60000,HOUR=3600000;
 const HD=b=>b>=2?INT[Math.min(b,MAXB)]:b===1?.5:.25;
-const recall=(c,at=Date.now())=>c?Math.pow(.9,Math.max(0,Math.floor((at-(c.t||0))/HOUR))/24/HD(c.b)):0;
+/* memory model per word: FSRS-4.5 with its default weights (same formulas as the sister app wasurena).
+   c.s = stability in days (recall falls to 90% after s days), c.df = difficulty 1..10. A card from before (no s) keeps the
+   old curve and its due day; it gets s = INT[b] and a middle difficulty at its next real review. */
+const FW=[0.4872,1.4003,3.7145,13.8206,5.1618,1.2298,0.8975,0.031,1.6474,0.1367,1.0461,2.1072,0.0793,0.3246,1.587,0.2272,2.8755];
+const FF=19/81,FC=-0.5,MAXIV=365;
+const clamp=(x,a,b)=>Math.min(b,Math.max(a,x));
+const fR=(days,s)=>Math.pow(1+FF*Math.max(0,days)/s,FC);              // recall after `days`
+const fD0=r=>clamp(FW[4]-(r-3)*FW[5],1,10);                            // r: 1 Again, 2 Hard, 3 Good, 4 Easy
+const fNextD=(D,r)=>clamp(FW[7]*fD0(4)+(1-FW[7])*(D-FW[6]*(r-3)),1,10);
+const fUp=(D,s,R,r)=>s*(1+Math.exp(FW[8])*(11-D)*Math.pow(s,-FW[9])*(Math.exp(FW[10]*(1-R))-1)*(r===2?FW[15]:1)*(r===4?FW[16]:1));
+const fDown=(D,s,R)=>Math.min(s,FW[11]*Math.pow(D,-FW[12])*(Math.pow(s+1,FW[13])-1)*Math.exp(FW[14]*(1-R)));
+const RETS=[85,90,95];
+const target=()=>(RETS.includes(S.set.ret)?S.set.ret:90)/100;          // recall to keep (settings)
+const KK=()=>{const f=S.fit&&S.fit[LTK()];return f&&f.k>0?f.k:1};       // personal adjustment, per course (1 = standard)
+const ivlDays=s=>clamp(Math.round(s*KK()/FF*(Math.pow(target(),1/FC)-1)),1,MAXIV); // days until recall falls to the target
+const bOf=iv=>{let b=1;for(let i=1;i<=MAXB;i++)if(iv>=INT[i])b=i;return b}; // strength dots, from the interval
+const dayOf=ms=>Math.floor((ms-new Date(ms).getTimezoneOffset()*MIN)/DAY);
+const model=c=>c.s>0?{s:c.s,df:c.df>=1&&c.df<=10?c.df:fD0(3)}:{s:c.b>=1?INT[Math.min(c.b,MAXB)]:.25,df:clamp(fD0(3)+.5*(c.l||0),1,8)};
+const recall=(c,at=Date.now())=>!c?0:c.s>0?fR((at-(c.t||0))/DAY,c.s*KK()):Math.pow(.9,Math.max(0,Math.floor((at-(c.t||0))/HOUR))/24/HD(c.b));
+// recall on day n (what "そのころ約○%" shows): counted in whole days from the day of the last answer, like the interval
+const recallOn=(c,n)=>c.s>0?fR(n-dayOf(c.t||0),c.s*KK()):Math.pow(.9,Math.max(0,n-today())/HD(c.b));
+// first answer of a new word sets s and df (英単語だけ, seen cold and known at once: Easy)
+const firstSD=(g,easy)=>{const r=g===0?1:g===1?2:easy?4:3;return{s:FW[r-1],df:+fD0(r).toFixed(3)}};
+// a real review on day t with g (0 分からない / 1 あやふや / 2 分かった): new s, df and the days to the next review
+function plan(c,g,t){const m=model(c),r=g===0?1:g===1?2:3,last=Number.isInteger(c.ld)?c.ld:dayOf(c.t||0),e=Math.max(0,t-last),R=fR(e,m.s*KK());
+  const s=g===0?fDown(m.df,m.s,R):fUp(m.df,m.s,R,r);
+  return {s:+s.toFixed(3),df:+fNextD(m.df,r).toFixed(3),iv:g===0?1:ivlDays(s),e,s0:m.s}}
+/* personal adjustment (as in wasurena): reviews answered on or after their day are kept per course ([days, s, remembered]).
+   From 30 of them, the factor k that best explains them (0.5–2) is found; with fewer than 100 it is pulled toward 1,
+   and it moves at most 3% per review. k < 1 = shorter gaps (forgetting sooner than the model expects). */
+const FITN=300,FITMIN=30;
+function fitK(rows){let best=1,bl=-Infinity;
+  for(let i=0;i<=60;i++){const k=Math.exp(Math.log(.5)+Math.log(4)*i/60);let L=0;
+    for(const [e,s,y] of rows){const p=clamp(fR(e,s*k),1e-4,1-1e-4);L+=y?Math.log(p):Math.log(1-p)}
+    if(L>bl){bl=L;best=k}}
+  return best}
+function fitAdd(e,s,y){const f=S.fit[LTK()]||{},k0=f.k>0?f.k:1,r=[...(Array.isArray(f.r)?f.r:[]),[e,+s.toFixed(2),y?1:0]].slice(-FITN);let k=k0;
+  if(r.length>=FITMIN){const aim=Math.exp(Math.log(fitK(r))*Math.min(1,r.length/100));k=clamp(clamp(aim,k0*.97,k0/.97),.5,2)}
+  S.fit[LTK()]={k:+k.toFixed(3),n:(f.n||0)+1,r,t:Date.now()}}
+// days after learning when a new word answered right every time comes back (current target and adjustment)
+function goodDays(n){const out=[1];let s=FW[2],df=fD0(3),e=1;
+  while(out.length<n){s=fUp(df,s,fR(e,s*KK()),3);df=fNextD(df,3);e=ivlDays(s);out.push(out[out.length-1]+e)}return out}
 const pct=r=>Math.round(r*100);
-const FADE=.85;            // below this: "忘れかけ"
+const FADE=.85;            // below this: "忘れかけ" (with a target of 85%, 80%: words reach the target on their day)
+const fade=()=>Math.min(FADE,target()-.05);
 /* same-day short reviews (Ebbinghaus: ~40% forgotten after 20 min, ~half after 1 hour): new and missed words come back
    about 20 min later, then about 1 hour after learning. c.h = time of the next short review (ms), c.hs = step (1 or 2). */
 const SH1=20*MIN,SH2=40*MIN,LEARNMAX=8,LEARNMAX_EN=16; // 英単語だけ: words move faster, so more can be half-learned at once
@@ -8296,7 +8339,13 @@ const MODES=['full','en'];
 const BATCHES=[10,20,30,50,100];
 const DAYF=['r','c','nw','a','nwe']; // per day: answers, correct, new words (例文つき), all answers, new words (単語だけ)
 const nwOf=d=>(course()==='en'?d.nwe:d.nw)||0;
-const fresh=()=>({v:2,split:1,resetAt:0,cards:{},en:{},days:{},memo:{},wk:{},wke:{},lt:{},set:{goal:20,batch:20,decks:['600'],auto:true,cleared:[],mode:'full',flip:false,flipS:2,t:0}});
+const fresh=()=>({v:2,split:1,resetAt:0,cards:{},en:{},days:{},memo:{},wk:{},wke:{},lt:{},fit:{},set:{goal:20,batch:20,decks:['600'],auto:true,cleared:[],mode:'full',flip:false,flipS:2,ret:90,t:0}});
+// personal adjustment per course, kept only when well-formed (sync / import / local copy)
+function cleanFit(src,now=Date.now()){const m={};if(!src||typeof src!=='object'||Array.isArray(src))return m;
+  for(const c of['full','en']){const v=src[c];if(!v||typeof v!=='object'||typeof v.t!=='number'||!Number.isFinite(v.t)||v.t<0)continue;
+    const r=(Array.isArray(v.r)?v.r:[]).filter(x=>Array.isArray(x)&&x.length===3&&typeof x[0]==='number'&&x[0]>=0&&x[0]<=36500&&typeof x[1]==='number'&&x[1]>0&&x[1]<=36500&&(x[2]===0||x[2]===1)).slice(-FITN);
+    m[c]={k:typeof v.k==='number'&&v.k>=.5&&v.k<=2?v.k:1,n:Number.isInteger(v.n)&&v.n>=0?v.n:r.length,r,t:Math.min(v.t,now)}}
+  return m}
 const FLIPS=[1,2,3,5]; // auto-flip seconds per memo card
 let sessCourse=null; // course of the running session (a sync from another device must not switch stores mid-session)
 const course=()=>sessCourse||S.set.mode;
@@ -8322,10 +8371,10 @@ const clNow=()=>STAGES.filter(id=>(S.set.cleared||[]).includes(clId(id)));
 const norm=s=>{const f=fresh();const legacy=!!s&&!s.split;const o=Object.assign(f,s||{});o.split=1;o.set=Object.assign(fresh().set,(s||{}).set||{});o.cards=o.cards||{};o.en=o.en||{};o.days=o.days||{};o.memo=o.memo||{};o.resetAt=o.resetAt||0;
   for(const f of['wk','wke']){const src=o[f]&&typeof o[f]==='object'?o[f]:{},m={};for(const [k,v] of Object.entries(src))if(v&&typeof v.t==='number'&&Number.isFinite(v.t))m[k]=v.s===1?{s:1,t:v.t}:{t:v.t};o[f]=m}
   {const src=o.lt&&typeof o.lt==='object'?o.lt:{},m={};for(const c of['full','en']){const v=src[c];if(!v||typeof v.t!=='number'||!Number.isFinite(v.t))continue;
-    m[c]=Array.isArray(v.k)&&typeof v.at==='number'&&Number.isFinite(v.at)?{k:v.k.filter(x=>typeof x==='string').slice(0,500),at:v.at,t:v.t}:{t:v.t}}o.lt=m}if(!Array.isArray(o.set.cleared))o.set.cleared=[];if(!MODES.includes(o.set.mode))o.set.mode='full';if(!BATCHES.includes(o.set.batch))o.set.batch=20;if(typeof o.set.flip!=='boolean')o.set.flip=false;if(!FLIPS.includes(o.set.flipS))o.set.flipS=2;if(!Array.isArray(o.set.decks))o.set.decks=['600'];
+    m[c]=Array.isArray(v.k)&&typeof v.at==='number'&&Number.isFinite(v.at)?{k:v.k.filter(x=>typeof x==='string').slice(0,500),at:v.at,t:v.t}:{t:v.t}}o.lt=m}if(!Array.isArray(o.set.cleared))o.set.cleared=[];if(!MODES.includes(o.set.mode))o.set.mode='full';if(!BATCHES.includes(o.set.batch))o.set.batch=20;if(typeof o.set.flip!=='boolean')o.set.flip=false;if(!FLIPS.includes(o.set.flipS))o.set.flipS=2;if(!Array.isArray(o.set.decks))o.set.decks=['600'];if(!RETS.includes(o.set.ret))o.set.ret=90;o.fit=cleanFit(o.fit);
   {const now=Date.now(),clean=src=>{const cs={};for(const [k,c] of Object.entries(src&&typeof src==='object'?src:{})){ // drop broken cards so one bad entry can't blank the home screen
     if(!c||typeof c!=='object'||!Number.isInteger(c.b)||c.b<0||c.b>MAXB||!Number.isInteger(c.d))continue;
-    if(typeof c.t!=='number'||!Number.isFinite(c.t))c.t=0;if('x' in c&&!(Number.isInteger(c.x)&&c.x>=0&&c.x<=99))delete c.x;if('h' in c&&!(typeof c.h==='number'&&Number.isFinite(c.h)&&c.h<=now+2*HOUR)){delete c.h;delete c.hs}cs[k]=c}return cs};o.cards=clean(o.cards);o.en=clean(o.en)}
+    if(typeof c.t!=='number'||!Number.isFinite(c.t))c.t=0;if('x' in c&&!(Number.isInteger(c.x)&&c.x>=0&&c.x<=99))delete c.x;if('s' in c&&!(typeof c.s==='number'&&c.s>0&&c.s<=36500)){delete c.s;delete c.df}if('df' in c&&!(typeof c.df==='number'&&c.df>=1&&c.df<=10))delete c.df;if('h' in c&&!(typeof c.h==='number'&&Number.isFinite(c.h)&&c.h<=now+2*HOUR)){delete c.h;delete c.hs}cs[k]=c}return cs};o.cards=clean(o.cards);o.en=clean(o.en)}
   // a record from before the split had one store for both ways of studying: it goes to the course that was in use
   if(legacy&&o.set.mode==='en'&&!Object.keys(o.en).length){o.en=o.cards;o.cards={};o.set.cleared=o.set.cleared.map(id=>/^en:/.test(id)?id:'en:'+id)}
   return o};
@@ -8355,7 +8404,7 @@ function merge(R){ // newest-wins per card / memo / settings; per-day max; a new
   if(R.resetAt>S.resetAt){S=R;return{changed:true,localNewer:false}}
   let changed=false,localNewer=S.resetAt>R.resetAt;const lc=(S.set.cleared||[]).slice();
   const fresher=(a,b)=>(a.t||0)>(b.t||0);
-  for(const f of['cards','en','memo','wk','wke','lt']){
+  for(const f of['cards','en','memo','wk','wke','lt','fit']){
     for(const [k,r] of Object.entries(R[f])){if((r.t||0)<S.resetAt)continue;const l=S[f][k];if(!l||fresher(r,l)){S[f][k]=Object.assign({},r);changed=true}}
     for(const [k,l] of Object.entries(S[f])){const r=R[f][k];if(!r||fresher(l,r))localNewer=true}}
   if(!(S.resetAt>R.resetAt)){
@@ -8451,14 +8500,14 @@ const ago=d=>{const n=d-today();return n<=0?'今日':n===1?'明日':n<30?`${n}�
 // "次は3日後（そのころ約90%）" / "約20分後にもう一度・明日も復習"
 function whenNext(c){if(!c)return'';const now=Date.now();
   if(shortLive(c,now)&&c.h>now)return `約${Math.max(1,Math.round((c.h-now)/MIN))}分後にもう一度・${ago(c.d)}も復習`;
-  const days=Math.max(0,c.d-today());return `次は${ago(c.d)}（そのころ約${pct(Math.pow(.9,days/HD(c.b)))}%）`}
+  return `次は${ago(c.d)}（そのころ約${pct(recallOn(c,Math.max(c.d,today())))}%）`}
 // home: "次の短い復習：12分後に3語"
 function soonText(now=Date.now()){let first=Infinity;const hs=[];
   for(const k in CS()){const c=CS()[k];if(shortLive(c,now)&&c.h>now){hs.push(c.h);if(c.h<first)first=c.h}}
   if(!hs.length)return'';const n=hs.filter(h=>h<=first+10*MIN).length,m=Math.max(1,Math.ceil((first-now)/MIN));
   return `次の短い復習：${m}分後に${n}語`+(hs.length>n?`（ほか${hs.length-n}語）`:'')}
 const shortNowList=(now=Date.now())=>{const t=today();return ALL.filter(w=>{const c=CS()[w.key];return shortDue(c,now)&&c.d>t})};
-function fadingN(now=Date.now()){let n=0;for(const k in CS())if(own(BYKEY,k)&&recall(CS()[k],now)<FADE)n++;return n}
+function fadingN(now=Date.now()){let n=0;for(const k in CS())if(own(BYKEY,k)&&recall(CS()[k],now)<fade())n++;return n}
 const dotsHTML=(b,pop)=>`<span class="dots" aria-label="記憶の強さ ${b}/${MAXB}">${Array.from({length:MAXB},(_,i)=>`<i class="${i<b?'on':''}${pop&&i===b-1?' pop':''}"></i>`).join('')}</span>`;
 try{document.documentElement.lang='ja'}catch(e){}
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
@@ -8568,22 +8617,22 @@ function introHome(delay=0){whenLive(()=>{ // whole intro within ~0.9s after `de
 
 /* ================= forgetting curve (home) ================= */
 // one word over the next `span` ms: without reviews R just falls; with reviews on schedule (assumed answered right,
-// around noon of each due day) the curve jumps back to 100% and the gap grows → saw-tooth
-function curvePts(cards,span,steps,withRev){const now=Date.now(),out=new Array(steps+1).fill(0);
-  for(const c of cards){let t0=c.t||0,b=c.b,due=Math.max(now,dayStart(c.d)+12*HOUR);
+// around noon of each due day) the curve jumps back to 100% and the word's own gap grows (same model as grade) → saw-tooth
+function curvePts(cards,span,steps,withRev){const now=Date.now(),k=KK(),out=new Array(steps+1).fill(0);
+  for(const c of cards){const m=model(c);let t0=null,s=m.s,df=m.df,due=Math.max(now,dayStart(c.d)+12*HOUR);
     for(let i=0;i<=steps;i++){const x=now+span*i/steps;
-      if(withRev)while(due<=x){t0=due;b=Math.min(MAXB,b+1);due=dayStart(Math.floor((due-dayStart(0))/DAY)+INT[b])+12*HOUR}
-      out[i]+=Math.pow(.9,Math.max(0,x-t0)/DAY/HD(b))}}
+      if(withRev)while(due<=x){s=fUp(df,s,t0===null?recall(c,due):fR((due-t0)/DAY,s*k),3);df=fNextD(df,3);t0=due;due=dayStart(dayOf(due)+ivlDays(s))+12*HOUR}
+      out[i]+=t0===null?recall(c,x):fR((x-t0)/DAY,s*k)}}
   return out.map(v=>v/cards.length)}
-// 「ここで復習」: when a word learned today comes back (1, 4, 11, 25 days), drawn on the reviewed curve
-function revMarks(a,X,Y){let out='',d=0,b=1;const N=a.length-1;
-  for(let n=0;n<4;n++){d+=n?INT[++b]:1;if(d>30)break;const i=Math.round(N*d/30),x=X(i),y=Y(a[i]);
+// 「ここで復習」: when a word learned today and answered right every time comes back, drawn on the reviewed curve
+function revMarks(a,X,Y){let out='';const N=a.length-1,ds=goodDays(4).filter(d=>d<=30);
+  ds.forEach((d,n)=>{const i=Math.round(N*d/30),x=X(i),y=Y(a[i]);
     out+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4" fill="#fff" stroke="#2F5FE0" stroke-width="2"/>`;
-    if(n===2)out+=`<text class="cl cm" x="${x.toFixed(1)}" y="${(y-10).toFixed(1)}" text-anchor="middle">ここで復習</text>`}
+    if(n===Math.min(2,ds.length-1))out+=`<text class="cl cm" x="${x.toFixed(1)}" y="${(y-10).toFixed(1)}" text-anchor="${d>26?'end':'middle'}">ここで復習</text>`});
   return out}
 function curveHTML(){
   const now=Date.now(),keys=Object.keys(CS()).filter(k=>own(BYKEY,k));let cards=keys.map(k=>CS()[k]),demo=false;
-  if(!cards.length){cards=[{b:1,t:now,d:today()+1}];demo=true}
+  if(!cards.length){cards=[Object.assign({b:1,t:now,d:today()+1},firstSD(2))];demo=true}
   const avg=demo?null:cards.reduce((a,c)=>a+recall(c,now),0)/cards.length,fading=demo?0:fadingN(now);
   const sample=cards.length>400?cards.filter((_,i)=>i%Math.ceil(cards.length/400)===0):cards;
   const SPAN=30*DAY,N=120,W=320,H=156,x0=34,x1=312,y0=26,y1=124;
@@ -8599,7 +8648,7 @@ function curveHTML(){
     ${tick(0,'今日')}${tick(7,'1週間後')}${tick(14,'2週間後')}${tick(30,'1か月後')}
     <path d="${path(yes)}L${x1} ${y1}L${x0} ${y1}Z" fill="url(#cf)"/>
     <path class="dotl" d="${path(no)}" fill="none" stroke="#8C94AC" stroke-width="2" stroke-dasharray="1.5 5" stroke-linecap="round"/>
-    <line x1="${x0}" x2="${x1}" y1="${Y(FADE)}" y2="${Y(FADE)}" stroke="#D23F3A" stroke-opacity=".55" stroke-dasharray="4 4"/><text class="cl" x="${x0-6}" y="${Y(FADE)+3.5}" text-anchor="end" fill="#B8312D">${pct(FADE)}%</text>
+    <line x1="${x0}" x2="${x1}" y1="${Y(fade())}" y2="${Y(fade())}" stroke="#D23F3A" stroke-opacity=".55" stroke-dasharray="4 4"/><text class="cl" x="${x0-6}" y="${Y(fade())+3.5}" text-anchor="end" fill="#B8312D">${pct(fade())}%</text>
     ${revMarks(yes,X,Y)}
     <path class="draw" pathLength="1" d="${path(yes)}" fill="none" stroke="#4C7FF0" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round"/>
     <circle cx="${x0}" cy="${Y(yes[0])}" r="4.5" fill="#fff" stroke="#1B2440" stroke-width="2"/></svg>`;
@@ -8607,7 +8656,15 @@ function curveHTML(){
     ${demo?`<p class="lead">覚えた語は、時間とともに忘れていきます。忘れかけるころに復習すると、高いまま保てます。</p>`
       :`<p class="lead">今の平均 <b data-count="${pct(avg)}">${pct(avg)}</b>%・忘れかけ <b data-count="${fading}">${fading}</b> 語</p>`}
     <div class="card curve">${svg}<div class="legend2"><span><i></i>復習しない場合</span><span><i class="g"></i>予定どおり復習した場合</span><span><i class="m"></i>ここで復習</span></div>
-    <p class="cnote">${demo?'例：今日覚えた1語の場合':`学習した ${cards.length} 語の平均。忘れかけ＝見込みが${pct(FADE)}%を下回った語`}</p></div></section>`}
+    <p class="cnote">${demo?'例：今日覚えた1語の場合':`学習した ${cards.length} 語の平均。忘れかけ＝見込みが${pct(fade())}%を下回った語`}</p></div></section>`}
+
+// 覚え方のしくみ: 20分後・1時間後・明日 and then the gaps of a word answered right every time (computed, not promised)
+function ladderHTML(){const ds=goodDays(7),gl=n=>n===1?'明日':n<30?`${n}日後`:n<365?`約${Math.round(n/30)}か月後`:'約1年後';
+  return ['20分後','1時間後',...ds.map((d,i)=>gl(i?d-ds[i-1]:d))].map(x=>`<span>${x}</span>`).join('')}
+// settings: the personal adjustment of the course in use
+function fitText(){const f=S.fit[LTK()],n=f&&Array.isArray(f.r)?f.r.length:0,k=KK(),cn=course()==='en'?'単語だけ':'例文つき';
+  if(n<FITMIN)return `いまの調整（${cn}）：標準。予定の日の復習があと${FITMIN-n}回たまると、あなたの忘れ方に合わせます。`;
+  return `いまの調整（${cn}）：${Math.abs(k-1)<.05?'標準':k<1?'短め':'長め'}（×${k.toFixed(2)}・予定の日の復習 ${f.n||n}回から）`}
 
 /* ================= word parts (home) ================= */
 let ptKind='all'; // filter by kind; not saved
@@ -8698,14 +8755,19 @@ function renderHome(){
     <h3 class="deckgrp">補助の単語</h3>${DECKS.filter(d=>!STAGES.includes(d.id)).map(deckRow).join('')}</div></details>
   <details class="fold"><summary>覚え方のしくみ</summary><div class="in">
     <p>人は覚えたことを、20分で約4割、1時間で約半分忘れると言われます。そこで、新しく覚えた語とまちがえた語は、約20分後と約1時間後にもう一度出ます。</p>
-    <p>そのあとは「覚えている見込み」が約90%に下がるころに復習が来ます。正解するたびに間隔がのびます。1週間あけても答えられたら「定着」です。予定より早く出た語は、見込みがまだ90%以上なら間隔を進めません。</p>
+    <p>そのあとは、語ごとに「覚えている見込み」が目標（いまは${pct(target())}%）まで下がるころに復習が来ます。正解するたびに、その語の覚えやすさに合わせて間隔がのびます。得意な語は早く間隔が開き、間違えた語は短く戻ります（翌日にもう一度）。「あやふや」は少しだけのびます。</p>
+    <p>予定の日に出た復習が30回たまると、実際に答えられた割合を見て、間隔全体を少し縮めたり伸ばしたりします（コースごと・少しずつ）。次の復習まで2週間以上あくようになった語が「定着」です。予定より早く出た語は、見込みがまだ90%以上なら間隔を進めません。</p>
     <p>「ひたすら覚える」は終わりがありません。時間が来た短い復習 → 今日の復習 → 忘れかけの語 → 新しい語 の順に出します。覚えかけの語が8語あるあいだは、新しい語は少し待ちます（英単語だけでは、間違えた語のやり直しを先に出すだけで、新しい語はどんどん出ます）。20問ごとに区切りがあります。区切りと最後の画面で「間違えた語をもう1周」を押すと、「分からない」「あやふや」にした語だけをすぐにもう一度出します。</p>
     <p>コースは2つ。「単語だけ」は新しい語もいきなり英単語だけで出ます。意味を思い出し、めくって自分で判定します（訳・例文・音は出ません）。初めて見て分かった語は、すぐ次へ進みます。「例文つき」は4択・例文・穴埋め（TOEIC Part 5 の形）・聞き取りも出ます。記録はコースごとに別々で、どちらも全部の語を最初から学べます。</p>
     <p>「まとめて覚える」は、選んだ語数をまず全部ながめて覚え（暗記）、そのあと全部まとめてテストします。暗記の途中では記録を付けません。テストで間違えた語は最後にもう一度出ます。選んだレベルの語が出終わると、次のレベル・補助の単語へ本の順に進みます。</p>
     <p>レベルの定着が80%になると次のレベルへ進め、95%で「マスター」です。</p>
-    <div class="ladder"><span>20分後</span><span>1時間後</span><span>明日</span><span>3日後</span><span>1週間後</span><span>2週間後</span><span>1か月後</span><span>2か月後</span><span>4か月後</span></div></div></details>
+    <p class="cnote">いまの設定で、毎回正解した語の例（前の復習からの間隔。語ごとに変わります）</p>
+    <div class="ladder">${ladderHTML()}</div></div></details>
   <details class="fold"><summary>設定</summary><div class="in">
     <div class="srow"><span>1日に新しく覚える語</span><div class="seg" id="goal">${[10,20,30,50].map(g=>`<button data-g="${g}" aria-pressed="${S.set.goal===g}">${g}</button>`).join('')}</div></div>
+    <div class="srow"><span>覚えている目標</span><div class="seg" id="ret">${RETS.map(r=>`<button data-r="${r}" aria-pressed="${pct(target())===r}">${r}%</button>`).join('')}</div></div>
+    <p class="setnote">高いほど忘れにくくなりますが、復習が増えます。次に答えた語から変わります。</p>
+    <p class="setnote" id="fitNote">${fitText()}</p>
     <div class="srow"><span>英語を自動で読み上げ</span><div class="seg" id="auto"><button data-a="1" aria-pressed="${S.set.auto}">オン</button><button data-a="0" aria-pressed="${!S.set.auto}">オフ</button></div></div>
     <button class="link" id="reset">学習の記録を消す</button></div></details>
   ${mvHTML()}
@@ -8746,6 +8808,7 @@ $('#home').addEventListener('click',e=>{
   if(md){if(S.set.mode!==md.dataset.mode){S.set.mode=md.dataset.mode;S.set.t=Date.now();save();rememberFolds();renderAll()}return} // each course has its own record: redraw everything
   const bb=e.target.closest('#batch button');if(bb){S.set.batch=+bb.dataset.b;S.set.t=Date.now();save();rememberFolds();renderHome();return}
   const gb=e.target.closest('#goal button');if(gb){S.set.goal=+gb.dataset.g;S.set.t=Date.now();save();rememberFolds();renderHome();return}
+  const rb=e.target.closest('#ret button');if(rb){S.set.ret=+rb.dataset.r;S.set.t=Date.now();save();rememberFolds();renderHome();return}
   const ab=e.target.closest('#auto button');if(ab){S.set.auto=ab.dataset.a==='1';S.set.t=Date.now();save();rememberFolds();renderHome();return}
   const r=e.target.closest('#reset');
   if(r){const armedAt=+(r.dataset.armed||0);
@@ -8793,9 +8856,10 @@ async function mvDecode(txt){
 function mvClean(o){
   if(!o||typeof o!=='object'||Array.isArray(o)||o.v!==2)return null;
   const isObj=x=>x&&typeof x==='object'&&!Array.isArray(x),int=(x,lo,hi)=>Number.isInteger(x)&&x>=lo&&x<=hi,tm=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
-  const now=Date.now(),R={v:2,cards:{},en:{},days:{},memo:{},wk:{},wke:{},lt:{},set:{}};
+  const now=Date.now(),R={v:2,cards:{},en:{},days:{},memo:{},wk:{},wke:{},lt:{},fit:cleanFit(o.fit,now),set:{}};
   for(const f of['cards','en'])if(isObj(o[f]))for(const k of Object.keys(o[f])){const c=o[f][k];if(!own(BYKEY,k)||!isObj(c)||!int(c.b,0,MAXB)||!int(c.d,0,1e6)||!tm(c.t))continue;
     const x={b:c.b,d:c.d,l:int(c.l,0,1e6)?c.l:0,n:int(c.n,0,1e7)?c.n:0,t:Math.min(c.t,now)};if(int(c.ld,0,1e6))x.ld=c.ld;if(int(c.u,0,1e6))x.u=c.u;if(int(c.x,0,99))x.x=c.x;
+    if(typeof c.s==='number'&&c.s>0&&c.s<=36500){x.s=c.s;if(typeof c.df==='number'&&c.df>=1&&c.df<=10)x.df=c.df}
     if(tm(c.h)&&c.h>0&&c.h<=now+2*HOUR&&int(c.hs,1,2)){x.h=c.h;x.hs=c.hs}R[f][k]=x}
   if(!o.split&&(isObj(o.set)?o.set:{}).mode==='en'&&!Object.keys(R.en).length){R.en=R.cards;R.cards={};R.legacyEn=1} // record from before the two courses
   const realDay=k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&!isNaN(Date.parse(k+'T00:00:00Z'))&&new Date(k+'T00:00:00Z').toISOString().slice(0,10)===k&&k<=dkey(today());
@@ -8816,6 +8880,7 @@ function mvClean(o){
   if(typeof s.flip==='boolean')R.set.flip=s.flip;
   if(FLIPS.includes(s.flipS))R.set.flipS=s.flipS;
   if(MODES.includes(s.mode))R.set.mode=s.mode;
+  if(RETS.includes(s.ret))R.set.ret=s.ret;
   if(Array.isArray(s.decks)){const d=DECKS.map(x=>x.id).filter(id=>s.decks.includes(id));if(d.length)R.set.decks=d}
   R.set.cleared=Array.isArray(s.cleared)?CLIDS.filter(id=>s.cleared.includes(id)):[];
   if(R.legacyEn){delete R.legacyEn;R.set.cleared=[...new Set(R.set.cleared.map(id=>/^en:/.test(id)?id:'en:'+id))]}
@@ -8824,7 +8889,7 @@ function mvClean(o){
 const CLIDS=[...STAGES,...STAGES.map(id=>'en:'+id)];
 function mvMerge(base,R){
   const o=norm(JSON.parse(JSON.stringify(base))),floor=o.resetAt||0;let add=0,rp=0;
-  for(const f of['cards','en','memo','wk','wke','lt'])for(const k of Object.keys(R[f]||{})){const r=R[f][k],l=o[f][k];
+  for(const f of['cards','en','memo','wk','wke','lt','fit'])for(const k of Object.keys(R[f]||{})){const r=R[f][k],l=o[f][k];
     if(!l||r.t>(l.t||0)){o[f][k]=Object.assign({},r,{t:Math.max(r.t,floor+1)});if(f==='cards'||f==='en'){if(l)rp++;else add++}}} // t above the local reset, so sync keeps it
   for(const k of Object.keys(R.days)){const rd=R.days[k],ld=o.days[k]||(o.days[k]={r:0,c:0,nw:0,a:0});for(const f of DAYF)ld[f]=Math.max(ld[f]||0,rd[f]||0)}
   const cl=[...new Set([...(o.set.cleared||[]),...R.set.cleared])];
@@ -9020,7 +9085,7 @@ function nextAuto(){
   if(c.length)return{w:c[0],kind:reviewKind(c[0]),short:true};
   c=shuffle(learned.filter(w=>CS()[w.key].d<=t)).sort((a,b)=>CS()[a.key].d-CS()[b.key].d);
   if(c.length)return{w:c[0],kind:reviewKind(c[0])};
-  const rs=learned.filter(w=>!shortLive(CS()[w.key],now)).map(w=>[recall(CS()[w.key],now),w]).filter(x=>x[0]<FADE).sort((a,b)=>a[0]-b[0]);
+  const rs=learned.filter(w=>!shortLive(CS()[w.key],now)).map(w=>[recall(CS()[w.key],now),w]).filter(x=>x[0]<fade()).sort((a,b)=>a[0]-b[0]);
   if(rs.length)return{w:rs[0][1],kind:reviewKind(rs[0][1])};
   let busy=L.filter(x=>!CS()[x.k]).length;for(const k in CS())if(shortLive(CS()[k],now)&&(ST[k]||0)<2)busy++;
   const en=sess.mode==='en';
@@ -9055,6 +9120,7 @@ function requeue(item,gap){const k=item.w.key;sess.tries[k]=(sess.tries[k]||0)+1
   if(sess.endless){sess.later.push({k,kind:item.kind,retry:!!item.retry,at:qi+1+gap});return} // keys only: sess is deep-copied for undo
   Q.splice(Math.min(qi+1+gap,Q.length),0,item)}
 
+const isEarly=(c,now,t)=>!!c&&c.d>t&&recall(c,now)>=.9;
 function grade(item,g){ // 0 = 分からない/不正解, 1 = あやふや, 2 = 分かった/正解
   const t=today(),w=item.w,now=Date.now(),D=day();
   D.a=(D.a||0)+1;sess.q=(sess.q||0)+1;
@@ -9063,9 +9129,9 @@ function grade(item,g){ // 0 = 分からない/不正解, 1 = あやふや, 2 = 
   if(!item.retry||item.round){D.r++;sess.n++;if(g===2){D.c++;sess.ok++;sess.combo=(sess.combo||0)+1}else sess.combo=0;showCombo()}
   let c=CS()[w.key],isNew=false;
   if(c&&c.h&&!shortLive(c,now)){delete c.h;delete c.hs}
-  const early=!!c&&c.d>t&&recall(c,now)>=.9; // before its day and still well remembered: practice only
-  if(!c){ // first check of a new word
-    c=CS()[w.key]={b:1,d:t+1,l:0,n:0,t:now};if(course()==='en')D.nwe=(D.nwe||0)+1;else D.nw++;sess.newn++;isNew=true;c.h=now+SH1;c.hs=1;
+  const early=isEarly(c,now,t); // before its day and still well remembered: practice only
+  if(!c){ // first check of a new word: its first grade sets s and df; it comes back tomorrow whatever the grade
+    c=CS()[w.key]=Object.assign({b:1,d:t+1,l:0,n:0,t:now},firstSD(g,sess.mode==='en'&&!sess.batch&&g===2));if(course()==='en')D.nwe=(D.nwe||0)+1;else D.nw++;sess.newn++;isNew=true;c.h=now+SH1;c.hs=1;
     if(g!==2)requeue({w,kind:'check',retry:true},3);
     else if(sess.mode==='en'){if(sess.st)sess.st[w.key]=2} // 英単語だけ: known at first sight → no extra check now (the 20-min review still comes)
     else if(sess.endless)sess.later.push({k:w.key,kind:'rev',retry:true,again:true,at:qi+6}); // second check a little later
@@ -9074,9 +9140,14 @@ function grade(item,g){ // 0 = 分からない/不正解, 1 = あやふや, 2 = 
     c.d=Math.max(c.d,t+1);
   }else if(c.ld===t||early){ // already moved today, or early while still remembered: no promotion
     if(g===0){if(c.ld!==t)c.l++;c.d=Math.min(c.d,t+1);requeue({w,kind:'check',retry:true},4)}
-  }else if(g===2){const was=c.b;c.b=Math.min(MAXB,c.b+1);c.d=t+INT[c.b];if(was<DONE&&c.b>=DONE){sess.up++;c.l=0;setStar(w.key,false)}}
-  else if(g===1){c.d=t+Math.max(1,Math.round(INT[c.b]/2));c.u=(c.u||0)+1;if(c.u>=2){c.u=0;requeue({w,kind:'check',retry:true},5)}}
-  else{c.l++;c.b=Math.max(1,Math.floor(c.b/2));c.d=t+1;requeue({w,kind:'check',retry:true},4)}
+  }else{ // a real review: FSRS sets the word's own next gap (a card from before gets s and df here; its d was kept until now)
+    const p=plan(c,g,t),was=c.b;
+    if(c.d<=t)fitAdd(p.e,p.s0,g>0); // on or after its day: counts for the personal adjustment
+    c.s=p.s;c.df=p.df;c.d=t+p.iv;
+    if(g>0){c.b=Math.max(was,bOf(p.iv));if(was<DONE&&c.b>=DONE){sess.up++;c.l=0;setStar(w.key,false)}} // a right answer never lowers the dots
+    else c.b=bOf(p.iv);
+    if(g===1){c.u=(c.u||0)+1;if(c.u>=2){c.u=0;requeue({w,kind:'check',retry:true},5)}}
+    else if(g===0){c.l++;requeue({w,kind:'check',retry:true},4)}}
   if(g===2)c.u=0;
   // same-day short reviews: missed → again in ~20 min; a short review answered right once its time has come → next step
   if(!isNew){if(g<2){c.h=now+SH1;c.hs=1}
@@ -9206,11 +9277,11 @@ function reveal(){if(!cur||cur.revealed)return;cur.revealed=true;const w=cur.w;w
 function nextLabel(w){const c=CS()[w.key],now=Date.now(),t=today();if(!c)return'約20分後にもう一度';
   if(shortLive(c,now)){if(now<c.h-2*MIN)return `約${Math.max(1,Math.round((c.h-now)/MIN))}分後にもう一度`;if(c.hs===1)return'約40分後にもう一度'}
   if(cur.retry)return '次は'+ago(Math.max(c.d,t+1));
-  if(c.ld===t||(c.d>t&&recall(c,now)>=.9))return '次は'+ago(c.d);
-  return '次は'+ago(t+INT[Math.min(MAXB,c.b+1)])}
+  if(c.ld===t||isEarly(c,now,t))return '次は'+ago(c.d);
+  return '次は'+ago(t+plan(c,2,t).iv)}
 const gradeCaps=w=>CS()[w.key]?[laterTxt(),'約20分後にもう一度',nextLabel(w)]:[laterTxt(),laterTxt(),nextLabel(w)]; // a brand-new word: あやふや also comes back in a few questions
 const shortCap=t=>t.replace('にもう一度','');
-function snapshot(){const k=cur.w.key,dk=dkey(today());return{qi,Q:Q.slice(),k,wk:WK()[k]?Object.assign({},WK()[k]):null,card:CS()[k]?JSON.parse(JSON.stringify(CS()[k])):null,day:S.days[dk]?Object.assign({},S.days[dk]):null,dk,sess:JSON.parse(JSON.stringify(sess))}}
+function snapshot(){const k=cur.w.key,dk=dkey(today());return{qi,Q:Q.slice(),k,wk:WK()[k]?Object.assign({},WK()[k]):null,card:CS()[k]?JSON.parse(JSON.stringify(CS()[k])):null,day:S.days[dk]?Object.assign({},S.days[dk]):null,dk,fk:LTK(),fit:S.fit[LTK()]?JSON.parse(JSON.stringify(S.fit[LTK()])):null,sess:JSON.parse(JSON.stringify(sess))}}
 function selfGrade(g){if(!cur||!cur.revealed||cur.graded||Date.now()<(cur.lock||0))return;cur.graded=true;if(g===0)buzz(30);
   const item=cur,face=$('#face'),snap=snapshot();grade(item,g);bumpBar(); // B4: recorded at once; only the card change waits
   const done=()=>{if(!studying||cur!==item)return;qi++;showItem();if(studying&&qi<Q.length){undoSnap=snap;showToast(['分からない','あやふや','分かった'][g],item.cap?item.cap[g]:whenNext(CS()[item.w.key]))}};
@@ -9226,7 +9297,8 @@ $('#undo').onclick=()=>{if(mvUndo){const f=mvUndo;mvUndo=null;clearTimeout(toast
   const u=undoSnap;if(!u||!studying)return;undoSnap=null;hideToast();
   if(u.card)CS()[u.k]=Object.assign(u.card,{t:Date.now()});else delete CS()[u.k];
   if(u.wk)WK()[u.k]=Object.assign(u.wk,{t:Date.now()});else if(WK()[u.k])WK()[u.k]={t:Date.now()};
-  if(u.day)S.days[u.dk]=u.day;else delete S.days[u.dk];sess=u.sess;Q=u.Q;qi=u.qi;save();cardDir='back';showCombo();showItem()};
+  if(u.day)S.days[u.dk]=u.day;else delete S.days[u.dk];
+  if(u.fit)S.fit[u.fk]=Object.assign(u.fit,{t:Date.now()});else if(S.fit[u.fk])S.fit[u.fk]=Object.assign(S.fit[u.fk],{k:1,n:0,r:[],t:Date.now()});sess=u.sess;Q=u.Q;qi=u.qi;save();cardDir='back';showCombo();showItem()};
 function pick(i){if(!cur||cur.done||!cur.ch||!cur.ch[i])return;cur.done=true;undoSnap=null;hideToast();const w=cur.w,cz=cur.kind==='cloze',isOk=j=>cz?cur.ch[j].ok:cur.ch[j]===w,ok=isOk(i);cur.ok=ok;
   $('#sFoot').querySelectorAll('.choice').forEach((b,j)=>{b.disabled=true;const mk=b.querySelector('.mk');
     if(isOk(j)){b.classList.add('right');mk.textContent='✓'}else if(j===i){b.classList.add('wrong');mk.textContent='✕'}else b.classList.add('dim')});
