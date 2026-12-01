@@ -306,6 +306,8 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 @media (hover:hover){.exen:hover .exsp{opacity:1}}
 .exja{font-size:.88rem;line-height:1.55;color:var(--hint);overflow-wrap:break-word;word-break:auto-phrase}
 .exja b{color:var(--ink);font-weight:700}
+.exmore{display:flex;flex-direction:column;gap:12px;border-top:1px dashed var(--line);padding-top:10px}
+.exmh{font-size:.75rem;font-weight:700;color:var(--hint);font-family:var(--maru)}
 .memoline{overflow-wrap:anywhere;font-size:.82rem;color:var(--mid);background:var(--mid-soft);border-radius:10px;padding:6px 10px;margin-top:10px;max-width:100%}
 .answerline{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line);width:100%}
 .answerline .pair b{font-family:var(--en);font-weight:800;font-size:1.35rem;margin-right:8px}
@@ -4762,6 +4764,27 @@ s7:81|As soon as|Even though|Now that
 990:99|inhale|sneeze|weld
 990:100|nowhere|upstairs|downstairs
 `;
+const EX2 = `600:0|The client said she didn't need a brochure, but I mailed one **anyway**.|お客様はパンフレットは要らないと言いましたが、【とにかく】郵送しました。|nearly|barely|scarcely
+600:0|**Anyway**, let's move on to the next item on the agenda.|【それはそうと】、議題の次の項目に進みましょう。|Nearly|Barely|Seldom
+600:1|**Following** the merger, several branch offices were closed.|合併【の後で】、いくつかの支店が閉鎖されました。|Lacking|Opposing|Refusing
+600:1|Please send me your comments **following** the meeting.|会議【の後で】、ご意見をお送りください。|lacking|resisting|opposing
+600:2|Our sales manager will **refer** you to the right person.|営業部長が適任者を【紹介します】。|belong|arrive|depend
+600:2|In his speech, the CEO did not **refer** to the recent changes.|スピーチの中で、CEOは最近の変更に【言及し】ませんでした。|sneeze|commute|relocate
+600:3|Every new **employee** must attend the safety training.|新しい【従業員】は全員、安全研修に出席しなければなりません。|pastry|ladder|tomato
+600:3|The company gave each **employee** a gift card for the holidays.|会社は【従業員】一人ひとりに休暇用のギフトカードを贈りました。|pebble|carton|faucet
+600:4|The store **offers** a ten percent discount to all members.|その店は会員全員に10パーセントの割引を【提供しています】。|weighs|sneezes|inhales
+600:4|Mr. Kato **offered** to drive the visitors to the airport.|加藤さんは来客を空港まで車で送ると【申し出ました】。|listened|weighed|leaned
+600:5|The new branch will **likely** open in early spring.|新しい支店は【おそらく】早春に開店するでしょう。|nearby|upstairs|overseas
+600:5|Customers are more **likely** to return if the service is fast.|サービスが速いと、客はより再来店【しそうになります】。|nearby|lonely|elderly
+600:6|The hotel will **provide** towels and soap in every room.|ホテルは全室にタオルと石けんを【提供します】。|arrive|belong|happen
+600:6|Please **provide** your order number when you call us.|お電話の際は注文番号を【お伝え】ください。|arrive|occur|belong
+600:7|Is Ms. Lee **available** for a short meeting this afternoon?|リーさんは今日の午後、短い打ち合わせに【都合がつきます】か？|edible|fragile|portable
+600:7|Free parking is **available** to all hotel guests.|ホテルの宿泊客は全員、無料駐車場を【利用できます】。|edible|wooden|fragile
+600:8|More than 500 people attended the annual sales **conference**.|500人以上が年次営業【会議】に出席しました。|pebble|blanket|pottery
+600:8|The **conference** room on the third floor is booked all morning.|3階の【会議】室は午前中ずっと予約で埋まっています。|pebble|tomato|sneeze
+600:9|You can return any **purchase** within 30 days.|【購入品】はどれでも30日以内に返品できます。|pebble|sneeze|ladder
+600:9|We plan to **purchase** new laptops for the sales team.|営業チームのために新しいノートパソコンを【購入する】予定です。|arrive|belong|sneeze
+`;
 
 /* ================= data ================= */
 const DECKS=[];let _d=null;
@@ -4775,6 +4798,15 @@ const EXK={};EX.split('\n').forEach(l=>{l=l.trim();if(!l||l[0]==='#')return;cons
 const CZD={};CZ.split('\n').forEach(l=>{l=l.trim();if(!l||l[0]==='#')return;const a=l.split('|').map(s=>s.trim()),k=a[0],x=EXK[k];if(!x||a.length<4)return;
   const m=x.en.match(/\*\*(.+?)\*\*/);if(!m)return;const ws=a.slice(1,4),all=[m[1].trim(),...ws].map(s=>s.toLowerCase());
   if(ws.some(s=>!s)||new Set(all).size!==4)return;CZD[k]=ws});
+/* extra example sentences, used only for the cloze so the test sentence is one the learner has not memorised:
+   key|English with **word**|Japanese with 【word】|wrong1|wrong2|wrong3, several lines per key. Sentence numbers:
+   0 = the EX sentence (cards, answers, word list), 1.. = these lines in order. Bad lines are skipped. */
+const hasKey=(o,k)=>Object.prototype.hasOwnProperty.call(o,k);
+const EX2X={};EX2.split('\n').forEach(l=>{l=l.trim();if(!l||l[0]==='#')return;const a=l.split('|').map(s=>s.trim());if(a.length!==6||!hasKey(BYKEY,a[0]))return;
+  const [k,en,ja,...ws]=a,st=en.match(/\*\*/g),m=en.match(/\*\*(.+?)\*\*/);if(!st||st.length!==2||!m||!m[1].trim()||!ja)return;
+  const all=[m[1].trim(),...ws].map(s=>s.toLowerCase());if(ws.some(s=>!s)||new Set(all).size!==4)return;(EX2X[k]||(EX2X[k]=[])).push({en,ja,ws})});
+const exAt=(k,n)=>n?(EX2X[k]||[])[n-1]||null:EXK[k]||null;
+const canCz=w=>!!((CZD[w.key]&&EXK[w.key])||EX2X[w.key]);
 // meanings split into tokens, used to keep 4-choice options from having two right answers
 const toks=s=>s.replace(/（[^）]*）|\([^)]*\)/g,'').split(/[、，,／\/]/).map(x=>x.replace(/^〜|する$|な$|の$/g,'').trim()).filter(x=>x.length>=1);
 ALL.forEach(w=>{w.tk=toks(w.ja)});
@@ -4838,7 +4870,7 @@ const norm=s=>{const f=fresh();const legacy=!!s&&!s.split;const o=Object.assign(
     m[c]=Array.isArray(v.k)&&typeof v.at==='number'&&Number.isFinite(v.at)?{k:v.k.filter(x=>typeof x==='string').slice(0,500),at:v.at,t:v.t}:{t:v.t}}o.lt=m}if(!Array.isArray(o.set.cleared))o.set.cleared=[];if(!MODES.includes(o.set.mode))o.set.mode='full';if(!BATCHES.includes(o.set.batch))o.set.batch=20;if(typeof o.set.flip!=='boolean')o.set.flip=false;if(!FLIPS.includes(o.set.flipS))o.set.flipS=2;if(!Array.isArray(o.set.decks))o.set.decks=['600'];
   {const now=Date.now(),clean=src=>{const cs={};for(const [k,c] of Object.entries(src&&typeof src==='object'?src:{})){ // drop broken cards so one bad entry can't blank the home screen
     if(!c||typeof c!=='object'||!Number.isInteger(c.b)||c.b<0||c.b>MAXB||!Number.isInteger(c.d))continue;
-    if(typeof c.t!=='number'||!Number.isFinite(c.t))c.t=0;if('h' in c&&!(typeof c.h==='number'&&Number.isFinite(c.h)&&c.h<=now+2*HOUR)){delete c.h;delete c.hs}cs[k]=c}return cs};o.cards=clean(o.cards);o.en=clean(o.en)}
+    if(typeof c.t!=='number'||!Number.isFinite(c.t))c.t=0;if('x' in c&&!(Number.isInteger(c.x)&&c.x>=0&&c.x<=99))delete c.x;if('h' in c&&!(typeof c.h==='number'&&Number.isFinite(c.h)&&c.h<=now+2*HOUR)){delete c.h;delete c.hs}cs[k]=c}return cs};o.cards=clean(o.cards);o.en=clean(o.en)}
   // a record from before the split had one store for both ways of studying: it goes to the course that was in use
   if(legacy&&o.set.mode==='en'&&!Object.keys(o.en).length){o.en=o.cards;o.cards={};o.set.cleared=o.set.cleared.map(id=>/^en:/.test(id)?id:'en:'+id)}
   return o};
@@ -4943,13 +4975,18 @@ function utter(text,tapped){if(!SS)return null;
 function speechNote(){const n=document.createElement('div');n.className='snote';n.setAttribute('role','status');
   n.textContent='音が出ない場合は、iPhone の消音スイッチ（マナーモード）を切ってください';document.body.appendChild(n);setTimeout(()=>n.remove(),5000)}
 function speak(t,tapped){utter(t.split(' / ')[0].replace(/\b[XY]\b/g,'something'),tapped)}
-const exPlain=w=>EXK[w.key]?EXK[w.key].en.replace(/\*\*/g,''):'';
+// data-ex = "key" (sentence 0) or "key#n" (extra sentence n)
+const exId=(k,n)=>n?k+'#'+n:k;
+const exOf=id=>{const i=String(id).indexOf('#');return i<0?exAt(id,0):exAt(id.slice(0,i),+id.slice(i+1)||0)};
+const jaHTML=ja=>esc(ja).replace(/【(.+?)】/,'<b>$1</b>').replace(/[【】]/g,'');
 // escape first, then turn the single **word** / 【word】 markers into <b>
-const exHTML=w=>{const x=EXK[w.key];if(!x)return'';
-  const en=esc(x.en).replace(/\*\*(.+?)\*\*/,'<b>$1</b>').replace(/\*\*/g,''),ja=esc(x.ja).replace(/【(.+?)】/,'<b>$1</b>').replace(/[【】]/g,'');
-  return `<div class="ex"><button type="button" class="exen" data-ex="${w.key}" title="タップで読み上げ" lang="en">${en}<span class="exsp" aria-hidden="true">${SPK}</span></button><div class="exja">${ja}</div></div>`};
+const exHTML=(w,n=0)=>{const x=exAt(w.key,n);if(!x)return'';
+  const en=esc(x.en).replace(/\*\*(.+?)\*\*/,'<b>$1</b>').replace(/\*\*/g,'');
+  return `<div class="ex"><button type="button" class="exen" data-ex="${exId(w.key,n)}" title="タップで読み上げ" lang="en">${en}<span class="exsp" aria-hidden="true">${SPK}</span></button><div class="exja">${jaHTML(x.ja)}</div></div>`};
+// word list: every extra sentence under 「ほかの例文」 (tap to hear)
+const ex2HTML=w=>{const xs=EX2X[w.key];return xs?`<div class="exmore"><div class="exmh">ほかの例文</div>${xs.map((_,i)=>exHTML(w,i+1)).join('')}</div>`:''};
 let exPlaying=false;
-function speakEx(key){const w=BYKEY[key];if(!w||!hasEn||!EXK[key])return;const u=utter(exPlain(w),true);if(!u)return;u.onend=u.onerror=()=>{exPlaying=false};exPlaying=true}
+function speakEx(id){const x=exOf(id);if(!x||!hasEn)return;const u=utter(x.en.replace(/\*\*/g,''),true);if(!u)return;u.onend=u.onerror=()=>{exPlaying=false};exPlaying=true}
 function stopEx(){if(!exPlaying)return;exPlaying=false;try{SS.cancel()}catch(e){}}
 // one listener for every example: speak, and never let the tap reach "next" / reveal / swipe handlers
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('.exen');if(!b)return;e.stopPropagation();speakEx(b.dataset.ex);
@@ -5269,7 +5306,7 @@ function mvClean(o){
   const isObj=x=>x&&typeof x==='object'&&!Array.isArray(x),int=(x,lo,hi)=>Number.isInteger(x)&&x>=lo&&x<=hi,tm=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
   const now=Date.now(),R={v:2,cards:{},en:{},days:{},memo:{},wk:{},wke:{},lt:{},set:{}};
   for(const f of['cards','en'])if(isObj(o[f]))for(const k of Object.keys(o[f])){const c=o[f][k];if(!own(BYKEY,k)||!isObj(c)||!int(c.b,0,MAXB)||!int(c.d,0,1e6)||!tm(c.t))continue;
-    const x={b:c.b,d:c.d,l:int(c.l,0,1e6)?c.l:0,n:int(c.n,0,1e7)?c.n:0,t:Math.min(c.t,now)};if(int(c.ld,0,1e6))x.ld=c.ld;if(int(c.u,0,1e6))x.u=c.u;
+    const x={b:c.b,d:c.d,l:int(c.l,0,1e6)?c.l:0,n:int(c.n,0,1e7)?c.n:0,t:Math.min(c.t,now)};if(int(c.ld,0,1e6))x.ld=c.ld;if(int(c.u,0,1e6))x.u=c.u;if(int(c.x,0,99))x.x=c.x;
     if(tm(c.h)&&c.h>0&&c.h<=now+2*HOUR&&int(c.hs,1,2)){x.h=c.h;x.hs=c.hs}R[f][k]=x}
   if(!o.split&&(isObj(o.set)?o.set:{}).mode==='en'&&!Object.keys(R.en).length){R.en=R.cards;R.cards={};R.legacyEn=1} // record from before the two courses
   const realDay=k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&!isNaN(Date.parse(k+'T00:00:00Z'))&&new Date(k+'T00:00:00Z').toISOString().slice(0,10)===k&&k<=dkey(today());
@@ -5404,7 +5441,7 @@ function wordRow(w){const s=st(w),c=CS()[w.key],open=openKey===w.key,m=S.memo[w.
   const r=c?pct(recall(c)):0,rb=c?`<span class="rbar s-${s}" role="img" aria-label="覚えている見込み ${r}%"><i style="width:${r}%"></i></span>`:'';
   return `<div class="w" data-key="${w.key}"><button class="row" aria-expanded="${open}"><span class="en">${esc(w.en)}</span><span class="side"><span class="pill p-${s}">${STL[s]}</span>${rb}</span><span class="ja">${esc(w.ja)}</span></button><button class="wstar" data-act="star" aria-pressed="${starred(w.key)}" aria-label="苦手の印">${STAR}</button>
   ${open?`<div class="detail"><div class="meta">${c?`${dotsHTML(c.b)}<span>覚えている見込み ${r}%</span><span>次の復習：${ago(c.d)}</span><span>まちがい ${c.l}回</span>`:'<span>まだ学習していません</span>'}<span>${esc(w.deck.name)}</span></div>
-  ${exHTML(w)}<div><button class="sbtn" data-act="say">${SPK}発音を聞く</button></div>
+  ${exHTML(w)}${ex2HTML(w)}<div><button class="sbtn" data-act="say">${SPK}発音を聞く</button></div>
   <label style="font-size:.8rem;color:var(--sub)" for="${mid}">自分の覚え方メモ（学習中にも表示されます）</label>
   <textarea class="memo" id="${mid}" maxlength="300" placeholder="例：ex（外へ）+ pire（息）→ 息が切れる → 期限が切れる">${esc(m&&m.x?m.x:'')}</textarea></div>`:''}</div>`}
 $('#fStat').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;fStat=b.dataset.s;limit=80;renderWords()});
@@ -5437,17 +5474,18 @@ function renderAll(){
 }
 
 /* ================= study ================= */
-const CZRATE=.3;
+const CZRATE=.3,CZRATE2=.5; // review cloze share: words with only the card sentence / words with unseen extra sentences
+const czRate=w=>EX2X[w.key]?CZRATE2:CZRATE;
 let Q=[],qi=0,studying=false,sess=null,cur=null,autoT=null,undoSnap=null,toastT=null,advT=null,gradeT=null,closeT=null,sumFxT=null;
 function reviewKind(w){const b=CS()[w.key].b,r=Math.random();
   if(b<=1)return'check';                       // fresh words: objective 4-choice
-  if(CZD[w.key]&&Math.random()<CZRATE)return'cloze'; // words with an example: ~30% fill-in-the-blank, the rest keep their old mix
+  if(canCz(w)&&Math.random()<czRate(w))return'cloze'; // ~30% fill-in-the-blank (~50% with fresh extra sentences), the rest keep their old mix
   if(b===2)return r<.55?'rev':(canListen()?'listen':'check');
   if(b===3)return r<.5?'flip':'rev';
   return r<.35?'flipr':r<.6?'flip':r<.8?'rev':(canListen()?'listen':'flip')}
 function startStudy(opt){
   sessCourse=null;clearTimeout(sumFxT);let q=[];const t=today();
-  if(opt.weak){q=shuffle(ALL.filter(w=>st(w)==='weak')).slice(0,30).map(w=>({w,kind:CS()[w.key].b>=2&&CZD[w.key]&&CS()[w.key].ld!==today()&&Math.random()<CZRATE?'cloze':Math.random()<.5?'check':'rev',drill:true}))}
+  if(opt.weak){q=shuffle(ALL.filter(w=>st(w)==='weak')).slice(0,30).map(w=>({w,kind:CS()[w.key].b>=2&&canCz(w)&&CS()[w.key].ld!==today()&&Math.random()<czRate(w)?'cloze':Math.random()<.5?'check':'rev',drill:true}))}
   else if(opt.batch){q=batchPool().slice(0,S.set.batch).map(w=>({w,kind:'memo'}))}
   else if(opt.star){q=testItems(shuffle(starList()).slice(0,STARMAX),S.set.mode)}
   else if(opt.later){const lt=laterNow();q=lt?testItems(lt.k.map(k=>BYKEY[k]),S.set.mode).map(x=>Object.assign(x,{lt:true})):[]}
@@ -5555,6 +5593,7 @@ function grade(item,g){ // 0 = 分からない/不正解, 1 = あやふや, 2 = 
      if(c.hs===1){c.h=now+SH2;c.hs=2}else{delete c.h;delete c.hs}}}
   if(g===0)setStar(w.key,true); // missed / 分からない: marked 苦手
   if(!item.retry)c.ld=t;
+  if(item.kind==='cloze'&&item.cz)c.x=item.cz.n; // which sentence the cloze used, so the next one is a different sentence
   c.n++;c.t=now;save();
 }
 function memoLine(w){const m=S.memo[w.key];return m&&m.x?`<div class="memoline">メモ：${esc(m.x)}</div>`:''}
@@ -5567,8 +5606,8 @@ function kindLabel(item){const map={memo:'覚える',intro:'新しい語',check:
 function bumpBar(){if(sess.batch){const b=sess.batch;$('#sBar').style.width=Math.min(100,(qi+1-b.base)/Math.max(1,Q.length-b.base)*100)+'%';return}
   if(sess.endless){$('#sBar').style.width=((sess.q%20||20)/20*100)+'%';$('#sCount').textContent=`${sess.q%20||20} / 20`;return}
   $('#sBar').style.width=Math.min(100,(qi+1)/Q.length*100)+'%'} // A6: the bar moves when you answer
-const czjaHTML=w=>`<div class="ex czja"><div class="exja">${esc(EXK[w.key].ja).replace(/【(.+?)】/,'<b>$1</b>').replace(/[【】]/g,'')}</div></div>`;
-const alineHTML=(w,b,pop,msg,memo,pre,cz,nxt)=>`<div class="answerline ${pre?'pre':'show'}"${pre?' aria-hidden="true"':''}>${cz?czjaHTML(w):''}<div class="pair"><b>${esc(w.en)}</b>${esc(w.ja)}</div><div class="gain">${dotsHTML(b,pop)}<span>${msg}</span><span class="nxt">${nxt||'&nbsp;'}</span></div>${cz?'':pre?exHTML(w).replace('<button','<button tabindex="-1"'):exHTML(w)}${memoLine(w)?`<div class="memohold${memo?' on':''}">${memoLine(w)}</div>`:''}</div>`;
+const czjaHTML=cz=>`<div class="ex czja"><div class="exja">${jaHTML(cz.ja)}</div></div>`;
+const alineHTML=(w,b,pop,msg,memo,pre,cz,nxt)=>`<div class="answerline ${pre?'pre':'show'}"${pre?' aria-hidden="true"':''}>${cz?czjaHTML(cz):''}<div class="pair"><b>${esc(w.en)}</b>${esc(w.ja)}</div><div class="gain">${dotsHTML(b,pop)}<span>${msg}</span><span class="nxt">${nxt||'&nbsp;'}</span></div>${cz?'':pre?exHTML(w).replace('<button','<button tabindex="-1"'):exHTML(w)}${memoLine(w)?`<div class="memohold${memo?' on':''}">${memoLine(w)}</div>`:''}</div>`;
 function showItem(){
   clearTimeout(autoT);clearTimeout(flipT);clearTimeout(advT);undoSnap=null;hideToast();stopEx();const dir=cardDir;cardDir='in';
   $('#sBody').classList.remove('leaving');$('#sFoot').classList.remove('leaving');
@@ -5583,10 +5622,11 @@ function showItem(){
   if(sess.mode==='en'&&cur.kind!=='flip'&&cur.kind!=='memo'){if(cur.kind==='intro')cur.isNew=true;cur.kind='flip'} // 英単語だけ: always "see the English word → recall the meaning", new words too
 const w=cur.w,body=$('#sBody'),foot=$('#sFoot');let k=cur.kind,cz=null;
   const seen=sess.exSeen||(sess.exSeen={}),cc=CS()[w.key];
-  if(k==='cloze'&&(seen[w.key]||(cur.drill&&cc&&cc.ld===today())))cur.kind=k='rev'; // the sentence (and its answer) was already shown: ask the word instead
-  if(k==='cloze'){cz=clozeFor(w);if(!cz)cur.kind=k='rev'}
+  if(k==='cloze'&&cur.drill&&cc&&cc.ld===today())cur.kind=k='rev';
+  if(k==='cloze'){cz=clozeFor(w,seen);if(!cz)cur.kind=k='rev'} // every usable sentence (and its answer) was already shown: ask the word instead
+  cur.cz=cz;
   const full=sess.mode!=='en';
-  if(EXK[w.key]&&full&&k!=='memo')seen[w.key]=1; // every kind shows this word's example (at once or after answering)
+  if(full&&k!=='memo'){if(cz)seen[cz.id]=1;else if(EXK[w.key])seen[w.key]=1} // every kind shows one sentence of this word (at once or after answering)
   body.classList.toggle('low',k!=='intro'&&k!=='memo'&&k!=='flip'&&k!=='flipr');
   if(k==='memo'){ // set study, step 1: word and meaning together, no grading, back and forth freely
     body.innerHTML=kindLabel(cur)+`<div class="face ${dir}" id="face"><div class="big" lang="en">${esc(w.en)}</div><div class="mean">${esc(w.ja)}</div>${full?exHTML(w)+memoLine(w)+`<button class="say" id="say" aria-label="発音を聞く">${SPK}</button>`:memoLine(w)}</div>`;
@@ -5649,7 +5689,7 @@ function showGate(){ // between the two steps of set study
   $('#sFoot').innerHTML=`<button class="primary" id="toTest">テストを始める（${n}問）</button><button class="primary alt" id="reMemo">もう一度ながめる</button><button class="link" id="stopE">ここでやめる</button>`;
   $('#toTest').onclick=()=>batchPhase('test');$('#reMemo').onclick=()=>batchPhase('memo');$('#stopE').onclick=endStudy;$('#toTest').focus({preventScroll:true})}
 // a set test: 単語だけ = flip and grade yourself, 例文つき = 4 choices / cloze (same shape for 苦手 and 「さっきの」 tests)
-const testItems=(ws,mode)=>shuffle(ws).map(w=>{const isNew=!CS()[w.key];return mode==='en'?{w,kind:'flip',isNew}:{w,kind:CZD[w.key]&&Math.random()<.6?'cloze':Math.random()<.5?'check':'rev',isNew}});
+const testItems=(ws,mode)=>shuffle(ws).map(w=>{const isNew=!CS()[w.key];return mode==='en'?{w,kind:'flip',isNew}:{w,kind:canCz(w)&&Math.random()<(EX2X[w.key]?.7:.6)?'cloze':Math.random()<.5?'check':'rev',isNew}});
 function batchPhase(ph){const b=sess.batch;b.phase=ph;b.base=Q.length;const ws=b.keys.map(k=>BYKEY[k]);
   if(ph==='memo')Q.push(...ws.map(w=>({w,kind:'memo'})));
   else Q.push(...testItems(ws,sess.mode));
@@ -5701,7 +5741,7 @@ function pick(i){if(!cur||cur.done||!cur.ch||!cur.ch[i])return;cur.done=true;und
     if(isOk(j)){b.classList.add('right');mk.textContent='✓'}else if(j===i){b.classList.add('wrong');mk.textContent='✕'}else b.classList.add('dim')});
   const b0=(CS()[w.key]||{b:0}).b;grade(cur,ok?2:0);const b1=CS()[w.key].b,up=ok&&b1>b0;bumpBar();wkShow();
   if(cur.kind!=='check'||!S.set.auto)speak(cz?cur.ch.find(c=>c.ok).t:w.en);
-  $('#aline').innerHTML=alineHTML(w,b1,up,up?'記憶の強さ +1':b1<b0?'強さが下がりました':ok?'よく覚えています':laterTxt(),!ok,false,cz,whenNext(CS()[w.key]));
+  $('#aline').innerHTML=alineHTML(w,b1,up,up?'記憶の強さ +1':b1<b0?'強さが下がりました':ok?'よく覚えています':laterTxt(),!ok,false,cz?cur.cz:null,whenNext(CS()[w.key]));
   const fc=$('#face');if(fc)fc.classList.add('done',ok?'ok':'ng',cur.kind==='listen'?'lis':'seen'); // tighter card so the answer fits without scrolling
   if(ok)sparkle(document.querySelectorAll('#sFoot .choice')[i]);
   if(cz)czFill(cur.ch.findIndex(c=>c.ok));
@@ -5711,12 +5751,19 @@ function pick(i){if(!cur||cur.done||!cur.ch||!cur.ch[i])return;cur.done=true;und
   else{buzz([20,40,20]);$('#nx').focus({preventScroll:true})}
 }
 /* ---- cloze (TOEIC Part 5): blank out the **form** in the example; wrong options are forms used in other examples ---- */
-function clozeFor(w){const x=EXK[w.key],ws=CZD[w.key];if(!x||!ws)return null;const m=x.en.match(/^(.*?)\*\*(.+?)\*\*(.*)$/);if(!m)return null;
+/* Which sentence: a word with extra sentences gets one not used by its last cloze (card.x) and not yet shown in this
+   session, so the test sentence is new; the card sentence (0) only when no extra one is left. Other words: sentence 0. */
+function clozeFor(w,seen={}){const k=w.key,c=CS()[k],last=c&&Number.isInteger(c.x)?c.x:-1,xs=EX2X[k]||[];
+  const card=CZD[k]&&EXK[k]&&!seen[k]?[0]:[];
+  let ns=xs.map((_,i)=>i+1).filter(n=>n!==last&&!seen[exId(k,n)]);
+  if(!ns.length)ns=xs.length&&last===0?[]:card;
+  if(!ns.length)return null;
+  const n=ns[Math.random()*ns.length|0],x=exAt(k,n),ws=n?x.ws:CZD[k];const m=x.en.match(/^(.*?)\*\*(.+?)\*\*(.*)$/);if(!m)return null;
   const pre=m[1],form=m[2].trim(),post=m[3].replace(/\*\*/g,''),start=!pre.trim(),cap=s=>start?s[0].toUpperCase()+s.slice(1):s;
-  return{pre,post,form,start,opts:shuffle([{t:form,ok:true},...ws.map(s=>({t:cap(s),ok:false}))])}}
+  return{n,id:exId(k,n),ja:x.ja,pre,post,form,start,opts:shuffle([{t:form,ok:true},...ws.map(s=>({t:cap(s),ok:false}))])}}
 // the sentence is the same .exen button as other examples, disabled until answered (no speech / no tap that would give it away)
 function czHTML(w,cz){const tail=cz.post.match(/^(\S*)([\s\S]*)$/);
-  return `<button type="button" class="exen czen" id="czen" data-ex="${w.key}" disabled tabindex="-1" lang="en">${esc(cz.pre)}<span class="nw"><span class="czb" id="czb"><span class="sr">blank</span>${cz.opts.map(o=>`<span class="czo">${esc(o.t)}</span>`).join('')}</span>${esc(tail[1])}</span>${esc(tail[2])}<span class="exsp" aria-hidden="true">${SPK}</span></button>`}
+  return `<button type="button" class="exen czen" id="czen" data-ex="${cz.id}" disabled tabindex="-1" lang="en">${esc(cz.pre)}<span class="nw"><span class="czb" id="czb"><span class="sr">blank</span>${cz.opts.map(o=>`<span class="czo">${esc(o.t)}</span>`).join('')}</span>${esc(tail[1])}</span>${esc(tail[2])}<span class="exsp" aria-hidden="true">${SPK}</span></button>`}
 function czFill(i){const b=$('#czb'),e=$('#czen');if(!b||!e)return;b.classList.add('fill');const s=b.querySelector('.sr');if(s)s.remove();
   b.querySelectorAll('.czo').forEach((o,j)=>{if(j===i)o.classList.add('on');else o.setAttribute('aria-hidden','true')});
   e.disabled=false;e.removeAttribute('tabindex')}
