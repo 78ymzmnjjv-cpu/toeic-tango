@@ -8660,7 +8660,8 @@ function curveHTML(){
 
 // 覚え方のしくみ: 20分後・1時間後・明日 and then the gaps of a word answered right every time (computed, not promised)
 function ladderHTML(){const ds=goodDays(7),gl=n=>n===1?'明日':n<30?`${n}日後`:n<365?`約${Math.round(n/30)}か月後`:'約1年後';
-  return ['20分後','1時間後',...ds.map((d,i)=>gl(i?d-ds[i-1]:d))].map(x=>`<span>${x}</span>`).join('')}
+  const gaps=ds.map((d,i)=>i?d-ds[i-1]:d),cut=gaps.findIndex(g=>g>=MAXIV); // the longest gap once
+  return ['20分後','1時間後',...(cut<0?gaps:gaps.slice(0,cut+1)).map(gl)].map(x=>`<span>${x}</span>`).join('')}
 // settings: the personal adjustment of the course in use
 function fitText(){const f=S.fit[LTK()],n=f&&Array.isArray(f.r)?f.r.length:0,k=KK(),cn=course()==='en'?'単語だけ':'例文つき';
   if(n<FITMIN)return `いまの調整（${cn}）：標準。予定の日の復習があと${FITMIN-n}回たまると、あなたの忘れ方に合わせます。`;
