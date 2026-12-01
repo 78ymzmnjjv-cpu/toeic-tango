@@ -99,7 +99,12 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .soon:empty{display:none}
 /* learning style: a two-way switch */
 .mhead{font-family:var(--maru);font-weight:700;font-size:.86rem;margin:0 0 -4px}
-.modes{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:4px;background:var(--panel);border-radius:16px;padding:4px}
+.mhead small{font-family:var(--ja);font-weight:500;font-size:.7rem;color:var(--sub);margin-left:8px}
+.brow{display:flex;flex-direction:column;gap:6px}.brow>span{font-family:var(--maru);font-weight:700;font-size:.86rem}
+.brow .seg button{flex:1;min-width:0;padding:6px 4px}
+.mrow{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:8px}.mrow .primary:disabled{opacity:.35}
+.gate .gnum{font-family:var(--maru);font-weight:900;font-size:1rem;color:var(--sub)}.gate .gnum b{font-size:3.2rem;color:var(--ink);margin-right:4px;line-height:1}
+.modes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;background:var(--panel);border-radius:16px;padding:4px}
 .mode{position:relative;min-width:0;text-align:center;border:0;background:transparent;border-radius:12px;padding:7px 6px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;color:var(--ink);transition:background-color .15s,color .15s}
 .mode b{font-family:var(--maru);font-weight:700;font-size:clamp(.78rem,3.6vw,.9rem);line-height:1.35;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
 .mode small{font-size:clamp(.6rem,2.9vw,.66rem);color:var(--sub);line-height:1.4;white-space:nowrap}
@@ -2286,6 +2291,1032 @@ const EX = `600:0|The train was late, but we arrived at the meeting on time **an
 600:393|Ms. Young received a **scholarship** to study business abroad.|ヤングさんは海外でビジネスを学ぶための【奨学金】を受けました。
 600:394|The company **imports** coffee beans from South America.|その会社は南米からコーヒー豆を【輸入して】います。
 600:395|The café has a relaxed **atmosphere** that is good for meetings.|そのカフェには打ち合わせに向いた落ち着いた【雰囲気】があります。
+730:0|The **supervisor** approved the vacation request before leaving for the airport.|【上司】は空港へ向かう前に休暇申請を承認しました。
+730:1|The company rents additional **storage** space for old files and office supplies.|その会社は古いファイルや事務用品のために追加の【保管】スペースを借りています。
+730:2|Please send the **invoice** to our accounting department by the end of the month.|月末までに【請求書】を経理部に送ってください。
+730:3|Customers often **associate** this brand with high quality and reliable service.|お客様はこのブランドを高品質で信頼できるサービスと【結び付けて考える】ことがよくあります。
+730:4|We need to **revise** the budget before submitting it to the board.|取締役会に提出する前に、予算を【修正する】必要があります。
+730:5|The store is offering a discount on every kitchen **appliance** this weekend.|その店は今週末、すべての台所【家電製品】を割引しています。
+730:6|Managers must **ensure** that all employees complete the safety training.|管理者は、全従業員が安全研修を修了することを【確実にし】なければなりません。
+730:7|A local restaurant will **cater** the company picnic on Saturday.|地元のレストランが土曜日の会社のピクニックの料理を【ケータリングします】。
+730:8|We count the **inventory** at the end of every quarter to avoid errors.|間違いを避けるため、四半期ごとの終わりに【在庫】を数えます。
+730:9|This printer comes with a two-year **warranty** covering all repairs.|このプリンターには、すべての修理を対象とする2年間の【保証】が付いています。
+730:10|Our firm will **specialize** in tax consulting for small businesses.|当社は中小企業向けの税務相談を【専門にします】。
+730:11|She works for a **retail** chain with more than fifty stores nationwide.|彼女は全国に50店舗以上ある【小売り】チェーンで働いています。
+730:12|The marketing team presented a new **strategy** to increase online sales.|マーケティングチームはオンライン売上を伸ばす新しい【戦略】を発表しました。
+730:13|You should **consult** a lawyer before signing the contract.|契約書に署名する前に、弁護士に【相談する】べきです。
+730:14|Every guest receives one free **beverage** with their meal.|お客様全員が、食事に無料の【飲み物】を1杯受け取れます。
+730:15|Please **notify** the front desk if you plan to check out early.|早めにチェックアウトする予定でしたら、フロントに【知らせて】ください。
+730:16|The first item on the **agenda** is the new parking policy.|【議題】の最初の項目は、新しい駐車場の方針です。
+730:17|The hiking **trail** near the resort is open from spring to fall.|リゾート近くのハイキング【道】は、春から秋まで開いています。
+730:18|Your **subscription** will renew automatically unless you cancel it online.|オンラインで解約しない限り、【定期購読】は自動的に更新されます。
+730:19|Each **vendor** at the street market must display a valid permit.|ストリートマーケットの各【販売業者】は有効な許可証を掲示しなければなりません。
+730:20|A safety **inspection** of the factory is scheduled for next Tuesday.|工場の安全【点検】は来週の火曜日に予定されています。
+730:21|She stopped at the **grocery** store to buy supplies for the party.|彼女はパーティー用の品を買うため、【食料雑貨】店に立ち寄りました。
+730:22|The designer chose a soft **fabric** for the new line of jackets.|デザイナーは新しいジャケットシリーズに柔らかい【生地】を選びました。
+730:23|Please complete all the **paperwork** before your first day of work.|初出勤日の前に、すべての【書類】を仕上げてください。
+730:24|All **personnel** must wear identification badges inside the building.|【職員】は全員、建物内で身分証を着用しなければなりません。
+730:25|Customers may **inquire** about delivery options at the service counter.|お客様は、サービスカウンターで配送方法について【問い合わせる】ことができます。
+730:26|We are looking for an **experienced** chef to lead our kitchen team.|私たちは厨房チームを率いる【経験豊富な】シェフを探しています。
+730:27|The company signed a five-year **lease** on the downtown office.|その会社は中心街のオフィスについて5年間の【賃貸借契約】を結びました。
+730:28|We received **multiple** complaints about the broken elevator this week.|今週、故障したエレベーターについて【複数の】苦情が寄せられました。
+730:29|The manager will **assign** each new employee to a training group.|マネージャーは新入社員をそれぞれ研修グループに【割り当てます】。
+730:30|The company plans to **recruit** twenty engineers by the end of June.|その会社は6月末までに20人の技術者を【新規採用する】予定です。
+730:31|The annual **banquet** will be held in the grand ballroom on Friday.|毎年恒例の【宴会】は金曜日に大宴会場で開かれます。
+730:32|The conference **venue** is within walking distance of the train station.|会議の【会場】は駅から歩いて行ける距離にあります。
+730:33|Guests enjoy **complimentary** coffee and snacks in the hotel lobby.|宿泊客はホテルのロビーで【無料の】コーヒーと軽食を楽しめます。
+730:34|The speaker will **conclude** the seminar with a short question session.|講演者は短い質疑応答でセミナーを【締めくくります】。
+730:35|A large **sculpture** stands in front of the museum entrance.|大きな【彫刻】が美術館の入口の前に立っています。
+730:36|Applicants must submit the form **in person** at the main office.|応募者は本社で【直接】用紙を提出しなければなりません。
+730:37|The firm decided to **relocate** its headquarters to a larger building.|その会社は本社をより大きな建物に【移転させる】ことを決めました。
+730:38|Fresh basil is the key **ingredient** in our signature pasta sauce.|フレッシュバジルは、当店自慢のパスタソースの重要な【食材】です。
+730:39|We **anticipate** a large crowd at tomorrow's product launch.|明日の新製品発表会には大勢の来場者を【予想しています】。
+730:40|Please dial **extension** 305 to reach the accounting department.|経理部につなぐには【内線】305番におかけください。
+730:41|The **contractor** finished the kitchen renovation two days ahead of schedule.|その【請負業者】は予定より2日早く台所の改装を終えました。
+730:42|Each participant received a **certificate** after completing the training course.|参加者は全員、研修コースの修了後に【修了証】を受け取りました。
+730:43|Your membership will **expire** at the end of next month.|会員資格は来月末で【期限が切れます】。
+730:44|The **assembly** of the new desks takes only about ten minutes.|新しい机の【組み立て】にはわずか10分ほどしかかかりません。
+730:45|Full-time employees are **eligible** for the company health insurance plan.|正社員は会社の健康保険制度の【資格があります】。
+730:46|The store sells tools, paint, and other **hardware** at low prices.|その店は工具やペンキなどの【金物類】を低価格で販売しています。
+730:47|Our travel agent emailed the full **itinerary** for the Paris trip.|旅行代理店の担当者がパリ旅行の全【旅程】をメールで送ってくれました。
+730:48|The report will **highlight** the key results of this year's campaign.|その報告書は今年のキャンペーンの主な成果を【強調します】。
+730:49|The **payroll** department sends out all salary slips on the 25th.|【給与】部門は25日にすべての給与明細を発行します。
+730:50|The hotel offers **affordable** rooms for business travelers on a budget.|そのホテルは予算の限られた出張客向けに【手頃な】客室を提供しています。
+730:51|She accepted an **administrative** position in the human resources office.|彼女は人事部の【管理】職を引き受けました。
+730:52|You can **enroll** in the evening course through our website.|当社のウェブサイトから夜間コースに【登録する】ことができます。
+730:53|The firm is known for its **innovative** approach to product design.|その会社は製品デザインに対する【革新的な】取り組みで知られています。
+730:54|Sales this quarter did not **exceed** our original forecast.|今四半期の売上は当初の予測を【超え】ませんでした。
+730:55|Visitors must show a **valid** ID at the security desk.|来訪者は警備デスクで【有効な】身分証を提示しなければなりません。
+730:56|Light **refreshments** will be provided during the break.|休憩中に【軽食】が提供されます。
+730:57|The **merger** of the two banks was announced on Monday.|その2つの銀行の【合併】は月曜日に発表されました。
+730:58|Visitors can buy traditional **craft** made by local artists at the fair.|来場者は、地元の芸術家が作った伝統的な【工芸品】を催しで購入できます。
+730:59|Please suggest an **alternative** date for the training session.|研修会の【代わりの】日程をご提案ください。
+730:60|We stayed in a **historic** hotel built in the nineteenth century.|私たちは19世紀に建てられた【歴史的な】ホテルに泊まりました。
+730:61|Both sides will **negotiate** the terms of the contract next week.|双方は来週、契約条件を【交渉します】。
+730:62|Only **qualified** candidates will be invited for an interview.|【適任の】候補者だけが面接に招かれます。
+730:63|The **receptionist** greeted every visitor with a warm smile.|【受付係】はすべての来訪者に温かい笑顔で挨拶しました。
+730:64|Please **pick up** your order at the counter after five o'clock.|5時以降にカウンターでご注文の品を【お引き取り】ください。
+730:65|We will **evaluate** each proposal carefully before making a decision.|決定を下す前に、各提案を慎重に【評価します】。
+730:66|The owners plan to **remodel** the lobby early next year.|オーナーは来年の初めにロビーを【改築する】予定です。
+730:67|Every **patron** receives a discount card on opening day.|開店日には【利用客】全員が割引カードを受け取ります。
+730:68|The new campaign should **generate** more interest among young customers.|新しいキャンペーンは若い顧客の間でより多くの関心を【生み出す】はずです。
+730:69|We offer **overnight** delivery on all orders placed before noon.|正午前のご注文はすべて【翌日配達】でお届けします。
+730:70|The company's **revenue** rose by ten percent last year.|その会社の【収益】は昨年10パーセント増加しました。
+730:71|Please attach a brief **summary** of your findings to the report.|報告書には調査結果の簡単な【要約】を添付してください。
+730:72|Customers were asked to fill out a short **questionnaire** after the visit.|お客様は来店後に短い【アンケート】への記入を求められました。
+730:73|**Tourism** is the main source of income for this coastal town.|【観光】は、この海辺の町の主な収入源です。
+730:74|Applicants need **prior** experience in sales to be considered for this position.|この職に応募するには、営業での【事前の】経験が必要です。
+730:75|Our new vacuum cleaner is designed for **household** use only.|当社の新しい掃除機は【家庭】用のみを想定して設計されています。
+730:76|The software firm hopes to **acquire** a smaller competitor next year.|そのソフトウェア会社は来年、より小さな競合他社を【買収する】ことを望んでいます。
+730:77|The **pharmacy** on Main Street is open until midnight.|メインストリートの【薬局】は深夜まで開いています。
+730:78|She will **oversee** the construction of the new warehouse.|彼女は新しい倉庫の建設を【監督します】。
+730:79|The director will **outline** the new safety rules at the meeting.|部長は会議で新しい安全規則を【説明します】。
+730:80|The flight will take **approximately** two hours to reach Seoul.|ソウルまでのフライトは【約】2時間かかります。
+730:81|The new software has greatly improved employee **productivity**.|新しいソフトウェアは従業員の【生産性】を大幅に向上させました。
+730:82|She received an award for her **outstanding** service to customers.|彼女は顧客への【素晴らしい】サービスで賞を受けました。
+730:83|The company will **implement** the new system in January.|会社は1月に新しいシステムを【導入します】。
+730:84|The festival received a lot of **publicity** in the local newspapers.|その祭りは地元の新聞で多くの【宣伝】を受けました。
+730:85|Frozen foods are located in the third **aisle** of the supermarket.|冷凍食品はスーパーの3番目の【通路】にあります。
+730:86|The **audience** applauded warmly at the end of the presentation.|発表の終わりに【聴衆】は温かい拍手を送りました。
+730:87|The conference hall has a seating **capacity** of five hundred.|その会議場は500人の座席【収容能力】があります。
+730:88|The store has a wide **selection** of winter coats and boots.|その店は冬用のコートやブーツの幅広い【品揃え】があります。
+730:89|The **fundraising** event raised enough money to build a new library.|【募金】イベントは新しい図書館を建てるのに十分な資金を集めました。
+730:90|Analysts **predict** that housing prices will rise next year.|アナリストは来年、住宅価格が上がると【予測しています】。
+730:91|The museum will **reopen** next month after extensive repairs.|その美術館は大規模な修繕の後、来月【再開します】。
+730:92|The factory purchased new **machinery** to speed up production.|工場は生産を速めるために新しい【機械類】を購入しました。
+730:93|The car **dealership** is offering free maintenance for one year.|その自動車【販売代理店】は1年間の無料整備を提供しています。
+730:94|Please do not leave boxes in the **hallway** near the exit.|出口近くの【廊下】に箱を置かないでください。
+730:95|The mayor launched a new **initiative** to reduce traffic downtown.|市長は中心街の交通量を減らす新しい【取り組み】を開始しました。
+730:96|The firm hired several **talented** designers from top universities.|その会社は一流大学から【才能のある】デザイナーを数人採用しました。
+730:97|Documents can be sent **via** email or regular mail.|書類はメールまたは通常の郵便【経由で】送ることができます。
+730:98|We worked together to **resolve** the billing problem quickly.|私たちは請求の問題を迅速に【解決する】ために協力しました。
+730:99|The building will **undergo** major renovations this summer.|その建物は今年の夏、大規模な改装を【受けます】。
+730:100|Each new member will receive an information **packet** by mail.|新規会員には、郵送で案内の【書類一式】が届きます。
+730:101|The author is writing a **biography** of a famous business leader.|その著者は有名な経営者の【伝記】を書いています。
+730:102|Our goal is to **engage** customers through social media.|私たちの目標は、ソーシャルメディアを通じて顧客を【関与させる】ことです。
+730:103|The founder's speech helped **inspire** the young employees.|創業者のスピーチは若手社員を【鼓舞する】のに役立ちました。
+730:104|Please include only **relevant** documents with your application.|申込書には【関連のある】書類だけを同封してください。
+730:105|I will **remind** the team about tomorrow's deadline.|明日の締め切りについてチームに【思い出させます】。
+730:106|The **tenant** reported a leaking pipe to the building manager.|【賃借人】は水漏れしているパイプをビルの管理者に報告しました。
+730:107|The insurance **coverage** includes damage caused by storms.|その保険の【補償範囲】には、嵐による損害が含まれます。
+730:108|The **aircraft** landed safely despite the heavy rain.|【航空機】は大雨にもかかわらず無事に着陸しました。
+730:109|Workers will **restore** the old theater to its original condition.|作業員は古い劇場を元の状態に【修復します】。
+730:110|Our customers are **primarily** small businesses in the region.|当社の顧客は【主に】地域の中小企業です。
+730:111|The store **typically** opens at nine o'clock on weekdays.|その店は平日、【通常は】9時に開店します。
+730:112|We need a **reliable** supplier who can deliver on time.|私たちは時間どおりに納品できる【信頼できる】仕入れ先を必要としています。
+730:113|Please send me a **quote** for fifty office chairs.|オフィス用の椅子50脚の【見積もり】を送ってください。
+730:114|Employees will receive extra pay for any **overtime** worked.|従業員は働いた【残業】に対して割増の給与を受け取ります。
+730:115|The editor returned the **manuscript** with several suggestions.|編集者はいくつかの提案を添えて【原稿】を返却しました。
+730:116|The **recipient** must sign for the package upon delivery.|【受領者】は配達時に荷物の受け取りに署名しなければなりません。
+730:117|The park is home to a wide variety of **wildlife**.|その公園には多種多様な【野生動物】が生息しています。
+730:118|We offer **flexible** working hours for parents of young children.|幼い子どもを持つ親のために【柔軟な】勤務時間を提供しています。
+730:119|Every **transaction** is recorded in the company database.|すべての【取引】は会社のデータベースに記録されます。
+730:120|**Numerous** customers have praised the new return policy.|【数多くの】お客様が新しい返品方針を称賛しています。
+730:121|Clear goals can **motivate** employees to work harder.|明確な目標は、従業員がより懸命に働くよう【やる気にさせる】ことができます。
+730:122|She is a **dedicated** nurse who works long hours.|彼女は長時間働く【献身的な】看護師です。
+730:123|New lighting will **enhance** the look of the entrance hall.|新しい照明が玄関ホールの見栄えを【高めます】。
+730:124|Many employees **commute** to the city center by train.|多くの従業員が電車で市の中心部まで【通勤しています】。
+730:125|She will **coordinate** the schedules of all five speakers.|彼女は5人の講演者全員のスケジュールを【調整します】。
+730:126|The new library is easily **accessible** by public transportation.|新しい図書館は公共交通機関で簡単に【行けます】。
+730:127|The company will cover your **accommodation** during the business trip.|会社は出張中のあなたの【宿泊施設】の費用を負担します。
+730:128|We plan to **equip** every classroom with a projector.|すべての教室にプロジェクターを【備え付ける】予定です。
+730:129|The hotel is famous for its **exceptional** customer service.|そのホテルは【非常に優れた】接客で有名です。
+730:130|We signed a **long-term** contract with our main supplier.|私たちは主要な仕入れ先と【長期の】契約を結びました。
+730:131|The new project turned out to be more **challenging** than expected.|新しい企画は予想より【やりがいのある】ものになりました。
+730:132|The **county** government is building a new community center.|【郡】政府は新しいコミュニティセンターを建設しています。
+730:133|Please do not **hesitate** to contact us if you have questions.|ご質問がありましたら、【ためらわず】ご連絡ください。
+730:134|The technician performs a **routine** check of the machines every week.|技術者は毎週、機械の【いつもの】点検を行います。
+730:135|Workers must wear **protective** gear at all times.|作業員は常に【保護用の】装備を着用しなければなりません。
+730:136|We value your **input** on the design of the new website.|新しいウェブサイトのデザインについて、皆様の【意見】を大切にします。
+730:137|Our company will have a booth at the trade **expo** next month.|当社は来月の貿易【展示会】にブースを出します。
+730:138|A **mechanical** problem delayed the departure of the flight.|【機械の】不具合でフライトの出発が遅れました。
+730:139|The report gives a **comprehensive** overview of the market.|その報告書は市場の【総合的な】概要を示しています。
+730:140|You need a **prescription** to buy this medicine.|この薬を買うには【処方箋】が必要です。
+730:141|Please **inform** all staff that the office will close early.|事務所が早く閉まることを全職員に【知らせて】ください。
+730:142|Only **authorized** personnel may enter the server room.|【権限を与えられた】職員だけがサーバー室に入れます。
+730:143|Monthly water **usage** is shown on the first page of the bill.|毎月の水の【使用量】は請求書の1ページ目に記載されています。
+730:144|Many customers were **disappointed** by the long waiting time.|多くのお客様が長い待ち時間に【がっかりしました】。
+730:145|The company will **reveal** its new logo at the press event.|会社は報道向けイベントで新しいロゴを【明らかにします】。
+730:146|There is an electrical **outlet** next to the conference table.|会議用テーブルの隣に電気の【コンセント】があります。
+730:147|Gas and other **utility** bills are included in the rent.|ガスなどの【公共サービス】料金は家賃に含まれています。
+730:148|The new tax law will bring **substantial** savings to small firms.|新しい税法は中小企業に【かなりの】節約をもたらします。
+730:149|This is an **internal** memo and should not be shared outside.|これは【社内の】連絡文書なので、社外に共有してはいけません。
+730:150|We offer special discounts to **loyal** customers who shop every month.|毎月買い物をする【常連の】お客様に特別割引を提供しています。
+730:151|The department store is having a sale on **cookware** this week.|そのデパートは今週、【調理器具】のセールを行っています。
+730:152|A new advertising campaign helped **boost** sales during the holidays.|新しい広告キャンペーンは、休暇期間の売上を【高める】のに役立ちました。
+730:153|Our **knowledgeable** staff can answer any question about the products.|【知識が豊富な】スタッフが製品に関するあらゆる質問にお答えします。
+730:154|The team is **committed** to delivering high-quality service.|そのチームは質の高いサービスの提供に【熱心に取り組んでいます】。
+730:155|Sales agents earn a **commission** on every contract they close.|営業担当者は成立させた契約ごとに【歩合】を得ます。
+730:156|The sports **section** of the store is on the second floor.|その店のスポーツ【部門】は2階にあります。
+730:157|The project **timeline** shows all major deadlines through December.|企画の【予定表】には12月までの主な締め切りがすべて示されています。
+730:158|Visitors can buy a **souvenir** at the gift shop near the exit.|来場者は出口近くのギフトショップで【お土産】を買えます。
+730:159|Members get **exclusive** access to the lounge and private events.|会員はラウンジや非公開イベントへの【限定の】利用権を得られます。
+730:160|Workers will repaint the **exterior** of the building in May.|作業員は5月にその建物の【外観】を塗り直します。
+730:161|Please **tune** your radio to channel 95 for the traffic report.|交通情報はラジオを95チャンネルに【合わせて】お聞きください。
+730:162|I can **assure** you that your order will arrive by Friday.|ご注文の品は金曜日までに届くことを【保証します】。
+730:163|The manufacturer had to **recall** thousands of defective toasters.|製造業者は数千台の欠陥トースターを【回収し】なければなりませんでした。
+730:164|Please keep the original and send us a **duplicate** of the form.|原本は手元に置き、用紙の【複製】を私たちに送ってください。
+730:165|Thank you for your **patience** while we repair the system.|システムを修理している間の【ご辛抱】に感謝します。
+730:166|We spent the afternoon **sightseeing** in the old part of the city.|私たちは午後を市の旧市街での【観光】に費やしました。
+730:167|Climbers should bring warm clothes and proper **gear**.|登山者は暖かい服と適切な【装備】を持参してください。
+730:168|We are **thrilled** to announce the opening of our second branch.|2号店の開店をお知らせできて【ワクワクしています】。
+730:169|The **transition** to the new software went smoothly.|新しいソフトウェアへの【移行】は順調に進みました。
+730:170|Our **mission** is to provide affordable health care to everyone.|私たちの【使命】は、手頃な医療をすべての人に提供することです。
+730:171|We **tailor** each tour package to meet the needs of the client.|私たちはお客様のニーズに応えるよう、各ツアーパッケージを【合わせて】作ります。
+730:172|Good **nutrition** is important for staying healthy and productive.|健康で生産的に過ごすには、良い【栄養】が大切です。
+730:173|The **outdated** software caused frequent errors in the system.|【時代遅れの】ソフトウェアがシステムで頻繁にエラーを起こしました。
+730:174|The committee decided to **reject** the proposal due to high costs.|委員会は費用が高いため、その提案を【却下する】ことを決めました。
+730:175|A faulty **component** caused the machine to stop working.|欠陥のある【部品】が原因で、機械が動かなくなりました。
+730:176|The company is expanding into **urban** areas across the country.|その会社は全国の【都市の】地域へ事業を拡大しています。
+730:177|A small **adjustment** to the schedule should solve the problem.|スケジュールを少し【調整する】だけで問題は解決するはずです。
+730:178|Please reply **promptly** so we can finalize the arrangements.|手配を確定できるよう、【迅速に】ご返信ください。
+730:179|Winning the national award was her greatest **accomplishment**.|全国的な賞の受賞は、彼女の最大の【業績】でした。
+730:180|Experts will discuss new trends at the industry **forum** in May.|専門家は5月の業界【フォーラム】で新しい傾向を論じます。
+730:181|**Domestic** flights are usually cheaper than international ones.|【国内の】航空便は、たいてい国際線より安くなります。
+730:182|A **round-trip** ticket to Boston costs less than two single tickets.|ボストンへの【往復の】切符は、片道切符2枚より安くなります。
+730:183|Use this tool to **calculate** your monthly electricity cost.|このツールを使って毎月の電気代を【計算して】ください。
+730:184|The **popularity** of online shopping has grown rapidly.|ネット通販の【人気】は急速に高まっています。
+730:185|More employees now prefer **remote** work to office work.|今ではより多くの従業員が、オフィス勤務より【リモートの】勤務を好みます。
+730:186|Travelers may **encounter** delays because of the snowstorm.|旅行者は吹雪のために遅れに【遭遇する】かもしれません。
+730:187|You can **convert** the file to PDF format with this program.|このプログラムでファイルをPDF形式に【変換する】ことができます。
+730:188|We held a **videoconference** with our overseas branch this morning.|私たちは今朝、海外支店と【テレビ会議】を開きました。
+730:189|Please include your **postal** code on the delivery form.|配送用紙に【郵便】番号を記入してください。
+730:190|City rules **prohibit** parking in front of the main entrance.|市の規則は正面入口の前での駐車を【禁止しています】。
+730:191|Inspectors will **assess** the damage after the storm.|検査官は嵐の後、被害を【査定します】。
+730:192|Could you **clarify** the rules for submitting expense reports?|経費報告書の提出規則を【明確にして】いただけますか。
+730:193|She runs an **independent** bookstore near the university.|彼女は大学の近くで【独立した】書店を経営しています。
+730:194|The client sent an **urgent** request for revised figures.|顧客は修正した数字を求める【緊急の】依頼を送ってきました。
+730:195|The factory is hiring **skilled** workers for the night shift.|その工場は夜勤のために【熟練した】作業員を雇っています。
+730:196|The manager's closing **remark** made everyone laugh.|マネージャーの最後の【発言】は皆を笑わせました。
+730:197|The museum is open every **weekday** from nine to five.|その美術館は毎【平日】9時から5時まで開いています。
+730:198|We sell **personalized** mugs printed with your company logo.|貴社のロゴを印刷した【名前入りの】マグカップを販売しています。
+730:199|Remove the **stain** with warm water and a mild soap.|ぬるま湯と中性せっけんで【シミ】を落としてください。
+730:200|The company wants to **pursue** new business opportunities overseas.|その会社は海外で新しい事業機会を【追求し】たいと考えています。
+730:201|We hire **seasonal** workers during the busy holiday period.|繁忙な休暇期間には【季節の】労働者を雇います。
+730:202|Your **presence** at the awards ceremony would mean a lot to us.|授賞式にご【出席】いただければ、私たちにとって大きな意味があります。
+730:203|The restaurant serves a generous **portion** of rice with every meal.|そのレストランはどの食事にもたっぷり【1人前】のご飯を付けています。
+730:204|We hope to **retain** our best employees by offering bonuses.|賞与を出すことで、最も優秀な従業員を【引き留めたい】と考えています。
+730:205|The sign must be clearly **visible** from the main road.|その看板は大通りからはっきり【見える】ようにしなければなりません。
+730:206|Please read the instructions **thoroughly** before using the machine.|機械を使う前に、説明書を【徹底的に】読んでください。
+730:207|Passengers should keep their **belongings** with them at all times.|乗客は常に【所持品】を身の回りに置いておいてください。
+730:208|Her first **paycheck** arrived two weeks after she started work.|彼女の最初の【給与】は、働き始めて2週間後に届きました。
+730:209|Please **delete** all old files before you update the system.|システムを更新する前に、古いファイルをすべて【削除して】ください。
+730:210|The store has a large **dairy** section with milk and cheese.|その店には牛乳やチーズを置いた大きな【乳製品】売り場があります。
+730:211|Our designers **collaborate** with engineers on every new product.|当社のデザイナーは新製品のたびに技術者と【協力します】。
+730:212|Customers can **stream** the training video from any device.|お客様はどの端末からでも研修動画を【ストリーミング再生】できます。
+730:213|The committee will **consist** of five members from different departments.|その委員会は異なる部署の5人の委員【から構成されます】。
+730:214|Applicants should not **assume** that their forms were received.|応募者は、用紙が受理されたものと【想定し】てはいけません。
+730:215|Teaching is a respected **profession** in many countries.|教えることは多くの国で尊敬される【職業】です。
+730:216|Good communication is **crucial** to the success of any team.|良好な意思疎通は、どのチームの成功にも【極めて重要】です。
+730:217|This card will **entitle** you to a ten percent discount.|このカードで、10パーセントの割引を受ける【権利が得られます】。
+730:218|The bakery plans to **expand** its business into two new cities.|そのパン屋は事業を新たな2つの都市へ【拡大する】計画です。
+730:219|The **partnership** between the two firms began in 2020.|その2社の【提携】は2020年に始まりました。
+730:220|There is a small **scratch** on the surface of the new table.|新しいテーブルの表面に小さな【ひっかき傷】があります。
+730:221|Employees receive full **compensation** for any travel expenses.|従業員は出張の経費について全額の【補償】を受けられます。
+730:222|The company has shown **steady** growth over the past decade.|その会社は過去10年間にわたって【安定した】成長を示しています。
+730:223|The audience gave an **enthusiastic** response to the new product.|観客は新製品に【熱心な】反応を示しました。
+730:224|Customers have great **faith** in the quality of our products.|お客様は当社製品の品質に大きな【信頼】を寄せています。
+730:225|Prices may **differ** from store to store.|価格は店舗によって【異なる】場合があります。
+730:226|It is **critical** that we finish the report before Friday.|金曜日までに報告書を仕上げることが【重大】です。
+730:227|A **physician** will examine each worker during the health check.|健康診断の間、【医師】が各従業員を診察します。
+730:228|Our team has **consistently** met its sales targets.|私たちのチームは売上目標を【常に】達成してきました。
+730:229|The technology **sector** added thousands of jobs last year.|昨年、技術【部門】は数千の雇用を生み出しました。
+730:230|A larger staff will reduce each employee's **workload**.|スタッフが増えれば、各従業員の【仕事量】が減ります。
+730:231|We will **fulfill** your order within three business days.|ご注文には3営業日以内に【対応いたします】。
+730:232|The author did not **cite** any sources in the article.|著者はその記事で情報源を一切【挙げ】ませんでした。
+730:233|The company has a **diverse** team from many countries.|その会社には多くの国から集まった【多様な】チームがあります。
+730:234|**Hopefully**, the shipment will arrive before the weekend.|【できれば】、荷物は週末までに届くでしょう。
+730:235|We have received many new orders **lately**.|【最近】、新しい注文をたくさん受けています。
+730:236|The shop just received a **brand-new** model of the camera.|その店はちょうど【新品の】カメラの新型を受け取りました。
+730:237|The staff held an **informal** meeting over lunch.|スタッフは昼食をとりながら【非公式の】会合を開きました。
+730:238|A **shortage** of skilled workers has slowed construction.|熟練労働者の【不足】が建設を遅らせています。
+730:239|A **portrait** of the company founder hangs in the lobby.|創業者の【肖像画】がロビーに掛けられています。
+730:240|The hotel is **fairly** expensive but offers excellent service.|そのホテルは【かなり】高価ですが、優れたサービスを提供しています。
+730:241|Please do not **disturb** guests who are resting in the lounge.|ラウンジで休んでいるお客様を【邪魔し】ないでください。
+730:242|You can **modify** your reservation online until Friday.|金曜日まで、オンラインで予約を【変更する】ことができます。
+730:243|The new design will **transform** the old warehouse into offices.|新しい設計は古い倉庫をオフィスに【一変させます】。
+730:244|We aim to **eliminate** unnecessary costs this year.|今年は無駄な費用を【排除する】ことを目指しています。
+730:245|The **removal** of the old equipment will take two days.|古い設備の【撤去】には2日かかります。
+730:246|The **ownership** of the building changed hands last year.|その建物の【所有権】は昨年、人手に渡りました。
+730:247|Staff are trained to **interact** politely with all customers.|スタッフはすべてのお客様と丁寧に【交流する】よう訓練されています。
+730:248|The **eventual** winner will be announced at the end of the month.|【最終的な】優勝者は月末に発表されます。
+730:249|We **strive** to deliver every order on time.|私たちはすべての注文を時間どおりに届けるよう【努力しています】。
+730:250|Under normal **circumstances**, orders ship within two business days.|通常の【状況】では、注文は2営業日以内に発送されます。
+730:251|Employees must **adapt** quickly to the new working environment.|従業員は新しい職場環境に素早く【順応し】なければなりません。
+730:252|The resort is famous for its **luxury** suites and ocean views.|そのリゾートは【高級な】スイートルームと海の眺めで有名です。
+730:253|The repair was **surprisingly** inexpensive and finished in one day.|修理は【驚くほど】安く、1日で終わりました。
+730:254|The airline had to **suspend** all flights because of the storm.|その航空会社は嵐のため、全便を【一時停止し】なければなりませんでした。
+730:255|The **statistics** show that online sales doubled last year.|【統計数値】は、昨年オンライン売上が2倍になったことを示しています。
+730:256|A recent **poll** shows that most customers prefer the new design.|最近の【アンケート】は、大半の顧客が新しいデザインを好むことを示しています。
+730:257|The director will **resign** at the end of the fiscal year.|部長は会計年度の終わりに【辞任します】。
+730:258|She expressed her **gratitude** to the volunteers at the event.|彼女はそのイベントでボランティアの人々に【感謝】を述べました。
+730:259|The sponsorship gave the brand valuable **exposure** to new markets.|そのスポンサー契約は、ブランドに新しい市場への貴重な【露出】をもたらしました。
+730:260|**Housekeeping** staff clean each room before noon.|【客室清掃】の係は、正午までに各部屋を掃除します。
+730:261|There are no **vacant** rooms at the hotel during the festival.|祭りの期間中、そのホテルに【空いている】部屋はありません。
+730:262|Smoking is not allowed on the **premises** of the factory.|工場の【敷地】内では喫煙は認められていません。
+730:263|We **owe** our success to the hard work of every employee.|私たちの成功は、全従業員の努力の【おかげです】。
+730:264|A new filing system will **ease** the workload of the office staff.|新しい書類整理の仕組みは、事務スタッフの仕事量を【和らげます】。
+730:265|Experts **urge** consumers to compare prices before buying.|専門家は、買う前に価格を比べるよう消費者に【強く勧めています】。
+730:266|Customers are **kindly** asked to remain seated until the bus stops.|お客様は、バスが止まるまで着席したままで【どうぞ】お願いします。
+730:267|The product contains no **artificial** colors or flavors.|この製品には【人工の】着色料や香料は含まれていません。
+730:268|The charts **illustrate** how sales have changed over the year.|その図表は、1年を通じて売上がどう変化したかを【説明しています】。
+730:269|Please review the policy and act **accordingly**.|方針を確認し、【それに応じて】行動してください。
+730:270|The new rule will **restrict** access to the storage room.|新しい規則は保管室への立ち入りを【制限します】。
+730:271|You may **substitute** olive oil for butter in this recipe.|このレシピではバターの代わりにオリーブオイルを【代用して】もかまいません。
+730:272|The product received **favorable** reviews from many critics.|その製品は多くの評論家から【好意的な】批評を受けました。
+730:273|Our staff's experience is our greatest **asset**.|スタッフの経験は私たちの最大の【財産】です。
+730:274|He answered every question in a polite and professional **manner**.|彼は礼儀正しく専門家らしい【やり方】で、すべての質問に答えました。
+730:275|Customers expressed **relief** when the store reopened.|店が再開すると、お客様は【安堵】の気持ちを表しました。
+730:276|All the conference rooms are **occupied** until three o'clock.|会議室はすべて3時まで【使用中】です。
+730:277|Men and women **alike** are welcome to apply for the position.|男性も女性も【同様に】、その職に応募できます。
+730:278|The company has invested **heavily** in new technology.|その会社は新しい技術に【大いに】投資してきました。
+730:279|We were pleased with the **outcome** of the negotiations.|私たちは交渉の【結果】に満足しました。
+730:280|She tried to **persuade** the manager to extend the deadline.|彼女は締め切りを延ばすよう、マネージャーを【説得しよう】としました。
+730:281|The instructions were so **confusing** that nobody could follow them.|説明書は非常に【紛らわしく】、誰も従えませんでした。
+730:282|Please **dispose** of the packaging in the recycling bin.|梱包材はリサイクル箱に【処分して】ください。
+730:283|He is a **prominent** lawyer known for handling corporate cases.|彼は企業案件を扱うことで知られる【有名な】弁護士です。
+730:284|The university **faculty** voted to change the course schedule.|大学の【教員】たちは授業日程を変更することに賛成票を投じました。
+730:285|We have an **in-house** team that handles all our printing.|当社には、印刷をすべて担当する【社内の】チームがあります。
+730:286|The city is growing **rapidly** thanks to new businesses.|新しい企業のおかげで、その市は【急速に】成長しています。
+730:287|Police will **investigate** the cause of the fire.|警察は火災の原因を【調査します】。
+730:288|**Apparently**, the shipment was delayed by bad weather.|【どうやら】荷物は悪天候で遅れたようです。
+730:289|The camera can **capture** images even in very low light.|そのカメラは非常に暗い所でも画像を【捉える】ことができます。
+730:290|We do not have **sufficient** funds to hire more staff.|これ以上スタッフを雇うのに【十分な】資金がありません。
+730:291|The items will be shipped **separately** from the main order.|それらの品は主な注文とは【別々に】発送されます。
+730:292|She **seldom** takes a day off during the busy season.|彼女は繁忙期にはほとんど休みを取り【ません】。
+730:293|Please **concentrate** on finishing the report before the meeting.|会議の前に報告書を仕上げることに【集中して】ください。
+730:294|The firm decided to **abandon** the project due to rising costs.|その会社は費用の高騰を理由に、企画を【断念する】ことを決めました。
+730:295|The main **objective** of the meeting is to approve the budget.|会議の主な【目的】は予算を承認することです。
+730:296|The customer received a **partial** refund for the damaged item.|お客様は破損した品について【一部の】返金を受けました。
+730:297|The company set an **ambitious** goal of doubling its revenue.|その会社は収益を倍にするという【野心的な】目標を掲げました。
+730:298|Please use **caution** when walking on the wet floor.|濡れた床を歩くときは【注意】してください。
+s1:0|**According to** the survey, most employees prefer flexible working hours.|調査【によれば】、ほとんどの従業員は柔軟な勤務時間を好みます。
+s1:1|The consultant **advised** us to renew the contract before June.|コンサルタントは6月までに契約を更新するよう私たちに【勧めました】。
+s1:2|The new software **appears** to be compatible with all our devices.|新しいソフトウェアは、すべての機器に対応している【ようです】。
+s1:3|Which of the following **best** describes the purpose of the notice?|次のうち、お知らせの目的を【最もよく】説明しているのはどれですか。
+s1:4|Sales staff **belong** to the regional office in Osaka.|営業スタッフは大阪の地域事務所に【所属しています】。
+s1:5|Several residents are **concerned** about the noise from the construction site.|数人の住民が工事現場の騒音を【心配しています】。
+s1:6|We **conclude** that the new layout will reduce waiting times.|私たちは、新しい配置で待ち時間が減ると【結論付けます】。
+s1:7|The article includes an **excerpt** from the CEO's recent speech.|その記事には、社長の最近の演説からの【抜粋】が含まれています。
+s1:8|The tone of the e-mail **implies** that the deadline is flexible.|そのメールの調子は、締め切りに融通がきくことを【ほのめかしています】。
+s1:9|The two candidates have a lot **in common**, including their experience.|その2人の候補者には、経験をはじめ【共通する】点が多くあります。
+s1:10|The chart **indicates** that sales rose sharply in March.|そのグラフは、3月に売り上げが急増したことを【示しています】。
+s1:11|From the letter, we can **infer** that the company plans to expand.|その手紙から、会社が拡大を計画していると【推測できます】。
+s1:12|Mr. Lee **intends** to submit his report by Friday afternoon.|リー氏は金曜の午後までに報告書を提出する【つもりです】。
+s1:13|Readers are **invited** to submit their opinions by e-mail.|読者の皆様は、ご意見をメールで提出するよう【求められています】。
+s1:14|The store **mainly** sells outdoor equipment and camping supplies.|その店は【主に】アウトドア用品とキャンプ用品を販売しています。
+s1:15|The manager did not **mention** the change in the schedule.|部長は予定の変更については【述べ】ませんでした。
+s1:16|The flight will **most likely** be delayed because of the storm.|嵐のため、そのフライトは【おそらく】遅れるでしょう。
+s1:17|The contract **states** that payment is due within thirty days.|契約書には、支払いは30日以内に行うと【明記されています】。
+s1:18|The survey results **suggest** that customers want faster delivery.|調査結果は、顧客がより速い配送を望んでいることを【示唆しています】。
+s1:19|The annual conference will **take place** in Singapore this year.|今年の年次会議はシンガポールで【行われます】。
+s1:20|The new system will **enable** staff to access files from home.|新しいシステムにより、スタッフは自宅からファイルにアクセス【できるようになります】。
+s1:21|Road signs **warn** drivers about the slippery surface ahead.|道路標識は、この先の滑りやすい路面について運転手に【警告しています】。
+s1:22|It is hard to **justify** such a large expense during a slow year.|業績が低調な年にこれほど大きな出費を【正当化する】のは困難です。
+s1:23|The advertisement was **misleading** because it left out the extra fees.|その広告は追加料金に触れていなかったため、【誤解を招きやすい】ものでした。
+s1:24|A **misunderstanding** about the date caused the delay.|日付についての【誤解】が遅れの原因となりました。
+s1:25|The magazine will **profile** the city's most successful entrepreneurs.|その雑誌は、市で最も成功した起業家たちを【紹介します】。
+s1:26|The firm plans to **publicize** its new product line next month.|その会社は来月、新しい製品ラインを【宣伝する】予定です。
+s1:27|The manager tried to **reassure** customers that the problem would be fixed.|部長は、問題は修正されると顧客を【安心させ】ようとしました。
+s2:0|A woman is **placing** a cup on the tray.|女性がカップをトレイの上に【置いています】。
+s2:1|Two men are **wearing** safety helmets at the construction site.|2人の男性が工事現場で安全ヘルメットを【身につけています】。
+s2:2|The chairs are **facing** the stage.|椅子はステージの方を【向いています】。
+s2:3|A **sign** is posted on the wall near the entrance.|入口近くの壁に【標識】が掲示されています。
+s2:4|A man is **reaching** for a book on the top shelf.|男性が一番上の棚にある本に【手を伸ばしています】。
+s2:5|A clerk is **handing** a receipt to a customer.|店員が客にレシートを【渡しています】。
+s2:6|A gardener is **watering** the flowers near the fountain.|庭師が噴水の近くの花に【水をやっています】。
+s2:7|The guide is **pointing** at a map on the wall.|ガイドが壁の地図を【指し示しています】。
+s2:8|Two bicycles are parked **side by side** near the entrance.|2台の自転車が入口の近くに【並んで】止められています。
+s2:9|Passengers are **boarding** a ferry at the pier.|乗客が桟橋でフェリーに【乗り込んでいます】。
+s2:10|A notice has been **posted** on the bulletin board.|お知らせが掲示板に【掲示されています】。
+s2:11|Customers are **lining up** in front of the ticket counter.|客が切符売り場の前に【並んでいます】。
+s2:12|Some tools are **laid out** on a workbench.|何本かの道具が作業台の上に【広げられています】。
+s2:13|A narrow path **leads to** the entrance of the garden.|細い小道が庭の入口へ【続いています】。
+s2:14|The workers are wearing **gloves** while handling the boxes.|作業員たちは箱を扱う間、【手袋】をはめています。
+s2:15|A man is **paging through** a magazine at the café.|男性がカフェで雑誌の【ページをめくっています】。
+s2:16|A worker is **removing** a sign from the window.|作業員が窓から看板を【取り外しています】。
+s2:17|A cyclist is **resting** on a bench along the river.|自転車に乗った人が川沿いのベンチで【休んでいます】。
+s2:18|The market is **crowded** with shoppers this afternoon.|その市場は今日の午後、買い物客で【混雑しています】。
+s2:19|Some papers are **spread out** on the desk.|何枚かの書類が机の上に【広げられています】。
+s2:20|Several coats **hang** on hooks beside the door.|数着のコートがドアの横のフックに【かかっています】。
+s2:21|A **row** of bicycles is parked outside the library.|図書館の外に自転車が一【列】に止められています。
+s2:22|A technician is **examining** a piece of equipment.|技術者が機器を【詳しく調べています】。
+s2:23|A clerk is **arranging** fruit on a display table.|店員が陳列台に果物を【並べています】。
+s2:24|A man is **positioning** a ladder against the wall.|男性が壁に立てかけるようにはしごの【位置を合わせています】。
+s2:25|A man is **buttoning** his jacket before the meeting.|男性が会議の前に上着の【ボタンを留めています】。
+s2:26|Workers are **loading** boxes onto a truck.|作業員がトラックに箱を【積み込んでいます】。
+s2:27|A waiter is **pouring** water into a glass.|ウェイターがグラスに水を【注いでいます】。
+s2:28|A man is **polishing** the floor of the lobby.|男性がロビーの床を【磨いています】。
+s2:29|A woman is **wiping** a counter with a cloth.|女性が布でカウンターを【拭いています】。
+s2:30|People are **exiting** a train at the station.|人々が駅で電車から【降りています】。
+s2:31|A receptionist is **greeting** visitors at the entrance.|受付係が入口で訪問客に【挨拶しています】。
+s2:32|A clerk is **weighing** some vegetables on a scale.|店員が秤で野菜の【重さを測っています】。
+s2:33|A woman is **bending** over to pick up a package.|女性が荷物を拾い上げるために【かがんでいます】。
+s2:34|The trees are **casting** long shadows on the lawn.|木々が芝生に長い影を【投げかけています】。
+s2:35|A woman is **folding** towels on the shelf.|女性が棚の上でタオルを【折りたたんでいます】。
+s2:36|A man is **sweeping** leaves from the walkway.|男性が歩道の落ち葉を【掃いています】。
+s2:37|A clerk is **stocking** the shelves with canned goods.|店員が棚に缶詰を【補充しています】。
+s2:38|A passenger is **glancing** at a departure board.|乗客が発車案内板を【ちらっと見ています】。
+s2:39|A technician is **adjusting** the height of a microphone.|技術者がマイクの高さを【調整しています】。
+s2:40|A child is **holding on to** the rail of the staircase.|子どもが階段の手すりに【しっかりつかまっています】。
+s2:41|Some papers are **scattered** across the table.|何枚かの書類がテーブルの上に【散らばっています】。
+s2:42|A balcony **overlooks** the harbor.|バルコニーは港を【見下ろしています】。
+s2:43|Lights are **suspended** from the ceiling above the counter.|カウンターの上の天井から照明が【吊るされています】。
+s2:44|Passengers are **disembarking** from a ferry.|乗客がフェリーから【降りています】。
+s2:45|A worker is **refueling** a truck at the gas station.|作業員がガソリンスタンドでトラックに【給油しています】。
+s2:46|Pedestrians are waiting at the **crosswalk**.|歩行者が【横断歩道】で待っています。
+s2:47|Some boxes have been **stacked** near the door.|何個かの箱がドアの近くに【積み重ねられています】。
+s2:48|A man is **kneeling** to tie his shoe.|男性が靴ひもを結ぶために【膝をついています】。
+s2:49|A cook is **stirring** soup in a large pot.|料理人が大きな鍋でスープを【かき混ぜています】。
+s2:50|Workers are **unloading** crates from a van.|作業員がバンから木箱を【下ろしています】。
+s2:51|A photographer is **crouching** near a flower bed.|カメラマンが花壇の近くで【しゃがんでいます】。
+s2:52|A gardener is **trimming** a hedge along the fence.|庭師がフェンス沿いの生け垣を【刈り込んでいます】。
+s2:53|Workers are **paving** a road near the factory.|作業員が工場の近くの道路を【舗装しています】。
+s2:54|A man is **digging** a hole in the garden.|男性が庭で穴を【掘っています】。
+s2:55|A bicycle is **leaning** against the fence.|自転車がフェンスに【寄りかかっています】。
+s2:56|Couples are **strolling** along the riverbank.|カップルが川岸沿いを【散歩しています】。
+s2:57|A ladder is **propped** against the wall.|はしごが壁に【立てかけられています】。
+s2:58|Several lights hang from the **ceiling** of the hall.|ホールの【天井】から数個の照明が下がっています。
+s2:59|A man is replacing a **light bulb** in the hallway.|男性が廊下の【電球】を交換しています。
+s2:60|Mountains can be seen **in the distance**.|【遠くに】山々が見えます。
+s2:61|Passengers are waiting on the **platform** for the next train.|乗客が【プラットフォーム】で次の電車を待っています。
+s2:62|A **display** of handbags stands near the entrance.|ハンドバッグの【陳列】が入口の近くにあります。
+s2:63|Several **items** are lined up on the counter.|カウンターの上に数個の【品物】が並んでいます。
+s2:64|A **vehicle** is parked in front of the building.|建物の前に【車】が止められています。
+s2:65|A worker is laying **bricks** along the wall.|作業員が壁沿いに【レンガ】を積んでいます。
+s2:66|Musicians are tuning their **instruments** on the stage.|音楽家たちがステージで【楽器】を調弦しています。
+s2:67|A clerk places the fruit on a **scale**.|店員が果物を【秤】にのせます。
+s2:68|A bird is sitting in a **bush** beside the walkway.|鳥が歩道のそばの【低木】にとまっています。
+s2:69|A carpenter is holding a **hammer** in his right hand.|大工が右手に【ハンマー】を持っています。
+s2:70|Books are arranged neatly on a **shelf** in the library.|図書館の【棚】に本がきちんと並べられています。
+s2:71|A **pile** of leaves has been swept into the corner.|落ち葉の【山】が隅に掃き寄せられています。
+s2:72|A man is leaning on a **rail** along the pier.|男性が桟橋沿いの【手すり】に寄りかかっています。
+s2:73|People are strolling along a **walkway** beside the water.|人々が水辺の【歩道】を散歩しています。
+s2:74|A **diner** is reading the menu at a table.|【食事客】がテーブルでメニューを読んでいます。
+s2:75|A man is mowing the **lawn** in front of the house.|男性が家の前の【芝生】を刈っています。
+s2:76|Each **workstation** is equipped with a computer.|それぞれの【仕事場】にはコンピューターが備えられています。
+s2:77|A woman is carrying a **handbag** on her shoulder.|女性が肩に【ハンドバッグ】をかけています。
+s2:78|A gardener is holding a **shovel** near the flower bed.|庭師が花壇の近くで【シャベル】を持っています。
+s2:79|A **watering can** is sitting on the patio.|【ジョウロ】がテラスに置かれています。
+s2:80|One **drawer** of the desk has been left open.|机の【引き出し】の一つが開いたままになっています。
+s2:81|A man is climbing a **ladder** to reach the roof.|男性が屋根に届くように【はしご】を上っています。
+s2:82|A **container** of paint sits on the floor.|床に塗料の【容器】が置かれています。
+s2:83|A **shelving unit** has been placed against the wall.|壁に沿って【棚ユニット】が置かれています。
+s2:84|People are standing beside a stone **column**.|人々が石の【柱】のそばに立っています。
+s2:85|A pot has been placed on the **stove**.|鍋が【コンロ】の上に置かれています。
+s2:86|Many books are lined up on the **bookshelf**.|たくさんの本が【本棚】に並べられています。
+s2:87|Some chairs have been set up on the wooden **deck**.|何脚かの椅子が木製の【ウッドデッキ】に設置されています。
+s2:88|A **jar** of jam sits on the kitchen shelf.|ジャムの【瓶】が台所の棚に置かれています。
+s2:89|A worker is carrying a **bucket** of water.|作業員が水の入った【バケツ】を運んでいます。
+s2:90|Visitors are admiring the **artwork** displayed in the gallery.|来館者がギャラリーに展示された【芸術作品】に見入っています。
+s2:91|A hiker is carrying a **backpack** up the trail.|ハイカーが山道を【リュック】を背負って登っています。
+s2:92|A woman is wearing a red **scarf** around her neck.|女性が首に赤い【スカーフ】を巻いています。
+s2:93|A man is removing the **lid** from a large pot.|男性が大きな鍋の【蓋】を取っています。
+s2:94|A photograph is displayed in a wooden **frame**.|写真が木製の【額縁】に飾られています。
+s2:95|A **bookcase** stands in the corner of the office.|事務所の隅に【本箱】が置かれています。
+s2:96|A **pillow** has been placed at the end of the couch.|ソファの端に【枕】が置かれています。
+s2:97|A **spectator** is taking a photograph of the players.|【観客】が選手たちの写真を撮っています。
+s2:98|A man is standing in the **doorway** of the shop.|男性が店の【出入り口】に立っています。
+s2:99|Several children are playing near the **fountain**.|数人の子どもたちが【噴水】の近くで遊んでいます。
+s2:100|Some leaves have fallen on the **pavement**.|何枚かの葉が【歩道】に落ちています。
+s2:101|A man is walking up the **staircase** with a briefcase.|男性が書類カバンを持って【階段】を上っています。
+s2:102|A **server** is carrying a tray of drinks.|【給仕係】が飲み物のトレイを運んでいます。
+s2:103|A man is carrying a **briefcase** into the building.|男性が【書類カバン】を持って建物に入っています。
+s2:104|A **pedestrian** is crossing the street at the intersection.|【歩行者】が交差点で通りを渡っています。
+s2:105|Cars are stopped at the **intersection**.|車が【交差点】で止まっています。
+s2:106|Two people are sitting on a **couch** in the lounge.|2人がラウンジの【ソファ】に座っています。
+s2:107|A man is typing on a **laptop** at the table.|男性がテーブルで【ノートPC】に入力しています。
+s2:108|A **cashier** is scanning items at the checkout.|【レジ係】がレジで商品をスキャンしています。
+s2:109|A woman is sitting on a **stool** at the counter.|女性がカウンターの【スツール】に座っています。
+s2:110|A truck is parked in the **driveway** of the house.|トラックが家の【私道】に止められています。
+s2:111|Some chairs are arranged on the **patio**.|何脚かの椅子が【テラス】に配置されています。
+s2:112|A **rug** has been spread on the floor of the living room.|居間の床に【絨毯】が敷かれています。
+s2:113|A woman is holding a **broom** in the doorway.|女性が出入り口で【ほうき】を持っています。
+s2:114|A scientist is looking through a **microscope**.|科学者が【顕微鏡】をのぞいています。
+s2:115|Tall **skyscrapers** surround the plaza on all sides.|高い【超高層ビル】が広場を四方から囲んでいます。
+s2:116|A **rake** is leaning against the shed.|【熊手】が物置に立てかけられています。
+s2:117|Several kitchen **utensils** hang from a rack.|数本の【調理器具】がラックにかかっています。
+s2:118|A woman is looking through **binoculars** at the birds.|女性が【双眼鏡】で鳥を見ています。
+s2:119|Waves are washing up on the **shoreline**.|波が【海岸線】に打ち寄せています。
+s2:120|Several boats are tied to the **pier**.|数隻の船が【埠頭】につながれています。
+s2:121|A **ramp** leads to the entrance of the building.|【スロープ】が建物の入口へ続いています。
+s2:122|A plane is landing on the **runway**.|飛行機が【滑走路】に着陸しようとしています。
+s2:123|A man is holding a **hose** in the yard.|男性が庭で【ホース】を持っています。
+s2:124|A light **fixture** hangs from the ceiling.|天井から【照明設備】が吊るされています。
+s2:125|A speaker is standing at the **podium**.|話し手が【演壇】に立っています。
+s2:126|A bicycle is chained to a **lamppost**.|自転車が【街灯柱】に鎖でつながれています。
+s2:127|A car is parked along the **curb**.|車が【縁石】に沿って止められています。
+s2:128|A worker is pushing a **wheelbarrow** across the yard.|作業員が庭を横切って【手押し車】を押しています。
+s2:129|An **awning** extends over the café entrance.|カフェの入口の上に【日よけ】が張り出しています。
+s2:130|A bird is reflected in the **windowpane**.|鳥が【窓ガラス】に映っています。
+s2:131|Pedestrians are slowly crossing the large **plaza**.|歩行者が大きな【広場】をゆっくり横切っています。
+s2:132|A man is pushing a **lawn mower** across the grass.|男性が草地で【芝刈り機】を押しています。
+s2:133|A plant has been placed on the **window sill**.|植物が【窓台】に置かれています。
+s2:134|A **canopy** covers the outdoor seating area.|【天幕】が屋外の席を覆っています。
+s3:0|The **board of directors** will vote on the merger on Friday.|【取締役会】は金曜日に合併の採決を行います。
+s3:1|The **accounting department** will process all invoices by Monday.|【経理部】は月曜日までにすべての請求書を処理します。
+s3:2|Please send your leave request to the **administrative department**.|休暇の申請は【管理部】に送ってください。
+s3:3|The **advertising department** is preparing a campaign for the spring sale.|【宣伝部】は春のセールに向けたキャンペーンを準備しています。
+s3:4|Complaints are handled by the **customer service department**.|苦情は【顧客サービス部】が対応します。
+s3:5|The **finance department** has approved next year's budget.|【財務部】は来年度の予算を承認しました。
+s3:6|The **general affairs department** arranged the office move.|【総務部】がオフィスの移転を手配しました。
+s3:7|The **human resources department** is hiring three new staff members.|【人事部】は新しいスタッフを3人採用する予定です。
+s3:8|The **IT department** will upgrade all laptops this weekend.|【IT部】は今週末にすべてのノートPCを更新します。
+s3:9|The **legal department** is reviewing the new contract.|【法務部】は新しい契約書を確認しています。
+s3:10|The **marketing department** launched a new online campaign.|【マーケティング部】は新しいオンラインキャンペーンを開始しました。
+s3:11|The **payroll department** sends out pay slips on the 25th.|【給与部】は25日に給与明細を送付します。
+s3:12|The **public relations department** issued a statement about the recall.|【広報部】はリコールに関する声明を出しました。
+s3:13|The **purchasing department** ordered new office chairs.|【購買部】は新しいオフィス用の椅子を注文しました。
+s3:14|The **sales department** exceeded its target for the third quarter.|【営業部】は第3四半期の目標を上回りました。
+s3:15|The **security department** checks visitor badges at the entrance.|【保安部】は入口で来訪者のバッジを確認します。
+s3:16|The **technology department** is testing the new booking system.|【技術部】は新しい予約システムを試験しています。
+s3:17|The **carpenter** built new shelves for the storage room.|【大工】が倉庫に新しい棚を作りました。
+s3:18|The **civil engineer** inspected the bridge before it reopened.|【土木技師】は再開通の前に橋を点検しました。
+s3:19|The **electrician** repaired the wiring in the main office.|【電気技師】が本社事務所の配線を修理しました。
+s3:20|The **mason** repaired the old stone wall behind the factory.|【石工】が工場裏の古い石垣を修復しました。
+s3:21|The **mechanic** replaced the brakes on the delivery van.|【整備士】が配達用バンのブレーキを交換しました。
+s3:22|A **mechanical engineer** designed the new assembly line.|【機械技師】が新しい組み立てラインを設計しました。
+s3:23|The **optician** adjusted the frames of my new glasses.|【眼鏡士】が私の新しい眼鏡のフレームを調整してくれました。
+s3:24|The **plumber** fixed the leaking pipe in the kitchen.|【配管工】が台所の水漏れしている管を直しました。
+s3:25|A **safety inspector** checked the fire extinguishers at the factory yesterday.|昨日、【安全検査官】が工場の消火器を点検しました。
+s3:26|The **surveyor** measured the land before construction began.|【測量士】は工事が始まる前に土地を測量しました。
+s3:27|A **technician** will visit your office to repair the printer.|【技術者】がプリンターを修理するためにお客様の事務所を訪問します。
+s3:28|The **welder** joined the steel beams together.|【溶接工】が鉄骨を接合しました。
+s3:29|My **dentist** recommended a cleaning every six months.|私の【歯科医】は6か月ごとにクリーニングを受けるよう勧めました。
+s3:30|My **eye doctor** said I need new glasses.|【眼科医】は、私に新しい眼鏡が必要だと言いました。
+s3:31|A **health inspector** checked the kitchen of the restaurant.|【衛生検査官】がそのレストランの厨房を検査しました。
+s3:32|The **nurse** took the patient's temperature.|【看護師】が患者の体温を測りました。
+s3:33|The **nutritionist** suggested adding more vegetables to the menu.|【栄養士】はメニューに野菜をもっと加えるよう提案しました。
+s3:34|The **pediatrician** examined the child's ears.|【小児科医】は子どもの耳を診察しました。
+s3:35|The **pharmacist** explained how to take the medicine.|【薬剤師】が薬の飲み方を説明しました。
+s3:36|My **physical therapist** showed me exercises for my knee.|【理学療法士】が膝のための運動を教えてくれました。
+s3:37|The company **physician** conducts annual health checks.|会社の【医師】は年に一度の健康診断を行います。
+s3:38|The **surgeon** performed the operation this morning.|【外科医】は今朝手術を行いました。
+s3:39|The **veterinarian** treated the injured dog.|【獣医師】がけがをした犬を治療しました。
+s3:40|I bought a new refrigerator at the **appliance store**.|私は【家電店】で新しい冷蔵庫を買いました。
+s3:41|The **courier** delivered the package before noon.|【宅配業者】は正午前に荷物を届けました。
+s3:42|I dropped off my suit at the **cleaner's** this morning.|私は今朝、【クリーニング店】にスーツを預けました。
+s3:43|The **florist** delivered fresh flowers to the lobby.|【花屋】がロビーに新鮮な花を届けました。
+s3:44|The **grocer** offers discounts on fresh fruit every Friday.|【食料品店】は毎週金曜日に新鮮な果物を割引します。
+s3:45|You can buy hammers and nails at the **hardware store**.|【ホームセンター】ではハンマーや釘を買えます。
+s3:46|A **locksmith** replaced the broken lock on the back door.|【鍵屋】が裏口の壊れた錠前を交換しました。
+s3:47|The **moving company** will arrive at eight o'clock.|【引越し業者】は8時に到着します。
+s3:48|I bought some envelopes at the **stationery store**.|私は【文具店】で封筒を何枚か買いました。
+s3:49|The **concierge** recommended a restaurant near the hotel.|【コンシェルジュ】がホテルの近くのレストランを勧めました。
+s3:50|The **flight attendant** served drinks to the passengers.|【客室乗務員】が乗客に飲み物を出しました。
+s3:51|The **tour guide** led the group through the old town.|【ツアーガイド】が一行を旧市街へ案内しました。
+s3:52|The **accountant** prepared the tax documents for the company.|【会計士】が会社の税務書類を作成しました。
+s3:53|The **archaeologist** discovered ancient pottery at the site.|【考古学者】がその遺跡で古代の陶器を発見しました。
+s3:54|An **auditor** will review the company's financial records.|【会計検査官】が会社の財務記録を調べる予定です。
+s3:55|The **biologist** studied the plants growing near the river.|【生物学者】は川の近くに育つ植物を研究しました。
+s3:56|The **botanist** identified several rare plants in the garden.|【植物学者】は庭でいくつかの希少な植物を特定しました。
+s3:57|The **chemist** tested the quality of the new material.|【化学者】は新しい素材の品質を試験しました。
+s3:58|The **economist** predicted that prices will rise next year.|【経済学者】は来年物価が上がると予測しました。
+s3:59|The **geologist** examined rock samples from the mountain.|【地質学者】は山から採取した岩石の標本を調べました。
+s3:60|The **historian** gave a lecture about the city's early days.|【歴史家】は市の初期の時代について講演しました。
+s3:61|Our **lawyer** reviewed the contract before we signed.|私たちが署名する前に、【弁護士】が契約書を確認しました。
+s3:62|The **meteorologist** forecast heavy rain for the weekend.|【気象学者】は週末の大雨を予報しました。
+s3:63|A well-known **critic** praised the new restaurant in his column.|有名な【評論家】がコラムで新しいレストランを称賛しました。
+s3:64|The **editor** corrected several errors in the manuscript.|【編集者】は原稿のいくつかの誤りを訂正しました。
+s3:65|The **journalist** interviewed the CEO about the merger.|【ジャーナリスト】は合併について社長に取材しました。
+s3:66|The **proofreader** found three typing mistakes in the brochure.|【校正者】はパンフレットの入力ミスを3つ見つけました。
+s3:67|A **reporter** asked the mayor about the new bridge.|【記者】が市長に新しい橋について質問しました。
+s3:68|The company **spokesperson** announced the new product.|会社の【広報担当者】が新製品を発表しました。
+s3:69|He uses his knowledge of **accounting** to manage the company's budget.|彼は【会計学】の知識を生かして会社の予算を管理しています。
+s3:70|Researchers in **agriculture** are developing crops that need less water.|【農学】の研究者たちは、水の少なくて済む作物を開発しています。
+s3:71|Students of **archaeology** spent the summer digging at an ancient site.|【考古学】の学生たちは夏の間、古代の遺跡で発掘をしました。
+s3:72|She teaches **architecture** and also designs public buildings.|彼女は【建築学】を教え、公共の建物の設計も手がけています。
+s3:73|He bought a telescope because of his interest in **astronomy**.|彼は【天文学】への関心から望遠鏡を買いました。
+s3:74|Her research in **biology** focuses on how cells grow.|彼女の【生物学】の研究は、細胞がどう成長するかに焦点を当てています。
+s3:75|A course in **botany** requires students to identify many plant species.|【植物学】の講座では、学生が多くの植物の種類を見分けなければなりません。
+s3:76|The **chemistry** laboratory is on the third floor of the science building.|【化学】の実験室は理学棟の3階にあります。
+s3:77|**Civil engineering** students learn how to design bridges and roads.|【土木工学】の学生は、橋や道路の設計方法を学びます。
+s3:78|**Economics** explains how prices change when demand rises.|【経済学】は、需要が高まると価格がどう変わるかを説明します。
+s3:79|Our professor of **finance** advises the government on tax policy.|私たちの【財政学】の教授は、政府に税制について助言しています。
+s3:80|He studied **geology** to understand how mountains form.|彼は山がどのようにできるかを理解するため、【地質学】を学びました。
+s3:81|She works in **horticulture** and grows flowers for local shops.|彼女は【園芸学】の分野で働き、地元の店に花を育てて出荷しています。
+s3:82|A professor of **linguistics** gave a talk on how languages change.|【言語学】の教授が、言語がどう変化するかについて講演しました。
+s3:83|Students of **literature** read novels and poems from many countries.|【文学】の学生は、多くの国の小説や詩を読みます。
+s3:84|The **robotics** team built a machine that assembles car parts.|【ロボット工学】のチームは、車の部品を組み立てる機械を作りました。
+s3:85|Knowledge of **statistics** helps analysts interpret survey data.|【統計学】の知識は、分析者が調査データを読み解くのに役立ちます。
+s4:0|The outdoor concert was canceled **because of** heavy rain.|屋外コンサートは大雨【のため】中止になりました。
+s4:1|Several flights were delayed **due to** a technical problem at the airport.|いくつかの便が空港の技術的な問題【のために】遅れました。
+s4:2|**Owing to** a shortage of staff, the store will close early today.|人手不足【のため】、その店は本日早く閉まります。
+s4:3|We moved the meeting to Friday **because** the manager is traveling on Thursday.|部長が木曜日に出張する【ので】、会議を金曜日に移しました。
+s4:4|**Since** the supplier raised its prices, we have started looking for alternatives.|仕入先が値上げした【ので】、私たちは代わりの業者を探し始めました。
+s4:5|We will begin the tour now **as** all the guests have arrived.|参加者全員がそろった【ので】、これからツアーを始めます。
+s4:6|**Despite** the bad weather, more than 300 people attended the opening.|悪天候【にもかかわらず】、300人以上が開店式に出席しました。
+s4:7|The company posted a profit **in spite of** rising material costs.|その会社は材料費の上昇【にもかかわらず】利益を計上しました。
+s4:8|**Although** the software is expensive, many firms have decided to buy it.|そのソフトは高価【ですが】、多くの会社が購入を決めました。
+s4:9|The seminar was useful **though** it lasted longer than we had expected.|そのセミナーは予想より長引き【ましたが】、役に立ちました。
+s4:10|Mr. Lee accepted the offer **even though** the salary was lower than before.|給料が以前より低かった【にもかかわらず】、リー氏はその申し出を受けました。
+s4:11|Sales rose in Asia **while** they fell slightly in Europe.|ヨーロッパでは売上がわずかに落ちた【一方で】、アジアでは伸びました。
+s4:12|Online orders increased last month **whereas** in-store purchases declined.|店頭での購入が減った【一方で】、先月はオンライン注文が増えました。
+s4:13|The proposal is attractive. **However**, it would require a large investment.|その提案は魅力的です。【しかしながら】、多額の投資が必要になります。
+s4:14|The test results were disappointing; **nonetheless**, the team decided to continue the project.|テスト結果は期待外れでした。【それにもかかわらず】、チームはプロジェクトの継続を決めました。
+s4:15|Sales in Tokyo grew rapidly. **In contrast**, the Osaka branch saw little growth.|東京の売上は急速に伸びました。【対照的に】、大阪支店はほとんど伸びませんでした。
+s4:16|The delay did not upset the client. **On the contrary**, she thanked us for our honesty.|遅れは顧客を怒らせませんでした。【それどころか】、彼女は私たちの誠実さに礼を言いました。
+s4:17|Lower prices usually increase demand; **conversely**, higher prices tend to reduce it.|値下げは通常需要を増やします。【逆に】、値上げは需要を減らす傾向があります。
+s4:18|**If** you order before noon, your package will arrive tomorrow.|正午までに注文する【と】、荷物は明日届きます。
+s4:19|The contract will renew automatically **unless** either party gives written notice.|どちらか一方が書面で通知【しない限り】、契約は自動的に更新されます。
+s4:20|Please bring a copy of your résumé **in case** the interviewer asks for one.|面接官に求められた【場合に備えて】、履歴書のコピーを持参してください。
+s4:21|You may keep the laptop **as long as** you work for the company.|会社で働いている【限り】、そのノートパソコンを持っていて構いません。
+s4:22|We will sign the agreement **provided that** the price stays below $5,000.|価格が5,000ドルを下回る【という条件で】、契約書に署名します。
+s4:23|Please send the file by Monday **so that** we can review it before the meeting.|会議の前に確認できる【ように】、月曜日までにファイルを送ってください。
+s4:24|**In addition to** the base salary, employees receive a yearly bonus.|基本給【に加えて】、従業員は年に一度のボーナスを受け取ります。
+s4:25|All branches will be open on Monday **except for** the Kyoto office.|京都事務所【を除いて】、すべての支店が月曜日に営業します。
+s4:26|Tickets are available to everyone **regardless of** age or experience.|チケットは年齢や経験【に関係なく】、誰でも購入できます。
+s4:27|The shipment was delayed; **therefore**, we will refund the delivery fee.|発送が遅れました。【従って】、配送料を返金いたします。
+s4:28|The new model is cheaper; **moreover**, it uses far less energy.|新モデルはより安く、【その上】消費エネルギーもずっと少ないです。
+s4:29|The hotel is close to the station. **Furthermore**, it offers a free shuttle to the airport.|そのホテルは駅に近いです。【さらに】、空港までの無料シャトルもあります。
+s4:30|Demand doubled last quarter. **As a result**, we hired twenty new workers.|前四半期に需要が倍増しました。【その結果】、新たに20人を雇いました。
+s4:31|The firm cut shipping times in half, **thereby** improving customer satisfaction.|その会社は発送期間を半分にし、【それによって】顧客満足度を高めました。
+s5:0|The store sells phone cases and other **accessories** at half price this week.|その店では今週、スマホケースなどの【アクセサリー】を半額で販売しています。
+s5:1|The hotel's **amenities** include a fitness center and a rooftop pool.|そのホテルの【アメニティ】にはフィットネスセンターと屋上プールがあります。
+s5:2|Customers can track their orders through our mobile **app**.|お客様は当社のモバイル【アプリ】で注文状況を確認できます。
+s5:3|The company designs and sells sports **apparel** in more than twenty countries.|その会社は20か国以上でスポーツ【衣料品】を設計・販売しています。
+s5:4|All past invoices will be **archived** on the company server for ten years.|過去の請求書はすべて、10年間会社のサーバーに【保存されます】。
+s5:5|The marketing team will **brainstorm** ideas for the spring campaign tomorrow.|マーケティングチームは明日、春のキャンペーンのアイデアを【ブレインストーミングします】。
+s5:6|This **compact** printer fits easily on a small desk.|この【小型の】プリンターは小さな机にも楽に置けます。
+s5:7|Ms. Tanaka bought a **condominium** near the city center last spring.|田中さんは昨年の春、市の中心部近くに【分譲マンション】を購入しました。
+s5:8|Clients can **customize** the software to fit their own needs.|顧客はソフトウェアを自社のニーズに合わせて【カスタマイズする】ことができます。
+s5:9|Please review the first **draft** of the contract before Friday.|契約書の最初の【草案】を金曜日までに確認してください。
+s5:10|We will send a **follow-up** email to everyone who attended the seminar.|セミナーに出席した全員に【フォローアップ】のメールを送ります。
+s5:11|She works as a **freelance** designer for several advertising agencies.|彼女は複数の広告会社の【フリーランス】のデザイナーとして働いています。
+s5:12|The company offers a cash **incentive** to employees who bring in new clients.|その会社は新規顧客を連れてきた従業員に現金の【報奨金】を出しています。
+s5:13|The city plans to invest in **infrastructure** such as roads and bridges.|市は道路や橋などの【インフラ】に投資する計画です。
+s5:14|Our summer **intern** will help the sales team organize customer records.|夏の【インターン】が営業チームの顧客記録の整理を手伝います。
+s5:15|Evening **networking** events give young professionals a chance to meet industry leaders.|夕方の【人脈作り】のイベントは、若手社会人が業界のリーダーに会う機会になります。
+s5:16|Employees are invited to **nominate** a colleague for the annual service award.|従業員は年間表彰に同僚を【推薦する】ことができます。
+s5:17|The café buys **organic** vegetables from local farms every morning.|そのカフェは毎朝、地元の農家から【有機栽培の】野菜を仕入れています。
+s5:18|New employees must attend the **orientation** session on their first day.|新入社員は初日に【新入社員説明会】に出席しなければなりません。
+s5:19|We are moving to a **paperless** billing system to cut costs.|経費削減のため、【ペーパーレス】の請求システムに移行します。
+s5:20|A glass **partition** separates the meeting area from the open office.|ガラスの【間仕切り】が会議スペースとオープンオフィスを分けています。
+s5:21|Our CEO talked about the company's future on a business **podcast**.|当社の CEO はビジネス【ポッドキャスト】で会社の将来について語りました。
+s5:22|Our internet **provider** will visit the office on Tuesday to install a new line.|当社のインターネット【プロバイダー】が、新しい回線の設置のため火曜日に来社します。
+s5:23|The final **rehearsal** for the awards ceremony starts at 3 p.m.|授賞式の最終【リハーサル】は午後3時に始まります。
+s5:24|A free **shuttle** runs between the airport and the hotel every thirty minutes.|空港とホテルの間を30分ごとに無料の【シャトルバス】が走っています。
+s5:25|Experts from five countries will speak at the medical **symposium** in May.|5か国の専門家が5月の医学【シンポジウム】で講演します。
+s5:26|The bus stops at the airport **terminal** every twenty minutes.|バスは空港の【ターミナル】に20分ごとに停まります。
+s5:27|Thank you for your **timely** response to our request.|依頼に対する【タイムリーな】ご返答をありがとうございます。
+s5:28|The company will hold a **workshop** on time management next Wednesday.|会社は来週の水曜日に時間管理の【研修会】を開きます。
+s6:0|The conference room can **accommodate** up to fifty people.|その会議室は最大50人まで【収容できます】。
+s6:1|Your salary will be paid into your bank **account** on the twenty-fifth.|給料は25日にあなたの銀行【口座】に振り込まれます。
+s6:2|The new policy is meant to **address** customer complaints about slow delivery.|新しい方針は、配送の遅さに関する顧客の苦情に【対処する】ためのものです。
+s6:3|The network will **air** the interview on Sunday evening.|そのテレビ局は日曜の夜にインタビューを【放送します】。
+s6:4|Ms. Kato decided to **apply** for the position of sales manager.|加藤さんは営業部長の職に【応募する】ことにしました。
+s6:5|Please check the **balance** on your account before making a purchase.|購入の前に、口座の【残高】をご確認ください。
+s6:6|The **board** approved the merger at its meeting on Tuesday.|火曜日の会議で【取締役会】は合併を承認しました。
+s6:7|Please **book** a room for the sales meeting next Thursday.|来週木曜日の営業会議のために部屋を【予約して】ください。
+s6:8|The start-up raised enough **capital** to open two more stores.|そのスタートアップは、あと2店舗を開くのに十分な【資本】を調達しました。
+s6:9|Our shop does not **carry** that brand of coffee machine.|当店ではそのブランドのコーヒーメーカーは【扱っておりません】。
+s6:10|The local newspaper will **cover** the grand opening of the new stadium.|地元の新聞は新しいスタジアムの開場式を【報道します】。
+s6:11|The team deserves **credit** for finishing the project ahead of schedule.|チームは予定より早くプロジェクトを終えた【功績】に値します。
+s6:12|The CEO will **deliver** the opening speech at the annual conference.|CEO は年次会議で開会のスピーチを【行います】。
+s6:13|The supervisor will **direct** the new staff to the training room.|主任は新しいスタッフを研修室へ【案内します】。
+s6:14|The final report is **due** on the first of March.|最終報告書は3月1日が【期限です】。
+s6:15|The store decided to **extend** its business hours during the holiday season.|その店は年末年始の営業時間を【延長する】ことにしました。
+s6:16|The new research **facility** will open in Osaka next year.|新しい研究【施設】は来年大阪に開設されます。
+s6:17|The spokesperson calmly **fielded** questions from reporters after the announcement.|広報担当者は発表の後、記者の質問を落ち着いて【さばきました】。
+s6:18|The sales **figure** for March exceeded our forecast.|3月の売上【数字】は私たちの予測を上回りました。
+s6:19|Employees must **file** their expense reports by the end of the month.|従業員は月末までに経費報告書を【提出し】なければなりません。
+s6:20|The shipping company charges a **flat** fee of ten dollars per parcel.|その運送会社は荷物1個につき10ドルの【一律】料金を請求します。
+s6:21|The bank will **issue** new credit cards to all customers next month.|銀行は来月、全顧客に新しいクレジットカードを【発行します】。
+s6:22|Our sales team managed to **land** a major contract with a Brazilian retailer.|営業チームはブラジルの小売業者との大型契約を【獲得することができました】。
+s6:23|The training session will **last** about three hours.|研修は約3時間【続きます】。
+s6:24|The supplier failed to **meet** the delivery deadline again.|その業者はまたも納期を【守れませんでした】。
+s6:25|Mr. Park took the **minutes** at yesterday's board meeting.|パークさんは昨日の取締役会で【議事録】を取りました。
+s6:26|Both **parties** signed the agreement in the presence of a lawyer.|【両当事者】は弁護士の立ち会いのもとで合意書に署名しました。
+s6:27|The car **plant** employs more than two thousand workers.|その自動車【工場】は2,000人以上の従業員を雇っています。
+s6:28|She will **present** the quarterly results to the board on Monday.|彼女は月曜日に四半期の結果を取締役会に【発表します】。
+s6:29|The company has a strong **record** of on-time delivery.|その会社には期日どおりの配送という優れた【実績】があります。
+s6:30|I would like to **reserve** a table for six at seven o'clock.|7時に6名分のテーブルを【予約したい】のですが。
+s6:31|Ms. Ito has **run** the Tokyo branch for over ten years.|伊藤さんは10年以上、東京支店を【運営してきました】。
+s6:32|We need to **secure** funding before we can hire more staff.|これ以上スタッフを雇う前に、資金を【確保する】必要があります。
+s6:33|The restaurant will **serve** dinner until ten p.m. on weekends.|そのレストランは週末、午後10時まで夕食を【出します】。
+s6:34|All prices are **subject** to change without notice.|すべての価格は予告なく変更される【ことがあります】。
+s6:35|The lease has a **term** of two years and may be renewed.|その賃貸契約の【期間】は2年で、更新することができます。
+s6:36|The new filing system seems to **work** well for the whole team.|新しいファイル管理の仕組みはチーム全体にうまく【機能している】ようです。
+s7:0|Please allow **a couple of** days for the refund to appear in your account.|返金が口座に反映されるまで【2〜3】日お待ちください。
+s7:1|**A number of** customers have asked about extended store hours.|【多くの】お客様が営業時間の延長について問い合わせています。
+s7:2|The audience broke into **a round of applause** when the winner was announced.|受賞者が発表されると、観客は【盛大な拍手】に包まれました。
+s7:3|**Above all**, our goal is to keep every customer satisfied.|【とりわけ】、私たちの目標はすべてのお客様に満足していただくことです。
+s7:4|You can check your **account balance** at any time using the bank's app.|銀行のアプリを使えば、いつでも【口座残高】を確認できます。
+s7:5|Please give us **advance notice** if you need to cancel your reservation.|予約を取り消す必要がある場合は、【事前に通知して】ください。
+s7:6|Thanks to extra workers, the construction is running **ahead of schedule**.|作業員を増やしたおかげで、工事は【予定より早く】進んでいます。
+s7:7|Please note that **all sales are final**, so returns and refunds are not accepted.|【返品・返金不可】ですので、返品や返金はお受けできませんのでご注意ください。
+s7:8|Please send the signed form **along with** a copy of your passport.|署名した用紙を、パスポートのコピー【と一緒に】送ってください。
+s7:9|The manager's duties include, **among other things**, training new employees.|部長の職務には、【とりわけ】新入社員の指導が含まれます。
+s7:10|The company gave every volunteer a gift **as a token of appreciation**.|会社はボランティア全員に【感謝の印として】贈り物を渡しました。
+s7:11|Orders placed today can arrive **as early as** tomorrow morning.|本日のご注文は、【早ければ】明日の朝に届きます。
+s7:12|**As of** this morning, we have received over two hundred applications.|今朝【の時点で】、200件以上の応募を受け取っています。
+s7:13|Visitors must wear an ID badge **at all times** inside the building.|来訪者は館内では【常に】身分証を着用しなければなりません。
+s7:14|Please call me back **at your earliest convenience**.|【ご都合がつき次第】、折り返しお電話ください。
+s7:15|Passengers can collect their suitcases at the **baggage claim** on the first floor.|乗客は1階の【手荷物受け取り所】でスーツケースを受け取れます。
+s7:16|Because of the storm, the project is now two weeks **behind schedule**.|嵐のせいで、プロジェクトは現在2週間【予定より遅れて】います。
+s7:17|The **benefits package** includes health insurance and paid vacation.|【福利厚生】には健康保険と有給休暇が含まれます。
+s7:18|Our **business hours** are from nine to six on weekdays.|当店の【営業時間】は平日の9時から6時までです。
+s7:19|The store is holding a **clearance sale** to make room for new stock.|その店は新しい商品の置き場を作るため【在庫一掃セール】を行っています。
+s7:20|All staff are invited to the annual **company retreat** in the mountains.|全社員が、山で開かれる毎年恒例の【社員旅行】に招待されています。
+s7:21|We **cordially invite** you to attend our grand opening on Saturday.|土曜日の開店記念式典に、ぜひお越しくださいますよう【謹んでご招待いたします】。
+s7:22|We **could use** some extra help in the warehouse this weekend.|今週末は倉庫に追加の人手が【あるとありがたい】です。
+s7:23|High **customer satisfaction** is the key to our long-term growth.|高い【顧客満足度】は当社の長期的な成長のカギです。
+s7:24|The final price will **depend on** the number of items ordered.|最終的な価格は注文した品数【次第です】。
+s7:25|Please check the **dress code** before attending the awards dinner.|授賞式の夕食会に出席する前に、【服装規定】をご確認ください。
+s7:26|Please check the **expiration date** printed on the package before use.|使用前に、パッケージに印刷された【有効期限】をご確認ください。
+s7:27|Our **fiscal year** begins in April and ends in March.|当社の【会計年度】は4月に始まり3月に終わります。
+s7:28|The company will open its **flagship store** in the heart of Ginza.|その会社は銀座の中心に【旗艦店】を開く予定です。
+s7:29|The press release was marked **for immediate release**, so reporters could publish it right away.|そのプレスリリースには【即時解禁】と記されていたので、記者はすぐに報じることができました。
+s7:30|Employees usually **get to work** before eight to avoid the traffic.|従業員は渋滞を避けるため、たいてい8時前に【出勤します】。
+s7:31|Many small shops may **go out of business** if rents keep rising.|家賃が上がり続ければ、多くの小さな店が【閉店する】かもしれません。
+s7:32|We **have yet to** receive a reply from the client.|顧客からの返事を【まだ受け取っていません】。
+s7:33|The firm cut prices **in an effort to** attract more customers.|その会社はより多くの客を引きつけ【ようとして】値下げしました。
+s7:34|The manager explained the new safety rules **in detail**.|部長は新しい安全規則を【詳細に】説明しました。
+s7:35|Applicants must pick up their badges **in person**.|応募者は【直接】バッジを受け取らなければなりません。
+s7:36|Please be quiet because an exam is **in progress**.|試験が【進行中です】ので、お静かにお願いします。
+s7:37|The shoes you want are currently **in stock** at our Shibuya store.|お探しの靴は現在、渋谷店に【在庫があります】。
+s7:38|Investing in training will save money **in the long run**.|研修への投資は、【長期的には】費用の節約になります。
+s7:39|The new system will arrive next week; **in the meantime**, please use the old one.|新システムは来週届きます。【その間】は、古いほうをお使いください。
+s7:40|Each new member receives an **information packet** with maps and a schedule.|新会員には全員、地図と日程表の入った【情報一式】が渡されます。
+s7:41|The bank has lowered its **interest rate** on small business loans.|銀行は小規模事業者向け融資の【金利】を引き下げました。
+s7:42|We posted a **job opening** and received fifty applications within a week.|【求人】を出したところ、1週間で50件の応募がありました。
+s7:43|Take an umbrella **just in case** it rains this afternoon.|午後に雨が降る【万一に備えて】、傘を持って行ってください。
+s7:44|**Just so you know**, the printer on the second floor is out of order.|【ちなみに】、2階のプリンターは故障しています。
+s7:45|Please ask at the **lost and found** if you left your umbrella in the lobby.|ロビーに傘を置き忘れた場合は、【遺失物取扱所】でお尋ねください。
+s7:46|All our products come with a **money back guarantee** for thirty days.|当社の全製品には30日間の【返金保証】が付いています。
+s7:47|Please submit your report **no later than** noon on Friday.|報告書は【遅くとも】金曜日の正午までに提出してください。
+s7:48|The new hotel is **not only** close to the station but also affordable.|その新しいホテルは駅に近い【だけでなく】、手頃な価格でもあります。
+s7:49|Many students travel **on a budget** during summer vacation.|多くの学生が夏休みに【限られた予算で】旅行します。
+s7:50|The model you ordered is currently **on back order** until next month.|ご注文のモデルは来月まで【入荷待ち】となっています。
+s7:51|I would like to thank you **on behalf of** the entire team.|チーム全員【を代表して】、あなたにお礼を申し上げます。
+s7:52|We were asked to prepare the presentation **on short notice**.|私たちは【急なお知らせで】プレゼンの準備を頼まれました。
+s7:53|The apartment is small; **on the other hand**, the rent is very low.|そのアパートは狭いです。【その一方で】、家賃はとても安いです。
+s7:54|The train arrived **on time** despite the heavy snow.|大雪にもかかわらず、電車は【時間通りに】到着しました。
+s7:55|The exhibition will be **open to the public** from Monday.|その展覧会は月曜日から【一般公開されます】。
+s7:56|The elevator is **out of order**, so please use the stairs.|エレベーターは【故障中です】ので、階段をご利用ください。
+s7:57|The blue jacket is **out of stock**, but we can order one for you.|青いジャケットは【在庫切れです】が、お取り寄せできます。
+s7:58|Please check the items against the **packing slip** when the box arrives.|箱が届いたら、品物を【納品明細書】と照合してください。
+s7:59|Full-time employees receive ten days of **paid vacation** each year.|正社員は毎年10日間の【有給休暇】を取得できます。
+s7:60|Our hard work will finally **pay off** when the product launches.|製品が発売されれば、私たちの努力がついに【実を結びます】。
+s7:61|Your pay raise depends on the results of your **performance evaluation**.|昇給は【業績評価】の結果次第です。
+s7:62|The company issued a **press release** about its merger on Monday.|その会社は月曜日に合併に関する【プレスリリース】を出しました。
+s7:63|The picnic has a **rain date** of June 12 in case of bad weather.|ピクニックには悪天候に備えて6月12日の【予備日】があります。
+s7:64|Please **reach out to** our support team if you need any help.|何かお困りの際は、サポートチームに【ご連絡ください】。
+s7:65|New staff should **report to work** at the main entrance at nine.|新しいスタッフは9時に正面玄関に【出勤して】ください。
+s7:66|Please call the client **right away** about the delay.|遅れについて【直ちに】顧客に電話してください。
+s7:67|The consultant gave a convincing **sales pitch** to the board.|そのコンサルタントは取締役会に説得力のある【営業トーク】をしました。
+s7:68|Employees can **sign up for** the language course until Friday.|従業員は金曜日まで語学講座に【申し込む】ことができます。
+s7:69|**So far**, more than 400 people have registered for the seminar.|【今までのところ】、400人以上がセミナーに登録しています。
+s7:70|**Stay tuned** for more details about the product launch next week.|来週の新製品発売の詳細について、【続報をお待ちください】。
+s7:71|Customers should **take advantage of** the discount before it ends.|お客様は割引が終わる前に、それを【利用する】とよいでしょう。
+s7:72|The new policy will **take effect** on the first of next month.|新しい方針は来月1日に【発効します】。
+s7:73|More than two hundred employees will **take part in** the charity run.|200人以上の従業員がチャリティーランに【参加します】。
+s7:74|Please read the **terms and conditions** carefully before signing up.|登録する前に、【利用規約】をよくお読みください。
+s7:75|Employees must submit their **time sheet** by five o'clock every Friday.|従業員は毎週金曜日の5時までに【勤怠管理表】を提出しなければなりません。
+s7:76|**To whom it may concern**: I am writing to inquire about the open position.|【ご担当者様】、募集中のポジションについてお問い合わせしたくご連絡します。
+s7:77|Our company will have a booth at the international **trade show** in March.|当社は3月の国際【見本市】にブースを出します。
+s7:78|The standard **turnaround time** for repairs is three business days.|修理の標準的な【所要時間】は3営業日です。
+s7:79|The new server should be **up and running** by Monday morning.|新しいサーバーは月曜の朝までに【順調に稼働している】はずです。
+s7:80|**Welcome aboard**! We are delighted to have you on our team.|【ようこそ】！あなたをチームに迎えられて大変うれしく思います。
+s7:81|**When it comes to** customer service, our team is among the best.|顧客サービス【に関して言えば】、当社のチームは最高水準です。
+860:0|The company hired a **local** contractor to repair the roof of the warehouse.|会社は倉庫の屋根を修理するために、【現地の】業者を雇いました。
+860:1|We apologize for any **inconvenience** caused by the delay in your order.|ご注文の遅れによって生じた【ご迷惑】について、お詫び申し上げます。
+860:2|Our financial **advisor** recommended diversifying the company's investments.|当社の財務【顧問】は、会社の投資を分散するよう勧めました。
+860:3|Please check the building **directory** in the lobby to find the suite number.|ロビーにある建物の【案内板】で、スイートの番号をご確認ください。
+860:4|Store the leftover soup in an airtight **container** and refrigerate it overnight.|残ったスープは密閉【容器】に入れて、一晩冷蔵してください。
+860:5|Her **expertise** in international law made her ideal for the negotiation team.|国際法に関する彼女の【専門知識】は、彼女を交渉チームに最適な人材にしました。
+860:6|The **renowned** architect will deliver the keynote speech at tomorrow's conference.|【有名な】建築家が、明日の会議で基調講演を行います。
+860:7|The company will **showcase** its newest laptop at the technology fair next month.|同社は来月の技術見本市で、最新のノートパソコンを【披露します】。
+860:8|Each **garment** is inspected carefully before it leaves the factory.|各【衣服】は、工場を出る前に念入りに検査されます。
+860:9|The hotel closed two floors for **plumbing** repairs over the weekend.|ホテルは週末、【配管】工事のため2フロアを閉鎖しました。
+860:10|A **spokesperson** for the airline said that all flights would resume tonight.|その航空会社の【広報担当者】は、全便が今夜再開すると述べました。
+860:11|Please **verify** your email address before you submit the registration form.|登録フォームを送信する前に、メールアドレスを【確認して】ください。
+860:12|The factory installed **state-of-the-art** equipment to improve production speed.|工場は生産速度を上げるために、【最新式の】設備を導入しました。
+860:13|The firm will **reimburse** employees for travel expenses incurred on business trips.|会社は出張でかかった交通費を、従業員に【払い戻します】。
+860:14|The restaurant is famous for its authentic Italian **cuisine** and warm atmosphere.|そのレストランは、本格的なイタリア【料理】と温かい雰囲気で有名です。
+860:15|The manufacturer decided to **discontinue** the older model next year.|メーカーは来年、旧型モデルの【生産を中止する】ことを決めました。
+860:16|She enrolled in a **culinary** school to become a professional pastry chef.|彼女はプロの菓子職人になるため、【調理】学校に入学しました。
+860:17|Visitors can purchase handmade **pottery** at the gift shop near the exit.|来場者は出口近くのギフトショップで、手作りの【陶器】を購入できます。
+860:18|Customers may return any **defective** item within thirty days for a full refund.|お客様は【欠陥のある】商品を30日以内に返品すれば、全額返金を受けられます。
+860:19|Applicants must submit a **portfolio** of their recent design projects with the application.|応募者は応募書類と一緒に、最近のデザイン案件の【作品集】を提出しなければなりません。
+860:20|Guests may **browse** the online catalog before placing an order.|お客様は注文する前に、オンラインカタログを【閲覧して】いただけます。
+860:21|The bakery sells fresh **pastry** every morning, along with coffee and tea.|そのパン屋は毎朝、コーヒーや紅茶と一緒に焼きたての【焼き菓子】を販売しています。
+860:22|These **durable** boots are designed for workers who spend long hours outdoors.|この【耐久性のある】ブーツは、屋外で長時間働く作業員向けに設計されています。
+860:23|A power outage caused a major **disruption** to the morning flight schedule.|停電により、午前の運航スケジュールに大きな【混乱】が生じました。
+860:24|Goods damaged in **transit** will be replaced at no additional cost.|【輸送】中に破損した商品は、追加費用なしで交換されます。
+860:25|The company imports **textiles** from several countries in Southeast Asia.|その会社は東南アジアの数か国から、【織物】を輸入しています。
+860:26|The old clock tower is a well-known **landmark** in the city center.|古い時計塔は、市の中心部でよく知られた【名所】です。
+860:27|The delivery company added twenty electric vans to its **fleet** this year.|配送会社は今年、電気バン20台を【保有車両】に加えました。
+860:28|The manager gave a brief **overview** of the quarterly sales results.|部長は四半期の売上結果について、簡単な【概要】を説明しました。
+860:29|We still have an open **slot** on Thursday afternoon for your appointment.|木曜日の午後に、ご予約用のまだ空いている【時間枠】があります。
+860:30|The plumber found a **leak** in the pipe under the kitchen sink.|配管工は、キッチンの流しの下の管に【漏れ】を見つけました。
+860:31|Sales **projections** for next quarter were revised after the market survey.|市場調査の後、来期の売上【予測】が修正されました。
+860:32|All employees must keep client records **confidential** at all times.|全従業員は、顧客記録を常に【秘密に】しておかなければなりません。
+860:33|The package includes airfare and three nights of **lodging** at a downtown hotel.|そのパッケージには、航空運賃と市内中心部のホテルでの3泊分の【宿泊】が含まれています。
+860:34|Please do not **misplace** your security badge, as replacements take several days.|再発行には数日かかるので、セキュリティバッジを【置き忘れ】ないでください。
+860:35|Each guest received a **voucher** for a free drink at the hotel bar.|宿泊客はそれぞれ、ホテルのバーで使える無料ドリンクの【引き換え券】を受け取りました。
+860:36|Our team ensures **compliance** with all safety regulations at the plant.|私たちのチームは、工場のすべての安全規則の【遵守】を徹底しています。
+860:37|The city plans to **designate** the area as a protected historic district.|市はその地域を保護対象の歴史地区に【指定する】予定です。
+860:38|The ship delivered its **cargo** to the port ahead of schedule.|船は予定より早く、港に【貨物】を届けました。
+860:39|The hotel is located along a **scenic** route through the mountains.|そのホテルは、山々を抜ける【景色の良い】道沿いにあります。
+860:40|The client changed one **specification** after the prototype was already approved.|試作品が承認された後で、顧客は【仕様】を1つ変更しました。
+860:41|The survey provided valuable **insight** into how customers use our mobile app.|その調査は、顧客が当社のモバイルアプリをどう使っているかについて、貴重な【洞察】をもたらしました。
+860:42|The company placed a **massive** order for office chairs last week.|会社は先週、オフィスチェアを【大量に】注文しました。
+860:43|Patients should keep their **medication** in a cool, dry place.|患者は【薬剤】を、涼しく乾燥した場所に保管してください。
+860:44|Please place your carry-on bag in the overhead **compartment** before takeoff.|離陸前に、機内持ち込み手荷物は頭上の【収納スペース】に入れてください。
+860:45|A new software system should **facilitate** communication between the departments.|新しいソフトウェアシステムは、部署間の意思疎通を【促進する】はずです。
+860:46|The company launched a **nationwide** campaign to promote its new product.|同社は新製品を宣伝する【全国的な】キャンペーンを開始しました。
+860:47|Every **shareholder** received an invitation to the annual meeting in April.|【株主】全員が、4月の年次総会への招待状を受け取りました。
+860:48|The brochure is **informative** and easy to read for first-time visitors.|そのパンフレットは【情報が豊富で】、初めての来訪者にも読みやすい内容です。
+860:49|The **botanical** garden offers guided tours every Saturday morning.|その【植物】園では、毎週土曜の朝にガイド付きツアーを行っています。
+860:50|We plan to **simplify** the application process for new customers.|新規のお客様向けに、申込手続きを【単純化する】予定です。
+860:51|The store occupies a **prime** location near the central train station.|その店は中央駅の近くの、【最高の】立地を占めています。
+860:52|Our **bid** for the construction contract was submitted before the deadline.|建設契約に対する当社の【入札】は、締め切り前に提出されました。
+860:53|The **duration** of the training session is approximately two hours.|研修会の【期間】は、およそ2時間です。
+860:54|The university raised **tuition** by five percent for the coming academic year.|大学は来年度の【授業料】を5パーセント引き上げました。
+860:55|The store buys products at **wholesale** prices and sells them to the public.|その店は【卸売り】価格で商品を仕入れ、一般客に販売しています。
+860:56|The city apologizes for the **ongoing** road construction near the harbor.|市は港の近くで【進行中の】道路工事について、お詫びします。
+860:57|The architect showed us the **blueprint** for the new office building.|建築家は私たちに、新しいオフィスビルの【設計図】を見せてくれました。
+860:58|A young **entrepreneur** launched an online platform for local farmers.|若い【起業家】が、地元の農家向けのオンラインプラットフォームを立ち上げました。
+860:59|The **acclaimed** director will attend the premiere of her latest film.|【高く評価されている】監督が、最新作の初上映に出席します。
+860:60|A **malfunction** in the elevator trapped several passengers for ten minutes.|エレベーターの【故障】で、数人の乗客が10分間閉じ込められました。
+860:61|Please **restart** your computer after the software update is complete.|ソフトウェアの更新が完了したら、コンピューターを【再起動して】ください。
+860:62|The company held its annual **retreat** at a lakeside resort.|会社は湖畔のリゾートで、毎年恒例の【社員研修旅行】を開催しました。
+860:63|We will **incorporate** customer feedback into the next version of the app.|お客様の意見を、アプリの次のバージョンに【取り入れます】。
+860:64|Each room has a **spacious** balcony overlooking the ocean.|どの客室にも、海を見渡せる【広々とした】バルコニーがあります。
+860:65|The **closure** of the main road forced drivers to take a long detour.|幹線道路の【閉鎖】により、運転手は長い迂回を余儀なくされました。
+860:66|Register now for our free **webinar** on effective project management.|効果的なプロジェクト管理に関する無料の【ウェブセミナー】に、今すぐお申し込みください。
+860:67|Please flatten the **cardboard** before putting it in the recycling bin.|リサイクル用の箱に入れる前に、【段ボール】を平らにしてください。
+860:68|Several **last-minute** changes delayed the launch of the new product.|【直前の】変更がいくつかあり、新製品の発売が遅れました。
+860:69|The workshop offers **hands-on** training in basic machine repair.|そのワークショップでは、基本的な機械修理の【実地での】研修を行っています。
+860:70|Attendance at the safety briefing is **mandatory** for all new staff.|新入社員全員にとって、安全説明会への出席は【必須】です。
+860:71|Employees are encouraged to schedule a yearly **checkup** at the clinic.|従業員は、診療所で年1回の【健康診断】を予約するよう勧められています。
+860:72|This fabric is **resistant** to stains and dries quickly after washing.|この生地は汚れへの【耐性があり】、洗濯後すぐに乾きます。
+860:73|Mark the box **fragile** so that the couriers handle it with extra care.|配送業者が細心の注意で扱うよう、箱に【壊れやすい】と記してください。
+860:74|Please check the **dimensions** of the desk before you place the order.|ご注文の前に、机の【寸法】をご確認ください。
+860:75|The firm sent brochures to **prospective** clients in the region.|同社は地域の【見込みのある】顧客に、パンフレットを送りました。
+860:76|Please schedule a **fitting** for your uniform at least a week in advance.|制服の【試着】は、少なくとも1週間前に予約してください。
+860:77|The company booked a **suite** at the hotel for its visiting executives.|会社は来訪する役員のために、ホテルの【スイートルーム】を予約しました。
+860:78|The company divided the customer base into three **segments** by age.|会社は顧客層を年齢別に、3つの【区分】に分けました。
+860:79|Customers must **activate** their new cards by phone before using them.|お客様は新しいカードを使用する前に、電話で【有効化する】必要があります。
+860:80|She manages **logistics** for the company's overseas shipments.|彼女は会社の海外出荷の【物流】を管理しています。
+860:81|The position requires at least three years of **managerial** experience.|そのポストには、少なくとも3年間の【管理】経験が必要です。
+860:82|Use a mild **detergent** to wash the delicate fabric by hand.|繊細な生地を手洗いするときは、中性の【洗剤】をお使いください。
+860:83|The committee will **solicit** feedback from residents before voting on the plan.|委員会は計画の採決前に、住民から意見を【募ります】。
+860:84|The accounting firm will conduct an **audit** of our records next month.|会計事務所は来月、当社の記録の【会計監査】を行います。
+860:85|Members are invited to a special **preview** of the new exhibit on Friday.|会員の皆様を、金曜日の新しい展示の特別【プレビュー】にご招待します。
+860:86|All **proceeds** from the charity auction will support the local hospital.|チャリティーオークションの【収益】はすべて、地元の病院を支援するために使われます。
+860:87|The group is working on the **conservation** of wetlands along the coast.|そのグループは、沿岸の湿地の【保護】に取り組んでいます。
+860:88|A private **screening** of the documentary will be held on Tuesday evening.|そのドキュメンタリーの非公開【上映】が、火曜日の夜に行われます。
+860:89|We apologize for the **interruption** to your internet service this morning.|今朝のインターネットサービスの【中断】について、お詫び申し上げます。
+860:90|Please **discard** any food that has been left out overnight.|一晩出しっぱなしになっていた食品は、【捨てて】ください。
+860:91|The store is offering an **introductory** price on its new coffee machines.|店は新しいコーヒーマシンに、【発売特別】価格を設定しています。
+860:92|The firm is committed to **sustainable** farming practices.|その会社は【持続可能な】農業の実践に力を入れています。
+860:93|Small businesses can **thrive** when they listen closely to their customers.|小さな会社は、顧客の声によく耳を傾ければ【繁栄する】ことができます。
+860:94|Many customers felt **frustrated** by the long wait at the service counter.|多くの客が、サービスカウンターでの長い待ち時間に【イライラしました】。
+860:95|Sales rose by ten and twelve percent in March and April, **respectively**.|売上は3月と4月に、【それぞれ】10パーセントと12パーセント上昇しました。
+860:96|The hotel offers **spectacular** views of the harbor from every room.|ホテルのどの客室からも、港の【壮観な】景色をお楽しみいただけます。
+860:97|Please **compile** the survey results into a single report by Friday.|金曜日までに、調査結果を1つの報告書に【まとめて】ください。
+860:98|The company reported a budget **surplus** for the third year in a row.|その会社は3年連続で、予算の【黒字】を報告しました。
+860:99|She received a **prestigious** award for her work in graphic design.|彼女はグラフィックデザインでの仕事に対して、【名声のある】賞を受賞しました。
+860:100|Her advice was **instrumental** in helping us win the contract.|彼女の助言は、私たちが契約を獲得するうえで【重要な役割を果たしました】。
+860:101|Heavy **congestion** on the highway delayed the delivery by two hours.|高速道路のひどい【渋滞】のせいで、配送が2時間遅れました。
+860:102|He is a **respected** economist who often advises government agencies.|彼は政府機関にしばしば助言する、【評判の高い】経済学者です。
+860:103|Customers who cancel late may **incur** a fee of fifty dollars.|直前にキャンセルした顧客は、50ドルの手数料を【負う】場合があります。
+860:104|The **lengthy** negotiation finally ended with a signed agreement.|【長時間の】交渉は、ついに合意書への署名で終わりました。
+860:105|Please **convey** our thanks to your team for their hard work.|チームの皆様の尽力に対する私たちの感謝を、【お伝えください】。
+860:106|Normal bus service will **resume** as soon as the road is cleared.|道路の障害物が撤去され次第、通常のバス運行が【再開されます】。
+860:107|The hotel has a **dining** room that seats over two hundred guests.|ホテルには、200名以上が着席できる【ダイニング】ルームがあります。
+860:108|The conference included **notable** speakers from several leading firms.|会議には、複数の大手企業から【注目すべき】講演者が参加しました。
+860:109|The new mall will **boast** more than two hundred stores and restaurants.|新しいモールは、200を超える店舗とレストランを【誇ります】。
+860:110|The launch event was a **tremendous** success, drawing thousands of visitors.|発売イベントは、数千人の来場者を集める【ものすごい】成功でした。
+860:111|A **preliminary** report will be released before the final results are known.|最終結果が分かる前に、【予備の】報告書が公表されます。
+860:112|Online sales are expected to **surpass** in-store sales by next year.|オンライン売上は来年までに、店舗売上を【上回る】と見込まれています。
+860:113|The **municipal** library will extend its opening hours during the summer.|【市立】図書館は、夏の間、開館時間を延長します。
+860:114|The hotel arranges a half-day **excursion** to the nearby waterfall.|ホテルは近くの滝への、半日の【小旅行】を手配しています。
+860:115|Customers praised the soft **texture** of the new cotton towels.|お客様は、新しい綿タオルの柔らかな【手触り】を絶賛しました。
+860:116|The staff made our stay truly **memorable** with their thoughtful service.|スタッフの心のこもったサービスのおかげで、私たちの滞在は本当に【記憶に残る】ものになりました。
+860:117|Guests can enjoy breakfast in the **courtyard** when the weather is nice.|天気が良いときは、宿泊客は【中庭】で朝食を楽しめます。
+860:118|Applicants must demonstrate **proficiency** in at least two foreign languages.|応募者は少なくとも2つの外国語で、【高い運用能力】を示さなければなりません。
+860:119|Please be **polite** when speaking to customers, even during busy periods.|忙しい時期でも、お客様と話すときは【礼儀正しく】してください。
+860:120|Staff were unable to **retrieve** the deleted files from the old server.|スタッフは、古いサーバーから削除されたファイルを【取り戻す】ことができませんでした。
+860:121|The cabin was built entirely from locally harvested **timber**.|その小屋は、地元で伐採された【材木】だけで建てられました。
+860:122|The museum has a **fascinating** collection of ancient maps and tools.|博物館には、古代の地図や道具の【魅力的な】コレクションがあります。
+860:123|Her international experience gives her a unique **perspective** on global markets.|国際的な経験により、彼女は世界市場について独自の【観点】を持っています。
+860:124|The lab uses **cutting-edge** technology to analyze soil samples quickly.|その研究所は、土壌サンプルを素早く分析するために【最先端の】技術を使っています。
+860:125|The factory is **situated** about ten kilometers from the airport.|工場は空港から約10キロの場所に【位置しています】。
+860:126|The shop sells **perfume** made from natural flowers grown on the island.|その店は、島で育てられた天然の花から作った【香水】を販売しています。
+860:127|The two models offer **comparable** performance at very different prices.|その2つのモデルは、価格が大きく異なるのに【同等の】性能を提供します。
+860:128|We plan to **utilize** the extra space for a new training room.|余ったスペースを、新しい研修室として【利用する】予定です。
+860:129|I will **correspond** with the supplier by email until the order is confirmed.|注文が確定するまで、私は仕入れ先とメールで【やり取りします】。
+860:130|Each salesperson must meet a monthly **quota** to receive the bonus.|営業担当者は、ボーナスを受け取るために月間【ノルマ】を達成しなければなりません。
+860:131|The sales team returned from a three-day **trip** to the Osaka branch.|営業チームは、大阪支店への3日間の【小旅行】から戻りました。
+860:132|Inspectors found a small **flaw** in the design of the engine.|検査員は、エンジンの設計に小さな【欠陥】を見つけました。
+860:133|All products go through **rigorous** testing before they reach the market.|すべての製品は、市場に出る前に【厳しい】テストを受けます。
+860:134|Please place all **recyclables** in the blue bins near the exit.|【リサイクル可能なもの】はすべて、出口近くの青いごみ箱に入れてください。
+860:135|It is **vital** that all staff attend the safety training this week.|今週の安全研修に全スタッフが出席することが、【極めて重要】です。
+860:136|The company will **undertake** a major renovation of its headquarters next spring.|会社は来春、本社の大規模な改装に【着手します】。
+860:137|We are looking for a **seasoned** manager to lead our Tokyo office.|当社は東京オフィスを率いる、【経験豊富な】マネージャーを探しています。
+860:138|Please do not **overwhelm** the new staff with too many tasks on day one.|初日から新しいスタッフに多すぎる仕事を与えて【圧倒しない】でください。
+860:139|Our **dedicated** support team is available around the clock to help you.|当社の【献身的な】サポートチームが、24時間体制でお客様をお手伝いします。
+860:140|The gardener keeps tools in a small **shed** behind the main building.|庭師は、本館の裏にある小さな【物置き】に道具をしまっています。
+860:141|The **outgoing** manager trained her successor before leaving the company.|【退任する】部長は、会社を去る前に後任者を教育しました。
+860:142|The company released a **supplement** to the original user manual.|会社は元の取扱説明書への【補足】を発行しました。
+860:143|Farmers apply **fertilizer** to the fields in early spring.|農家は早春に、畑へ【肥料】を施します。
+860:144|These windows can **withstand** extremely strong winds and heavy rain.|これらの窓は、非常に強い風や大雨にも【耐えられます】。
+860:145|The restaurant serves **authentic** Thai dishes prepared by chefs from Bangkok.|そのレストランは、バンコク出身のシェフが作る【本格的な】タイ料理を出しています。
+860:146|The **landlord** agreed to repair the heating system before winter.|【家主】は、冬が来る前に暖房設備を修理することに同意しました。
+860:147|Passengers are asked to **refrain** from using mobile phones during the flight.|乗客の皆様は、飛行中の携帯電話のご使用を【お控え】くださいますようお願いします。
+860:148|We need to **allocate** more funds to the marketing department this year.|今年は、マーケティング部により多くの資金を【割り当てる】必要があります。
+860:149|Students may request an official **transcript** from the registrar's office.|学生は学籍課で、正式な【成績証明書】を請求できます。
+860:150|A **trustee** of the foundation will present the annual scholarship awards.|財団の【理事】が、年次奨学金を授与します。
+860:151|The conference room is **adjacent** to the main lobby on the first floor.|会議室は、1階のメインロビーに【隣接しています】。
+860:152|The guide is written for **novices** who have never used spreadsheet software.|このガイドは、表計算ソフトを使ったことのない【初心者】向けに書かれています。
+860:153|The firm opened a **subsidiary** in Vietnam to expand its overseas business.|その会社は海外事業を拡大するために、ベトナムに【子会社】を設立しました。
+860:154|The machines require **periodic** maintenance to keep running smoothly.|機械は円滑に動かし続けるため、【定期的な】整備が必要です。
+860:155|The gift basket contains an **assortment** of cheese, crackers, and fruit.|そのギフトバスケットには、チーズ、クラッカー、果物の【盛り合わせ】が入っています。
+860:156|The clinic is **understaffed**, so patients often wait for a long time.|その診療所は【人手不足】なので、患者はしばしば長く待たされます。
+860:157|The company reported **modest** growth in the second quarter.|その会社は第2四半期に、【控えめな】成長を報告しました。
+860:158|Dust will **accumulate** quickly if the filters are not cleaned regularly.|フィルターを定期的に掃除しないと、ほこりがすぐに【たまります】。
+860:159|Parents must give written **consent** before students join the field trip.|生徒が遠足に参加する前に、保護者は書面による【同意】を与えなければなりません。
+860:160|Analysts are **optimistic** about the company's earnings for the coming year.|アナリストたちは、来年の同社の収益について【楽観的です】。
+860:161|She completed an **intensive** two-week course in business English.|彼女はビジネス英語の2週間の【集中的な】講座を修了しました。
+860:162|Thanks to everyone's **effort**, we finished the project ahead of schedule.|皆さんの【努力】のおかげで、プロジェクトを予定より早く終えられました。
+860:163|All contractors must **adhere** to the safety guidelines on site.|すべての請負業者は、現場の安全指針に【忠実に従わ】なければなりません。
+860:164|The warehouse will **dispatch** your order within two business days.|倉庫は2営業日以内に、ご注文品を【発送します】。
+860:165|There is **ample** parking space behind the building for all visitors.|建物の裏には、すべての来訪者のための【十分な】駐車スペースがあります。
+860:166|Please follow the standard **procedure** when you report a lost badge.|バッジを紛失したと報告するときは、標準的な【手順】に従ってください。
+860:167|The automaker will **unveil** its first electric truck at the auto show.|その自動車メーカーは、モーターショーで初の電動トラックを【公表します】。
+860:168|Each bowl is made by a skilled **artisan** using traditional methods.|どの椀も、伝統的な技法を用いる熟練した【職人】によって作られています。
+860:169|The hotel is known for its **top-notch** service and friendly staff.|そのホテルは、【一流の】サービスと親しみやすいスタッフで知られています。
+860:170|Mobile phones can be a major **distraction** during important meetings.|携帯電話は、重要な会議中に大きな【邪魔】になることがあります。
+860:171|The author signed an **autograph** for every fan who attended the event.|作家は、イベントに来たファン全員に【サイン】をしました。
+860:172|She is one of the most **influential** leaders in the retail industry.|彼女は小売業界で最も【影響力のある】リーダーの1人です。
+860:173|Managers **attribute** the rise in sales to the new advertising campaign.|経営陣は、売上の増加を新しい広告キャンペーンの成果に【帰しています】。
+860:174|Large chains **dominate** the market for packaged coffee in this region.|この地域では、大手チェーンが袋入りコーヒーの市場を【支配しています】。
+860:175|Please attach a **breakdown** of all costs to the budget proposal.|予算案には、すべての費用の【内訳】を添付してください。
+860:176|The course covers **advanced** techniques in digital photo editing.|その講座は、デジタル写真編集の【高度な】技術を扱います。
+860:177|The widely **publicized** trade show attracted thousands of buyers.|広く【宣伝された】見本市は、数千人のバイヤーを集めました。
+860:178|The economic **outlook** for the next quarter remains uncertain.|来四半期の経済【見通し】は、依然として不透明です。
+860:179|Gold members enjoy the **privilege** of boarding the aircraft first.|ゴールド会員は、航空機に最初に搭乗する【特権】を享受します。
+860:180|The **remainder** of the budget will be spent on new equipment.|予算の【残り】は、新しい設備に使われます。
+860:181|The inventor applied for a **patent** on the new water filter.|発明者は、新しい浄水フィルターの【特許】を申請しました。
+860:182|The team will **devise** a plan to reduce waste in the factory.|チームは、工場の廃棄物を減らす計画を【考案します】。
+860:183|The firm was **subsequently** acquired by a larger competitor in 2020.|その会社は【その後】、2020年に大手の競合他社に買収されました。
+860:184|Spread the paint **evenly** across the wall using a wide brush.|幅広のブラシを使って、塗料を壁全体に【均等に】塗り広げてください。
+860:185|The hotel offers rooms at **moderate** prices near the city center.|そのホテルは、市の中心部近くに【適度な】価格で客室を提供しています。
+860:186|High **humidity** can damage the paper stored in the archive room.|高い【湿度】は、資料室に保管された紙を傷めることがあります。
+860:187|We have a **tentative** schedule, but the dates may still change.|【仮の】スケジュールはありますが、日付はまだ変わる可能性があります。
+860:188|Delays could **compromise** the quality of the final product.|遅れは、最終製品の品質を【損なう】おそれがあります。
+860:189|Only a **fraction** of the applicants had the required certification.|必要な資格を持っていたのは、応募者のうちの【ほんのわずか】でした。
+860:190|An independent **appraisal** of the property will be completed next week.|その不動産の独立した【査定】は、来週完了します。
+860:191|It was pure **coincidence** that both teams chose the same venue.|両チームが同じ会場を選んだのは、まったくの【偶然の一致】でした。
+860:192|The instructions were **straightforward**, so setup took only ten minutes.|説明書は【分かりやすかった】ので、設定には10分しかかかりませんでした。
+860:193|An **interim** director will lead the department until a permanent one is hired.|常勤の後任が採用されるまで、【暫定の】部長が部署を率います。
+860:194|The **controversial** proposal was rejected after a long debate.|【議論を呼んだ】提案は、長い議論の末に却下されました。
+860:195|He met a former **acquaintance** at the trade show in Chicago.|彼はシカゴの見本市で、昔の【知人】に会いました。
+860:196|The company promises to be **transparent** about how it uses customer data.|同社は顧客データの使い方について、【透明である】ことを約束しています。
+990:0|Honesty is one of our **core values** as a company.|誠実さは、当社の【基本方針】の1つです。
+990:1|A **blackout** hit the entire district just before the evening rush.|夕方のラッシュの直前に、地区全体を【停電】が襲いました。
+990:2|We can **expedite** your order for an additional fee of ten dollars.|追加料金10ドルで、ご注文を【早める】ことができます。
+990:3|The city will **repave** the main street over the next two weekends.|市は今後2回の週末にかけて、大通りを【再舗装します】。
+990:4|The museum displays an ancient **artifact** discovered near the river.|博物館は、川の近くで発見された古代の【工芸品】を展示しています。
+990:5|New users can watch a short **tutorial** to learn the basic features.|新規ユーザーは、基本機能を学ぶために短い【チュートリアル】を見ることができます。
+990:6|Business **attire** is required for all client meetings.|顧客との会議にはすべて、ビジネス【服装】が必要です。
+990:7|Take one **dose** of the medicine every eight hours.|この薬は8時間ごとに、【1回分】を服用してください。
+990:8|The firm hired only **top tier** consultants for the project.|同社はそのプロジェクトのために、【一流の】コンサルタントだけを雇いました。
+990:9|Regular feedback can improve **motivation** among warehouse employees.|定期的なフィードバックは、倉庫の従業員の【やる気】を高めることがあります。
+990:10|The farm installed a new **irrigation** system to save water.|その農場は水を節約するため、新しい【灌漑】システムを導入しました。
+990:11|Each **crate** holds twenty-four bottles of sparkling water.|【木箱】1つにつき、炭酸水のボトルが24本入っています。
+990:12|Drivers must take a **detour** because the bridge is closed for repairs.|橋が修理のため閉鎖されているので、運転手は【迂回路】を通らなければなりません。
+990:13|Everyone who attends will be entered in a **raffle** for a free vacation.|参加者全員が、無料の休暇旅行が当たる【くじ引き】に参加できます。
+990:14|New hires will each receive a **cubicle** on the third floor.|新入社員にはそれぞれ、3階の【個人用スペース】が割り当てられます。
+990:15|Customers can **redeem** their points for gift cards at any store.|顧客は、どの店舗でもポイントをギフトカードと【引き換える】ことができます。
+990:16|The hotel lobby has a **stunning** glass ceiling and a marble floor.|ホテルのロビーには、【驚くほど美しい】ガラスの天井と大理石の床があります。
+990:17|The bank runs an **outreach** program to teach students about saving money.|その銀行は、生徒にお金の貯め方を教える【奉仕活動】プログラムを実施しています。
+990:18|The hotel agreed to **waive** the cancellation fee for loyal guests.|ホテルは、常連客についてキャンセル料を【免除する】ことに同意しました。
+990:19|The resort organizes **rafting** trips down the river every summer.|そのリゾートは毎夏、【川下り】ツアーを企画しています。
+990:20|Staff should request a **refill** of printer paper from the supply room.|スタッフは備品室に、プリンター用紙の【補充】を依頼してください。
+990:21|The shelves are **sturdy** enough to hold heavy boxes of files.|その棚は、ファイルの重い箱を支えられるほど【頑丈です】。
+990:22|The city will **commemorate** its founding with a parade and fireworks.|市はパレードと花火で、創設を【記念します】。
+990:23|A bronze **plaque** at the entrance lists the names of the donors.|入口にある青銅の【プレート】には、寄付者の名前が並んでいます。
+990:24|Better **insulation** can reduce heating costs during the winter months.|より良い【断熱】は、冬の間の暖房費を減らせます。
+990:25|Please **itemize** all expenses on the form before submitting your claim.|請求を提出する前に、フォームですべての費用を【項目別に分けて】ください。
+990:26|This printer is **compatible** with both Windows and Mac computers.|このプリンターは、WindowsとMacの両方のコンピューターと【互換性があります】。
+990:27|The committee is **composed** of five members from different departments.|委員会は、さまざまな部署の5人で【構成されています】。
+990:28|**Congratulations** on your promotion to regional sales director.|地域営業部長へのご昇進、【おめでとうございます】。
+990:29|The fabric has a floral **pattern** in blue and white.|その生地には、青と白の花【模様】があります。
+990:30|Local artists painted a colorful **mural** on the side of the library.|地元の芸術家たちが、図書館の側面にカラフルな【壁画】を描きました。
+990:31|The glass sculpture is the **centerpiece** of the new exhibition hall.|そのガラスの彫刻は、新しい展示ホールの【目玉】です。
+990:32|The product received an **endorsement** from a famous athlete.|その製品は、有名なアスリートから【推薦】を受けました。
+990:33|Applicants must show valid **credentials** at the security desk.|応募者は警備デスクで、有効な【資格証明書】を提示しなければなりません。
+990:34|Workers removed the **debris** left behind after the storm.|作業員は、嵐のあとに残された【瓦礫】を撤去しました。
+990:35|Your account has an **overdue** balance that must be paid immediately.|お客様の口座には、直ちに支払う必要のある【期限の過ぎた】残高があります。
+990:36|The alumni association is organizing a class **reunion** for next June.|同窓会組織は来年6月に、クラスの【同窓会】を企画しています。
+990:37|The engineers say the plan is **feasible** if the budget is increased.|技術者たちは、予算が増えればその計画は【実現可能】だと言っています。
+990:38|Visitors can print their tickets at the self-service **kiosk** in the lobby.|来場者はロビーのセルフサービス【情報端末】で、チケットを印刷できます。
+990:39|The firm plans to **relocate** its headquarters to a larger building.|同社は本社をより大きな建物に【移転する】計画です。
+990:40|We hope to **streamline** the hiring process by using an online system.|オンラインシステムを使って、採用プロセスを【合理化する】ことを目指しています。
+990:41|The speaker opened with an amusing **anecdote** about her first job.|講演者は、初めての仕事についての面白い【逸話】で話を始めました。
+990:42|Two supervisors will **attest** to her skills in a letter of reference.|2人の上司が、推薦状で彼女の技能を【証言します】。
+990:43|The play has a fifteen-minute **intermission** after the second act.|その劇は、第2幕の後に15分の【休憩時間】があります。
+990:44|Please remove any **obstruction** from the emergency exit immediately.|非常口に【障害物】があれば、すぐに取り除いてください。
+990:45|The security team reviewed the **footage** recorded by the lobby camera.|警備チームは、ロビーのカメラが録画した【映像】を確認しました。
+990:46|The hotel plans to **refurbish** all guest rooms by the end of June.|そのホテルは6月末までに、すべての客室を【改修する】予定です。
+990:47|Staff must **sanitize** their hands before handling any food items.|スタッフは食品を扱う前に、手を【消毒しなければなりません】。
+990:48|The website features a **testimonial** from a satisfied customer.|そのウェブサイトには、満足した顧客からの【推薦の声】が掲載されています。
+990:49|The **turnout** at the job fair exceeded the organizers' expectations.|就職フェアの【参加者数】は、主催者の予想を上回りました。
+990:50|The hotel replaced the old **valance** above the window in each room.|ホテルは各客室で、窓の上の古い【カーテン飾り】を交換しました。
+990:51|The assistant ran an **errand** to the post office during lunch.|アシスタントは昼休みに、郵便局への【用事】を済ませました。
+990:52|He is a strong **advocate** of flexible working hours.|彼は柔軟な勤務時間の強力な【支持者】です。
+990:53|Higher sales in Asia helped **offset** the losses in Europe.|アジアでの売上増が、欧州での損失を【埋め合わせる】のに役立ちました。
+990:54|The firm won a **high-profile** contract to build the new stadium.|その会社は、新しいスタジアム建設の【注目を集める】契約を獲得しました。
+990:55|The scientist announced a **groundbreaking** discovery in battery technology.|その科学者は、電池技術における【画期的な】発見を発表しました。
+990:56|The book will **chronicle** the history of the company over fifty years.|その本は、50年にわたる会社の歴史を【年代順に記録します】。
+990:57|Many employees **carpool** to work to save money on gas.|多くの従業員が、ガソリン代を節約するために【相乗りして】通勤しています。
+990:58|The workshop is open to **aspiring** writers of all ages.|このワークショップは、あらゆる年齢の【作家を目指す】人々に開かれています。
+990:59|The new role will **entail** frequent travel to our overseas offices.|新しい役職には、海外オフィスへの頻繁な出張が【伴います】。
+990:60|The conference is **slated** to begin at nine on Monday morning.|会議は月曜日の朝9時に始まる【予定です】。
+990:61|She completed a two-year **apprenticeship** at a local bakery.|彼女は地元のパン屋で、2年間の【見習い期間】を終えました。
+990:62|The company made a **sizable** donation to the children's hospital.|その会社は、小児病院に【かなり大きな】額の寄付をしました。
+990:63|There are several good restaurants in the **vicinity** of the hotel.|ホテルの【付近】には、おいしいレストランがいくつかあります。
+990:64|You can pay the full amount in three monthly **installments**.|全額を、月3回の【分割払い】で支払うことができます。
+990:65|**Perishable** goods must be stored in a refrigerated truck during delivery.|【傷みの早い】商品は、配送中は冷蔵トラックに保管しなければなりません。
+990:66|The hotel is in the heart of a **bustling** shopping district.|そのホテルは、【賑わっている】ショッピング街の中心にあります。
+990:67|Good **ventilation** is essential in kitchens to remove heat and smoke.|熱や煙を取り除くため、厨房では良い【換気】が不可欠です。
+990:68|The city will **demolish** the old warehouse to make room for a park.|市は公園を作る場所を空けるため、古い倉庫を【解体します】。
+990:69|The new interns are **eager** to learn about our marketing strategy.|新しいインターンたちは、当社のマーケティング戦略を学ぶことに【熱心です】。
+990:70|Good managers know when to **delegate** tasks to their team members.|優れた管理職は、いつチームメンバーに仕事を【委任する】べきかを知っています。
+990:71|High employee **turnover** can increase hiring and training costs.|高い従業員【離職率】は、採用や研修のコストを増やすことがあります。
+990:72|The survey is **anonymous**, so employees can answer honestly.|その調査は【匿名】なので、従業員は正直に答えられます。
+990:73|The package arrived **intact** despite the long journey by sea.|その荷物は長い船旅にもかかわらず、【無傷で】届きました。
+990:74|Several guests paid us a **compliment** on the quality of the food.|数人の客が、料理の質について私たちに【褒め言葉】を述べてくれました。
+990:75|It is illegal to **reproduce** this material without written permission.|書面による許可なくこの資料を【複製する】ことは、違法です。
+990:76|The company will **embark** on a major expansion into Latin America.|会社は中南米への大規模な拡大に【乗り出します】。
+990:77|The report presents a **compelling** case for investing in solar power.|その報告書は、太陽光発電への投資を促す【人を引きつける】主張を示しています。
+990:78|The team won the title for the third **consecutive** year.|そのチームは、3年【連続】でタイトルを獲得しました。
+990:79|A maintenance worker fixed the leaking **faucet** in the staff kitchen.|保守係が、従業員用キッチンの水漏れする【蛇口】を修理しました。
+990:80|It is **imperative** that all employees complete the training by Friday.|金曜日までに全従業員が研修を修了することが、【絶対に必要】です。
+990:81|The **inaugural** flight to Seoul departs from Gate 12 tomorrow.|ソウル行きの【初回の】便は、明日12番ゲートから出発します。
+990:82|The meeting room has a large **rectangular** table with seats for twelve.|その会議室には、12席ある大きな【長方形の】テーブルがあります。
+990:83|The company bought **ergonomic** chairs to reduce back pain among staff.|会社は従業員の腰痛を減らすため、【人間工学に基づいた】椅子を購入しました。
+990:84|The new campaign aims to **bolster** the brand's image among young adults.|新しいキャンペーンは、若年層の間でブランドのイメージを【強化する】ことを目指しています。
+990:85|Recycling programs help reduce the amount of waste sent to the **landfill**.|リサイクル事業は、【埋め立て地】に送られる廃棄物の量を減らすのに役立ちます。
+990:86|The workshop helps participants **hone** their presentation skills.|そのワークショップは、参加者がプレゼンテーション技術に【磨きをかける】のを助けます。
+990:87|The stone used in the building came from a **quarry** near the coast.|その建物に使われた石は、海岸近くの【石切り場】から来ました。
+990:88|The designers **repurpose** old shipping crates into stylish office furniture.|デザイナーたちは、古い輸送用の木箱をおしゃれなオフィス家具に【転用しています】。
+990:89|The hotel replaced the worn **upholstery** on the lobby sofas.|ホテルは、ロビーのソファの擦り切れた【椅子張り用品】を交換しました。
+990:90|The new software lets users share files **effortlessly** across devices.|新しいソフトウェアを使うと、デバイス間でファイルを【難なく】共有できます。
+990:91|She left her job to start a more **lucrative** business of her own.|彼女は仕事を辞めて、より【利益の上がる】自分の事業を始めました。
+990:92|This **versatile** tool can be used for cutting, drilling, and sanding.|この【多彩な】工具は、切断、穴あけ、研磨に使えます。
+990:93|The app has an **intuitive** design that makes it easy for beginners.|そのアプリは【直感的な】デザインで、初心者にも使いやすくなっています。
+990:94|The studio is planning a **sequel** to its most successful film.|そのスタジオは、最もヒットした映画の【続編】を計画しています。
+990:95|Staff must **replenish** the supplies in the break room every Monday.|スタッフは毎週月曜日に、休憩室の備品を【補充しなければなりません】。
+990:96|The salary will be **commensurate** with the candidate's experience.|給与は、候補者の経験に【見合ったもの】になります。
+990:97|Our **onboarding** program helps new employees settle in during their first month.|当社の【新人研修】プログラムは、新入社員が最初の1か月で職場に慣れるのを助けます。
+990:98|The team showed great **resilience** after the unexpected loss of a major client.|チームは大口顧客を予期せず失った後、大きな【回復力】を示しました。
+990:99|The retailer had to **reinvent** itself to compete with online stores.|その小売業者は、オンライン店舗と競争するために自らを【再構築し】なければなりませんでした。
+990:100|Online orders have grown **exponentially** since the app was launched.|アプリの公開以来、オンライン注文は【飛躍的に】増えています。
 `;
 const CZ = `600:0|nationwide|beforehand|overnight
 600:1|Opposing|Lacking|Rejecting
@@ -2683,6 +3714,1032 @@ const CZ = `600:0|nationwide|beforehand|overnight
 600:393|briefcase|handbag|keyboard
 600:394|invites|hires|elects
 600:395|parcel|carpet|invoice
+730:0|ticket|bridge|umbrella
+730:1|humidity|laughter|hospitality
+730:2|mattress|ladder|sunrise
+730:3|swim|bloom|vanish
+730:4|drown|sneeze|bloom
+730:5|attitude|rumor|decade
+730:6|sprint|wander|bloom
+730:7|sneeze|hatch|burn
+730:8|pavement|elbow|rumor
+730:9|mustache|pillow|lantern
+730:10|faint|vanish|drown
+730:11|sleepy|moist|thirsty
+730:12|pebble|blanket|lantern
+730:13|bake|tickle|tame
+730:14|pillow|ladder|shovel
+730:15|marry|bake|knit
+730:16|ceiling|flavor|harvest
+730:17|pillow|invoice|salary
+730:18|balcony|mattress|shovel
+730:19|mountain|pencil|pillow
+730:20|souvenir|umbrella|melody
+730:21|ceiling|rumor|sunrise
+730:22|rumor|weather|holiday
+730:23|laughter|weather|scenery
+730:24|furniture|luggage|scenery
+730:25|drown|bloom|sprint
+730:26|empty|ancient|oval
+730:27|melody|pillow|sunrise
+730:28|sleepy|thirsty|tasty
+730:29|bake|knit|sneeze
+730:30|bake|tickle|hatch
+730:31|umbrella|ladder|shovel
+730:32|rumor|melody|pillow
+730:33|sleepy|vertical|moist
+730:34|bake|knit|hatch
+730:35|salary|schedule|bargain
+730:36|in tears|in silence|in disguise
+730:37|bake|knit|sneeze
+730:38|elbow|ceiling|invoice
+730:39|tickle|hatch|sneeze
+730:40|balcony|mustache|pillow
+730:41|mountain|pencil|pillow
+730:42|mustache|ladder|shovel
+730:43|sneeze|bloom|sprint
+730:44|rumor|weather|lantern
+730:45|sleepy|thirsty|moist
+730:46|scenery|laughter|weather
+730:47|pillow|mustache|ladder
+730:48|hatch|knit|tickle
+730:49|pillow|ladder|lantern
+730:50|vertical|liquid|tasty
+730:51|empty|ancient|oval
+730:52|dwell|faint|bloom
+730:53|muddy|sleepy|tasty
+730:54|hatch|tickle|marry
+730:55|muddy|sleepy|tasty
+730:56|umbrellas|ladders|shovels
+730:57|lantern|pillow|elbow
+730:58|weather|laughter|humidity
+730:59|empty|oval|angry
+730:60|muddy|tasty|thirsty
+730:61|bake|knit|hatch
+730:62|muddy|sleepy|tasty
+730:63|ladder|lantern|pencil
+730:64|hang up|dress up|wash up
+730:65|hatch|tickle|bake
+730:66|sneeze|faint|bake
+730:67|mountain|pencil|pillow
+730:68|bake|sneeze|drown
+730:69|muddy|tasty|thirsty
+730:70|mattress|pillow|elbow
+730:71|elbow|pillow|ladder
+730:72|mattress|mustache|lantern
+730:73|Laughter|Humidity|Pavement
+730:74|muddy|thirsty|sleepy
+730:75|attitude|rumor|lantern
+730:76|faint|sneeze|bake
+730:77|mountain|pencil|pillow
+730:78|sneeze|knit|tickle
+730:79|hatch|knit|sneeze
+730:80|politely|hungrily|sleepily
+730:81|pavement|laughter|humidity
+730:82|muddy|thirsty|tasty
+730:83|bake|tickle|hatch
+730:84|laughter|humidity|pavement
+730:85|pillow|mustache|lantern
+730:86|mountain|pencil|pillow
+730:87|mustache|lantern|elbow
+730:88|elbow|mustache|lantern
+730:89|elbow|ladder|mustache
+730:90|sprint|tickle|knit
+730:91|sneeze|faint|bake
+730:92|laughter|scenery|humidity
+730:93|mountain|pencil|pillow
+730:94|pillow|mustache|lantern
+730:95|mustache|pillow|lantern
+730:96|muddy|tasty|thirsty
+730:97|beneath|toward|among
+730:98|faint|sneeze|bake
+730:99|bake|sneeze|hatch
+730:100|pillow|mustache|lantern
+730:101|pavement|lantern|ladder
+730:102|faint|bake|knit
+730:103|bake|knit|tickle
+730:104|muddy|tasty|thirsty
+730:105|tickle|marry|knit
+730:106|pencil|mountain|pillow
+730:107|elbow|lantern|pillow
+730:108|invoice|salary|lecture
+730:109|sneeze|faint|tickle
+730:110|politely|hungrily|sleepily
+730:111|sleepily|politely|angrily
+730:112|muddy|tasty|thirsty
+730:113|pillow|blanket|lantern
+730:114|laughter|humidity|scenery
+730:115|lantern|mustache|ladder
+730:116|mountain|pencil|pillow
+730:117|laughter|humidity|pavement
+730:118|muddy|tasty|thirsty
+730:119|mountain|pencil|pillow
+730:120|Sleepy|Muddy|Tasty
+730:121|bake|knit|hatch
+730:122|muddy|tasty|rusty
+730:123|bake|sneeze|faint
+730:124|bake|sneeze|bloom
+730:125|tickle|knit|hatch
+730:126|tasty|thirsty|sleepy
+730:127|laughter|humidity|pavement
+730:128|faint|sneeze|bloom
+730:129|muddy|tasty|thirsty
+730:130|muddy|tasty|thirsty
+730:131|swimming|blooming|sneezing
+730:132|pencil|mustache|lantern
+730:133|bake|knit|sneeze
+730:134|muddy|tasty|thirsty
+730:135|muddy|tasty|thirsty
+730:136|elbow|pillow|lantern
+730:137|pillow|mustache|lantern
+730:138|muddy|tasty|thirsty
+730:139|muddy|tasty|thirsty
+730:140|pillow|mustache|lantern
+730:141|tickle|knit|sneeze
+730:142|muddy|tasty|thirsty
+730:143|pillow|mustache|ladder
+730:144|sneezed|bloomed|hatched
+730:145|bake|knit|hatch
+730:146|pillow|mustache|elbow
+730:147|pillow|mustache|ladder
+730:148|muddy|tasty|thirsty
+730:149|empty|ancient|oval
+730:150|muddy|tasty|thirsty
+730:151|laughter|humidity|pavement
+730:152|bake|knit|hatch
+730:153|muddy|tasty|thirsty
+730:154|sneezed|bloomed|hatched
+730:155|pillow|mustache|lantern
+730:156|pillow|mustache|elbow
+730:157|pillow|mustache|lantern
+730:158|pillow|mustache|mountain
+730:159|muddy|tasty|thirsty
+730:160|elbow|mustache|lantern
+730:161|bake|knit|tickle
+730:162|bake|knit|tickle
+730:163|sneeze|knit|hatch
+730:164|mustache|lantern|pillow
+730:165|mattress|mustache|lantern
+730:166|blooming|hatching|fainting
+730:167|laughter|humidity|pavement
+730:168|sneezed|hatched|bloomed
+730:169|pillow|mustache|lantern
+730:170|pillow|mustache|lantern
+730:171|bake|sneeze|hatch
+730:172|pavement|humidity|lantern
+730:173|muddy|tasty|thirsty
+730:174|bake|knit|hatch
+730:175|mustache|pillow|elbow
+730:176|tasty|thirsty|sleepy
+730:177|mustache|pillow|lantern
+730:178|hungrily|sleepily|thirstily
+730:179|elbow|mustache|lantern
+730:180|pillow|mustache|lantern
+730:181|Muddy|Tasty|Thirsty
+730:182|muddy|tasty|sleepy
+730:183|bake|knit|sneeze
+730:184|pillow|mustache|lantern
+730:185|tasty|thirsty|sleepy
+730:186|bake|knit|hatch
+730:187|sneeze|bake|hatch
+730:188|mustache|pillow|lantern
+730:189|muddy|tasty|thirsty
+730:190|hatch|bake|knit
+730:191|sneeze|knit|tickle
+730:192|bake|knit|sneeze
+730:193|angry|edible|oval
+730:194|edible|oval|icy
+730:195|muddy|tasty|thirsty
+730:196|mustache|pillow|lantern
+730:197|pillow|mustache|lantern
+730:198|muddy|tasty|thirsty
+730:199|mustache|pillow|elbow
+730:200|bake|knit|hatch
+730:201|muddy|tasty|thirsty
+730:202|pillow|mustache|elbow
+730:203|mustache|lantern|elbow
+730:204|bake|knit|hatch
+730:205|tasty|thirsty|sleepy
+730:206|thirstily|sleepily|hungrily
+730:207|mustaches|elbows|mountains
+730:208|mountain|elbow|mustache
+730:209|bake|knit|hatch
+730:210|muddy|tasty|thirsty
+730:211|bake|sneeze|faint
+730:212|bake|knit|hatch
+730:213|bake|knit|hatch
+730:214|bake|knit|hatch
+730:215|mustache|pillow|lantern
+730:216|muddy|tasty|thirsty
+730:217|bake|sneeze|hatch
+730:218|sneeze|faint|hatch
+730:219|mustache|pillow|lantern
+730:220|invoice|salary|lecture
+730:221|laughter|humidity|pavement
+730:222|muddy|tasty|thirsty
+730:223|edible|oval|ancient
+730:224|mustache|pillow|lantern
+730:225|bake|knit|hatch
+730:226|muddy|tasty|thirsty
+730:227|mountain|pencil|pillow
+730:228|hungrily|sleepily|thirstily
+730:229|mustache|pillow|lantern
+730:230|mustache|pillow|lantern
+730:231|sneeze|knit|hatch
+730:232|bake|knit|hatch
+730:233|muddy|tasty|thirsty
+730:234|Politely|Hungrily|Sleepily
+730:235|hungrily|sleepily|thirstily
+730:236|muddy|tasty|thirsty
+730:237|edible|oval|ancient
+730:238|mustache|pillow|lantern
+730:239|blanket|mustache|ladder
+730:240|hungrily|sleepily|thirstily
+730:241|bake|knit|hatch
+730:242|bake|knit|hatch
+730:243|bake|knit|hatch
+730:244|bake|knit|hatch
+730:245|mustache|pillow|lantern
+730:246|mustache|pillow|lantern
+730:247|bake|knit|hatch
+730:248|muddy|tasty|thirsty
+730:249|bake|knit|hatch
+730:250|mustaches|pillows|lanterns
+730:251|bake|sneeze|hatch
+730:252|muddy|tasty|thirsty
+730:253|hungrily|sleepily|thirstily
+730:254|bake|knit|hatch
+730:255|mustaches|pillows|lanterns
+730:256|mustache|pillow|lantern
+730:257|bake|sneeze|hatch
+730:258|mustache|pillow|lantern
+730:259|mustache|pillow|lantern
+730:260|Mountain|Pencil|Pillow
+730:261|tasty|thirsty|sleepy
+730:262|mustaches|pillows|lanterns
+730:263|bake|knit|hatch
+730:264|bake|knit|hatch
+730:265|bake|knit|hatch
+730:266|hungrily|sleepily|thirstily
+730:267|muddy|tasty|thirsty
+730:268|bake|knit|hatch
+730:269|hungrily|sleepily|thirstily
+730:270|bake|knit|hatch
+730:271|sneeze|knit|hatch
+730:272|muddy|tasty|thirsty
+730:273|mustache|pillow|lantern
+730:274|mustache|pillow|lantern
+730:275|pavement|humidity|lantern
+730:276|sneezed|bloomed|hatched
+730:277|aside|once|hence
+730:278|hungrily|sleepily|thirstily
+730:279|mustache|pillow|lantern
+730:280|bake|knit|hatch
+730:281|swimming|blooming|sneezing
+730:282|bake|knit|hatch
+730:283|muddy|tasty|thirsty
+730:284|mustache|pillow|pencil
+730:285|edible|oval|ancient
+730:286|hungrily|sleepily|thirstily
+730:287|bake|knit|sneeze
+730:288|Hungrily|Sleepily|Thirstily
+730:289|bake|knit|hatch
+730:290|muddy|tasty|thirsty
+730:291|hungrily|sleepily|thirstily
+730:292|hungrily|sleepily|thirstily
+730:293|bloom|wander|sneeze
+730:294|bake|knit|hatch
+730:295|mustache|pillow|lantern
+730:296|muddy|tasty|thirsty
+730:297|edible|oval|ancient
+730:298|mustache|pillow|lantern
+s1:0|Instead of|Regardless of|Throughout
+s1:1|decided|managed|pretended
+s1:2|hesitates|belongs|consists
+s1:3|barely|nearly|seldom
+s1:4|depend|resemble|consist
+s1:5|relieved|famous|capable
+s1:6|recycle|measure|distribute
+s1:7|incentive|invoice|ingredient
+s1:8|reserves|obtains|donates
+s1:9|in advance|in person|in charge
+s1:10|cancels|attends|borrows
+s1:11|borrow|attend|polish
+s1:12|prevents|avoids|enjoys
+s1:13|replaced|exhausted|discarded
+s1:14|tightly|briefly|politely
+s1:15|attend|deposit|renew
+s1:16|once a week|at no cost|by hand
+s1:17|photographs|rewards|decorates
+s1:18|decorate|ride|rent
+s1:19|break down|run out|stand by
+s1:20|hope|decide|deserve
+s1:21|thank|invite|appoint
+s1:22|rotate|inherit|attend
+s1:23|crowded|portable|punctual
+s1:24|warehouse|brochure|staircase
+s1:25|resign|vanish|apologize
+s1:26|evacuate|calculate|alternate
+s1:27|interrupt|compare|accompany
+s2:0|interviewing|signing|hiring
+s2:1|deleting|inviting|mailing
+s2:2|entering|buying|erasing
+s2:3|ladder|suitcase|bench
+s2:4|washing|dancing|cooking
+s2:5|laying|repairing|pouring
+s2:6|stacking|wiping|polishing
+s2:7|sitting|jumping|sleeping
+s2:8|out of order|by heart|on a diet
+s2:9|baking|sewing|signing
+s2:10|boiled|worn|sipped
+s2:11|taking apart|talking over|putting off
+s2:12|dressed up|poured out|grown up
+s2:13|listens to|replies to|objects to
+s2:14|ladders|buckets|bricks
+s2:15|stepping over|walking into|climbing up
+s2:16|boiling|inviting|growing
+s2:17|weighing|stirring|pouring
+s2:18|knitted|stirred|spelled
+s2:19|passed away|ended up|backed up
+s2:20|sing|march|swim
+s2:21|tray|bucket|broom
+s2:22|boarding|greeting|cooking
+s2:23|interviewing|applauding|hiring
+s2:24|drinking|greeting|applauding
+s2:25|serving|hiring|paving
+s2:26|sweeping|greeting|pouring
+s2:27|kneeling|folding|polishing
+s2:28|boarding|greeting|weighing
+s2:29|crossing|boarding|inviting
+s2:30|signing|mowing|baking
+s2:31|weighing|folding|digging
+s2:32|greeting|boarding|kneeling
+s2:33|boarding|stirring|trimming
+s2:34|stirring|folding|greeting
+s2:35|digging|greeting|paving
+s2:36|boarding|greeting|weighing
+s2:37|kneeling|boarding|exiting
+s2:38|dancing|digging|boarding
+s2:39|greeting|pouring|exiting
+s2:40|giving up on|running out of|putting up with
+s2:41|rented|recorded|boarded
+s2:42|appoints|rewards|invites
+s2:43|poured|boiled|swept
+s2:44|typing|painting|baking
+s2:45|greeting|baking|sewing
+s2:46|ceiling|bookshelf|pillow
+s2:47|boiled|knitted|smiled
+s2:48|dining|diving|dancing
+s2:49|greeting|folding|sweeping
+s2:50|baking|greeting|signing
+s2:51|baking|signing|greeting
+s2:52|baking|greeting|boarding
+s2:53|greeting|folding|baking
+s2:54|folding|boarding|greeting
+s2:55|baking|singing|writing
+s2:56|baking|signing|hiring
+s2:57|boiled|greeted|baked
+s2:58|pillow|rug|bucket
+s2:59|park bench|fire engine|tennis racket
+s2:60|in the pocket|on the menu|under the table
+s2:61|bookcase|ceiling|pillow
+s2:62|budget|deadline|salary
+s2:63|walkways|runways|staircases
+s2:64|fountain|podium|bucket
+s2:65|lawns|scarves|fountains
+s2:66|backpacks|lids|rugs
+s2:67|ceiling|lamppost|windowpane
+s2:68|microscope|skyscraper|staircase
+s2:69|fountain|skyscraper|lawn
+s2:70|curb|rake|hose
+s2:71|fountain|staircase|lamppost
+s2:72|pillow|rug|jar
+s2:73|bookshelf|jar|ceiling
+s2:74|drawer|bucket|scarf
+s2:75|ceiling|bookshelf|window
+s2:76|pavement|fountain|intersection
+s2:77|fountain|staircase|skyscraper
+s2:78|skyscraper|crosswalk|staircase
+s2:79|ceiling fan|bus stop|stone wall
+s2:80|fountain|runway|crosswalk
+s2:81|runway|stove|plaza
+s2:82|pedestrian|spectator|cashier
+s2:83|tennis court|swimming pool|train station
+s2:84|scarf|pillow|backpack
+s2:85|ceiling|windowpane|lamppost
+s2:86|ceiling|lamppost|windowpane
+s2:87|ceiling|drawer|jar
+s2:88|pedestrian|spectator|cashier
+s2:89|skyscraper|runway|staircase
+s2:90|crosswalk|driveway|shoreline
+s2:91|skyscraper|crosswalk|fountain
+s2:92|ladder|hose|rake
+s2:93|pavement|curb|lawn
+s2:94|broom|hose|ladder
+s2:95|runway|skyscraper|crosswalk
+s2:96|skyscraper|runway|crosswalk
+s2:97|lamppost|stove|ladder
+s2:98|ceiling|bucket|drawer
+s2:99|ceiling|windowpane|microscope
+s2:100|ceiling|microscope|bookcase
+s2:101|bookcase|microscope|ceiling
+s2:102|lamppost|stove|rake
+s2:103|fountain|lamppost|staircase
+s2:104|shelf|lamppost|bucket
+s2:105|bookcase|drawer|pillow
+s2:106|lamppost|rake|hose
+s2:107|broom|bucket|shovel
+s2:108|lamppost|stove|ceiling
+s2:109|ceiling|lamppost|microscope
+s2:110|bookcase|drawer|pillow
+s2:111|ceiling|drawer|bookcase
+s2:112|lamppost|stove|ladder
+s2:113|skyscraper|runway|fountain
+s2:114|stove|lamppost|ceiling
+s2:115|pillows|drawers|jars
+s2:116|stove|pillow|jar
+s2:117|skyscrapers|crosswalks|driveways
+s2:118|handbags|staircases|pillows
+s2:119|ceiling|bookcase|drawer
+s2:120|bookcase|ceiling|stove
+s2:121|pillow|stool|jar
+s2:122|bookcase|pillow|drawer
+s2:123|skyscraper|staircase|ceiling
+s2:124|stool|rug|pillow
+s2:125|pillow|stove|ceiling
+s2:126|pillow|stove|ceiling
+s2:127|ceiling|pillow|bookcase
+s2:128|bookcase|skyscraper|ceiling
+s2:129|instrument|orchestra|elevator
+s2:130|drawer|rug|pillow
+s2:131|bookcase|drawer|pillow
+s2:132|bus stop|street lamp|tall building
+s2:133|street lamp|bus stop|tennis court
+s2:134|pillow|jar|rake
+s3:0|parking lot|coffee machine|supply closet
+s3:1|coffee machine|parking lot|visitor badge
+s3:2|elevator lobby|vending machine|loading dock
+s3:3|loading dock|vending machine|parking garage
+s3:4|supply closet|lunch menu|fire exit
+s3:5|fire exit|lunch menu|coat rack
+s3:6|fire exit|lunch menu|coat rack
+s3:7|vending machine|loading dock|parking garage
+s3:8|lunch menu|coat rack|fire exit
+s3:9|lunch menu|coat rack|vending machine
+s3:10|coat rack|loading dock|fire exit
+s3:11|fire exit|lunch menu|coat rack
+s3:12|loading dock|vending machine|supply closet
+s3:13|lunch menu|fire exit|supply closet
+s3:14|loading dock|coat rack|vending machine
+s3:15|lunch menu|vending machine|coat rack
+s3:16|fire exit|supply closet|lunch menu
+s3:17|dentist|florist|reporter
+s3:18|dentist|florist|critic
+s3:19|historian|journalist|dentist
+s3:20|journalist|pediatrician|critic
+s3:21|botanist|critic|dentist
+s3:22|tour guide|flight attendant|concierge
+s3:23|historian|journalist|critic
+s3:24|historian|journalist|critic
+s3:25|tour guide|flight attendant|florist
+s3:26|florist|dentist|critic
+s3:27|historian|critic|florist
+s3:28|pharmacist|journalist|botanist
+s3:29|mason|surveyor|welder
+s3:30|bus driver|travel agent|stone mason
+s3:31|flight attendant|tour guide|travel agent
+s3:32|welder|mason|surveyor
+s3:33|welder|mason|surveyor
+s3:34|mason|welder|surveyor
+s3:35|welder|mason|surveyor
+s3:36|stone mason|travel agent|bus driver
+s3:37|welder|mason|surveyor
+s3:38|mason|welder|surveyor
+s3:39|welder|mason|surveyor
+s3:40|flower shop|shoe store|toy shop
+s3:41|dentist|nurse|mason
+s3:42|florist's|baker's|butcher's
+s3:43|mason|welder|surveyor
+s3:44|welder|mason|surveyor
+s3:45|flower shop|shoe store|toy shop
+s3:46|botanist|critic|historian
+s3:47|flower shop|toy shop|shoe store
+s3:48|flower shop|toy shop|shoe store
+s3:49|welder|mason|surveyor
+s3:50|dentist|florist|critic
+s3:51|welder|mason|dentist
+s3:52|botanist|critic|florist
+s3:53|dentist|florist|nurse
+s3:54|usher|athlete|illustrator
+s3:55|welder|mason|locksmith
+s3:56|welder|mason|locksmith
+s3:57|florist|critic|mason
+s3:58|welder|mason|florist
+s3:59|florist|dentist|locksmith
+s3:60|welder|plumber|mason
+s3:61|welder|florist|mason
+s3:62|welder|mason|florist
+s3:63|dentist|florist|mason
+s3:64|welder|mason|florist
+s3:65|welder|mason|florist
+s3:66|welder|mason|florist
+s3:67|welder|mason|florist
+s3:68|welder|mason|florist
+s3:69|astronomy|horticulture|linguistics
+s3:70|linguistics|astronomy|robotics
+s3:71|accounting|robotics|statistics
+s3:72|botany|linguistics|statistics
+s3:73|accounting|literature|agriculture
+s3:74|accounting|literature|robotics
+s3:75|robotics|statistics|economics
+s3:76|literature|accounting|economics
+s3:77|Art history|Fashion design|Music theory
+s3:78|Astronomy|Botany|Literature
+s3:79|astronomy|botany|linguistics
+s3:80|accounting|literature|linguistics
+s3:81|robotics|statistics|linguistics
+s3:82|robotics|horticulture|geology
+s3:83|robotics|geology|astronomy
+s3:84|literature|linguistics|archaeology
+s3:85|literature|horticulture|archaeology
+s4:0|although|whereas|unless
+s4:1|although|despite|so that
+s4:2|Although|Unless|Whereas
+s4:3|although|unless|despite
+s4:4|Unless|Although|Despite
+s4:5|unless|although|whereas
+s4:6|Because of|Unless|Therefore
+s4:7|because of|as long as|so that
+s4:8|Because|Unless|Despite
+s4:9|until|so that|in case
+s4:10|so that|therefore|because of
+s4:11|because|unless|so that
+s4:12|unless|so that|in case
+s4:13|Therefore|Likewise|As a result
+s4:14|moreover|similarly|for example
+s4:15|As a result|Likewise|Therefore
+s4:16|Otherwise|Meanwhile|Namely
+s4:17|therefore|otherwise|nonetheless
+s4:18|Unless|Although|Whereas
+s4:19|whereas|because|so that
+s4:20|although|whereas|despite
+s4:21|even though|whereas|in spite of
+s4:22|although|whereas|even though
+s4:23|although|whereas|even though
+s4:24|Despite|Owing to|Because of
+s4:25|because of|due to|as long as
+s4:26|instead of|except for|owing to
+s4:27|however|nonetheless|in contrast
+s4:28|however|otherwise|instead
+s4:29|However|Otherwise|Nonetheless
+s4:30|However|On the contrary|Nonetheless
+s4:31|whereas|unless|because
+s5:0|reservations|invoices|vacancies
+s5:1|shortages|complaints|deadlines
+s5:2|aisle|bonus|vacancy
+s5:3|tuition|schedule|vacancy
+s5:4|negotiated|renovated|inspected
+s5:5|reimburse|relocate|commute
+s5:6|mandatory|vacant|annual
+s5:7|salary|deadline|reference
+s5:8|reimburse|recruit|commute
+s5:9|refund|shelf|tenant
+s5:10|round-trip|full-time|first-class
+s5:11|vacant|spacious|perishable
+s5:12|vacancy|deadline|aisle
+s5:13|refreshments|stationery|merchandise
+s5:14|tenant|passenger|landlord
+s5:15|vacant|perishable|overdue
+s5:16|reimburse|postpone|relocate
+s5:17|overdue|vacant|mandatory
+s5:18|warehouse|vacancy|refund
+s5:19|vacant|perishable|spacious
+s5:20|salary|deadline|vacancy
+s5:21|luggage|deadline|vacancy
+s5:22|deadline|refund|luggage
+s5:23|tenant|warehouse|shortage
+s5:24|invoice|vacancy|warranty
+s5:25|warranty|surcharge|vacancy
+s5:26|warranty|salary|vacancy
+s5:27|vacant|perishable|spacious
+s5:28|warranty|shortage|surcharge
+s6:0|postpone|renovate|inspect
+s6:1|vacancy|deadline|aisle
+s6:2|belong|commute|relocate
+s6:3|commute|belong|reside
+s6:4|comply|reply|depend
+s6:5|vacancy|aisle|warehouse
+s6:6|invoice|aisle|ledger
+s6:7|resign|retire|reside
+s6:8|vacancy|aisle|deadline
+s6:9|resign|reside|belong
+s6:10|reside|resign|belong
+s6:11|vacancy|aisle|deadline
+s6:12|retire|commute|relocate
+s6:13|nominate|belong|resign
+s6:14|vacant|perishable|spacious
+s6:15|belong|resign|reside
+s6:16|warranty|vacancy|deadline
+s6:17|commuted|resided|belonged
+s6:18|aisle|vacancy|warranty
+s6:19|reside|commute|belong
+s6:20|vacant|perishable|spacious
+s6:21|resign|reside|commute
+s6:22|commute|reside|belong
+s6:23|reside|commute|resign
+s6:24|reside|commute|belong
+s6:25|vacancies|aisles|warranties
+s6:26|vacancies|aisles|shortages
+s6:27|aisle|vacancy|warranty
+s6:28|resign|reside|commute
+s6:29|aisle|vacancy|tenant
+s6:30|resign|reside|commute
+s6:31|resigned|resided|commuted
+s6:32|commute|reside|belong
+s6:33|reside|commute|resign
+s6:34|opposed|devoted|equivalent
+s6:35|ladder|vacancy|reception
+s6:36|resign|reside|belong
+s7:0|a piece of|a lack of|a kind of
+s7:1|A piece of|A great deal of|A little
+s7:2|a piece of news|a pair of glasses|a set of tools
+s7:3|Owing to all|Instead of all|Along with all
+s7:4|baggage claim|dress code|job opening
+s7:5|dress code|time sheet|job opening
+s7:6|out of order|on back order|out of stock
+s7:7|all seats are reserved|all staff are trained|all guests are welcome
+s7:8|because of|in spite of|owing to
+s7:9|from other things|by other means|for other reasons
+s7:10|as a form of punishment|as a cause of delay|as a lack of interest
+s7:11|as long as|as well as|as far as
+s7:12|Because of|Instead of|In place of
+s7:13|at a glance|at any rate|at no cost
+s7:14|at your own risk|at your current address|at your lowest price
+s7:15|dress code|job opening|time sheet
+s7:16|ahead of schedule|on a budget|in stock
+s7:17|dress code|packing slip|trade show
+s7:18|dress codes|job openings|time sheets
+s7:19|job opening|dress code|time sheet
+s7:20|time sheet|dress code|packing slip
+s7:21|sincerely apologize|deeply regret|firmly refuse
+s7:22|could resign|could reside|could belong
+s7:23|dress code|expiration date|time sheet
+s7:24|reside in|belong to|resign from
+s7:25|interest rate|fiscal year|packing slip
+s7:26|job opening|company retreat|time sheet
+s7:27|dress code|time sheet|press release
+s7:28|time sheet|dress code|packing slip
+s7:29|for internal use|for later review|for personal use
+s7:30|get in touch|get in shape|get a refund
+s7:31|go out of order|go out of stock|go out of date
+s7:32|have been to|have ever to|have nowhere to
+s7:33|in spite of|on behalf of|in addition to
+s7:34|in stock|on back order|on a budget
+s7:35|in stock|on back order|out of order
+s7:36|in stock|out of order|on back order
+s7:37|in progress|in person|in detail
+s7:38|in the red|in the dark|in the air
+s7:39|in the long run|in contrast|for instance
+s7:40|interest rate|expiration date|account balance
+s7:41|dress code|time sheet|job opening
+s7:42|dress code|time sheet|packing slip
+s7:43|just in time|just as well|just about
+s7:44|Once and for all|Welcome aboard|Stay tuned
+s7:45|dress code|time sheet|job opening
+s7:46|dress code|job opening|time sheet
+s7:47|no more than|not only|no longer than
+s7:48|neither|either|both
+s7:49|on a diet|on a shelf|on a ladder
+s7:50|in progress|in person|in detail
+s7:51|in spite of|in case of|regardless of
+s7:52|on a diet|on a shelf|on a ladder
+s7:53|for instance|in the meantime|once again
+s7:54|on sale|on duty|on foot
+s7:55|next to the public|due to the public|used to the public
+s7:56|out of stock|in progress|on back order
+s7:57|out of order|in progress|in person
+s7:58|dress code|rain date|job opening
+s7:59|dress code|job opening|rain date
+s7:60|sign up|clock in|take part
+s7:61|dress code|packing slip|rain date
+s7:62|packing slip|time sheet|dress code
+s7:63|time sheet|dress code|job opening
+s7:64|take part in|pay off|go out of business
+s7:65|pay off|go out of business|take effect
+s7:66|so far|in stock|on back order
+s7:67|dress code|time sheet|job opening
+s7:68|depend on|pay off|go out of business
+s7:69|As far|By far|So many
+s7:70|Move out|Back off|Sign out
+s7:71|make fun of|catch sight of|speak ill of
+s7:72|sign up|stay tuned|go out of business
+s7:73|pay off|go out of business|take effect
+s7:74|clearance sale and discounts|trade show and exhibits|rain date and weather
+s7:75|dress code|clearance sale|company retreat
+s7:76|Welcome aboard|Stay tuned|Right away
+s7:77|dress code|time sheet|packing slip
+s7:78|dress code|rain date|job opening
+s7:79|out and about|over and over|back and forth
+s7:80|Stay tuned|Right away|Just in case
+s7:81|As soon as|Even though|Now that
+860:0|gradual|vacant|bitter
+860:1|agreement|temperature|invitation
+860:2|receipt|ceiling|elevator
+860:3|shipment|beverage|rehearsal
+860:4|ticket|deadline|invoice
+860:5|furniture|weather|luggage
+860:6|spacious|fragile|edible
+860:7|resign|apologize|participate
+860:8|tenant|deadline|applause
+860:9|marketing|accounting|catering
+860:10|runway|suitcase|schedule
+860:11|decorate|evacuate|amuse
+860:12|part-time|hard-working|well-mannered
+860:13|graduate|resign|collaborate
+860:14|invoice|cashier|elevator
+860:15|congratulate|evacuate|volunteer
+860:16|dormant|vacant|portable
+860:17|gasoline|laundry|asphalt
+860:18|spacious|talkative|rectangular
+860:19|refund|vacancy|ceiling
+860:20|weld|bury|evacuate
+860:21|lumber|machinery|software
+860:22|tentative|vacant|bilingual
+860:23|souvenir|enclosure|tenant
+860:24|retirement|reception|temperature
+860:25|vacancies|ceilings|rehearsals
+860:26|calendar|handout|receipt
+860:27|rehearsal|deadline|salary
+860:28|tenant|entrance|souvenir
+860:29|uniform|elevator|ingredient
+860:30|bonus|volunteer|brochure
+860:31|souvenirs|tenants|enclosures
+860:32|portable|biweekly|vacant
+860:33|printing|shipping|marketing
+860:34|resign|graduate|evacuate
+860:35|ceiling|vacancy|curtain
+860:36|altitude|furniture|nostalgia
+860:37|inhale|graduate|complain
+860:38|receptionist|applause|tuition
+860:39|defective|bilingual|talkative
+860:40|elevator|courtyard|souvenir
+860:41|luggage|furniture|plumbing
+860:42|portable|spacious|bilingual
+860:43|applause|testimony|nostalgia
+860:44|recipe|vacancy|tenant
+860:45|inhale|decorate|evacuate
+860:46|vacant|talkative|rectangular
+860:47|pavement|ceiling|faucet
+860:48|vacant|adjacent|dormant
+860:49|cumulative|overdue|mandatory
+860:50|weld|decorate|inhale
+860:51|bilingual|dormant|talkative
+860:52|souvenir|elevator|pavement
+860:53|cargo|ceiling|signature
+860:54|pottery|laundry|asphalt
+860:55|dormant|rectangular|botanical
+860:56|culinary|botanical|portable
+860:57|pastry|applause|laundry
+860:58|mattress|entrance|invoice
+860:59|vacant|portable|dormant
+860:60|rehearsal|souvenir|brochure
+860:61|inhale|bury|evacuate
+860:62|invoice|garment|ceiling
+860:63|decorate|evacuate|graduate
+860:64|tentative|mandatory|bilingual
+860:65|applause|receipt|garment
+860:66|pavement|signature|laundry
+860:67|perfume|cuisine|medication
+860:68|well-mannered|good-looking|hard-working
+860:69|good-looking|well-mannered|hard-working
+860:70|vacant|dormant|botanical
+860:71|tenant|pavement|curtain
+860:72|eager|reluctant|willing
+860:73|vacant|biweekly|dormant
+860:74|tenants|vacancies|pavements
+860:75|botanical|rectangular|culinary
+860:76|pavement|handout|ceiling
+860:77|plaque|receipt|garment
+860:78|ceilings|souvenirs|plaques
+860:79|bury|inhale|evacuate
+860:80|pottery|laundry|asphalt
+860:81|botanical|rectangular|dormant
+860:82|receipt|signature|plaque
+860:83|decorate|weld|vacate
+860:84|entrance|ingredient|umbrella
+860:85|tenant|pavement|faucet
+860:86|tenants|plaques|curtains
+860:87|laundry|applause|handout
+860:88|plumbing|parking|packing
+860:89|pavement|tenant|souvenir
+860:90|evacuate|graduate|resign
+860:91|elderly|adjacent|edible
+860:92|portable|bilingual|rectangular
+860:93|weld|bury|inhale
+860:94|bilingual|dormant|rectangular
+860:95|nowhere|hardly|upstairs
+860:96|overdue|biweekly|dormant
+860:97|bury|weld|evacuate
+860:98|tenant|plaque|pavement
+860:99|dormant|vacant|rectangular
+860:100|rectangular|dormant|vacant
+860:101|pottery|cuisine|perfume
+860:102|dormant|vacant|biweekly
+860:103|evacuate|graduate|resign
+860:104|rectangular|botanical|edible
+860:105|bury|weld|decorate
+860:106|weld|bury|inhale
+860:107|parking|packing|printing
+860:108|dormant|rectangular|botanical
+860:109|bury|weld|inhale
+860:110|dormant|vacant|rectangular
+860:111|rectangular|dormant|vacant
+860:112|inhale|bury|weld
+860:113|rectangular|edible|elderly
+860:114|tenant|pavement|receipt
+860:115|tenant|invoice|handout
+860:116|dormant|vacant|botanical
+860:117|invoice|salary|signature
+860:118|furniture|luggage|laundry
+860:119|vacant|dormant|portable
+860:120|inhale|weld|decorate
+860:121|plaque|garment|invoice
+860:122|dormant|vacant|rectangular
+860:123|plaque|tenant|faucet
+860:124|good-looking|well-mannered|hard-working
+860:125|dormant|bilingual|rectangular
+860:126|cuisine|asphalt|lumber
+860:127|dormant|vacant|botanical
+860:128|inhale|weld|graduate
+860:129|evaporate|graduate|hesitate
+860:130|tenant|pavement|plaque
+860:131|tenant|invoice|pavement
+860:132|tenant|souvenir|applause
+860:133|dormant|vacant|botanical
+860:134|tenants|receptionists|plaques
+860:135|rectangular|dormant|botanical
+860:136|inhale|evacuate|graduate
+860:137|dormant|rectangular|portable
+860:138|weld|inhale|vacate
+860:139|dormant|rectangular|botanical
+860:140|signature|salary|handout
+860:141|dormant|rectangular|botanical
+860:142|tenant|plaque|curtain
+860:143|laundry|pottery|perfume
+860:144|inhale|weld|decorate
+860:145|vacant|rectangular|dormant
+860:146|pavement|invoice|ceiling
+860:147|weld|inhale|sneeze
+860:148|inhale|bury|weld
+860:149|tenant|pavement|plaque
+860:150|pavement|ceiling|souvenir
+860:151|eager|loyal|reluctant
+860:152|invoices|plaques|faucets
+860:153|handout|plaque|signature
+860:154|dormant|vacant|botanical
+860:155|entrance|umbrella|apology
+860:156|rectangular|botanical|edible
+860:157|rectangular|botanical|edible
+860:158|weld|inhale|decorate
+860:159|tenant|pavement|plaque
+860:160|rectangular|edible|vacant
+860:161|edible|elderly|adjacent
+860:162|pavement|plaque|faucet
+860:163|weld|inhale|decorate
+860:164|inhale|weld|sneeze
+860:165|dormant|edible|rectangular
+860:166|tenant|pavement|faucet
+860:167|inhale|sneeze|evacuate
+860:168|pavement|plaque|faucet
+860:169|good-looking|hard-working|outspoken
+860:170|tenant|pavement|plaque
+860:171|entrance|umbrella|elevator
+860:172|rectangular|dormant|edible
+860:173|weld|inhale|sneeze
+860:174|inhale|weld|sneeze
+860:175|tenant|pavement|plaque
+860:176|dormant|vacant|edible
+860:177|buried|welded|sneezed
+860:178|tenant|pavement|plaque
+860:179|tenant|pavement|plaque
+860:180|tenant|pavement|plaque
+860:181|plaque|tenant|pavement
+860:182|inhale|weld|sneeze
+860:183|nowhere|upstairs|downstairs
+860:184|upstairs|beforehand|nowhere
+860:185|edible|vacant|dormant
+860:186|pavement|tenant|plaque
+860:187|dormant|vacant|rectangular
+860:188|inhale|weld|sneeze
+860:189|plaque|pavement|signature
+860:190|pavement|plaque|faucet
+860:191|pavement|plaque|faucet
+860:192|dormant|vacant|rectangular
+860:193|edible|adjacent|oval
+860:194|dormant|rectangular|edible
+860:195|pavement|plaque|faucet
+860:196|rectangular|edible|vacant
+990:0|dress codes|job titles|exit signs
+990:1|receipt|signature|pillow
+990:2|inhale|weld|sneeze
+990:3|inhale|sneeze|memorize
+990:4|receptionist|commuter|salary
+990:5|salary|invoice|faucet
+990:6|pottery|cuisine|perfume
+990:7|plaque|pavement|tenant
+990:8|front door|left side|bus stop
+990:9|luggage|pottery|plumbing
+990:10|pottery|cuisine|perfume
+990:11|tenant|plaque|receipt
+990:12|tenant|signature|plaque
+990:13|salary|tenant|plaque
+990:14|pavement|faucet|salary
+990:15|weld|inhale|sneeze
+990:16|dormant|vacant|talkative
+990:17|elevator|apology|ingredient
+990:18|inhale|sneeze|weld
+990:19|parking|packing|printing
+990:20|tenant|plaque|pavement
+990:21|dormant|vacant|edible
+990:22|inhale|weld|sneeze
+990:23|tenant|salary|invoice
+990:24|pottery|luggage|perfume
+990:25|inhale|weld|sneeze
+990:26|dormant|vacant|edible
+990:27|welded|buried|memorized
+990:28|Directions|Receipts|Belongings
+990:29|salary|tenant|invoice
+990:30|salary|invoice|signature
+990:31|salary|invoice|faucet
+990:32|elevator|entrance|ingredient
+990:33|plaques|faucets|curtains
+990:34|salary|signature|applause
+990:35|edible|elderly|oval
+990:36|salary|invoice|faucet
+990:37|dormant|vacant|edible
+990:38|salary|invoice|signature
+990:39|inhale|sneeze|memorize
+990:40|inhale|sneeze|weld
+990:41|elevator|umbrella|entrance
+990:42|weld|inhale|sneeze
+990:43|tenant|salary|invoice
+990:44|applause|nostalgia|cuisine
+990:45|pottery|luggage|cuisine
+990:46|inhale|sneeze|weld
+990:47|inhale|sneeze|memorize
+990:48|faucet|pavement|curtain
+990:49|pavement|faucet|curtain
+990:50|salary|invoice|pavement
+990:51|ingredient|apology|auditorium
+990:52|pavement|salary|faucet
+990:53|inhale|sneeze|weld
+990:54|well-mannered|good-looking|hard-working
+990:55|dormant|portable|rectangular
+990:56|inhale|sneeze|weld
+990:57|inhale|sneeze|weld
+990:58|dormant|rectangular|edible
+990:59|inhale|sneeze|weld
+990:60|welded|buried|inhaled
+990:61|pavement|faucet|curtain
+990:62|dormant|portable|rectangular
+990:63|salary|faucet|signature
+990:64|plaques|faucets|curtains
+990:65|Dormant|Rectangular|Bilingual
+990:66|dormant|rectangular|talkative
+990:67|luggage|pottery|asphalt
+990:68|inhale|sneeze|memorize
+990:69|vacant|dormant|rectangular
+990:70|inhale|sneeze|weld
+990:71|luggage|pottery|asphalt
+990:72|edible|vacant|dormant
+990:73|vacant|dormant|rectangular
+990:74|faucet|pavement|curtain
+990:75|inhale|sneeze|evacuate
+990:76|inhale|sneeze|weld
+990:77|dormant|vacant|portable
+990:78|dormant|rectangular|edible
+990:79|pavement|salary|signature
+990:80|dormant|rectangular|edible
+990:81|dormant|rectangular|edible
+990:82|dormant|edible|botanical
+990:83|dormant|edible|botanical
+990:84|inhale|sneeze|weld
+990:85|signature|faucet|curtain
+990:86|inhale|sneeze|weld
+990:87|salary|signature|faucet
+990:88|inhale|sneeze|memorize
+990:89|cuisine|perfume|nostalgia
+990:90|nowhere|upstairs|downstairs
+990:91|dormant|edible|rectangular
+990:92|dormant|edible|vacant
+990:93|edible|elderly|oval
+990:94|salary|faucet|curtain
+990:95|inhale|sneeze|memorize
+990:96|dormant|vacant|edible
+990:97|plumbing|packing|printing
+990:98|luggage|pottery|plumbing
+990:99|inhale|sneeze|weld
+990:100|nowhere|upstairs|downstairs
 `;
 
 /* ================= data ================= */
@@ -2720,29 +4777,40 @@ const FADE=.85;            // below this: "忘れかけ"
 const SH1=20*MIN,SH2=40*MIN,LEARNMAX=8,LEARNMAX_EN=16; // 英単語だけ: words move faster, so more can be half-learned at once
 const shortLive=(c,now=Date.now())=>!!(c&&c.h&&now-c.h<6*HOUR); // left over for 6h+: dropped, the next-day review takes over
 const shortDue=(c,now=Date.now())=>shortLive(c,now)&&c.h<=now;
-const learningN=(now=Date.now())=>{let n=0;for(const k in S.cards)if(shortLive(S.cards[k],now))n++;return n};
+const learningN=(now=Date.now())=>{let n=0;for(const k in CS())if(shortLive(CS()[k],now))n++;return n};
 const dayStart=d=>d*DAY+new Date(d*DAY).getTimezoneOffset()*MIN; // local midnight of day number d
 
 /* ================= state ================= */
 const LKEY='toeic-tango-v2';
 // set.mode: 'full' = 訳・例文・音声つき (every kind of question), 'en' = 英単語だけ (English word only → recall the meaning yourself)
 const MODES=['full','en'];
-const fresh=()=>({v:2,resetAt:0,cards:{},days:{},memo:{},set:{goal:20,decks:['600'],auto:true,cleared:[],mode:'full',t:0}});
-const norm=s=>{const f=fresh();const o=Object.assign(f,s||{});o.set=Object.assign(fresh().set,(s||{}).set||{});o.cards=o.cards||{};o.days=o.days||{};o.memo=o.memo||{};o.resetAt=o.resetAt||0;if(!Array.isArray(o.set.cleared))o.set.cleared=[];if(!MODES.includes(o.set.mode))o.set.mode='full';if(!Array.isArray(o.set.decks))o.set.decks=['600'];
-  {const now=Date.now(),cs={};for(const [k,c] of Object.entries(o.cards&&typeof o.cards==='object'?o.cards:{})){ // drop broken cards so one bad entry can't blank the home screen
+// Two courses with separate records: cards = 例文つき (full), en = 単語だけ. split:1 marks a record that already has both stores.
+const BATCHES=[10,20,30,50,100];
+const DAYF=['r','c','nw','a','nwe']; // per day: answers, correct, new words (例文つき), all answers, new words (単語だけ)
+const nwOf=d=>(course()==='en'?d.nwe:d.nw)||0;
+const fresh=()=>({v:2,split:1,resetAt:0,cards:{},en:{},days:{},memo:{},set:{goal:20,batch:20,decks:['600'],auto:true,cleared:[],mode:'full',t:0}});
+let sessCourse=null; // course of the running session (a sync from another device must not switch stores mid-session)
+const course=()=>sessCourse||S.set.mode;
+const CS=()=>course()==='en'?S.en:S.cards;
+const clId=id=>(course()==='en'?'en:':'')+id; // "mastered" marks are per course too
+const clNow=()=>STAGES.filter(id=>(S.set.cleared||[]).includes(clId(id)));
+const norm=s=>{const f=fresh();const legacy=!!s&&!s.split;const o=Object.assign(f,s||{});o.split=1;o.set=Object.assign(fresh().set,(s||{}).set||{});o.cards=o.cards||{};o.en=o.en||{};o.days=o.days||{};o.memo=o.memo||{};o.resetAt=o.resetAt||0;if(!Array.isArray(o.set.cleared))o.set.cleared=[];if(!MODES.includes(o.set.mode))o.set.mode='full';if(!BATCHES.includes(o.set.batch))o.set.batch=20;if(!Array.isArray(o.set.decks))o.set.decks=['600'];
+  {const now=Date.now(),clean=src=>{const cs={};for(const [k,c] of Object.entries(src&&typeof src==='object'?src:{})){ // drop broken cards so one bad entry can't blank the home screen
     if(!c||typeof c!=='object'||!Number.isInteger(c.b)||c.b<0||c.b>MAXB||!Number.isInteger(c.d))continue;
-    if(typeof c.t!=='number'||!Number.isFinite(c.t))c.t=0;if('h' in c&&!(typeof c.h==='number'&&Number.isFinite(c.h)&&c.h<=now+2*HOUR)){delete c.h;delete c.hs}cs[k]=c}o.cards=cs}
+    if(typeof c.t!=='number'||!Number.isFinite(c.t))c.t=0;if('h' in c&&!(typeof c.h==='number'&&Number.isFinite(c.h)&&c.h<=now+2*HOUR)){delete c.h;delete c.hs}cs[k]=c}return cs};o.cards=clean(o.cards);o.en=clean(o.en)}
+  // a record from before the split had one store for both ways of studying: it goes to the course that was in use
+  if(legacy&&o.set.mode==='en'&&!Object.keys(o.en).length){o.en=o.cards;o.cards={};o.set.cleared=o.set.cleared.map(id=>/^en:/.test(id)?id:'en:'+id)}
   return o};
 let S=fresh();
 function saveLocal(){try{localStorage.setItem(LKEY,JSON.stringify(S))}catch(e){}}
-try{const s=JSON.parse(localStorage.getItem(LKEY)||'null');if(s&&s.v===2)S=norm(s)}catch(e){}
+try{const s=JSON.parse(localStorage.getItem(LKEY)||'null');if(s&&s.v===2){const was=!!s.split;S=norm(s);if(!was)saveLocal()}}catch(e){}
 try{const o=JSON.parse(localStorage.getItem('toeic-tango-v1')||'null');
   if(o&&o.status&&!Object.keys(S.cards).length){const t=today(),now=Date.now();for(const [k,v] of Object.entries(o.status)){if(!BYKEY[k])continue;S.cards[k]=v==='k'?{b:3,d:t+3,l:0,n:1,t:now}:{b:1,d:t,l:0,n:1,t:now}}}
   if(o){saveLocal();localStorage.removeItem('toeic-tango-v1')}}catch(e){}
 function save(){if(mvUndo)hideToast();saveLocal();schedulePush()} // any other change ends the import's undo window
 function day(n=today()){const k=dkey(n);return S.days[k]||(S.days[k]={r:0,c:0,nw:0,a:0})}
 const peekDay=(n=today())=>S.days[dkey(n)]||{r:0,c:0,nw:0,a:0};
-function st(w){const c=S.cards[w.key];if(!c)return'new';if(c.b>=DONE)return'done';if(c.l>=3)return'weak';return'learn'}
+function st(w){const c=CS()[w.key];if(!c)return'new';if(c.b>=DONE)return'done';if(c.l>=3)return'weak';return'learn'}
 const STL={new:'未学習',learn:'学習中',done:'定着',weak:'要注意'};
 
 /* ================= sync (db, private per viewer) ================= */
@@ -2759,12 +4827,12 @@ function merge(R){ // newest-wins per card / memo / settings; per-day max; a new
   if(R.resetAt>S.resetAt){S=R;return{changed:true,localNewer:false}}
   let changed=false,localNewer=S.resetAt>R.resetAt;const lc=(S.set.cleared||[]).slice();
   const fresher=(a,b)=>(a.t||0)>(b.t||0);
-  for(const f of['cards','memo']){
+  for(const f of['cards','en','memo']){
     for(const [k,r] of Object.entries(R[f])){if((r.t||0)<S.resetAt)continue;const l=S[f][k];if(!l||fresher(r,l)){S[f][k]=Object.assign({},r);changed=true}}
     for(const [k,l] of Object.entries(S[f])){const r=R[f][k];if(!r||fresher(l,r))localNewer=true}}
   if(!(S.resetAt>R.resetAt)){
-    for(const [k,rd] of Object.entries(R.days)){const ld=S.days[k]||(S.days[k]={r:0,c:0,nw:0,a:0});for(const f of['r','c','nw','a']){if((rd[f]||0)>(ld[f]||0)){ld[f]=rd[f];changed=true}}}}
-  for(const [k,ld] of Object.entries(S.days)){const rd=R.days[k]||{};if(['r','c','nw','a'].some(f=>(ld[f]||0)>(rd[f]||0)))localNewer=true}
+    for(const [k,rd] of Object.entries(R.days)){const ld=S.days[k]||(S.days[k]={r:0,c:0,nw:0,a:0});for(const f of DAYF){if((rd[f]||0)>(ld[f]||0)){ld[f]=rd[f];changed=true}}}}
+  for(const [k,ld] of Object.entries(S.days)){const rd=R.days[k]||{};if(DAYF.some(f=>(ld[f]||0)>(rd[f]||0)))localNewer=true}
   if(fresher(R.set,S.set)){const keep=S.resetAt>R.resetAt?S.set.cleared:null;S.set=Object.assign(fresh().set,R.set);if(keep)S.set.cleared=keep;changed=true} // after a local reset, keep the wiped cleared list
   else if(fresher(S.set,R.set))localNewer=true;
   if(!(S.resetAt>R.resetAt)){const rc=R.set.cleared||[],u=[...new Set([...lc,...rc])];if(u.length!==(S.set.cleared||[]).length){S.set.cleared=u;changed=true}if(u.length!==rc.length)localNewer=true}
@@ -2782,7 +4850,7 @@ async function connect(){
     dbDoc.onSnapshot(snap=>{
       const real=!snap.metadata.fromCache;let needPush=false;
       if(snap.exists){const {changed,localNewer}=merge(snap.data()||{});if(changed){saveLocal();safeRender()}needPush=localNewer}
-      else needPush=!!(Object.keys(S.cards).length||Object.keys(S.memo).length||S.resetAt);
+      else needPush=!!(Object.keys(S.cards).length||Object.keys(S.en).length||Object.keys(S.memo).length||S.resetAt);
       if(real){clearTimeout(tm);syncTries=0;ready=true;if(needPush)schedulePush(500);else if(!inflight)setSync('ok','スマホとPCで同期')}
     },()=>{clearTimeout(tm);dbDoc=null;ready=false;setSync('wait','同期が止まりました');
       if(syncTries++<4)setTimeout(connect,5000*syncTries);else setSync('','この端末に保存')});
@@ -2851,11 +4919,11 @@ function whenNext(c){if(!c)return'';const now=Date.now();
   const days=Math.max(0,c.d-today());return `次は${ago(c.d)}（そのころ約${pct(Math.pow(.9,days/HD(c.b)))}%）`}
 // home: "次の短い復習：12分後に3語"
 function soonText(now=Date.now()){let first=Infinity;const hs=[];
-  for(const k in S.cards){const c=S.cards[k];if(shortLive(c,now)&&c.h>now){hs.push(c.h);if(c.h<first)first=c.h}}
+  for(const k in CS()){const c=CS()[k];if(shortLive(c,now)&&c.h>now){hs.push(c.h);if(c.h<first)first=c.h}}
   if(!hs.length)return'';const n=hs.filter(h=>h<=first+10*MIN).length,m=Math.max(1,Math.ceil((first-now)/MIN));
   return `次の短い復習：${m}分後に${n}語`+(hs.length>n?`（ほか${hs.length-n}語）`:'')}
-const shortNowList=(now=Date.now())=>{const t=today();return ALL.filter(w=>{const c=S.cards[w.key];return shortDue(c,now)&&c.d>t})};
-function fadingN(now=Date.now()){let n=0;for(const k in S.cards)if(own(BYKEY,k)&&recall(S.cards[k],now)<FADE)n++;return n}
+const shortNowList=(now=Date.now())=>{const t=today();return ALL.filter(w=>{const c=CS()[w.key];return shortDue(c,now)&&c.d>t})};
+function fadingN(now=Date.now()){let n=0;for(const k in CS())if(own(BYKEY,k)&&recall(CS()[k],now)<FADE)n++;return n}
 const dotsHTML=(b,pop)=>`<span class="dots" aria-label="記憶の強さ ${b}/${MAXB}">${Array.from({length:MAXB},(_,i)=>`<i class="${i<b?'on':''}${pop&&i===b-1?' pop':''}"></i>`).join('')}</span>`;
 try{document.documentElement.lang='ja'}catch(e){}
 const RM=matchMedia('(prefers-reduced-motion: reduce)');
@@ -2876,13 +4944,15 @@ function confetti(){if(RM.matches||document.visibilityState!=='visible')return;c
     const al=el<D*.6?1:Math.max(0,1-(el-D*.6)/(D*.4));
     P.forEach(p=>{p.vy+=1100*dt;p.vx*=Math.pow(.4,dt);p.x+=p.vx*dt;p.y+=p.vy*dt;p.a+=p.va*dt;x.save();x.translate(p.x,p.y);x.rotate(p.a);x.globalAlpha=al;x.fillStyle=p.c;x.fillRect(-p.r,-p.r/2,p.r*2,p.r);x.restore()});
     if(el<D)requestAnimationFrame(f);else{x.clearRect(0,0,W,H);c.hidden=true}})}
-const learnedCount=()=>ALL.reduce((n,w)=>n+(S.cards[w.key]?1:0),0);
+const learnedCount=()=>ALL.reduce((n,w)=>n+(CS()[w.key]?1:0),0);
 
 /* ================= scheduling ================= */
-function dueList(){const t=today();return ALL.filter(w=>{const c=S.cards[w.key];return c&&c.d<=t})}
-function newPool(){return S.set.decks.flatMap(id=>(DECKS.find(d=>d.id===id)||{items:[]}).items).filter(w=>!S.cards[w.key])}
+function dueList(){const t=today();return ALL.filter(w=>{const c=CS()[w.key];return c&&c.d<=t})}
+function newPool(){return S.set.decks.flatMap(id=>(DECKS.find(d=>d.id===id)||{items:[]}).items).filter(w=>!CS()[w.key])}
+// set study never runs dry while any word is left: the chosen levels first, then every other group in book order
+function batchPool(){const a=newPool(),seen=new Set(a);return a.concat(ALL.filter(w=>!CS()[w.key]&&!seen.has(w)))}
 function newToday(due){ // fewer new words when reviews pile up
-  let n=Math.max(0,S.set.goal-peekDay().nw);if(due>REVCAP)n=0;else if(due>30)n=Math.min(n,5);return Math.min(n,newPool().length)}
+  let n=Math.max(0,S.set.goal-nwOf(peekDay()));if(due>REVCAP)n=0;else if(due>30)n=Math.min(n,5);return Math.min(n,newPool().length)}
 function streak(){let n=0,t=today();const act=d=>(d.a||d.r||0)>0;if(!act(peekDay(t)))t--;while(act(peekDay(t))){n++;t--}return n}
 
 /* ================= stage: perfect 600 first, then step up ================= */
@@ -2890,9 +4960,9 @@ const STAGES=['600','730','860','990'];
 const LOCK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>';
 function deckStat(id){const d=DECKS.find(x=>x.id===id);let dn=0,ln=0;d.items.forEach(w=>{const s=st(w);if(s==='done')dn++;else if(s!=='new')ln++});const n=d.items.length;return{n,dn,ln,nw:n-dn-ln,pct:dn/n}}
 function checkCleared(){ // 95% settled = mastered; recorded once, never taken back
-  const cl=S.set.cleared||(S.set.cleared=[]);const add=STAGES.filter(id=>!cl.includes(id)&&deckStat(id).pct>=.95);
-  if(add.length){S.set.cleared=[...cl,...add];S.set.t=Date.now();save()}return add}
-function stageNow(){const stats=STAGES.map(deckStat),cl=S.set.cleared||[],sel=id=>S.set.decks.includes(id);
+  const cl=clNow();const add=STAGES.filter(id=>!cl.includes(id)&&deckStat(id).pct>=.95);
+  if(add.length){S.set.cleared=[...(S.set.cleared||[]),...add.map(clId)];S.set.t=Date.now();save()}return add}
+function stageNow(){const stats=STAGES.map(deckStat),cl=clNow(),sel=id=>S.set.decks.includes(id);
   const gi=STAGES.findIndex(id=>sel(id)&&!cl.includes(id));           // current goal: first selected, not yet mastered
   const ni=gi>=0&&gi+1<STAGES.length&&!sel(STAGES[gi+1])?gi+1:-1;      // next level, not added yet
   const offer=ni>0&&stats[gi].pct>=.8;                                 // unlock at 80% settled
@@ -2908,7 +4978,7 @@ function goalLine(sn){const {stats,gi,startI,lastCl,anySel}=sn;
   if(startI<0)return `<div class="goalline">990点レベルまで達成</div>`;
   if(anySel&&lastCl>=0)return `<div class="goalline">${STAGES[lastCl]}点レベル 達成</div>`;return ''}
 function stageHTML(sn,active){
-  const {stats,gi,ni,offer,startI,lastCl,anySel}=sn,cl=S.set.cleared||[];
+  const {stats,gi,ni,offer,startI,lastCl,anySel}=sn,cl=clNow();
   const road=STAGES.map((id,i)=>{const x=stats[i],state=cl.includes(id)?'done':S.set.decks.includes(id)?'on':'lock';
     const prev=STAGES[i-1],rw=i?(cl.includes(prev)?100:Math.round(stats[i-1].pct*100)):0;
     return `${i?`<i class="rail"><b style="width:${rw}%"></b></i>`:''}<div class="stop ${state}${i===gi&&active?' cur':''}" title="${id}点レベル：学習した語 ${x.dn+x.ln} / ${x.n}・定着 ${x.dn}"><span>${state==='done'?'✓':state==='lock'?LOCK:''}</span><em>${id}点</em>${state==='done'?'<small>達成</small>':''}</div>`}).join('');
@@ -2926,7 +4996,7 @@ function stageHTML(sn,active){
     foot=`<button class="cta" id="nextStage" data-id="${STAGES[startI]}" data-unlock="1" style="margin-top:16px"><span>${STAGES[startI]}点レベルを始める</span></button>`}
   return `<section class="block plane mint"><h2>いまの目標</h2><div class="card"><div class="stage">${hero}</div><div class="road" aria-label="レベルの道のり">${road}</div>${foot}</div></section>`}
 let animateHome=true,homeDelay=0,introUntil=0;
-const modeNote=m=>m==='en'?'いまは英単語だけで始めます':'いまは訳・例文・音声つきで始めます';
+const modeNote=m=>m==='en'?'英語だけ見て思い出すコース。例文と音は出ません':'訳・例文・音声つき。4択と例文の穴埋めでテスト';
 function setTimeOfDay(){const h=new Date(Date.now()).getHours();document.documentElement.dataset.time=h>=5&&h<11?'morning':h>=11&&h<17?'day':'night'}
 function introHome(delay=0){whenLive(()=>{ // whole intro within ~0.9s after `delay`
   introUntil=Date.now()+1300;
@@ -2958,7 +5028,7 @@ function revMarks(a,X,Y){let out='',d=0,b=1;const N=a.length-1;
     if(n===2)out+=`<text class="cl cm" x="${x.toFixed(1)}" y="${(y-10).toFixed(1)}" text-anchor="middle">ここで復習</text>`}
   return out}
 function curveHTML(){
-  const now=Date.now(),keys=Object.keys(S.cards).filter(k=>own(BYKEY,k));let cards=keys.map(k=>S.cards[k]),demo=false;
+  const now=Date.now(),keys=Object.keys(CS()).filter(k=>own(BYKEY,k));let cards=keys.map(k=>CS()[k]),demo=false;
   if(!cards.length){cards=[{b:1,t:now,d:today()+1}];demo=true}
   const avg=demo?null:cards.reduce((a,c)=>a+recall(c,now),0)/cards.length,fading=demo?0:fadingN(now);
   const sample=cards.length>400?cards.filter((_,i)=>i%Math.ceil(cards.length/400)===0):cards;
@@ -2990,7 +5060,7 @@ function renderHome(){
   shownDay=today();setTimeOfDay();
   const newly=checkCleared();
   const dueAll=dueList().length,due=Math.min(dueAll,REVCAP),nl=newToday(dueAll),td=peekDay();
-  const want=Math.min(Math.max(0,S.set.goal-td.nw),newPool().length);
+  const want=Math.min(Math.max(0,S.set.goal-nwOf(td)),newPool().length);
   const shortN=shortNowList().length,work=due+nl,revN=due+shortN,total=revN+nl;
   const mins=Math.max(1,Math.round((due*7+nl*22+shortN*7)/60));
   const now=new Date(Date.now());const wd='日月火水木金土'[now.getDay()];
@@ -2998,18 +5068,23 @@ function renderHome(){
   const weak=ALL.filter(w=>st(w)==='weak').length;
   const totalDone=ALL.filter(w=>st(w)==='done').length;
   const sk=streak(),learned=learnedCount(),sn=stageNow();
-  const tomorrow=ALL.filter(w=>{const c=S.cards[w.key];return c&&c.d<=today()+1}).length;
+  const tomorrow=ALL.filter(w=>{const c=CS()[w.key];return c&&c.d<=today()+1}).length;
   const N=v=>`<span class="n" data-count="${v}" style="min-width:${String(v).length}ch">${v}</span>`;
   // two lines at most; the counts below add up to the number in the headline
   const head=total>0?`今日は ${N(total)} 語。<br>約${mins}分で終わります。`:`今日の分は<br>おわりました。`;
-  const cta=`<button class="cta" id="goEndless"><span>ひたすら覚える</span><small>${shortN?'短い復習から':due?'復習から':newPool().length?'新しい語から':'見直しから'}</small></button>`;
+  const pool=batchPool().length,bn=Math.min(S.set.batch,pool),endSub=shortN?'短い復習から':due?'復習から':newPool().length?'新しい語から':'見直しから';
+  // main action: memorise a set in one go, then test the whole set (input and output are not mixed)
+  const cta=pool?`<div class="brow"><span>1回に覚える語数</span><div class="seg" id="batch">${BATCHES.map(g=>`<button data-b="${g}" aria-pressed="${S.set.batch===g}">${g}</button>`).join('')}</div></div><button class="cta" id="goBatch"><span>まとめて覚える</span><small>${bn}語を暗記 → テスト</small></button>`
+    :`<button class="cta" id="goEndless"><span>ひたすら覚える</span><small>${endSub}</small></button>`;
   const sub=[];
-  if(revN>0)sub.push(`<button id="go"><b>今日の復習だけ</b><span>${revN}語</span></button>`);
+  if(revN>0)sub.push(`<button id="go"><b>今日の復習だけ<small>テストだけ</small></b><span>${revN}語</span></button>`);
+  if(pool)sub.push(`<button id="goEndless"><b>ひたすら覚える<small>復習と新しい語を混ぜて</small></b><span>›</span></button>`);
   if(total>8)sub.push(`<button id="goMini"><b>少しだけ</b><span>10問</span></button>`);
   if(weak)sub.push(`<button class="weak" id="goWeak"><b>要注意を練習</b><span>${weak}語</span></button>`);
   const mode=S.set.mode;
   const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-  const modes=`<h3 class="mhead">学び方</h3><div class="modes" role="group" aria-label="学び方"><button class="mode" data-mode="en" aria-pressed="${mode==='en'}"><b>${CHK}英単語だけ</b><small>英語だけ見て思い出す</small></button><button class="mode" data-mode="full" aria-pressed="${mode==='full'}"><b>${CHK}訳・例文・音声つき</b><small>日本語・例文・音声も出す</small></button></div><p class="mnote" id="mnote">${modeNote(mode)}</p>`;
+  const cnt=st=>{let n=0;for(const k in st)if(own(BYKEY,k))n++;return n};
+  const modes=`<h3 class="mhead">コース<small>記録は別々に残ります</small></h3><div class="modes" role="group" aria-label="コース"><button class="mode" data-mode="en" aria-pressed="${mode==='en'}"><b>${CHK}単語だけ</b><small class="num">${cnt(S.en)} / ${ALL.length}語</small></button><button class="mode" data-mode="full" aria-pressed="${mode==='full'}"><b>${CHK}例文つき</b><small class="num">${cnt(S.cards)} / ${ALL.length}語</small></button></div><p class="mnote" id="mnote">${modeNote(mode)}</p>`;
   let bars='';const max=Math.max(10,...Array.from({length:14},(_,i)=>peekDay(today()-13+i).r));
   for(let i=0;i<14;i++){const n=today()-13+i,r=peekDay(n).r;bars+=`<div title="${dkey(n)}：${r}回"><span class="${i===13?'td':r?'on':''}" style="height:${Math.max(3,r/max*58)}px"></span><em>${new Date(n*DAY).getUTCDate()}</em></div>`}
   const deckRow=d=>{const n=d.items.length;let dn=0,ln=0;d.items.forEach(w=>{const s=st(w);if(s==='done')dn++;else if(s!=='new')ln++});
@@ -3056,7 +5131,8 @@ function renderHome(){
     <p>人は覚えたことを、20分で約4割、1時間で約半分忘れると言われます。そこで、新しく覚えた語とまちがえた語は、約20分後と約1時間後にもう一度出ます。</p>
     <p>そのあとは「覚えている見込み」が約90%に下がるころに復習が来ます。正解するたびに間隔がのびます。1週間あけても答えられたら「定着」です。予定より早く出た語は、見込みがまだ90%以上なら間隔を進めません。</p>
     <p>「ひたすら覚える」は終わりがありません。時間が来た短い復習 → 今日の復習 → 忘れかけの語 → 新しい語 の順に出します。覚えかけの語が8語あるあいだは、新しい語は少し待ちます（英単語だけでは、間違えた語のやり直しを先に出すだけで、新しい語はどんどん出ます）。20問ごとに区切りがあります。区切りと最後の画面で「間違えた語をもう1周」を押すと、「分からない」「あやふや」にした語だけをすぐにもう一度出します。</p>
-    <p>学び方は2つ。「英単語だけ」は新しい語もいきなり英単語だけで出ます。意味を思い出し、めくって自分で判定します（訳・例文・音は出ません）。初めて見て分かった語は、すぐ次へ進みます。「訳・例文・音声つき」は4択・例文・穴埋め（TOEIC Part 5 の形）・聞き取りも出ます。記録はどちらも同じ語に入ります。</p>
+    <p>コースは2つ。「単語だけ」は新しい語もいきなり英単語だけで出ます。意味を思い出し、めくって自分で判定します（訳・例文・音は出ません）。初めて見て分かった語は、すぐ次へ進みます。「例文つき」は4択・例文・穴埋め（TOEIC Part 5 の形）・聞き取りも出ます。記録はコースごとに別々で、どちらも全部の語を最初から学べます。</p>
+    <p>「まとめて覚える」は、選んだ語数をまず全部ながめて覚え（暗記）、そのあと全部まとめてテストします。暗記の途中では記録を付けません。テストで間違えた語は最後にもう一度出ます。選んだレベルの語が出終わると、次のレベル・補助の単語へ本の順に進みます。</p>
     <p>レベルの定着が80%になると次のレベルへ進め、95%で「マスター」です。</p>
     <div class="ladder"><span>20分後</span><span>1時間後</span><span>明日</span><span>3日後</span><span>1週間後</span><span>2週間後</span><span>1か月後</span><span>2か月後</span><span>4か月後</span></div></div></details>
   <details class="fold"><summary>設定</summary><div class="in">
@@ -3067,6 +5143,7 @@ function renderHome(){
   </div>`;
   const g=$('#go');if(g)g.onclick=()=>startStudy({revOnly:true});
   const gn=$('#goEndless');if(gn)gn.onclick=()=>startStudy({endless:true});
+  const gbt=$('#goBatch');if(gbt)gbt.onclick=()=>startStudy({batch:true});
   const gm=$('#goMini');if(gm)gm.onclick=()=>startStudy({mini:true});
   const gw=$('#goWeak');if(gw)gw.onclick=()=>startStudy({weak:true});
   const ns=$('#nextStage');if(ns)ns.onclick=()=>{const id=ns.dataset.id,unlock=ns.dataset.unlock==='1';if(!S.set.decks.includes(id)){S.set.decks=DECKS.map(d=>d.id).filter(x=>x===id||S.set.decks.includes(x));S.set.t=Date.now();save()}rememberFolds();renderHome();if(unlock)confetti()};
@@ -3087,8 +5164,8 @@ $('#home').addEventListener('click',e=>{
   if(p){const id=p.dataset.deck;const s=new Set(S.set.decks);if(s.has(id)){if(s.size>1)s.delete(id)}else s.add(id);
     S.set.decks=DECKS.map(d=>d.id).filter(x=>s.has(x));S.set.t=Date.now();save();rememberFolds();renderHome();return}
   const md=e.target.closest('.mode');
-  if(md){if(S.set.mode!==md.dataset.mode){S.set.mode=md.dataset.mode;S.set.t=Date.now();save();
-      document.querySelectorAll('#home .mode').forEach(b=>b.setAttribute('aria-pressed',String(b===md)));const mn=$('#mnote');if(mn)mn.textContent=modeNote(S.set.mode)}return}
+  if(md){if(S.set.mode!==md.dataset.mode){S.set.mode=md.dataset.mode;S.set.t=Date.now();save();rememberFolds();renderAll()}return} // each course has its own record: redraw everything
+  const bb=e.target.closest('#batch button');if(bb){S.set.batch=+bb.dataset.b;S.set.t=Date.now();save();rememberFolds();renderHome();return}
   const gb=e.target.closest('#goal button');if(gb){S.set.goal=+gb.dataset.g;S.set.t=Date.now();save();rememberFolds();renderHome();return}
   const ab=e.target.closest('#auto button');if(ab){S.set.auto=ab.dataset.a==='1';S.set.t=Date.now();save();rememberFolds();renderHome();return}
   const r=e.target.closest('#reset');
@@ -3137,35 +5214,39 @@ async function mvDecode(txt){
 function mvClean(o){
   if(!o||typeof o!=='object'||Array.isArray(o)||o.v!==2)return null;
   const isObj=x=>x&&typeof x==='object'&&!Array.isArray(x),int=(x,lo,hi)=>Number.isInteger(x)&&x>=lo&&x<=hi,tm=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
-  const now=Date.now(),R={v:2,cards:{},days:{},memo:{},set:{}};
-  if(isObj(o.cards))for(const k of Object.keys(o.cards)){const c=o.cards[k];if(!own(BYKEY,k)||!isObj(c)||!int(c.b,0,MAXB)||!int(c.d,0,1e6)||!tm(c.t))continue;
+  const now=Date.now(),R={v:2,cards:{},en:{},days:{},memo:{},set:{}};
+  for(const f of['cards','en'])if(isObj(o[f]))for(const k of Object.keys(o[f])){const c=o[f][k];if(!own(BYKEY,k)||!isObj(c)||!int(c.b,0,MAXB)||!int(c.d,0,1e6)||!tm(c.t))continue;
     const x={b:c.b,d:c.d,l:int(c.l,0,1e6)?c.l:0,n:int(c.n,0,1e7)?c.n:0,t:Math.min(c.t,now)};if(int(c.ld,0,1e6))x.ld=c.ld;if(int(c.u,0,1e6))x.u=c.u;
-    if(tm(c.h)&&c.h>0&&c.h<=now+2*HOUR&&int(c.hs,1,2)){x.h=c.h;x.hs=c.hs}R.cards[k]=x}
+    if(tm(c.h)&&c.h>0&&c.h<=now+2*HOUR&&int(c.hs,1,2)){x.h=c.h;x.hs=c.hs}R[f][k]=x}
+  if(!o.split&&(isObj(o.set)?o.set:{}).mode==='en'&&!Object.keys(R.en).length){R.en=R.cards;R.cards={};R.legacyEn=1} // record from before the two courses
   const realDay=k=>/^\d{4}-\d{2}-\d{2}$/.test(k)&&!isNaN(Date.parse(k+'T00:00:00Z'))&&new Date(k+'T00:00:00Z').toISOString().slice(0,10)===k&&k<=dkey(today());
   if(isObj(o.days))for(const k of Object.keys(o.days).filter(realDay).sort().reverse().slice(0,3000)){const d=o.days[k];if(!isObj(d))continue;
-    const x={};for(const f of['r','c','nw','a'])x[f]=int(d[f],0,1e6)?d[f]:0;if(x.r||x.c||x.nw||x.a)R.days[k]=x}
+    const x={};for(const f of DAYF)x[f]=int(d[f],0,1e6)?d[f]:0;if(x.r||x.c||x.nw||x.a||x.nwe)R.days[k]=x}
   if(isObj(o.memo))for(const k of Object.keys(o.memo)){const m=o.memo[k];if(!own(BYKEY,k)||!isObj(m)||!tm(m.t))continue;
     const x={t:Math.min(m.t,now)};if(typeof m.x==='string'&&m.x.trim())x.x=m.x.slice(0,300);R.memo[k]=x}
   const s=isObj(o.set)?o.set:{};
   R.set.t=tm(s.t)?Math.min(s.t,now):0;
   if([10,20,30,50].includes(s.goal))R.set.goal=s.goal;
+  if(BATCHES.includes(s.batch))R.set.batch=s.batch;
   if(typeof s.auto==='boolean')R.set.auto=s.auto;
   if(MODES.includes(s.mode))R.set.mode=s.mode;
   if(Array.isArray(s.decks)){const d=DECKS.map(x=>x.id).filter(id=>s.decks.includes(id));if(d.length)R.set.decks=d}
-  R.set.cleared=Array.isArray(s.cleared)?STAGES.filter(id=>s.cleared.includes(id)):[];
+  R.set.cleared=Array.isArray(s.cleared)?CLIDS.filter(id=>s.cleared.includes(id)):[];
+  if(R.legacyEn){delete R.legacyEn;R.set.cleared=[...new Set(R.set.cleared.map(id=>/^en:/.test(id)?id:'en:'+id))]}
   return R}
 // merged copy of base + R; never removes anything from base
+const CLIDS=[...STAGES,...STAGES.map(id=>'en:'+id)];
 function mvMerge(base,R){
-  const o=JSON.parse(JSON.stringify(base)),floor=o.resetAt||0;let add=0,rp=0;
-  for(const f of['cards','memo'])for(const k of Object.keys(R[f])){const r=R[f][k],l=o[f][k];
-    if(!l||r.t>(l.t||0)){o[f][k]=Object.assign({},r,{t:Math.max(r.t,floor+1)});if(f==='cards'){if(l)rp++;else add++}}} // t above the local reset, so sync keeps it
-  for(const k of Object.keys(R.days)){const rd=R.days[k],ld=o.days[k]||(o.days[k]={r:0,c:0,nw:0,a:0});for(const f of['r','c','nw','a'])ld[f]=Math.max(ld[f]||0,rd[f]||0)}
+  const o=norm(JSON.parse(JSON.stringify(base))),floor=o.resetAt||0;let add=0,rp=0;
+  for(const f of['cards','en','memo'])for(const k of Object.keys(R[f]||{})){const r=R[f][k],l=o[f][k];
+    if(!l||r.t>(l.t||0)){o[f][k]=Object.assign({},r,{t:Math.max(r.t,floor+1)});if(f!=='memo'){if(l)rp++;else add++}}} // t above the local reset, so sync keeps it
+  for(const k of Object.keys(R.days)){const rd=R.days[k],ld=o.days[k]||(o.days[k]={r:0,c:0,nw:0,a:0});for(const f of DAYF)ld[f]=Math.max(ld[f]||0,rd[f]||0)}
   const cl=[...new Set([...(o.set.cleared||[]),...R.set.cleared])];
   if(R.set.t>(o.set.t||0)){const r=Object.assign({},R.set);delete r.cleared;o.set=Object.assign(fresh().set,o.set,r)}
-  o.set.cleared=STAGES.filter(id=>cl.includes(id));
+  o.set.cleared=CLIDS.filter(id=>cl.includes(id));
   return {s:o,n:add+rp,add,rep:rp}}
 function mvSum(s){let w=0,dn=0,days=0,last='';
-  for(const k of Object.keys(s.cards))if(own(BYKEY,k)){w++;if(s.cards[k].b>=DONE)dn++}
+  for(const f of['cards','en'])for(const k of Object.keys(s[f]||{}))if(own(BYKEY,k)){w++;if(s[f][k].b>=DONE)dn++}
   for(const [k,d] of Object.entries(s.days))if((d.a||d.r||0)>0){days++;if(k>last)last=k}
   return {w,dn,days,last}}
 const mvDate=k=>{if(!k)return'—';const [y,m,d]=k.split('-').map(Number);return (y!==new Date().getFullYear()?y+'年':'')+m+'月'+d+'日'};
@@ -3246,6 +5327,7 @@ $('#home').addEventListener('change',async e=>{if(e.target.id!=='mvFile')return;
 /* ================= words ================= */
 let fStat='all',fDeck='all',limit=80,openKey=null;
 function renderWords(){
+  {const h=document.querySelector('#words h2');if(h)h.textContent='単語の一覧・'+(S.set.mode==='en'?'単語だけ':'例文つき')+'コース'}
   const counts={all:ALL.length,new:0,learn:0,done:0,weak:0};ALL.forEach(w=>counts[st(w)]++);
   $('#fStat').innerHTML=[['all','すべて'],['weak','要注意'],['learn','学習中'],['done','定着'],['new','未学習']].map(([k,l])=>`<button data-s="${k}" aria-pressed="${fStat===k}">${l} <span class="num">${counts[k]}</span></button>`).join('');
   $('#fDeck').innerHTML=[['all','全レベル'],...DECKS.map(d=>[d.id,d.name])].map(([k,l])=>`<button data-d="${k}" aria-pressed="${fDeck===k}">${esc(l)}</button>`).join('');
@@ -3258,7 +5340,7 @@ function fillWords(){
   if(!items.length){box.innerHTML=`<div class="empty">${q?'見つかりませんでした':'この条件の語はまだありません'}</div>`;return}
   box.innerHTML=items.slice(0,limit).map(wordRow).join('')+(items.length>limit?`<button class="more" id="more">続きを表示（残り ${items.length-limit} 語）</button>`:'');
 }
-function wordRow(w){const s=st(w),c=S.cards[w.key],open=openKey===w.key,m=S.memo[w.key],mid='memo-'+w.key.replace(':','-');
+function wordRow(w){const s=st(w),c=CS()[w.key],open=openKey===w.key,m=S.memo[w.key],mid='memo-'+w.key.replace(':','-');
   const r=c?pct(recall(c)):0,rb=c?`<span class="rbar s-${s}" role="img" aria-label="覚えている見込み ${r}%"><i style="width:${r}%"></i></span>`:'';
   return `<div class="w" data-key="${w.key}"><button class="row" aria-expanded="${open}"><span class="en">${esc(w.en)}</span><span class="side"><span class="pill p-${s}">${STL[s]}</span>${rb}</span><span class="ja">${esc(w.ja)}</span></button>
   ${open?`<div class="detail"><div class="meta">${c?`${dotsHTML(c.b)}<span>覚えている見込み ${r}%</span><span>次の復習：${ago(c.d)}</span><span>まちがい ${c.l}回</span>`:'<span>まだ学習していません</span>'}<span>${esc(w.deck.name)}</span></div>
@@ -3295,17 +5377,18 @@ function renderAll(){
 /* ================= study ================= */
 const CZRATE=.3;
 let Q=[],qi=0,studying=false,sess=null,cur=null,autoT=null,undoSnap=null,toastT=null,advT=null,gradeT=null,closeT=null,sumFxT=null;
-function reviewKind(w){const b=S.cards[w.key].b,r=Math.random();
+function reviewKind(w){const b=CS()[w.key].b,r=Math.random();
   if(b<=1)return'check';                       // fresh words: objective 4-choice
   if(CZD[w.key]&&Math.random()<CZRATE)return'cloze'; // words with an example: ~30% fill-in-the-blank, the rest keep their old mix
   if(b===2)return r<.55?'rev':(canListen()?'listen':'check');
   if(b===3)return r<.5?'flip':'rev';
   return r<.35?'flipr':r<.6?'flip':r<.8?'rev':(canListen()?'listen':'flip')}
 function startStudy(opt){
-  let q=[];const t=today();
-  if(opt.weak){q=shuffle(ALL.filter(w=>st(w)==='weak')).slice(0,30).map(w=>({w,kind:S.cards[w.key].b>=2&&CZD[w.key]&&S.cards[w.key].ld!==today()&&Math.random()<CZRATE?'cloze':Math.random()<.5?'check':'rev',drill:true}))}
+  sessCourse=null;clearTimeout(sumFxT);let q=[];const t=today();
+  if(opt.weak){q=shuffle(ALL.filter(w=>st(w)==='weak')).slice(0,30).map(w=>({w,kind:CS()[w.key].b>=2&&CZD[w.key]&&CS()[w.key].ld!==today()&&Math.random()<CZRATE?'cloze':Math.random()<.5?'check':'rev',drill:true}))}
+  else if(opt.batch){q=batchPool().slice(0,S.set.batch).map(w=>({w,kind:'memo'}))}
   else if(!opt.endless){
-    const dueAll=dueList(),due=dueAll.sort((a,b)=>S.cards[a.key].d-S.cards[b.key].d).slice(0,REVCAP);
+    const dueAll=dueList(),due=dueAll.sort((a,b)=>CS()[a.key].d-CS()[b.key].d).slice(0,REVCAP);
     const nn=opt.revOnly?0:opt.extra?Math.min(opt.extra,newPool().length):newToday(dueAll.length);
     const nw=newPool().slice(0,nn);
     const rev=shuffle(due).map(w=>({w,kind:reviewKind(w)}));
@@ -3319,15 +5402,16 @@ function startStudy(opt){
     while(r<rev.length)q.push(rev[r++]);
     if(opt.mini){q=q.slice(0,10); // drop intros whose check fell outside the 10, and checks whose intro did
       const intro=new Set(q.filter(x=>x.kind==='intro').map(x=>x.w.key)),checked=new Set(q.filter(x=>x.kind==='check').map(x=>x.w.key));
-      q=q.filter(x=>!(x.kind==='intro'&&!checked.has(x.w.key))&&!(x.kind==='check'&&!S.cards[x.w.key]&&!intro.has(x.w.key)))}
+      q=q.filter(x=>!(x.kind==='intro'&&!checked.has(x.w.key))&&!(x.kind==='check'&&!CS()[x.w.key]&&!intro.has(x.w.key)))}
   }
   const mode=S.set.mode==='en'?'en':'full';
   if(!q.length&&!(opt.endless&&ALL.length))return;
   const sn=stageNow();
   if(mode==='full')wakeSpeech(); // inside the tap: lets iOS play the sounds that come later on their own
-  Q=q;qi=0;studying=true;sess={n:0,ok:0,up:0,newn:0,q:0,tries:{},combo:0,mode,endless:!!opt.endless,later:[],st:{},brk:0,blk:{n:0,ok:0,newn:0},lateN:0,
+  sessCourse=mode;Q=q;qi=0;studying=true;sess={batch:opt.batch?{keys:q.map(x=>x.w.key),phase:'memo',base:0}:null,n:0,ok:0,up:0,newn:0,q:0,tries:{},combo:0,mode,endless:!!opt.endless,later:[],st:{},brk:0,blk:{n:0,ok:0,newn:0},lateN:0,
     l0:learnedCount(),stage:sn.gi>=0?{id:STAGES[sn.gi],dn:sn.stats[sn.gi].dn}:null};undoSnap=null;cardDir='in';
   clearTimeout(closeT);const el=$('#study');el.classList.remove('closing');el.classList.add('open');el.hidden=false;document.body.style.overflow='hidden';document.body.classList.add('in-study');showCombo();showItem();
+  try{if(document.activeElement&&!el.contains(document.activeElement))document.activeElement.blur()}catch(e){} // Enter must not press the home button again
 }
 /* 「ひたすら覚える」: no fixed list. Each time the next item is picked:
    (0) a retry / new-word check whose turn has come (1) short reviews whose time has come (2) reviews due today
@@ -3338,14 +5422,14 @@ function nextAuto(){
   const fromL=i=>{const x=L.splice(i,1)[0];return{w:BYKEY[x.k],kind:x.kind,retry:x.retry,again:x.again}};
   let i=L.findIndex(x=>x.at<=qi);if(i>=0)return fromL(i);
   const recent=new Set(Q.slice(Math.max(0,qi-4)).map(x=>x.w.key)),held=new Set(L.map(x=>x.k)),ST=sess.st||(sess.st={});
-  const learned=ALL.filter(w=>S.cards[w.key]&&!recent.has(w.key)&&!held.has(w.key));
-  let c=learned.filter(w=>shortDue(S.cards[w.key],now)).sort((a,b)=>S.cards[a.key].h-S.cards[b.key].h);
+  const learned=ALL.filter(w=>CS()[w.key]&&!recent.has(w.key)&&!held.has(w.key));
+  let c=learned.filter(w=>shortDue(CS()[w.key],now)).sort((a,b)=>CS()[a.key].h-CS()[b.key].h);
   if(c.length)return{w:c[0],kind:reviewKind(c[0]),short:true};
-  c=shuffle(learned.filter(w=>S.cards[w.key].d<=t)).sort((a,b)=>S.cards[a.key].d-S.cards[b.key].d);
+  c=shuffle(learned.filter(w=>CS()[w.key].d<=t)).sort((a,b)=>CS()[a.key].d-CS()[b.key].d);
   if(c.length)return{w:c[0],kind:reviewKind(c[0])};
-  const rs=learned.filter(w=>!shortLive(S.cards[w.key],now)).map(w=>[recall(S.cards[w.key],now),w]).filter(x=>x[0]<FADE).sort((a,b)=>a[0]-b[0]);
+  const rs=learned.filter(w=>!shortLive(CS()[w.key],now)).map(w=>[recall(CS()[w.key],now),w]).filter(x=>x[0]<FADE).sort((a,b)=>a[0]-b[0]);
   if(rs.length)return{w:rs[0][1],kind:reviewKind(rs[0][1])};
-  let busy=L.filter(x=>!S.cards[x.k]).length;for(const k in S.cards)if(shortLive(S.cards[k],now)&&(ST[k]||0)<2)busy++;
+  let busy=L.filter(x=>!CS()[x.k]).length;for(const k in CS())if(shortLive(CS()[k],now)&&(ST[k]||0)<2)busy++;
   const en=sess.mode==='en';
   const newOne=()=>{const nw=newPool().find(w=>!held.has(w.key)&&!recent.has(w.key));if(!nw)return null;
     if(en)return{w:nw,kind:'flip',isNew:true}; // 英単語だけ: the English word straight away, no intro card
@@ -3355,14 +5439,14 @@ function nextAuto(){
   if((it=newOne()))return it; // only practice that moves nothing would be left: bring in a new word
   if(L.length)return fromL(0);
   const far=new Set(Q.slice(Math.max(0,qi-10)).map(x=>x.w.key));
-  let pool=ALL.filter(w=>S.cards[w.key]&&!far.has(w.key));
-  if(!pool.length)pool=ALL.filter(w=>S.cards[w.key]);if(!pool.length)return null;
-  const settled=pool.filter(w=>!shortLive(S.cards[w.key],now));
-  if(settled.length){const lo=settled.map(w=>[recall(S.cards[w.key],now),w]).sort((a,b)=>a[0]-b[0]).slice(0,8);const p=lo[Math.random()*lo.length|0][1];return{w:p,kind:reviewKind(p),extra:true}}
-  pool.sort((a,b)=>S.cards[a.key].h-S.cards[b.key].h);return{w:pool[0],kind:reviewKind(pool[0]),extra:true}}
+  let pool=ALL.filter(w=>CS()[w.key]&&!far.has(w.key));
+  if(!pool.length)pool=ALL.filter(w=>CS()[w.key]);if(!pool.length)return null;
+  const settled=pool.filter(w=>!shortLive(CS()[w.key],now));
+  if(settled.length){const lo=settled.map(w=>[recall(CS()[w.key],now),w]).sort((a,b)=>a[0]-b[0]).slice(0,8);const p=lo[Math.random()*lo.length|0][1];return{w:p,kind:reviewKind(p),extra:true}}
+  pool.sort((a,b)=>CS()[a.key].h-CS()[b.key].h);return{w:pool[0],kind:reviewKind(pool[0]),extra:true}}
 let cardDir='in';
 function showCombo(){const el=$('#combo'),n=sess?sess.combo||0:0;if(n>=3){el.textContent=n+'連続';el.hidden=false;el.style.animation='none';void el.offsetWidth;el.style.animation=''}else el.hidden=true}
-function endStudy(){if(!studying)return;const el=$('#study');studying=false;
+function endStudy(){if(!studying)return;const el=$('#study');studying=false;sessCourse=null;
   clearTimeout(autoT);clearTimeout(advT);clearTimeout(gradeT);clearTimeout(sumFxT);hideToast();undoSnap=null;
   document.body.style.overflow='';document.body.classList.remove('in-study');try{SS&&SS.cancel()}catch(e){}
   animateHome=true;homeDelay=RM.matches?0:360;rememberFolds();renderAll();
@@ -3370,9 +5454,11 @@ function endStudy(){if(!studying)return;const el=$('#study');studying=false;
   if(RM.matches){el.hidden=true;el.classList.remove('open');return}
   el.classList.remove('open');el.classList.add('closing');closeT=setTimeout(()=>{if(!studying){el.hidden=true;el.classList.remove('closing')}},240)}
 $('#sClose').onclick=endStudy;
-function progress(){if(sess.endless){const n=sess.q%20;$('#sBar').style.width=(n/20*100)+'%';$('#sCount').textContent=`${n} / 20`;return}
+function progress(){if(sess.batch){const b=sess.batch,len=Math.max(1,Q.length-b.base),i=qi-b.base;$('#sBar').style.width=(i/len*100)+'%';$('#sCount').textContent=`${b.phase==='memo'?'暗記':'テスト'} ${Math.min(i+1,len)} / ${len}`;return}
+  if(sess.endless){const n=sess.q%20;$('#sBar').style.width=(n/20*100)+'%';$('#sCount').textContent=`${n} / 20`;return}
   $('#sBar').style.width=(qi/Q.length*100)+'%';$('#sCount').textContent=`${Math.min(qi+1,Q.length)} / ${Q.length}`}
 function requeue(item,gap){const k=item.w.key;sess.tries[k]=(sess.tries[k]||0)+1;if(sess.tries[k]>2)return;
+  if(sess.batch){Q.push(item);return} // set study: missed words come back together at the end of the test
   if(sess.endless){sess.later.push({k,kind:item.kind,retry:!!item.retry,at:qi+1+gap});return} // keys only: sess is deep-copied for undo
   Q.splice(Math.min(qi+1+gap,Q.length),0,item)}
 
@@ -3382,11 +5468,11 @@ function grade(item,g){ // 0 = 分からない/不正解, 1 = あやふや, 2 = 
   if(sess.st)sess.st[w.key]=g===2?(sess.st[w.key]||0)+1:0;
   if(g<2)(sess.miss||(sess.miss={}))[w.key]=1; // for 「間違えた語だけもう1周」
   if(!item.retry||item.round){D.r++;sess.n++;if(g===2){D.c++;sess.ok++;sess.combo=(sess.combo||0)+1}else sess.combo=0;showCombo()}
-  let c=S.cards[w.key],isNew=false;
+  let c=CS()[w.key],isNew=false;
   if(c&&c.h&&!shortLive(c,now)){delete c.h;delete c.hs}
   const early=!!c&&c.d>t&&recall(c,now)>=.9; // before its day and still well remembered: practice only
   if(!c){ // first check of a new word
-    c=S.cards[w.key]={b:1,d:t+1,l:0,n:0,t:now};D.nw++;sess.newn++;isNew=true;c.h=now+SH1;c.hs=1;
+    c=CS()[w.key]={b:1,d:t+1,l:0,n:0,t:now};if(course()==='en')D.nwe=(D.nwe||0)+1;else D.nw++;sess.newn++;isNew=true;c.h=now+SH1;c.hs=1;
     if(g!==2)requeue({w,kind:'check',retry:true},3);
     else if(sess.mode==='en'){if(sess.st)sess.st[w.key]=2} // 英単語だけ: known at first sight → no extra check now (the 20-min review still comes)
     else if(sess.endless)sess.later.push({k:w.key,kind:'rev',retry:true,again:true,at:qi+6}); // second check a little later
@@ -3406,12 +5492,13 @@ function grade(item,g){ // 0 = 分からない/不正解, 1 = あやふや, 2 = 
   c.n++;c.t=now;save();
 }
 function memoLine(w){const m=S.memo[w.key];return m&&m.x?`<div class="memoline">メモ：${esc(m.x)}</div>`:''}
-function kindLabel(item){const map={intro:'新しい語',check:'意味を選ぶ',rev:'英語を選ぶ',listen:'聞いて選ぶ',flip:'意味を思い出す',flipr:'英語を思い出す',cloze:'空欄に入る語'};
-  const c=S.cards[item.w.key];
+function kindLabel(item){const map={memo:'覚える',intro:'新しい語',check:'意味を選ぶ',rev:'英語を選ぶ',listen:'聞いて選ぶ',flip:'意味を思い出す',flipr:'英語を思い出す',cloze:'空欄に入る語'};
+  const c=CS()[item.w.key];
   const pre=item.round?'もう1周 · ':item.again?'確かめ · ':item.retry?'もう一度 · ':item.short?'短い復習 · ':item.extra?'見直し · ':item.isNew?'新しい語 · ':'';
   return `<div class="kind"><b style="${item.kind==='intro'?'color:var(--ink)':''}">${pre}${map[item.kind]}</b><span>${sess&&sess.mode==='en'&&!/^\d/.test(item.w.deck.name)?'':esc(item.w.deck.name)}${c?(sess&&sess.mode==='en'&&!/^\d/.test(item.w.deck.name)?'':' · ')+dotsHTML(c.b):''}</span></div>`}
 
-function bumpBar(){if(sess.endless){$('#sBar').style.width=((sess.q%20||20)/20*100)+'%';$('#sCount').textContent=`${sess.q%20||20} / 20`;return}
+function bumpBar(){if(sess.batch){const b=sess.batch;$('#sBar').style.width=Math.min(100,(qi+1-b.base)/Math.max(1,Q.length-b.base)*100)+'%';return}
+  if(sess.endless){$('#sBar').style.width=((sess.q%20||20)/20*100)+'%';$('#sCount').textContent=`${sess.q%20||20} / 20`;return}
   $('#sBar').style.width=Math.min(100,(qi+1)/Q.length*100)+'%'} // A6: the bar moves when you answer
 const czjaHTML=w=>`<div class="ex czja"><div class="exja">${esc(EXK[w.key].ja).replace(/【(.+?)】/,'<b>$1</b>').replace(/[【】]/g,'')}</div></div>`;
 const alineHTML=(w,b,pop,msg,memo,pre,cz,nxt)=>`<div class="answerline ${pre?'pre':'show'}"${pre?' aria-hidden="true"':''}>${cz?czjaHTML(w):''}<div class="pair"><b>${esc(w.en)}</b>${esc(w.ja)}</div><div class="gain">${dotsHTML(b,pop)}<span>${msg}</span><span class="nxt">${nxt||'&nbsp;'}</span></div>${cz?'':pre?exHTML(w).replace('<button','<button tabindex="-1"'):exHTML(w)}${memoLine(w)?`<div class="memohold${memo?' on':''}">${memoLine(w)}</div>`:''}</div>`;
@@ -3420,20 +5507,26 @@ function showItem(){
   $('#sBody').classList.remove('leaving');$('#sFoot').classList.remove('leaving');
   if(sess.endless&&sess.q>0&&sess.q%20===0&&sess.brk!==sess.q){sess.brk=sess.q;return showBreak()}
   if(qi>=Q.length&&sess.roundEnd){sess.roundEnd=false;return showSummary()} // a round started from the summary ends back there
+  if(qi>=Q.length&&sess.batch)return sess.batch.phase==='memo'?showGate():showSummary();
   if(qi>=Q.length){
     if(sess.endless){const it=nextAuto();if(!it)return showSummary();Q.push(it)}
     else{const more=sess.lateN<40?shortNowList().filter(w=>!Q.slice(qi-3).some(x=>x.w===w)):[]; // short reviews that came due during the session
       if(!more.length)return showSummary();sess.lateN+=more.length;Q.push(...more.map(w=>({w,kind:reviewKind(w),short:true})))}}
   progress();cur=Q[qi];
-  if(sess.mode==='en'&&cur.kind!=='flip'){if(cur.kind==='intro')cur.isNew=true;cur.kind='flip'} // 英単語だけ: always "see the English word → recall the meaning", new words too
+  if(sess.mode==='en'&&cur.kind!=='flip'&&cur.kind!=='memo'){if(cur.kind==='intro')cur.isNew=true;cur.kind='flip'} // 英単語だけ: always "see the English word → recall the meaning", new words too
 const w=cur.w,body=$('#sBody'),foot=$('#sFoot');let k=cur.kind,cz=null;
-  const seen=sess.exSeen||(sess.exSeen={}),cc=S.cards[w.key];
+  const seen=sess.exSeen||(sess.exSeen={}),cc=CS()[w.key];
   if(k==='cloze'&&(seen[w.key]||(cur.drill&&cc&&cc.ld===today())))cur.kind=k='rev'; // the sentence (and its answer) was already shown: ask the word instead
   if(k==='cloze'){cz=clozeFor(w);if(!cz)cur.kind=k='rev'}
   const full=sess.mode!=='en';
-  if(EXK[w.key]&&full)seen[w.key]=1; // every kind shows this word's example (at once or after answering)
-  body.classList.toggle('low',k!=='intro'&&k!=='flip'&&k!=='flipr');
-  if(k==='intro'){
+  if(EXK[w.key]&&full&&k!=='memo')seen[w.key]=1; // every kind shows this word's example (at once or after answering)
+  body.classList.toggle('low',k!=='intro'&&k!=='memo'&&k!=='flip'&&k!=='flipr');
+  if(k==='memo'){ // set study, step 1: word and meaning together, no grading, back and forth freely
+    body.innerHTML=kindLabel(cur)+`<div class="face ${dir}" id="face"><div class="big" lang="en">${esc(w.en)}</div><div class="mean">${esc(w.ja)}</div>${full?exHTML(w)+memoLine(w)+`<button class="say" id="say" aria-label="発音を聞く">${SPK}</button>`:memoLine(w)}</div>`;
+    foot.innerHTML=`<div class="mrow"><button class="primary alt" id="bk"${qi<=sess.batch.base?' disabled':''}>戻る</button><button class="primary" id="nx">次へ</button></div><div class="keys">Enter・→ で次へ · ← で戻る</div>`;
+    $('#nx').onclick=next;$('#bk').onclick=memoBack;$('#face').onclick=e=>{if(!e.target.closest('.say,.exen'))next()};
+    if(full){$('#say').onclick=e=>{e.stopPropagation();speak(w.en,true)};if(S.set.auto)speak(w.en)}
+  }else if(k==='intro'){
     body.innerHTML=kindLabel(cur)+`<div class="face ${dir}"><div class="big" lang="en">${esc(w.en)}</div><div class="mean">${esc(w.ja)}</div>${full?exHTML(w)+memoLine(w)+`<button class="say" id="say" aria-label="発音を聞く">${SPK}</button>`:memoLine(w)}</div>`;
     foot.innerHTML=`<button class="primary" id="nx">${full?'覚えた、次へ':'次へ'}</button><div class="keys">Enter で次へ</div>`;
     $('#nx').onclick=next;if(full){$('#say').onclick=()=>speak(w.en,true);if(S.set.auto)speak(w.en)}
@@ -3457,6 +5550,17 @@ const w=cur.w,body=$('#sBody'),foot=$('#sFoot');let k=cur.kind,cz=null;
   }
 }
 function next(){qi++;showItem()}
+const laterTxt=()=>sess&&sess.batch?'最後にもう一度':'数問あとにもう一度';
+function memoBack(){if(!sess.batch||!cur||cur.kind!=='memo'||qi<=sess.batch.base)return;qi--;cardDir='back';showItem()}
+function showGate(){ // between the two steps of set study
+  cur=null;const n=sess.batch.keys.length;$('#sBody').classList.remove('low');hideToast();$('#combo').hidden=true;$('#sBar').style.width='100%';$('#sCount').textContent='暗記おわり';
+  $('#sBody').innerHTML=`<div class="sum gate"><div class="gnum"><b class="num">${n}</b>語</div><h3>ひととおり見ました</h3><p>ここからテストです。${sess.mode==='en'?'英語だけ見て意味を思い出し、めくって自分で判定します。':'4択と例文の穴埋めで答えます。'}<br>間違えた語は、最後にもう一度出ます。</p></div>`;
+  $('#sFoot').innerHTML=`<button class="primary" id="toTest">テストを始める（${n}問）</button><button class="primary alt" id="reMemo">もう一度ながめる</button><button class="link" id="stopE">ここでやめる</button>`;
+  $('#toTest').onclick=()=>batchPhase('test');$('#reMemo').onclick=()=>batchPhase('memo');$('#stopE').onclick=endStudy;$('#toTest').focus({preventScroll:true})}
+function batchPhase(ph){const b=sess.batch;b.phase=ph;b.base=Q.length;const ws=b.keys.map(k=>BYKEY[k]),isNew=w=>!CS()[w.key];
+  if(ph==='memo')Q.push(...ws.map(w=>({w,kind:'memo'})));
+  else Q.push(...shuffle(ws).map(w=>sess.mode==='en'?{w,kind:'flip',isNew:isNew(w)}:{w,kind:CZD[w.key]&&Math.random()<.6?'cloze':Math.random()<.5?'check':'rev',isNew:isNew(w)}));
+  cardDir='in';showItem()}
 function advance(){ // leave a 4-choice item: short fade, then the next card
   if(!studying||!cur||cur.leaving)return;cur.leaving=true;clearTimeout(autoT);if(RM.matches){next();return}
   $('#sBody').classList.add('leaving');$('#sFoot').classList.add('leaving');const it=cur;advT=setTimeout(()=>{if(studying&&cur===it)next()},120)}
@@ -3472,17 +5576,17 @@ function reveal(){if(!cur||cur.revealed)return;cur.revealed=true;const w=cur.w;
   setTimeout(()=>{if(cur===it)gb.forEach(b=>b.disabled=false)},400);
 }
 // what each grade will really do (same rules as grade())
-function nextLabel(w){const c=S.cards[w.key],now=Date.now(),t=today();if(!c)return'約20分後にもう一度';
+function nextLabel(w){const c=CS()[w.key],now=Date.now(),t=today();if(!c)return'約20分後にもう一度';
   if(shortLive(c,now)){if(now<c.h-2*MIN)return `約${Math.max(1,Math.round((c.h-now)/MIN))}分後にもう一度`;if(c.hs===1)return'約40分後にもう一度'}
   if(cur.retry)return '次は'+ago(Math.max(c.d,t+1));
   if(c.ld===t||(c.d>t&&recall(c,now)>=.9))return '次は'+ago(c.d);
   return '次は'+ago(t+INT[Math.min(MAXB,c.b+1)])}
-const gradeCaps=w=>S.cards[w.key]?['数問あとにもう一度','約20分後にもう一度',nextLabel(w)]:['数問あとにもう一度','数問あとにもう一度',nextLabel(w)]; // a brand-new word: あやふや also comes back in a few questions
+const gradeCaps=w=>CS()[w.key]?[laterTxt(),'約20分後にもう一度',nextLabel(w)]:[laterTxt(),laterTxt(),nextLabel(w)]; // a brand-new word: あやふや also comes back in a few questions
 const shortCap=t=>t.replace('にもう一度','');
-function snapshot(){const k=cur.w.key,dk=dkey(today());return{qi,Q:Q.slice(),k,card:S.cards[k]?JSON.parse(JSON.stringify(S.cards[k])):null,day:S.days[dk]?Object.assign({},S.days[dk]):null,dk,sess:JSON.parse(JSON.stringify(sess))}}
+function snapshot(){const k=cur.w.key,dk=dkey(today());return{qi,Q:Q.slice(),k,card:CS()[k]?JSON.parse(JSON.stringify(CS()[k])):null,day:S.days[dk]?Object.assign({},S.days[dk]):null,dk,sess:JSON.parse(JSON.stringify(sess))}}
 function selfGrade(g){if(!cur||!cur.revealed||cur.graded||Date.now()<(cur.lock||0))return;cur.graded=true;if(g===0)buzz(30);
   const item=cur,face=$('#face'),snap=snapshot();grade(item,g);bumpBar(); // B4: recorded at once; only the card change waits
-  const done=()=>{if(!studying||cur!==item)return;qi++;showItem();if(studying&&qi<Q.length){undoSnap=snap;showToast(['分からない','あやふや','分かった'][g],item.cap?item.cap[g]:whenNext(S.cards[item.w.key]))}};
+  const done=()=>{if(!studying||cur!==item)return;qi++;showItem();if(studying&&qi<Q.length){undoSnap=snap;showToast(['分からない','あやふや','分かった'][g],item.cap?item.cap[g]:whenNext(CS()[item.w.key]))}};
   if(RM.matches||!face){done();return}
   face.classList.remove('in','back');face.classList.toggle('swipeR',g===2);face.classList.toggle('swipeL',g===0);
   face.style.transition='transform .18s cubic-bezier(.4,0,1,1),opacity .18s,background-color .1s';face.style.opacity='0';
@@ -3493,19 +5597,19 @@ function hideToast(){clearTimeout(toastT);$('#toast').hidden=true;if(mvUndo){mvU
 function showNote(text,ms,undo=true){const t=$('#toast');$('#undo').hidden=!undo;t.querySelector('span').textContent=text;t.hidden=false;clearTimeout(toastT);toastT=setTimeout(hideToast,ms)}
 $('#undo').onclick=()=>{if(mvUndo){const f=mvUndo;mvUndo=null;clearTimeout(toastT);$('#toast').hidden=true;f();return}
   const u=undoSnap;if(!u||!studying)return;undoSnap=null;hideToast();
-  if(u.card)S.cards[u.k]=Object.assign(u.card,{t:Date.now()});else delete S.cards[u.k];
+  if(u.card)CS()[u.k]=Object.assign(u.card,{t:Date.now()});else delete CS()[u.k];
   if(u.day)S.days[u.dk]=u.day;else delete S.days[u.dk];sess=u.sess;Q=u.Q;qi=u.qi;save();cardDir='back';showCombo();showItem()};
 function pick(i){if(!cur||cur.done||!cur.ch||!cur.ch[i])return;cur.done=true;undoSnap=null;hideToast();const w=cur.w,cz=cur.kind==='cloze',isOk=j=>cz?cur.ch[j].ok:cur.ch[j]===w,ok=isOk(i);cur.ok=ok;
   $('#sFoot').querySelectorAll('.choice').forEach((b,j)=>{b.disabled=true;const mk=b.querySelector('.mk');
     if(isOk(j)){b.classList.add('right');mk.textContent='✓'}else if(j===i){b.classList.add('wrong');mk.textContent='✕'}else b.classList.add('dim')});
-  const b0=(S.cards[w.key]||{b:0}).b;grade(cur,ok?2:0);const b1=S.cards[w.key].b,up=ok&&b1>b0;bumpBar();
+  const b0=(CS()[w.key]||{b:0}).b;grade(cur,ok?2:0);const b1=CS()[w.key].b,up=ok&&b1>b0;bumpBar();
   if(cur.kind!=='check'||!S.set.auto)speak(cz?cur.ch.find(c=>c.ok).t:w.en);
-  $('#aline').innerHTML=alineHTML(w,b1,up,up?'記憶の強さ +1':b1<b0?'強さが下がりました':ok?'よく覚えています':'数問あとにもう一度',!ok,false,cz,whenNext(S.cards[w.key]));
+  $('#aline').innerHTML=alineHTML(w,b1,up,up?'記憶の強さ +1':b1<b0?'強さが下がりました':ok?'よく覚えています':laterTxt(),!ok,false,cz,whenNext(CS()[w.key]));
   const fc=$('#face');if(fc)fc.classList.add('done',ok?'ok':'ng',cur.kind==='listen'?'lis':'seen'); // tighter card so the answer fits without scrolling
   if(ok)sparkle(document.querySelectorAll('#sFoot .choice')[i]);
   if(cz)czFill(cur.ch.findIndex(c=>c.ok));
   const sb=$('#sBody'),over=sb.scrollHeight>sb.clientHeight+1;
-  $('#slot').innerHTML=`<button class="primary" id="nx">次へ${ok?'':'<small>数問あとにもう一度</small>'}</button>`;$('#nx').onclick=advance;
+  $('#slot').innerHTML=`<button class="primary" id="nx">次へ${ok?'':'<small>'+laterTxt()+'</small>'}</button>`;$('#nx').onclick=advance;
   if(ok){if(over)cur.manual=true;else autoT=setTimeout(()=>{if(studying&&cur&&cur.w===w&&cur.done&&!cur.manual)advance()},(up?700:450)+(EXK[w.key]&&!cz&&sess.mode!=='en'?700:0))}
   else{buzz([20,40,20]);$('#nx').focus({preventScroll:true})}
 }
@@ -3545,7 +5649,7 @@ function bindSwipe(el){let x0=null,dx=0,id=null;
 function sparkle(el){if(!el||RM.matches||document.visibilityState!=='visible')return;const cols=['var(--c1)','var(--c4)','#fff','var(--c2)','var(--c5)','#fff'];
   for(let j=0;j<8;j++){const a=j/8*Math.PI*2+.3,d=26+(j%3)*8,sp=document.createElement('i');sp.className='spark';
     sp.style.cssText=`--x:${30+(j%4)*8}px;--c:${cols[j%cols.length]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d*.7}px`;el.appendChild(sp);setTimeout(()=>sp.remove(),700)}}
-const missKeys=()=>Object.keys(sess.miss||{}).filter(k=>BYKEY[k]&&S.cards[k]);
+const missKeys=()=>Object.keys(sess.miss||{}).filter(k=>BYKEY[k]&&CS()[k]);
 function startRound(fromSum){ // 「間違えた語だけもう1周」: every word missed (分からない/あやふや) since the last round, once more, right now
   const ks=shuffle(missKeys());if(!ks.length)return;sess.miss={};const kset=new Set(ks);
   if(sess.later)sess.later=sess.later.filter(x=>!kset.has(x.k)); // the round covers these: don't ask them twice in a row
@@ -3572,7 +5676,7 @@ function showSummary(){
   const newly=checkCleared(),l1=learnedCount(),mile=Math.floor(l1/50)>Math.floor((sess.l0||0)/50)?Math.floor(l1/50)*50:0;
   const perfect=sess.n>=10&&sess.ok===sess.n;
   const acc=sess.n?Math.round(sess.ok/sess.n*100):0,C=2*Math.PI*56;
-  const tomorrow=ALL.filter(w=>{const c=S.cards[w.key];return c&&c.d<=today()+1}).length;
+  const tomorrow=ALL.filter(w=>{const c=CS()[w.key];return c&&c.d<=today()+1}).length;
   const notes=[...newly.map(id=>`${id}点マスター達成`),...(mile?[`学習した語が ${mile} 語を超えました`]:[]),...(perfect?['全問正解']:[])];
   $('#sBody').innerHTML=`<div class="sum">
     <svg class="ring" viewBox="0 0 132 132" role="img" aria-label="正答率 ${acc}%"><circle cx="66" cy="66" r="56" fill="none" stroke="var(--panel)" stroke-width="12"/><circle class="arc" cx="66" cy="66" r="56" fill="none" stroke="var(--good)" stroke-width="12" stroke-linecap="round" transform="rotate(-90 66 66)" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-acc/100)).toFixed(1)}"/><text x="66" y="72" text-anchor="middle" font-family="Zen Maru Gothic, Hiragino Maru Gothic ProN, sans-serif" font-size="28" font-weight="600" fill="var(--ink)" id="accT">${acc}%</text><text x="66" y="92" text-anchor="middle" font-family="Noto Sans JP, Hiragino Sans, sans-serif" font-size="11" fill="var(--sub)">正答率</text></svg>
@@ -3584,14 +5688,18 @@ function showSummary(){
   whenLive(()=>{if(!sum.isConnected)return;[...sum.children].forEach((el,i)=>{el.style.animation=`up .4s cubic-bezier(.2,.7,.2,1) ${i*60}ms backwards`});
     drawIn($('#sBody .arc'),60);countUp($('#accT'),acc,700,'%');sum.querySelectorAll('[data-count]').forEach(el=>countUp(el,+el.dataset.count,600))});
   if(newly.length||mile||perfect){clearTimeout(sumFxT);sumFxT=setTimeout(()=>{if(studying)confetti()},350)}
-  const mb=missBtn();$('#sFoot').innerHTML=`${mb}<button class="primary${mb?' alt':''}" id="fin">ホームへ</button>`;$('#fin').onclick=endStudy;if(mb)$('#missR').onclick=()=>startRound(true);
+  const mb=missBtn(),nbN=sess.batch?Math.min(S.set.batch,batchPool().length):0,nb=nbN?`<button class="primary${mb?' alt':''}" id="nextB">次の ${nbN}語を覚える</button>`:'';
+  $('#sFoot').innerHTML=`${mb}${nb}<button class="${nb?'link':'primary'+(mb?' alt':'')}" id="fin">ホームへ</button>`;$('#fin').onclick=endStudy;if(mb)$('#missR').onclick=()=>startRound(true);
+  if(nb)$('#nextB').onclick=()=>startStudy({batch:true});
 }
 document.addEventListener('keydown',e=>{
   if(!studying||e.metaKey||e.ctrlKey||e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT')return;
   if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.exen'))return;
   if(e.key==='Escape'){endStudy();return}
-  if(!cur){if(e.key==='Enter'&&$('#cont')&&e.target.id!=='stopE'&&e.target.id!=='missR'){e.preventDefault();showItem();return}if(e.key==='Enter'&&$('#fin')&&e.target.id!=='missR'){e.preventDefault();endStudy()}return}
+  if(!cur){if(e.key==='Enter'&&$('#toTest')){if(e.target.tagName!=='BUTTON'||e.target.id==='toTest'){e.preventDefault();batchPhase('test')}return}
+    if(e.key==='Enter'&&$('#cont')&&e.target.id!=='stopE'&&e.target.id!=='missR'){e.preventDefault();showItem();return}if(e.key==='Enter'&&$('#fin')&&e.target.id!=='missR'&&e.target.id!=='nextB'){e.preventDefault();endStudy()}return}
   const k=cur.kind;
+  if(k==='memo'){if(e.target.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();next()}else if(e.key==='ArrowLeft')memoBack();return}
   if(k==='intro'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();next()}
   else if(k==='flip'||k==='flipr'){if(e.target.closest&&e.target.closest('.grades,#rv')&&(e.key===' '||e.key==='Enter'))return;if(e.key===' '||e.key==='Enter'){e.preventDefault();reveal()}else if(cur.revealed&&/^[123]$/.test(e.key))selfGrade(+e.key-1)}
   else{if(/^[1-4]$/.test(e.key))pick(+e.key-1);else if((e.key==='Enter'||e.key===' ')&&cur.done&&(cur.ok||$('#nx'))){e.preventDefault();advance()}}
