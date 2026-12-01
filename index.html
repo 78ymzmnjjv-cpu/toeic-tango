@@ -306,6 +306,19 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 @media (hover:hover){.exen:hover .exsp{opacity:1}}
 .exja{font-size:.88rem;line-height:1.55;color:var(--hint);overflow-wrap:break-word;word-break:auto-phrase}
 .exja b{color:var(--ink);font-weight:700}
+/* word parts: how the word is built (cards, answers, word list) and the list on the home */
+.ptline{font-size:.78rem;line-height:1.55;color:var(--sub);margin-top:8px;overflow-wrap:anywhere;word-break:auto-phrase;max-width:100%}
+.ptline .ptk{font-family:var(--en);font-weight:800;color:var(--accent-text);margin-right:6px;white-space:nowrap}
+.answerline .ptline{margin-top:4px}
+.detail > .ptline{margin-top:0;font-size:.8rem}
+.ptseg{margin:2px 0 4px}.ptseg button{flex:1;min-width:0;padding:6px 4px}
+.ptrow{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:12px;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:10px 2px;min-height:58px;text-align:left;color:var(--ink)}
+.ptlist .ptrow:first-child{border-top:0}
+.ptrow .ptt{font-family:var(--en);font-weight:800;font-size:1.1rem;min-width:3.4em}
+.ptrow .ptm{font-size:.88rem;font-weight:700;min-width:0;overflow-wrap:anywhere;line-height:1.45}
+.ptrow .ptm small{display:block;font-weight:500;font-size:.72rem;color:var(--sub)}
+.ptrow .ptgo{font-family:var(--maru);font-weight:700;font-size:.8rem;color:var(--accent-text);white-space:nowrap}
+.ptrow .ptgo::after{content:" ›"}
 .exmore{display:flex;flex-direction:column;gap:12px;border-top:1px dashed var(--line);padding-top:10px}
 .exmh{font-size:.75rem;font-weight:700;color:var(--hint);font-family:var(--maru)}
 .memoline{overflow-wrap:anywhere;font-size:.82rem;color:var(--mid);background:var(--mid-soft);border-radius:10px;padding:6px 10px;margin-top:10px;max-width:100%}
@@ -4785,6 +4798,23 @@ const EX2 = `600:0|The client said she didn't need a brochure, but I mailed one 
 600:9|You can return any **purchase** within 30 days.|【購入品】はどれでも30日以内に返品できます。|pebble|sneeze|ladder
 600:9|We plan to **purchase** new laptops for the sales team.|営業チームのために新しいノートパソコンを【購入する】予定です。|arrive|belong|sneeze
 `;
+const PARTS = `#re|re-|もう一度、後ろへ|接頭辞
+#pre|pre-|前に、先に|接頭辞
+#spect|spect|見る|語根
+600:2|re|refer = re（後ろへ）＋ fer（運ぶ）→ 話を持っていく → 参照する・言及する
+600:80|re|reduce = re（後ろへ）＋ duce（導く）→ 引き下げる → 減らす
+600:81|re|replace = re（もう一度）＋ place（置く）→ 置き直す → 取り替える
+600:94|re|reserve = re（後ろへ）＋ serve（取っておく）→ 予約する
+600:128|re|reschedule = re（もう一度）＋ schedule（予定を組む）→ 予定を組み直す
+600:135|re|refund = re（後ろへ）＋ fund（注ぐ）→ お金を戻す → 払い戻す
+600:145|pre|previous = pre（前に）＋ vious（道）→ 前の道の → 以前の
+600:329|pre|prevent = pre（前に）＋ vent（来る）→ 先回りする → 防ぐ
+730:90|pre|predict = pre（前に）＋ dict（言う）→ 予言する → 予測する
+860:85|pre|preview = pre（前に）＋ view（見る）→ 下見・試写
+600:351|spect|aspect = a（〜の方へ）＋ spect（見る）→ 見る向き → 側面
+730:20|spect|inspection = in（中を）＋ spect（見る）＋ tion → 点検・検査
+860:123|spect|perspective = per（通して）＋ spect（見る）→ 見通し → 視点
+`;
 
 /* ================= data ================= */
 const DECKS=[];let _d=null;
@@ -4807,6 +4837,17 @@ const EX2X={};EX2.split('\n').forEach(l=>{l=l.trim();if(!l||l[0]==='#')return;co
   const all=[m[1].trim(),...ws].map(s=>s.toLowerCase());if(ws.some(s=>!s)||new Set(all).size!==4)return;(EX2X[k]||(EX2X[k]=[])).push({en,ja,ws})});
 const exAt=(k,n)=>n?(EX2X[k]||[])[n-1]||null:EXK[k]||null;
 const canCz=w=>!!((CZD[w.key]&&EXK[w.key])||EX2X[w.key]);
+/* word parts: "#id|form|meaning|kind" defines a part (kind: 接頭辞 / 語根 / 接尾辞), "key|id,id|how the word is built" ties a
+   word to its parts. PT[id] = {id,t,m,k}, PW[key] = {p:[ids],x}. Bad lines are skipped. */
+const PKINDS=['接頭辞','語根','接尾辞'],PT={},PW={};
+{const ls=PARTS.split('\n').map(l=>l.trim()).filter(Boolean).map(l=>l.split('|').map(s=>s.trim()));
+  ls.forEach(a=>{if(a[0][0]!=='#')return;const id=a[0].slice(1);if(a.length===4&&/^[\w-]+$/.test(id)&&a[1]&&a[2]&&PKINDS.includes(a[3])&&!hasKey(PT,id))PT[id]={id,t:a[1],m:a[2],k:a[3]}});
+  ls.forEach(a=>{if(a[0][0]==='#'||a.length!==3||!hasKey(BYKEY,a[0])||hasKey(PW,a[0])||!a[2])return;const p=[...new Set(a[1].split(',').map(s=>s.trim()).filter(Boolean))];
+    if(p.length&&p.every(id=>hasKey(PT,id)))PW[a[0]]={p,x:a[2]}})}
+const ptWords=id=>ALL.filter(w=>hasKey(PW,w.key)&&PW[w.key].p.includes(id)); // book order
+const PTLIST=Object.values(PT).filter(p=>ptWords(p.id).length);
+// how the word is built, one small line under the meaning (both courses)
+const ptHTML=w=>{const p=hasKey(PW,w.key)?PW[w.key]:null;return p?`<div class="ptline"><span class="ptk" lang="en">${p.p.map(id=>esc(PT[id].t)).join(' ')}</span>${esc(p.x)}</div>`:''};
 // meanings split into tokens, used to keep 4-choice options from having two right answers
 const toks=s=>s.replace(/（[^）]*）|\([^)]*\)/g,'').split(/[、，,／\/]/).map(x=>x.replace(/^〜|する$|な$|の$/g,'').trim()).filter(x=>x.length>=1);
 ALL.forEach(w=>{w.tk=toks(w.ja)});
@@ -5135,6 +5176,14 @@ function curveHTML(){
     <div class="card curve">${svg}<div class="legend2"><span><i></i>復習しない場合</span><span><i class="g"></i>予定どおり復習した場合</span><span><i class="m"></i>ここで復習</span></div>
     <p class="cnote">${demo?'例：今日覚えた1語の場合':`学習した ${cards.length} 語の平均。忘れかけ＝見込みが${pct(FADE)}%を下回った語`}</p></div></section>`}
 
+/* ================= word parts (home) ================= */
+let ptKind='all'; // filter by kind; not saved
+function ptListHTML(){const kinds=PKINDS.filter(k=>PTLIST.some(p=>p.k===k));if(!kinds.includes(ptKind))ptKind='all';
+  const seg=kinds.length>1?`<div class="seg ptseg" id="ptSeg" role="group" aria-label="種類で絞る">${[['all','すべて'],...kinds.map(k=>[k,k])].map(([v,l])=>`<button data-k="${v}" aria-pressed="${ptKind===v}">${l}</button>`).join('')}</div>`:'';
+  const rows=PTLIST.filter(p=>ptKind==='all'||p.k===ptKind).map(p=>{const ws=ptWords(p.id),n=ws.length,ln=ws.filter(w=>CS()[w.key]).length;
+    return `<button class="ptrow" data-pt="${esc(p.id)}"><span class="ptt" lang="en">${esc(p.t)}</span><span class="ptm">${esc(p.m)}<small>${esc(p.k)}・学習済み ${ln} / ${n}語</small></span><span class="ptgo">${ln<n?'覚える':'テストだけ'}</span></button>`}).join('');
+  return seg+`<div class="ptlist">${rows}</div>`}
+
 /* ================= home ================= */
 function renderHome(){
   shownDay=today();setTimeOfDay();
@@ -5163,6 +5212,7 @@ function renderHome(){
   if(total>8)sub.push(`<button id="goMini"><b>少しだけ</b><span>10問</span></button>`);
   const starN=starList().length;
   if(starN)sub.push(`<button class="stars" id="goStar"><b>${STAR}苦手だけテスト${starN>STARMAX?`<small>${STARMAX}語ずつ</small>`:''}</b><span>${starN}語</span></button>`);
+  if(PTLIST.length)sub.push(`<button id="goParts"><b>パーツで覚える<small>re- などの部品ごとに</small></b><span>›</span></button>`);
   if(weak)sub.push(`<button class="weak" id="goWeak"><b>要注意を練習</b><span>${weak}語</span></button>`);
   const mode=S.set.mode;
   const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -5206,6 +5256,8 @@ function renderHome(){
     <div class="week" aria-label="直近14日の回答数">${bars}</div></div>
   </section>
   <div class="block folds">
+  ${PTLIST.length?`<details class="fold" id="ptFold"><summary>パーツで覚える<small>${PTLIST.length}パーツ</small></summary><div class="in">
+    <p>re-（もう一度）のような語の部品ごとに、同じ部品をもつ語をまとめて覚えます。選ぶと、まだの語から暗記 → テストします。</p><div id="ptIn">${ptListHTML()}</div></div></details>`:''}
   <details class="fold"><summary>レベルと補助の単語<small>定着 ${totalDone} / ${ALL.length}</small></summary><div class="in">
     <p>「新しい語を出す」にしたものから、新しい語が順に出ます。レベルは 600 → 730 → 860 → 990 の順です。</p>
     <div class="legend"><span><i style="background:var(--c3)"></i>定着</span><span><i style="background:#A9C0FA"></i>学習中</span><span><i style="background:var(--panel)"></i>未学習</span></div>
@@ -5232,6 +5284,7 @@ function renderHome(){
   const gw=$('#goWeak');if(gw)gw.onclick=()=>startStudy({weak:true});
   const gs=$('#goStar');if(gs)gs.onclick=()=>startStudy({star:true});
   const gl=$('#goLater');if(gl)gl.onclick=()=>startStudy({later:true});
+  const gp=$('#goParts');if(gp)gp.onclick=()=>{const f=$('#ptFold');if(!f)return;f.classList.add('anim');f.open=true;f.scrollIntoView({block:'start',behavior:RM.matches?'auto':'smooth'})};
   lastLt=ltState();
   const ns=$('#nextStage');if(ns)ns.onclick=()=>{const id=ns.dataset.id,unlock=ns.dataset.unlock==='1';if(!S.set.decks.includes(id)){S.set.decks=DECKS.map(d=>d.id).filter(x=>x===id||S.set.decks.includes(x));S.set.t=Date.now();save()}rememberFolds();renderHome();if(unlock)confetti()};
   if(openFolds){const ds=document.querySelectorAll('#home details');openFolds.forEach(i=>{if(ds[i])ds[i].open=true});openFolds=null}
@@ -5253,6 +5306,8 @@ $('#home').addEventListener('click',e=>{
   const p=e.target.closest('.pick');
   if(p){const id=p.dataset.deck;const s=new Set(S.set.decks);if(s.has(id)){if(s.size>1)s.delete(id)}else s.add(id);
     S.set.decks=DECKS.map(d=>d.id).filter(x=>s.has(x));S.set.t=Date.now();save();rememberFolds();renderHome();return}
+  const pr=e.target.closest('.ptrow');if(pr){startStudy({part:pr.dataset.pt});return}
+  const pk=e.target.closest('#ptSeg button');if(pk){ptKind=pk.dataset.k;const el=$('#ptIn');if(el)el.innerHTML=ptListHTML();return}
   const md=e.target.closest('.mode');
   if(md){if(S.set.mode!==md.dataset.mode){S.set.mode=md.dataset.mode;S.set.t=Date.now();save();rememberFolds();renderAll()}return} // each course has its own record: redraw everything
   const bb=e.target.closest('#batch button');if(bb){S.set.batch=+bb.dataset.b;S.set.t=Date.now();save();rememberFolds();renderHome();return}
@@ -5440,7 +5495,7 @@ function fillWords(){
 function wordRow(w){const s=st(w),c=CS()[w.key],open=openKey===w.key,m=S.memo[w.key],mid='memo-'+w.key.replace(':','-');
   const r=c?pct(recall(c)):0,rb=c?`<span class="rbar s-${s}" role="img" aria-label="覚えている見込み ${r}%"><i style="width:${r}%"></i></span>`:'';
   return `<div class="w" data-key="${w.key}"><button class="row" aria-expanded="${open}"><span class="en">${esc(w.en)}</span><span class="side"><span class="pill p-${s}">${STL[s]}</span>${rb}</span><span class="ja">${esc(w.ja)}</span></button><button class="wstar" data-act="star" aria-pressed="${starred(w.key)}" aria-label="苦手の印">${STAR}</button>
-  ${open?`<div class="detail"><div class="meta">${c?`${dotsHTML(c.b)}<span>覚えている見込み ${r}%</span><span>次の復習：${ago(c.d)}</span><span>まちがい ${c.l}回</span>`:'<span>まだ学習していません</span>'}<span>${esc(w.deck.name)}</span></div>
+  ${open?`<div class="detail">${ptHTML(w)}<div class="meta">${c?`${dotsHTML(c.b)}<span>覚えている見込み ${r}%</span><span>次の復習：${ago(c.d)}</span><span>まちがい ${c.l}回</span>`:'<span>まだ学習していません</span>'}<span>${esc(w.deck.name)}</span></div>
   ${exHTML(w)}${ex2HTML(w)}<div><button class="sbtn" data-act="say">${SPK}発音を聞く</button></div>
   <label style="font-size:.8rem;color:var(--sub)" for="${mid}">自分の覚え方メモ（学習中にも表示されます）</label>
   <textarea class="memo" id="${mid}" maxlength="300" placeholder="例：ex（外へ）+ pire（息）→ 息が切れる → 期限が切れる">${esc(m&&m.x?m.x:'')}</textarea></div>`:''}</div>`}
@@ -5487,6 +5542,8 @@ function startStudy(opt){
   sessCourse=null;clearTimeout(sumFxT);let q=[];const t=today();
   if(opt.weak){q=shuffle(ALL.filter(w=>st(w)==='weak')).slice(0,30).map(w=>({w,kind:CS()[w.key].b>=2&&canCz(w)&&CS()[w.key].ld!==today()&&Math.random()<czRate(w)?'cloze':Math.random()<.5?'check':'rev',drill:true}))}
   else if(opt.batch){q=batchPool().slice(0,S.set.batch).map(w=>({w,kind:'memo'}))}
+  else if(opt.part){const ws=ptWords(opt.part),nw=ws.filter(w=>!CS()[w.key]);
+    q=nw.length?[...nw,...ws.filter(w=>CS()[w.key])].slice(0,S.set.batch).map(w=>({w,kind:'memo'})):testItems(shuffle(ws).slice(0,S.set.batch),S.set.mode)}
   else if(opt.star){q=testItems(shuffle(starList()).slice(0,STARMAX),S.set.mode)}
   else if(opt.later){const lt=laterNow();q=lt?testItems(lt.k.map(k=>BYKEY[k]),S.set.mode).map(x=>Object.assign(x,{lt:true})):[]}
   else if(!opt.endless){
@@ -5510,7 +5567,7 @@ function startStudy(opt){
   if(!q.length&&!(opt.endless&&ALL.length))return;
   const sn=stageNow();
   if(mode==='full')wakeSpeech(); // inside the tap: lets iOS play the sounds that come later on their own
-  sessCourse=mode;Q=q;qi=0;studying=true;af.paused=false;sess={batch:opt.batch?{keys:q.map(x=>x.w.key),phase:'memo',base:0,kind:'set'}:opt.star||opt.later?{keys:q.map(x=>x.w.key),phase:'test',base:0,kind:opt.star?'star':'later'}:null,n:0,ok:0,up:0,newn:0,q:0,tries:{},combo:0,mode,endless:!!opt.endless,later:[],st:{},brk:0,blk:{n:0,ok:0,newn:0},lateN:0,
+  sessCourse=mode;Q=q;qi=0;studying=true;af.paused=false;sess={batch:opt.batch||(opt.part&&q[0].kind==='memo')?{keys:q.map(x=>x.w.key),phase:'memo',base:0,kind:opt.part?'part':'set'}:opt.part?{keys:q.map(x=>x.w.key),phase:'test',base:0,kind:'partT'}:opt.star||opt.later?{keys:q.map(x=>x.w.key),phase:'test',base:0,kind:opt.star?'star':'later'}:null,n:0,ok:0,up:0,newn:0,q:0,tries:{},combo:0,mode,endless:!!opt.endless,later:[],st:{},brk:0,blk:{n:0,ok:0,newn:0},lateN:0,
     l0:learnedCount(),stage:sn.gi>=0?{id:STAGES[sn.gi],dn:sn.stats[sn.gi].dn}:null};undoSnap=null;cardDir='in';
   clearTimeout(closeT);const el=$('#study');el.classList.remove('closing');el.classList.add('open');el.hidden=false;document.body.style.overflow='hidden';document.body.classList.add('in-study');showCombo();showItem();
   try{if(document.activeElement&&!el.contains(document.activeElement))document.activeElement.blur()}catch(e){} // Enter must not press the home button again
@@ -5607,7 +5664,7 @@ function bumpBar(){if(sess.batch){const b=sess.batch;$('#sBar').style.width=Math
   if(sess.endless){$('#sBar').style.width=((sess.q%20||20)/20*100)+'%';$('#sCount').textContent=`${sess.q%20||20} / 20`;return}
   $('#sBar').style.width=Math.min(100,(qi+1)/Q.length*100)+'%'} // A6: the bar moves when you answer
 const czjaHTML=cz=>`<div class="ex czja"><div class="exja">${jaHTML(cz.ja)}</div></div>`;
-const alineHTML=(w,b,pop,msg,memo,pre,cz,nxt)=>`<div class="answerline ${pre?'pre':'show'}"${pre?' aria-hidden="true"':''}>${cz?czjaHTML(cz):''}<div class="pair"><b>${esc(w.en)}</b>${esc(w.ja)}</div><div class="gain">${dotsHTML(b,pop)}<span>${msg}</span><span class="nxt">${nxt||'&nbsp;'}</span></div>${cz?'':pre?exHTML(w).replace('<button','<button tabindex="-1"'):exHTML(w)}${memoLine(w)?`<div class="memohold${memo?' on':''}">${memoLine(w)}</div>`:''}</div>`;
+const alineHTML=(w,b,pop,msg,memo,pre,cz,nxt)=>`<div class="answerline ${pre?'pre':'show'}"${pre?' aria-hidden="true"':''}>${cz?czjaHTML(cz):''}<div class="pair"><b>${esc(w.en)}</b>${esc(w.ja)}</div>${ptHTML(w)}<div class="gain">${dotsHTML(b,pop)}<span>${msg}</span><span class="nxt">${nxt||'&nbsp;'}</span></div>${cz?'':pre?exHTML(w).replace('<button','<button tabindex="-1"'):exHTML(w)}${memoLine(w)?`<div class="memohold${memo?' on':''}">${memoLine(w)}</div>`:''}</div>`;
 function showItem(){
   clearTimeout(autoT);clearTimeout(flipT);clearTimeout(advT);undoSnap=null;hideToast();stopEx();const dir=cardDir;cardDir='in';
   $('#sBody').classList.remove('leaving');$('#sFoot').classList.remove('leaving');
@@ -5629,7 +5686,7 @@ const w=cur.w,body=$('#sBody'),foot=$('#sFoot');let k=cur.kind,cz=null;
   if(full&&k!=='memo'){if(cz)seen[cz.id]=1;else if(EXK[w.key])seen[w.key]=1} // every kind shows one sentence of this word (at once or after answering)
   body.classList.toggle('low',k!=='intro'&&k!=='memo'&&k!=='flip'&&k!=='flipr');
   if(k==='memo'){ // set study, step 1: word and meaning together, no grading, back and forth freely
-    body.innerHTML=kindLabel(cur)+`<div class="face ${dir}" id="face"><div class="big" lang="en">${esc(w.en)}</div><div class="mean">${esc(w.ja)}</div>${full?exHTML(w)+memoLine(w)+`<button class="say" id="say" aria-label="発音を聞く">${SPK}</button>`:memoLine(w)}</div>`;
+    body.innerHTML=kindLabel(cur)+`<div class="face ${dir}" id="face"><div class="big" lang="en">${esc(w.en)}</div><div class="mean">${esc(w.ja)}</div>${ptHTML(w)}${full?exHTML(w)+memoLine(w)+`<button class="say" id="say" aria-label="発音を聞く">${SPK}</button>`:memoLine(w)}</div>`;
     foot.innerHTML=afRowHTML()+`<div class="mrow"><button class="primary alt" id="bk"${qi<=sess.batch.base?' disabled':''}>戻る</button><button class="primary" id="nx">次へ</button></div><div class="keys">Enter・→ で次へ · ← で戻る</div>`;
     $('#nx').onclick=next;$('#bk').onclick=()=>{if(S.set.flip)afPause();memoBack()};$('#face').onclick=e=>{if(e.target.closest('.say,.exen,.wkb'))return;if(S.set.flip)afToggle();else next()};
     $('#afT').onclick=()=>{S.set.flip=!S.set.flip;S.set.t=Date.now();save();af.paused=false;afReset()};
@@ -5637,13 +5694,13 @@ const w=cur.w,body=$('#sBody'),foot=$('#sFoot');let k=cur.kind,cz=null;
     if(full){$('#say').onclick=e=>{e.stopPropagation();speak(w.en,true)};if(S.set.auto)speak(w.en)}
     afReset();
   }else if(k==='intro'){
-    body.innerHTML=kindLabel(cur)+`<div class="face ${dir}"><div class="big" lang="en">${esc(w.en)}</div><div class="mean">${esc(w.ja)}</div>${full?exHTML(w)+memoLine(w)+`<button class="say" id="say" aria-label="発音を聞く">${SPK}</button>`:memoLine(w)}</div>`;
+    body.innerHTML=kindLabel(cur)+`<div class="face ${dir}"><div class="big" lang="en">${esc(w.en)}</div><div class="mean">${esc(w.ja)}</div>${ptHTML(w)}${full?exHTML(w)+memoLine(w)+`<button class="say" id="say" aria-label="発音を聞く">${SPK}</button>`:memoLine(w)}</div>`;
     foot.innerHTML=`<button class="primary" id="nx">${full?'覚えた、次へ':'次へ'}</button><div class="keys">Enter で次へ</div>`;
     $('#nx').onclick=next;if(full){$('#say').onclick=()=>speak(w.en,true);if(S.set.auto)speak(w.en)}
   }else if(k==='flip'||k==='flipr'){
     const en=k==='flip';cur.revealed=false;cur.graded=false;
     body.innerHTML=kindLabel(cur)+`<div class="face ${dir}" id="face">${en?`<div class="big" lang="en">${esc(w.en)}</div>`:`<div class="bigja">${esc(w.ja)}</div>`}
-      <div id="ans" class="mean ${en?'':'enans'} pend" aria-hidden="true"></div>${EXK[w.key]&&full?`<div id="exh" class="memohold pend" aria-hidden="true">${exHTML(w).replace('<button','<button tabindex="-1"')}</div>`:''}<div id="memo" class="memohold pend"></div>
+      <div id="ans" class="mean ${en?'':'enans'} pend" aria-hidden="true"></div>${hasKey(PW,w.key)?`<div id="ptl" class="memohold pend" aria-hidden="true">${ptHTML(w)}</div>`:''}${EXK[w.key]&&full?`<div id="exh" class="memohold pend" aria-hidden="true">${exHTML(w).replace('<button','<button tabindex="-1"')}</div>`:''}<div id="memo" class="memohold pend"></div>
       <div class="reveal-hint" id="hint">頭の中で答えてから、タップ</div>${full?`<button class="say" id="say" aria-label="発音を聞く" ${en?'':'style="visibility:hidden"'}>${SPK}</button>`:''}</div>`;
     foot.innerHTML=`<button class="primary" id="rv" style="height:68px">答えを見る</button><div class="keys">Space で答え · 1 2 3 で判定</div>`;
     $('#rv').onclick=reveal;const sy=$('#say');if(sy)sy.onclick=e=>{e.stopPropagation();speak(w.en,true)};
@@ -5704,7 +5761,7 @@ $('#sBody').addEventListener('click',e=>{const b=e.target.closest&&e.target.clos
   setStar(cur.w.key,!starred(cur.w.key));save();wkShow()},true);
 function reveal(){if(!cur||cur.revealed)return;cur.revealed=true;const w=cur.w;wkShow();
   document.querySelectorAll('#face .pend').forEach(x=>x.classList.remove('pend'));
-  const a=$('#ans');if(!a.textContent)a.textContent=cur.kind==='flip'?w.ja:w.en;a.classList.add('show');a.removeAttribute('aria-hidden');const mo=$('#memo');if(!mo.innerHTML)mo.innerHTML=memoLine(w);mo.classList.add('on');const xh=$('#exh');if(xh){xh.classList.add('on');xh.removeAttribute('aria-hidden');const xb=xh.querySelector('.exen');if(xb)xb.removeAttribute('tabindex')}$('#hint').textContent='左右にスワイプでも判定できます';
+  const a=$('#ans');if(!a.textContent)a.textContent=cur.kind==='flip'?w.ja:w.en;a.classList.add('show');a.removeAttribute('aria-hidden');const mo=$('#memo');if(!mo.innerHTML)mo.innerHTML=memoLine(w);mo.classList.add('on');const pl=$('#ptl');if(pl){pl.classList.add('on');pl.removeAttribute('aria-hidden')}const xh=$('#exh');if(xh){xh.classList.add('on');xh.removeAttribute('aria-hidden');const xb=xh.querySelector('.exen');if(xb)xb.removeAttribute('tabindex')}$('#hint').textContent='左右にスワイプでも判定できます';
   if(cur.kind==='flipr'&&$('#say')){$('#say').style.visibility='';if(S.set.auto)speak(w.en)}
   cur.cap=gradeCaps(w);cur.lock=Date.now()+400;
   $('#sFoot').innerHTML=`<div class="grades"><button class="g0" data-g="0" disabled>分からない<small>${shortCap(cur.cap[0])}</small></button><button class="g1" data-g="1" disabled>あやふや<small>${shortCap(cur.cap[1])}</small></button><button class="g2" data-g="2" disabled>分かった<small>${shortCap(cur.cap[2])}</small></button></div><div class="keys">1 · 2 · 3 で判定</div>`;
@@ -5815,7 +5872,7 @@ function showBreak(){ // 「ひたすら覚える」: a small pause every 20 que
   if(mb)$('#missR').onclick=()=>startRound(false);
   $('#cont').onclick=()=>{cardDir='in';showItem()};$('#stopE').onclick=showSummary;$('#cont').focus({preventScroll:true})}
 function showSummary(){
-  {const b=sess.batch;if(b&&b.phase==='test'&&!b.rec){b.rec=1;if(b.kind==='set'){recordLater(b.keys);save()}else if(b.kind==='later'){clearLater();save()}}}
+  {const b=sess.batch;if(b&&b.phase==='test'&&!b.rec){b.rec=1;if(b.kind==='set'||b.kind==='part'){recordLater(b.keys);save()}else if(b.kind==='later'){clearLater();save()}}}
   cur=null;$('#sBody').classList.remove('low');hideToast();$('#combo').hidden=true;$('#sBar').style.width='100%';$('#sCount').textContent='完了';
   const sg=sess.stage,dn1=sg?deckStat(sg.id).dn:0;
   const newly=checkCleared(),l1=learnedCount(),mile=Math.floor(l1/50)>Math.floor((sess.l0||0)/50)?Math.floor(l1/50)*50:0;
