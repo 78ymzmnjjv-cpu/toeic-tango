@@ -121,6 +121,8 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .wkb[aria-pressed="true"] svg{animation:pop .3s var(--bounce)}
 .w{display:flex;flex-wrap:wrap;align-items:stretch}.w>.row{flex:1;min-width:0;padding-right:6px}.w>.detail{flex-basis:100%}
 .w>.wstar{flex:none;width:44px;min-height:60px;padding:0;display:grid;place-items:center;grid-template-columns:none;color:#9AA2B8}
+.cta.later{background:var(--accent);flex-direction:column;justify-content:center;gap:2px;padding:10px 18px;text-align:center;line-height:1.35}.cta.later small{color:#E7EEFF}
+.soon.lt{background:var(--sky)}
 .subrow button.stars b{display:flex;align-items:center;gap:6px}.subrow button.stars span{color:var(--mid)}
 .gate .gnum{font-family:var(--maru);font-weight:900;font-size:1rem;color:var(--sub)}.gate .gnum b{font-size:3.2rem;color:var(--ink);margin-right:4px;line-height:1}
 .modes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;background:var(--panel);border-radius:16px;padding:4px}
@@ -4807,7 +4809,7 @@ const MODES=['full','en'];
 const BATCHES=[10,20,30,50,100];
 const DAYF=['r','c','nw','a','nwe']; // per day: answers, correct, new words (例文つき), all answers, new words (単語だけ)
 const nwOf=d=>(course()==='en'?d.nwe:d.nw)||0;
-const fresh=()=>({v:2,split:1,resetAt:0,cards:{},en:{},days:{},memo:{},wk:{},wke:{},set:{goal:20,batch:20,decks:['600'],auto:true,cleared:[],mode:'full',flip:false,flipS:2,t:0}});
+const fresh=()=>({v:2,split:1,resetAt:0,cards:{},en:{},days:{},memo:{},wk:{},wke:{},lt:{},set:{goal:20,batch:20,decks:['600'],auto:true,cleared:[],mode:'full',flip:false,flipS:2,t:0}});
 const FLIPS=[1,2,3,5]; // auto-flip seconds per memo card
 let sessCourse=null; // course of the running session (a sync from another device must not switch stores mid-session)
 const course=()=>sessCourse||S.set.mode;
@@ -4817,12 +4819,23 @@ const WK=()=>course()==='en'?S.wke:S.wk;
 const starred=k=>!!(WK()[k]&&WK()[k].s);
 function setStar(k,on){if(starred(k)===!!on)return false;WK()[k]=on?{s:1,t:Date.now()}:{t:Date.now()};return true}
 const starList=()=>ALL.filter(w=>starred(w.key));
+/* 「さっきの」 set, per course: the words of the set tests just finished ({k,at,t}; {t} = done). Once 20 minutes have passed
+   they are tested together (one entrance to the short reviews instead of words coming back one by one). A set finished
+   while one is still waiting joins it and keeps the older time. Gone after 6 hours, like the short reviews. */
+const LTK=()=>course()==='en'?'en':'full';
+const ltLive=(o,now=Date.now())=>!!(o&&Array.isArray(o.k)&&o.k.length&&now-o.at<6*HOUR);
+function laterNow(now=Date.now()){const o=S.lt[LTK()];if(!ltLive(o,now))return null;const k=o.k.filter(x=>own(BYKEY,x));return k.length?{k,at:o.at,due:now>=o.at+SH1}:null}
+function recordLater(keys){const now=Date.now(),o=S.lt[LTK()],live=ltLive(o,now);S.lt[LTK()]={k:[...new Set([...(live?o.k:[]),...keys])].slice(0,500),at:live?o.at:now,t:now}}
+function clearLater(){S.lt[LTK()]={t:Date.now()}}
+const laterText=(lt,now=Date.now())=>`さっきの ${lt.k.length}語は あと${Math.max(1,Math.ceil((lt.at+SH1-now)/MIN))}分でもう一度`;
 const STARMAX=100; // one 苦手 test asks at most this many
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.55 5.2 5.7.83-4.13 4.02.98 5.68L12 16.65l-5.1 2.68.98-5.68L3.75 9.63l5.7-.83z"/></svg>';
 const clId=id=>(course()==='en'?'en:':'')+id; // "mastered" marks are per course too
 const clNow=()=>STAGES.filter(id=>(S.set.cleared||[]).includes(clId(id)));
 const norm=s=>{const f=fresh();const legacy=!!s&&!s.split;const o=Object.assign(f,s||{});o.split=1;o.set=Object.assign(fresh().set,(s||{}).set||{});o.cards=o.cards||{};o.en=o.en||{};o.days=o.days||{};o.memo=o.memo||{};o.resetAt=o.resetAt||0;
-  for(const f of['wk','wke']){const src=o[f]&&typeof o[f]==='object'?o[f]:{},m={};for(const [k,v] of Object.entries(src))if(v&&typeof v.t==='number'&&Number.isFinite(v.t))m[k]=v.s===1?{s:1,t:v.t}:{t:v.t};o[f]=m}if(!Array.isArray(o.set.cleared))o.set.cleared=[];if(!MODES.includes(o.set.mode))o.set.mode='full';if(!BATCHES.includes(o.set.batch))o.set.batch=20;if(typeof o.set.flip!=='boolean')o.set.flip=false;if(!FLIPS.includes(o.set.flipS))o.set.flipS=2;if(!Array.isArray(o.set.decks))o.set.decks=['600'];
+  for(const f of['wk','wke']){const src=o[f]&&typeof o[f]==='object'?o[f]:{},m={};for(const [k,v] of Object.entries(src))if(v&&typeof v.t==='number'&&Number.isFinite(v.t))m[k]=v.s===1?{s:1,t:v.t}:{t:v.t};o[f]=m}
+  {const src=o.lt&&typeof o.lt==='object'?o.lt:{},m={};for(const c of['full','en']){const v=src[c];if(!v||typeof v.t!=='number'||!Number.isFinite(v.t))continue;
+    m[c]=Array.isArray(v.k)&&typeof v.at==='number'&&Number.isFinite(v.at)?{k:v.k.filter(x=>typeof x==='string').slice(0,500),at:v.at,t:v.t}:{t:v.t}}o.lt=m}if(!Array.isArray(o.set.cleared))o.set.cleared=[];if(!MODES.includes(o.set.mode))o.set.mode='full';if(!BATCHES.includes(o.set.batch))o.set.batch=20;if(typeof o.set.flip!=='boolean')o.set.flip=false;if(!FLIPS.includes(o.set.flipS))o.set.flipS=2;if(!Array.isArray(o.set.decks))o.set.decks=['600'];
   {const now=Date.now(),clean=src=>{const cs={};for(const [k,c] of Object.entries(src&&typeof src==='object'?src:{})){ // drop broken cards so one bad entry can't blank the home screen
     if(!c||typeof c!=='object'||!Number.isInteger(c.b)||c.b<0||c.b>MAXB||!Number.isInteger(c.d))continue;
     if(typeof c.t!=='number'||!Number.isFinite(c.t))c.t=0;if('h' in c&&!(typeof c.h==='number'&&Number.isFinite(c.h)&&c.h<=now+2*HOUR)){delete c.h;delete c.hs}cs[k]=c}return cs};o.cards=clean(o.cards);o.en=clean(o.en)}
@@ -4855,7 +4868,7 @@ function merge(R){ // newest-wins per card / memo / settings; per-day max; a new
   if(R.resetAt>S.resetAt){S=R;return{changed:true,localNewer:false}}
   let changed=false,localNewer=S.resetAt>R.resetAt;const lc=(S.set.cleared||[]).slice();
   const fresher=(a,b)=>(a.t||0)>(b.t||0);
-  for(const f of['cards','en','memo','wk','wke']){
+  for(const f of['cards','en','memo','wk','wke','lt']){
     for(const [k,r] of Object.entries(R[f])){if((r.t||0)<S.resetAt)continue;const l=S[f][k];if(!l||fresher(r,l)){S[f][k]=Object.assign({},r);changed=true}}
     for(const [k,l] of Object.entries(S[f])){const r=R[f][k];if(!r||fresher(l,r))localNewer=true}}
   if(!(S.resetAt>R.resetAt)){
@@ -4896,6 +4909,7 @@ document.addEventListener('visibilitychange',()=>{
   if(document.hidden){if(studying&&cur&&cur.kind==='memo'&&S.set.flip)afPause(); // a locked phone must not flip through the set
     flushMemos();if(mvUndo)hideToast();if(dbDoc&&ready){clearTimeout(pushT);push()}}
   else if(today()!==shownDay&&!studying){rememberFolds();renderAll()}
+  else laterTick(); // back after 20 minutes: the 「さっきの」 button shows at once
 });
 
 /* ================= helpers ================= */
@@ -5101,6 +5115,7 @@ function renderHome(){
   const N=v=>`<span class="n" data-count="${v}" style="min-width:${String(v).length}ch">${v}</span>`;
   // two lines at most; the counts below add up to the number in the headline
   const head=total>0?`今日は ${N(total)} 語。<br>約${mins}分で終わります。`:`今日の分は<br>おわりました。`;
+  const lt=laterNow(),ltHTML=!lt?'':lt.due?`<button class="cta later" id="goLater"><span>さっきの ${lt.k.length}語をもう一度テスト</span><small>20分たちました</small></button>`:`<div class="soon lt" id="laterS">${laterText(lt)}</div>`;
   const pool=batchPool().length,bn=Math.min(S.set.batch,pool),endSub=shortN?'短い復習から':due?'復習から':newPool().length?'新しい語から':'見直しから';
   // main action: memorise a set in one go, then test the whole set (input and output are not mixed)
   const cta=pool?`<div class="brow"><span>1回に覚える語数</span><div class="seg" id="batch">${BATCHES.map(g=>`<button data-b="${g}" aria-pressed="${S.set.batch===g}">${g}</button>`).join('')}</div></div><button class="cta" id="goBatch"><span>まとめて覚える</span><small>${bn}語を暗記 → テスト</small></button>`
@@ -5135,6 +5150,7 @@ function renderHome(){
     <div class="card float">
       ${total>0?`<div class="breakdown"><span><i class="k2"></i>復習<b>${due}</b></span>${shortN?`<span><i class="k3"></i>短い復習<b>${shortN}</b></span>`:''}<span><i class="k1"></i>新しい語<b>${nl}</b></span>${nl<want?`<span>復習が多いので新しい語は${nl}語</span>`:''}${dueAll>REVCAP?`<span>残り${dueAll-REVCAP}語は明日以降</span>`:''}</div>`:''}
       <div class="soon" id="soon">${soonText()}</div>
+      ${ltHTML}
       ${modes}
       ${cta}
       ${sub.length?`<div class="subrow">${sub.join('')}</div>`:''}
@@ -5178,15 +5194,20 @@ function renderHome(){
   const gm=$('#goMini');if(gm)gm.onclick=()=>startStudy({mini:true});
   const gw=$('#goWeak');if(gw)gw.onclick=()=>startStudy({weak:true});
   const gs=$('#goStar');if(gs)gs.onclick=()=>startStudy({star:true});
+  const gl=$('#goLater');if(gl)gl.onclick=()=>startStudy({later:true});
+  lastLt=ltState();
   const ns=$('#nextStage');if(ns)ns.onclick=()=>{const id=ns.dataset.id,unlock=ns.dataset.unlock==='1';if(!S.set.decks.includes(id)){S.set.decks=DECKS.map(d=>d.id).filter(x=>x===id||S.set.decks.includes(x));S.set.t=Date.now();save()}rememberFolds();renderHome();if(unlock)confetti()};
   if(openFolds){const ds=document.querySelectorAll('#home details');openFolds.forEach(i=>{if(ds[i])ds[i].open=true});openFolds=null}
   let anim=false;if(animateHome){animateHome=false;const d=homeDelay;homeDelay=0;if(!RM.matches){anim=true;introHome(d)}}
   if(newly.length)setTimeout(confetti,anim?700:0);
 }
 // keep "◯分後に◯語" and the sun / moon current while the home page stays open
-let lastShortN=-1;
+let lastShortN=-1,lastLt='';
+const ltState=()=>{const lt=laterNow();return lt?(lt.due?'d':'w')+lt.k.length:''};
+function laterTick(){if(page!=='home'||studying)return;const l=ltState();if(l!==lastLt){lastLt=l;safeRender();return}
+  const lt=laterNow(),el=$('#laterS');if(lt&&el){const t=laterText(lt);if(el.textContent!==t)el.textContent=t}}
 setInterval(()=>{if(document.hidden||studying)return;setTimeOfDay();if(page!=='home')return;
-  const el=$('#soon');if(el){const t=soonText();if(el.textContent!==t)el.textContent=t}
+  const el=$('#soon');if(el){const t=soonText();if(el.textContent!==t)el.textContent=t}laterTick();
   const n=shortNowList().length;if(lastShortN>=0&&n!==lastShortN)safeRender();lastShortN=n},20000);
 let openFolds=null;
 document.addEventListener('click',e=>{const sm=e.target.closest('.fold>summary');if(sm)sm.parentElement.classList.add('anim')});
@@ -5246,7 +5267,7 @@ async function mvDecode(txt){
 function mvClean(o){
   if(!o||typeof o!=='object'||Array.isArray(o)||o.v!==2)return null;
   const isObj=x=>x&&typeof x==='object'&&!Array.isArray(x),int=(x,lo,hi)=>Number.isInteger(x)&&x>=lo&&x<=hi,tm=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
-  const now=Date.now(),R={v:2,cards:{},en:{},days:{},memo:{},wk:{},wke:{},set:{}};
+  const now=Date.now(),R={v:2,cards:{},en:{},days:{},memo:{},wk:{},wke:{},lt:{},set:{}};
   for(const f of['cards','en'])if(isObj(o[f]))for(const k of Object.keys(o[f])){const c=o[f][k];if(!own(BYKEY,k)||!isObj(c)||!int(c.b,0,MAXB)||!int(c.d,0,1e6)||!tm(c.t))continue;
     const x={b:c.b,d:c.d,l:int(c.l,0,1e6)?c.l:0,n:int(c.n,0,1e7)?c.n:0,t:Math.min(c.t,now)};if(int(c.ld,0,1e6))x.ld=c.ld;if(int(c.u,0,1e6))x.u=c.u;
     if(tm(c.h)&&c.h>0&&c.h<=now+2*HOUR&&int(c.hs,1,2)){x.h=c.h;x.hs=c.hs}R[f][k]=x}
@@ -5258,6 +5279,9 @@ function mvClean(o){
     const x={t:Math.min(m.t,now)};if(typeof m.x==='string'&&m.x.trim())x.x=m.x.slice(0,300);R.memo[k]=x}
   for(const f of['wk','wke'])if(isObj(o[f]))for(const k of Object.keys(o[f])){const m=o[f][k];if(!own(BYKEY,k)||!isObj(m)||!tm(m.t))continue;
     R[f][k]=m.s===1?{s:1,t:Math.min(m.t,now)}:{t:Math.min(m.t,now)}}
+  if(isObj(o.lt))for(const c of['full','en']){const v=o.lt[c];if(!isObj(v)||!tm(v.t))continue;
+    const k=Array.isArray(v.k)?[...new Set(v.k.filter(x=>typeof x==='string'&&own(BYKEY,x)))].slice(0,500):[];
+    R.lt[c]=k.length&&tm(v.at)?{k,at:Math.min(v.at,now),t:Math.min(v.t,now)}:{t:Math.min(v.t,now)}}
   const s=isObj(o.set)?o.set:{};
   R.set.t=tm(s.t)?Math.min(s.t,now):0;
   if([10,20,30,50].includes(s.goal))R.set.goal=s.goal;
@@ -5274,7 +5298,7 @@ function mvClean(o){
 const CLIDS=[...STAGES,...STAGES.map(id=>'en:'+id)];
 function mvMerge(base,R){
   const o=norm(JSON.parse(JSON.stringify(base))),floor=o.resetAt||0;let add=0,rp=0;
-  for(const f of['cards','en','memo','wk','wke'])for(const k of Object.keys(R[f]||{})){const r=R[f][k],l=o[f][k];
+  for(const f of['cards','en','memo','wk','wke','lt'])for(const k of Object.keys(R[f]||{})){const r=R[f][k],l=o[f][k];
     if(!l||r.t>(l.t||0)){o[f][k]=Object.assign({},r,{t:Math.max(r.t,floor+1)});if(f==='cards'||f==='en'){if(l)rp++;else add++}}} // t above the local reset, so sync keeps it
   for(const k of Object.keys(R.days)){const rd=R.days[k],ld=o.days[k]||(o.days[k]={r:0,c:0,nw:0,a:0});for(const f of DAYF)ld[f]=Math.max(ld[f]||0,rd[f]||0)}
   const cl=[...new Set([...(o.set.cleared||[]),...R.set.cleared])];
@@ -5426,6 +5450,7 @@ function startStudy(opt){
   if(opt.weak){q=shuffle(ALL.filter(w=>st(w)==='weak')).slice(0,30).map(w=>({w,kind:CS()[w.key].b>=2&&CZD[w.key]&&CS()[w.key].ld!==today()&&Math.random()<CZRATE?'cloze':Math.random()<.5?'check':'rev',drill:true}))}
   else if(opt.batch){q=batchPool().slice(0,S.set.batch).map(w=>({w,kind:'memo'}))}
   else if(opt.star){q=testItems(shuffle(starList()).slice(0,STARMAX),S.set.mode)}
+  else if(opt.later){const lt=laterNow();q=lt?testItems(lt.k.map(k=>BYKEY[k]),S.set.mode).map(x=>Object.assign(x,{lt:true})):[]}
   else if(!opt.endless){
     const dueAll=dueList(),due=dueAll.sort((a,b)=>CS()[a.key].d-CS()[b.key].d).slice(0,REVCAP);
     const nn=opt.revOnly?0:opt.extra?Math.min(opt.extra,newPool().length):newToday(dueAll.length);
@@ -5447,7 +5472,7 @@ function startStudy(opt){
   if(!q.length&&!(opt.endless&&ALL.length))return;
   const sn=stageNow();
   if(mode==='full')wakeSpeech(); // inside the tap: lets iOS play the sounds that come later on their own
-  sessCourse=mode;Q=q;qi=0;studying=true;af.paused=false;sess={batch:opt.batch?{keys:q.map(x=>x.w.key),phase:'memo',base:0,kind:'set'}:opt.star?{keys:q.map(x=>x.w.key),phase:'test',base:0,kind:'star'}:null,n:0,ok:0,up:0,newn:0,q:0,tries:{},combo:0,mode,endless:!!opt.endless,later:[],st:{},brk:0,blk:{n:0,ok:0,newn:0},lateN:0,
+  sessCourse=mode;Q=q;qi=0;studying=true;af.paused=false;sess={batch:opt.batch?{keys:q.map(x=>x.w.key),phase:'memo',base:0,kind:'set'}:opt.star||opt.later?{keys:q.map(x=>x.w.key),phase:'test',base:0,kind:opt.star?'star':'later'}:null,n:0,ok:0,up:0,newn:0,q:0,tries:{},combo:0,mode,endless:!!opt.endless,later:[],st:{},brk:0,blk:{n:0,ok:0,newn:0},lateN:0,
     l0:learnedCount(),stage:sn.gi>=0?{id:STAGES[sn.gi],dn:sn.stats[sn.gi].dn}:null};undoSnap=null;cardDir='in';
   clearTimeout(closeT);const el=$('#study');el.classList.remove('closing');el.classList.add('open');el.hidden=false;document.body.style.overflow='hidden';document.body.classList.add('in-study');showCombo();showItem();
   try{if(document.activeElement&&!el.contains(document.activeElement))document.activeElement.blur()}catch(e){} // Enter must not press the home button again
@@ -5526,7 +5551,8 @@ function grade(item,g){ // 0 = 分からない/不正解, 1 = あやふや, 2 = 
   if(g===2)c.u=0;
   // same-day short reviews: missed → again in ~20 min; a short review answered right once its time has come → next step
   if(!isNew){if(g<2){c.h=now+SH1;c.hs=1}
-    else if(g===2&&shortLive(c,now)&&now>=c.h-2*MIN){if(c.hs===1){c.h=now+SH2;c.hs=2}else{delete c.h;delete c.hs}}}
+    else if(g===2&&shortLive(c,now)&&(now>=c.h-2*MIN||(item.lt&&c.hs===1))){ // the 「さっきの」 test stands in for the 20-min review of a set that joined later
+     if(c.hs===1){c.h=now+SH2;c.hs=2}else{delete c.h;delete c.hs}}}
   if(g===0)setStar(w.key,true); // missed / 分からない: marked 苦手
   if(!item.retry)c.ld=t;
   c.n++;c.t=now;save();
@@ -5742,6 +5768,7 @@ function showBreak(){ // 「ひたすら覚える」: a small pause every 20 que
   if(mb)$('#missR').onclick=()=>startRound(false);
   $('#cont').onclick=()=>{cardDir='in';showItem()};$('#stopE').onclick=showSummary;$('#cont').focus({preventScroll:true})}
 function showSummary(){
+  {const b=sess.batch;if(b&&b.phase==='test'&&!b.rec){b.rec=1;if(b.kind==='set'){recordLater(b.keys);save()}else if(b.kind==='later'){clearLater();save()}}}
   cur=null;$('#sBody').classList.remove('low');hideToast();$('#combo').hidden=true;$('#sBar').style.width='100%';$('#sCount').textContent='完了';
   const sg=sess.stage,dn1=sg?deckStat(sg.id).dn:0;
   const newly=checkCleared(),l1=learnedCount(),mile=Math.floor(l1/50)>Math.floor((sess.l0||0)/50)?Math.floor(l1/50)*50:0;
