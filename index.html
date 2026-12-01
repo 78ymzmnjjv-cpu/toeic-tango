@@ -397,6 +397,18 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .stop.on em,.stop.done em{color:var(--ink)}
 .stop.done span{background:var(--c3);color:#fff}
 .stop.cur span::after{content:"";position:absolute;inset:-5px;border-radius:50%;border:2px solid var(--c2);opacity:0;animation:ping 2.4s 1}
+/* forecast (いまの目標) */
+.fc{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line)}
+.fchead{margin:0;font-size:.92rem;line-height:1.65}.fchead b{font-family:var(--maru);font-weight:700;font-size:1.05rem}
+.fcsub{font-size:.75rem;color:var(--sub);margin:4px 0 0;line-height:1.5}
+.fclab{font-size:.78rem;font-weight:700;color:var(--sub);margin:12px 0 6px;font-family:var(--maru)}
+.fc .seg button{flex:1;min-width:0;padding:6px 2px}
+.fcl{list-style:none;margin:10px 0 6px;padding:0}
+.fcl li{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:7px 2px;border-top:1px solid var(--line);font-size:.86rem}
+.fcl li:first-child{border-top:0}
+.fcl small{color:var(--sub);font-size:.72rem;margin-left:6px}
+.fcl b{font-family:var(--maru);font-weight:700;white-space:nowrap}
+.fcl li.cur span{font-weight:700}.fcl li.cur b{color:var(--accent-text)}
 .roadnote{font-size:.8rem;color:var(--sub);margin:12px 0 0}
 .combo{font-size:.75rem;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--c1),var(--c5));border-radius:999px;padding:2px 10px;white-space:nowrap}
 .gain{display:flex;justify-content:center;align-items:center;gap:2px 8px;font-size:.78rem;color:var(--sub);margin-top:8px;min-height:1.4em;flex-wrap:wrap}
@@ -5106,7 +5118,7 @@ function stageHTML(sn,active){
   let hero,foot='';
   if(gi>=0){const s=stats[gi],id=STAGES[gi],L=s.dn+s.ln,pct=Math.floor(s.pct*100),later=STAGES.slice(gi+1).find(x=>S.set.decks.includes(x));
     hero=`${ringGoal(s)}<div><b>${id}点レベルを完璧に</b><span class="num">学習した語 ${L} / ${s.n}</span><span class="num">定着 ${s.dn}（1週間あけても正解できた語）</span></div>`;
-    foot=`<p class="roadnote">${s.nw>0?`このペースで、${id}点の語をひととおり学ぶまで あと約 <b class="num">${Math.ceil(s.nw/S.set.goal)}</b> 日`:'新しい語は出終わりました。あとは復習で定着させます'}</p>`
+    foot=(s.nw>0?'':'<p class="roadnote">新しい語は出終わりました。あとは復習で定着させます</p>')
       +(later&&s.nw>0?`<p class="roadnote">${later}点の新しい語は、${id}点の新しい語が出終わってから出ます</p>`:'')
       +(offer?`<button class="cta" id="nextStage" data-id="${STAGES[ni]}" data-unlock="1" style="margin-top:16px"><span>${STAGES[ni]}点レベルへ進む</span></button>`
         :ni>0?`<p class="roadnote">定着が80%になると、${STAGES[ni]}点レベルへ進めます（いま ${pct}%）。</p>`:'');
@@ -5115,7 +5127,26 @@ function stageHTML(sn,active){
     foot=`<button class="cta" id="nextStage" data-id="${STAGES[startI]}" style="margin-top:16px"><span>${STAGES[startI]}点レベルを始める</span></button>`}
   else{const L=STAGES[lastCl],s=stats[lastCl];hero=`${RING_DONE}<div><b>${L}点レベル 達成</b><span class="num">定着 ${s.dn} / ${s.n}</span></div>`;
     foot=`<button class="cta" id="nextStage" data-id="${STAGES[startI]}" data-unlock="1" style="margin-top:16px"><span>${STAGES[startI]}点レベルを始める</span></button>`}
-  return `<section class="block plane mint"><h2>いまの目標</h2><div class="card"><div class="stage">${hero}</div><div class="road" aria-label="レベルの道のり">${road}</div>${foot}</div></section>`}
+  const fc=ALL.some(w=>!CS()[w.key])?`<div class="fc" id="fc">${fcInner(sn)}</div>`:'';
+  return `<section class="block plane mint"><h2>いまの目標</h2><div class="card"><div class="stage">${hero}</div><div class="road" aria-label="レベルの道のり">${road}</div>${fc}${foot}</div></section>`}
+/* forecast: the day each level's words will all have been learned once (tested at least once), going on in book order.
+   Pace = new words a day over the last 7 days (today included) in this course; none yet = one set a day. Settling them
+   (right after a week's gap) takes longer and is not forecast. */
+const FCP=[20,50,100,200];let fcPick=0; // words a day tried on the home (0 = own pace); not saved
+function fcPace(){let n=0;for(let i=0;i<7;i++)n+=nwOf(peekDay(today()-i));return n/7}
+function fcInner(sn=stageNow()){
+  const mine=fcPace(),pace=fcPick||mine||S.set.batch,date=n=>mvDate(dkey(today()+Math.ceil(n/pace)));
+  let cum=0;const rows=STAGES.map(id=>{const l=DECKS.find(d=>d.id===id).items.filter(w=>!CS()[w.key]).length;cum+=l;return{id,lbl:id+'点',l,cum}});
+  const all=ALL.filter(w=>!CS()[w.key]).length;rows.push({id:'all',lbl:'全部',sub:'補助の単語も',l:all,cum:all});
+  const head=rows.slice(Math.max(0,sn.gi)).find(r=>r.l>0)||rows[rows.length-1];
+  const fmt=v=>v>=10?Math.round(v):Math.round(v*10)/10;
+  const lead=fcPick?`1日 <b class="num">${fcPick}</b> 語なら`:'このペースなら';
+  const what=head.id==='all'?'<b>全部の語</b>':`<b>${head.lbl}</b>レベルの語`;
+  const why=fcPick?'':mine?`ペース：直近7日の平均で 1日 約${fmt(mine)}語`:`直近7日に新しく覚えた語がまだないので、「1回に覚える語数」の ${S.set.batch}語を1日1回やる前提で出しています`;
+  return `<p class="fchead">${lead}、${what}を学び終えるのは <b class="num">${date(head.cum)}</b>ごろ</p>${why?`<p class="fcsub">${why}</p>`:''}
+    <div class="fclab">1日に覚える語数を変えると</div><div class="seg" id="fcSeg" role="group" aria-label="1日に覚える語数">${[0,...FCP].map(v=>`<button data-p="${v}" aria-pressed="${fcPick===v}">${v||'いま'}</button>`).join('')}</div>
+    <ul class="fcl">${rows.map(r=>`<li${r===head?' class="cur"':''}><span>${r.lbl}<small>${r.sub?r.sub+'・':''}${r.l?`あと${r.l}語`:''}</small></span><b class="num">${r.l?date(r.cum)+'ごろ':'学習済み'}</b></li>`).join('')}</ul>
+    <p class="fcsub">学び終える＝一度テストした語。覚えた語の復習は、そのあとも続きます。</p>`}
 let animateHome=true,homeDelay=0,introUntil=0;
 const modeNote=m=>m==='en'?'英語だけ見て思い出すコース。例文と音は出ません':'訳・例文・音声つき。4択と例文の穴埋めでテスト';
 function setTimeOfDay(){const h=new Date(Date.now()).getHours();document.documentElement.dataset.time=h>=5&&h<11?'morning':h>=11&&h<17?'day':'night'}
@@ -5306,6 +5337,7 @@ $('#home').addEventListener('click',e=>{
   const p=e.target.closest('.pick');
   if(p){const id=p.dataset.deck;const s=new Set(S.set.decks);if(s.has(id)){if(s.size>1)s.delete(id)}else s.add(id);
     S.set.decks=DECKS.map(d=>d.id).filter(x=>s.has(x));S.set.t=Date.now();save();rememberFolds();renderHome();return}
+  const fp=e.target.closest('#fcSeg button');if(fp){fcPick=+fp.dataset.p;const el=$('#fc');if(el)el.innerHTML=fcInner();return}
   const pr=e.target.closest('.ptrow');if(pr){startStudy({part:pr.dataset.pt});return}
   const pk=e.target.closest('#ptSeg button');if(pk){ptKind=pk.dataset.k;const el=$('#ptIn');if(el)el.innerHTML=ptListHTML();return}
   const md=e.target.closest('.mode');
