@@ -103,6 +103,17 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .brow{display:flex;flex-direction:column;gap:6px}.brow>span{font-family:var(--maru);font-weight:700;font-size:.86rem}
 .brow .seg button{flex:1;min-width:0;padding:6px 4px}
 .mrow{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:8px}.mrow .primary:disabled{opacity:.35}
+/* auto-flip on the memo card: switch + speed, a thin countdown bar inside the card */
+.afrow{display:flex;align-items:center;gap:8px}
+.aft{flex:none;border:1.5px solid var(--line);background:#fff;border-radius:999px;min-height:44px;padding:6px 12px;font-weight:700;font-size:.82rem;color:var(--sub);display:flex;align-items:center;gap:6px;white-space:nowrap;font-family:var(--maru)}
+.aft i{width:8px;height:8px;border-radius:50%;background:var(--faint)}
+.aft[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:#fff}.aft[aria-pressed="true"] i{background:#7BE0AE}
+.afrow .seg{flex:1;min-width:0}.afrow .seg button{flex:1;min-width:0;padding:6px 2px}.afrow .seg.off button{color:var(--faint)}
+.afnote{font-size:.75rem;color:var(--sub);text-align:center;margin-top:-4px}.afnote:empty{display:none}.afnote.paused{color:var(--accent-text);font-weight:700}
+.afbar{position:absolute;left:22px;right:22px;bottom:10px;height:4px;border-radius:2px;background:var(--panel);overflow:hidden;pointer-events:none}
+.afbar i{display:block;height:100%;background:var(--c2);border-radius:2px;transform-origin:left;animation:afrun var(--af,2s) linear forwards}
+.afbar.paused i{animation-play-state:paused;background:var(--faint)}
+@keyframes afrun{from{transform:scaleX(1)}to{transform:scaleX(0)}}
 .gate .gnum{font-family:var(--maru);font-weight:900;font-size:1rem;color:var(--sub)}.gate .gnum b{font-size:3.2rem;color:var(--ink);margin-right:4px;line-height:1}
 .modes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;background:var(--panel);border-radius:16px;padding:4px}
 .mode{position:relative;min-width:0;text-align:center;border:0;background:transparent;border-radius:12px;padding:7px 6px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;color:var(--ink);transition:background-color .15s,color .15s}
@@ -4788,13 +4799,14 @@ const MODES=['full','en'];
 const BATCHES=[10,20,30,50,100];
 const DAYF=['r','c','nw','a','nwe']; // per day: answers, correct, new words (例文つき), all answers, new words (単語だけ)
 const nwOf=d=>(course()==='en'?d.nwe:d.nw)||0;
-const fresh=()=>({v:2,split:1,resetAt:0,cards:{},en:{},days:{},memo:{},set:{goal:20,batch:20,decks:['600'],auto:true,cleared:[],mode:'full',t:0}});
+const fresh=()=>({v:2,split:1,resetAt:0,cards:{},en:{},days:{},memo:{},set:{goal:20,batch:20,decks:['600'],auto:true,cleared:[],mode:'full',flip:false,flipS:2,t:0}});
+const FLIPS=[1,2,3,5]; // auto-flip seconds per memo card
 let sessCourse=null; // course of the running session (a sync from another device must not switch stores mid-session)
 const course=()=>sessCourse||S.set.mode;
 const CS=()=>course()==='en'?S.en:S.cards;
 const clId=id=>(course()==='en'?'en:':'')+id; // "mastered" marks are per course too
 const clNow=()=>STAGES.filter(id=>(S.set.cleared||[]).includes(clId(id)));
-const norm=s=>{const f=fresh();const legacy=!!s&&!s.split;const o=Object.assign(f,s||{});o.split=1;o.set=Object.assign(fresh().set,(s||{}).set||{});o.cards=o.cards||{};o.en=o.en||{};o.days=o.days||{};o.memo=o.memo||{};o.resetAt=o.resetAt||0;if(!Array.isArray(o.set.cleared))o.set.cleared=[];if(!MODES.includes(o.set.mode))o.set.mode='full';if(!BATCHES.includes(o.set.batch))o.set.batch=20;if(!Array.isArray(o.set.decks))o.set.decks=['600'];
+const norm=s=>{const f=fresh();const legacy=!!s&&!s.split;const o=Object.assign(f,s||{});o.split=1;o.set=Object.assign(fresh().set,(s||{}).set||{});o.cards=o.cards||{};o.en=o.en||{};o.days=o.days||{};o.memo=o.memo||{};o.resetAt=o.resetAt||0;if(!Array.isArray(o.set.cleared))o.set.cleared=[];if(!MODES.includes(o.set.mode))o.set.mode='full';if(!BATCHES.includes(o.set.batch))o.set.batch=20;if(typeof o.set.flip!=='boolean')o.set.flip=false;if(!FLIPS.includes(o.set.flipS))o.set.flipS=2;if(!Array.isArray(o.set.decks))o.set.decks=['600'];
   {const now=Date.now(),clean=src=>{const cs={};for(const [k,c] of Object.entries(src&&typeof src==='object'?src:{})){ // drop broken cards so one bad entry can't blank the home screen
     if(!c||typeof c!=='object'||!Number.isInteger(c.b)||c.b<0||c.b>MAXB||!Number.isInteger(c.d))continue;
     if(typeof c.t!=='number'||!Number.isFinite(c.t))c.t=0;if('h' in c&&!(typeof c.h==='number'&&Number.isFinite(c.h)&&c.h<=now+2*HOUR)){delete c.h;delete c.hs}cs[k]=c}return cs};o.cards=clean(o.cards);o.en=clean(o.en)}
@@ -4865,7 +4877,8 @@ function safeRender(){ // never redraw under the user's fingers
 document.addEventListener('focusout',()=>{if(pendingRender&&!studying)setTimeout(()=>{const a=document.activeElement;if(pendingRender&&!(a&&/TEXTAREA|INPUT/.test(a.tagName))){rememberFolds();renderAll()}},50)});
 let shownDay=today();
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){flushMemos();if(mvUndo)hideToast();if(dbDoc&&ready){clearTimeout(pushT);push()}}
+  if(document.hidden){if(studying&&cur&&cur.kind==='memo'&&S.set.flip)afPause(); // a locked phone must not flip through the set
+    flushMemos();if(mvUndo)hideToast();if(dbDoc&&ready){clearTimeout(pushT);push()}}
   else if(today()!==shownDay&&!studying){rememberFolds();renderAll()}
 });
 
@@ -5229,6 +5242,8 @@ function mvClean(o){
   if([10,20,30,50].includes(s.goal))R.set.goal=s.goal;
   if(BATCHES.includes(s.batch))R.set.batch=s.batch;
   if(typeof s.auto==='boolean')R.set.auto=s.auto;
+  if(typeof s.flip==='boolean')R.set.flip=s.flip;
+  if(FLIPS.includes(s.flipS))R.set.flipS=s.flipS;
   if(MODES.includes(s.mode))R.set.mode=s.mode;
   if(Array.isArray(s.decks)){const d=DECKS.map(x=>x.id).filter(id=>s.decks.includes(id));if(d.length)R.set.decks=d}
   R.set.cleared=Array.isArray(s.cleared)?CLIDS.filter(id=>s.cleared.includes(id)):[];
@@ -5408,7 +5423,7 @@ function startStudy(opt){
   if(!q.length&&!(opt.endless&&ALL.length))return;
   const sn=stageNow();
   if(mode==='full')wakeSpeech(); // inside the tap: lets iOS play the sounds that come later on their own
-  sessCourse=mode;Q=q;qi=0;studying=true;sess={batch:opt.batch?{keys:q.map(x=>x.w.key),phase:'memo',base:0}:null,n:0,ok:0,up:0,newn:0,q:0,tries:{},combo:0,mode,endless:!!opt.endless,later:[],st:{},brk:0,blk:{n:0,ok:0,newn:0},lateN:0,
+  sessCourse=mode;Q=q;qi=0;studying=true;af.paused=false;sess={batch:opt.batch?{keys:q.map(x=>x.w.key),phase:'memo',base:0}:null,n:0,ok:0,up:0,newn:0,q:0,tries:{},combo:0,mode,endless:!!opt.endless,later:[],st:{},brk:0,blk:{n:0,ok:0,newn:0},lateN:0,
     l0:learnedCount(),stage:sn.gi>=0?{id:STAGES[sn.gi],dn:sn.stats[sn.gi].dn}:null};undoSnap=null;cardDir='in';
   clearTimeout(closeT);const el=$('#study');el.classList.remove('closing');el.classList.add('open');el.hidden=false;document.body.style.overflow='hidden';document.body.classList.add('in-study');showCombo();showItem();
   try{if(document.activeElement&&!el.contains(document.activeElement))document.activeElement.blur()}catch(e){} // Enter must not press the home button again
@@ -5447,7 +5462,7 @@ function nextAuto(){
 let cardDir='in';
 function showCombo(){const el=$('#combo'),n=sess?sess.combo||0:0;if(n>=3){el.textContent=n+'連続';el.hidden=false;el.style.animation='none';void el.offsetWidth;el.style.animation=''}else el.hidden=true}
 function endStudy(){if(!studying)return;const el=$('#study');studying=false;sessCourse=null;
-  clearTimeout(autoT);clearTimeout(advT);clearTimeout(gradeT);clearTimeout(sumFxT);hideToast();undoSnap=null;
+  clearTimeout(autoT);clearTimeout(flipT);clearTimeout(advT);clearTimeout(gradeT);clearTimeout(sumFxT);hideToast();undoSnap=null;
   document.body.style.overflow='';document.body.classList.remove('in-study');try{SS&&SS.cancel()}catch(e){}
   animateHome=true;homeDelay=RM.matches?0:360;rememberFolds();renderAll();
   clearTimeout(closeT);
@@ -5503,7 +5518,7 @@ function bumpBar(){if(sess.batch){const b=sess.batch;$('#sBar').style.width=Math
 const czjaHTML=w=>`<div class="ex czja"><div class="exja">${esc(EXK[w.key].ja).replace(/【(.+?)】/,'<b>$1</b>').replace(/[【】]/g,'')}</div></div>`;
 const alineHTML=(w,b,pop,msg,memo,pre,cz,nxt)=>`<div class="answerline ${pre?'pre':'show'}"${pre?' aria-hidden="true"':''}>${cz?czjaHTML(w):''}<div class="pair"><b>${esc(w.en)}</b>${esc(w.ja)}</div><div class="gain">${dotsHTML(b,pop)}<span>${msg}</span><span class="nxt">${nxt||'&nbsp;'}</span></div>${cz?'':pre?exHTML(w).replace('<button','<button tabindex="-1"'):exHTML(w)}${memoLine(w)?`<div class="memohold${memo?' on':''}">${memoLine(w)}</div>`:''}</div>`;
 function showItem(){
-  clearTimeout(autoT);clearTimeout(advT);undoSnap=null;hideToast();stopEx();const dir=cardDir;cardDir='in';
+  clearTimeout(autoT);clearTimeout(flipT);clearTimeout(advT);undoSnap=null;hideToast();stopEx();const dir=cardDir;cardDir='in';
   $('#sBody').classList.remove('leaving');$('#sFoot').classList.remove('leaving');
   if(sess.endless&&sess.q>0&&sess.q%20===0&&sess.brk!==sess.q){sess.brk=sess.q;return showBreak()}
   if(qi>=Q.length&&sess.roundEnd){sess.roundEnd=false;return showSummary()} // a round started from the summary ends back there
@@ -5523,9 +5538,12 @@ const w=cur.w,body=$('#sBody'),foot=$('#sFoot');let k=cur.kind,cz=null;
   body.classList.toggle('low',k!=='intro'&&k!=='memo'&&k!=='flip'&&k!=='flipr');
   if(k==='memo'){ // set study, step 1: word and meaning together, no grading, back and forth freely
     body.innerHTML=kindLabel(cur)+`<div class="face ${dir}" id="face"><div class="big" lang="en">${esc(w.en)}</div><div class="mean">${esc(w.ja)}</div>${full?exHTML(w)+memoLine(w)+`<button class="say" id="say" aria-label="発音を聞く">${SPK}</button>`:memoLine(w)}</div>`;
-    foot.innerHTML=`<div class="mrow"><button class="primary alt" id="bk"${qi<=sess.batch.base?' disabled':''}>戻る</button><button class="primary" id="nx">次へ</button></div><div class="keys">Enter・→ で次へ · ← で戻る</div>`;
-    $('#nx').onclick=next;$('#bk').onclick=memoBack;$('#face').onclick=e=>{if(!e.target.closest('.say,.exen'))next()};
+    foot.innerHTML=afRowHTML()+`<div class="mrow"><button class="primary alt" id="bk"${qi<=sess.batch.base?' disabled':''}>戻る</button><button class="primary" id="nx">次へ</button></div><div class="keys">Enter・→ で次へ · ← で戻る</div>`;
+    $('#nx').onclick=next;$('#bk').onclick=()=>{if(S.set.flip)afPause();memoBack()};$('#face').onclick=e=>{if(e.target.closest('.say,.exen,.wkb'))return;if(S.set.flip)afToggle();else next()};
+    $('#afT').onclick=()=>{S.set.flip=!S.set.flip;S.set.t=Date.now();save();af.paused=false;afReset()};
+    $('#afS').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.set.flipS=+b.dataset.s;S.set.t=Date.now();save();afReset()};
     if(full){$('#say').onclick=e=>{e.stopPropagation();speak(w.en,true)};if(S.set.auto)speak(w.en)}
+    afReset();
   }else if(k==='intro'){
     body.innerHTML=kindLabel(cur)+`<div class="face ${dir}"><div class="big" lang="en">${esc(w.en)}</div><div class="mean">${esc(w.ja)}</div>${full?exHTML(w)+memoLine(w)+`<button class="say" id="say" aria-label="発音を聞く">${SPK}</button>`:memoLine(w)}</div>`;
     foot.innerHTML=`<button class="primary" id="nx">${full?'覚えた、次へ':'次へ'}</button><div class="keys">Enter で次へ</div>`;
@@ -5551,6 +5569,27 @@ const w=cur.w,body=$('#sBody'),foot=$('#sFoot');let k=cur.kind,cz=null;
 }
 function next(){qi++;showItem()}
 const laterTxt=()=>sess&&sess.batch?'最後にもう一度':'数問あとにもう一度';
+/* auto-flip (set study, memo step): the next card comes by itself. Tapping the card or 戻る pauses, tapping the card again
+   resumes. After the last word the gate screen waits (the test never starts on its own). With the example course and
+   auto speech on, at least 3 s so the word is read to the end. Reduced motion: still flips, the bar just doesn't move. */
+let flipT=null;const af={paused:false,left:0,at:0};
+const afMin=()=>sess&&sess.mode!=='en'&&S.set.auto&&hasEn?3:0;
+const flipMs=()=>Math.max(S.set.flipS||2,afMin())*1000;
+const afRowHTML=()=>`<div class="afrow"><button class="aft" id="afT" aria-pressed="${!!S.set.flip}"><i aria-hidden="true"></i>自動めくり</button><div class="seg${S.set.flip?'':' off'}" id="afS" role="group" aria-label="めくる速さ">${FLIPS.map(s=>`<button data-s="${s}" aria-pressed="${S.set.flipS===s}">${s}秒</button>`).join('')}</div></div><div class="afnote" id="afN" aria-live="polite"></div>`;
+function afPaint(){const t=$('#afT');if(!t)return;t.setAttribute('aria-pressed',!!S.set.flip);
+  const sg=$('#afS');sg.classList.toggle('off',!S.set.flip);sg.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.s===S.set.flipS));
+  const n=$('#afN'),slow=S.set.flipS<afMin();n.classList.toggle('paused',!!S.set.flip&&af.paused);
+  n.textContent=!S.set.flip?'':af.paused?'一時停止中・カードをタップで再開':'カードをタップで一時停止'+(slow?`・読み上げ中は${afMin()}秒`:'');
+  const bar=$('#afbar');if(bar)bar.classList.toggle('paused',af.paused)}
+function afRun(ms){clearTimeout(flipT);af.at=Date.now();af.left=ms;const it=cur;
+  flipT=setTimeout(()=>{if(studying&&cur===it&&cur.kind==='memo'&&S.set.flip&&!af.paused)next()},ms)}
+function afReset(){ // (re)start the current card: fresh bar, full time
+  clearTimeout(flipT);const f=$('#face');if(!f||!cur||cur.kind!=='memo')return;const old=$('#afbar');if(old)old.remove();
+  if(S.set.flip){if(!RM.matches){const b=document.createElement('span');b.className='afbar';b.id='afbar';b.setAttribute('aria-hidden','true');b.style.setProperty('--af',flipMs()+'ms');b.innerHTML='<i></i>';f.appendChild(b)}
+    af.left=flipMs();if(!af.paused)afRun(af.left)}
+  afPaint()}
+function afPause(){if(af.paused)return;af.paused=true;clearTimeout(flipT);af.left=Math.max(0,af.left-(Date.now()-af.at));afPaint()}
+function afToggle(){if(!af.paused){afPause();return}af.paused=false;afPaint();if(cur&&cur.kind==='memo')afRun(Math.max(300,af.left))}
 function memoBack(){if(!sess.batch||!cur||cur.kind!=='memo'||qi<=sess.batch.base)return;qi--;cardDir='back';showItem()}
 function showGate(){ // between the two steps of set study
   cur=null;const n=sess.batch.keys.length;$('#sBody').classList.remove('low');hideToast();$('#combo').hidden=true;$('#sBar').style.width='100%';$('#sCount').textContent='暗記おわり';
@@ -5699,7 +5738,7 @@ document.addEventListener('keydown',e=>{
   if(!cur){if(e.key==='Enter'&&$('#toTest')){if(e.target.tagName!=='BUTTON'||e.target.id==='toTest'){e.preventDefault();batchPhase('test')}return}
     if(e.key==='Enter'&&$('#cont')&&e.target.id!=='stopE'&&e.target.id!=='missR'){e.preventDefault();showItem();return}if(e.key==='Enter'&&$('#fin')&&e.target.id!=='missR'&&e.target.id!=='nextB'){e.preventDefault();endStudy()}return}
   const k=cur.kind;
-  if(k==='memo'){if(e.target.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();next()}else if(e.key==='ArrowLeft')memoBack();return}
+  if(k==='memo'){if(e.target.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();next()}else if(e.key==='ArrowLeft'){if(S.set.flip)afPause();memoBack()}return}
   if(k==='intro'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();next()}
   else if(k==='flip'||k==='flipr'){if(e.target.closest&&e.target.closest('.grades,#rv')&&(e.key===' '||e.key==='Enter'))return;if(e.key===' '||e.key==='Enter'){e.preventDefault();reveal()}else if(cur.revealed&&/^[123]$/.test(e.key))selfGrade(+e.key-1)}
   else{if(/^[1-4]$/.test(e.key))pick(+e.key-1);else if((e.key==='Enter'||e.key===' ')&&cur.done&&(cur.ok||$('#nx'))){e.preventDefault();advance()}}
