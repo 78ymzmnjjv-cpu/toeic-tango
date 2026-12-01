@@ -114,6 +114,14 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .afbar i{display:block;height:100%;background:var(--c2);border-radius:2px;transform-origin:left;animation:afrun var(--af,2s) linear forwards}
 .afbar.paused i{animation-play-state:paused;background:var(--faint)}
 @keyframes afrun{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+/* 苦手 (star) marks: on study cards, word rows, and the home row */
+.wkb{border:0;background:none;display:inline-flex;align-items:center;gap:3px;min-height:36px;margin:-8px -6px -8px 6px;padding:0 6px;border-radius:999px;font-size:.75rem;font-weight:700;color:var(--hint);font-family:var(--maru);vertical-align:middle;white-space:nowrap}
+.wkb svg,.wstar svg,.subrow button.stars svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;flex:none}
+.wkb[aria-pressed="true"]{color:var(--mid)}.wkb[aria-pressed="true"] svg,.wstar[aria-pressed="true"] svg,.subrow button.stars svg{fill:var(--c4);stroke:var(--c4)}
+.wkb[aria-pressed="true"] svg{animation:pop .3s var(--bounce)}
+.w{display:flex;flex-wrap:wrap;align-items:stretch}.w>.row{flex:1;min-width:0;padding-right:6px}.w>.detail{flex-basis:100%}
+.w>.wstar{flex:none;width:44px;min-height:60px;padding:0;display:grid;place-items:center;grid-template-columns:none;color:#9AA2B8}
+.subrow button.stars b{display:flex;align-items:center;gap:6px}.subrow button.stars span{color:var(--mid)}
 .gate .gnum{font-family:var(--maru);font-weight:900;font-size:1rem;color:var(--sub)}.gate .gnum b{font-size:3.2rem;color:var(--ink);margin-right:4px;line-height:1}
 .modes{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4px;background:var(--panel);border-radius:16px;padding:4px}
 .mode{position:relative;min-width:0;text-align:center;border:0;background:transparent;border-radius:12px;padding:7px 6px;min-height:52px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:0;color:var(--ink);transition:background-color .15s,color .15s}
@@ -4799,14 +4807,22 @@ const MODES=['full','en'];
 const BATCHES=[10,20,30,50,100];
 const DAYF=['r','c','nw','a','nwe']; // per day: answers, correct, new words (例文つき), all answers, new words (単語だけ)
 const nwOf=d=>(course()==='en'?d.nwe:d.nw)||0;
-const fresh=()=>({v:2,split:1,resetAt:0,cards:{},en:{},days:{},memo:{},set:{goal:20,batch:20,decks:['600'],auto:true,cleared:[],mode:'full',flip:false,flipS:2,t:0}});
+const fresh=()=>({v:2,split:1,resetAt:0,cards:{},en:{},days:{},memo:{},wk:{},wke:{},set:{goal:20,batch:20,decks:['600'],auto:true,cleared:[],mode:'full',flip:false,flipS:2,t:0}});
 const FLIPS=[1,2,3,5]; // auto-flip seconds per memo card
 let sessCourse=null; // course of the running session (a sync from another device must not switch stores mid-session)
 const course=()=>sessCourse||S.set.mode;
 const CS=()=>course()==='en'?S.en:S.cards;
+// 苦手 marks, per course: {s:1,t} = marked, {t} = removed (kept so the newer side wins on sync / import)
+const WK=()=>course()==='en'?S.wke:S.wk;
+const starred=k=>!!(WK()[k]&&WK()[k].s);
+function setStar(k,on){if(starred(k)===!!on)return false;WK()[k]=on?{s:1,t:Date.now()}:{t:Date.now()};return true}
+const starList=()=>ALL.filter(w=>starred(w.key));
+const STARMAX=100; // one 苦手 test asks at most this many
+const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.55 5.2 5.7.83-4.13 4.02.98 5.68L12 16.65l-5.1 2.68.98-5.68L3.75 9.63l5.7-.83z"/></svg>';
 const clId=id=>(course()==='en'?'en:':'')+id; // "mastered" marks are per course too
 const clNow=()=>STAGES.filter(id=>(S.set.cleared||[]).includes(clId(id)));
-const norm=s=>{const f=fresh();const legacy=!!s&&!s.split;const o=Object.assign(f,s||{});o.split=1;o.set=Object.assign(fresh().set,(s||{}).set||{});o.cards=o.cards||{};o.en=o.en||{};o.days=o.days||{};o.memo=o.memo||{};o.resetAt=o.resetAt||0;if(!Array.isArray(o.set.cleared))o.set.cleared=[];if(!MODES.includes(o.set.mode))o.set.mode='full';if(!BATCHES.includes(o.set.batch))o.set.batch=20;if(typeof o.set.flip!=='boolean')o.set.flip=false;if(!FLIPS.includes(o.set.flipS))o.set.flipS=2;if(!Array.isArray(o.set.decks))o.set.decks=['600'];
+const norm=s=>{const f=fresh();const legacy=!!s&&!s.split;const o=Object.assign(f,s||{});o.split=1;o.set=Object.assign(fresh().set,(s||{}).set||{});o.cards=o.cards||{};o.en=o.en||{};o.days=o.days||{};o.memo=o.memo||{};o.resetAt=o.resetAt||0;
+  for(const f of['wk','wke']){const src=o[f]&&typeof o[f]==='object'?o[f]:{},m={};for(const [k,v] of Object.entries(src))if(v&&typeof v.t==='number'&&Number.isFinite(v.t))m[k]=v.s===1?{s:1,t:v.t}:{t:v.t};o[f]=m}if(!Array.isArray(o.set.cleared))o.set.cleared=[];if(!MODES.includes(o.set.mode))o.set.mode='full';if(!BATCHES.includes(o.set.batch))o.set.batch=20;if(typeof o.set.flip!=='boolean')o.set.flip=false;if(!FLIPS.includes(o.set.flipS))o.set.flipS=2;if(!Array.isArray(o.set.decks))o.set.decks=['600'];
   {const now=Date.now(),clean=src=>{const cs={};for(const [k,c] of Object.entries(src&&typeof src==='object'?src:{})){ // drop broken cards so one bad entry can't blank the home screen
     if(!c||typeof c!=='object'||!Number.isInteger(c.b)||c.b<0||c.b>MAXB||!Number.isInteger(c.d))continue;
     if(typeof c.t!=='number'||!Number.isFinite(c.t))c.t=0;if('h' in c&&!(typeof c.h==='number'&&Number.isFinite(c.h)&&c.h<=now+2*HOUR)){delete c.h;delete c.hs}cs[k]=c}return cs};o.cards=clean(o.cards);o.en=clean(o.en)}
@@ -4839,7 +4855,7 @@ function merge(R){ // newest-wins per card / memo / settings; per-day max; a new
   if(R.resetAt>S.resetAt){S=R;return{changed:true,localNewer:false}}
   let changed=false,localNewer=S.resetAt>R.resetAt;const lc=(S.set.cleared||[]).slice();
   const fresher=(a,b)=>(a.t||0)>(b.t||0);
-  for(const f of['cards','en','memo']){
+  for(const f of['cards','en','memo','wk','wke']){
     for(const [k,r] of Object.entries(R[f])){if((r.t||0)<S.resetAt)continue;const l=S[f][k];if(!l||fresher(r,l)){S[f][k]=Object.assign({},r);changed=true}}
     for(const [k,l] of Object.entries(S[f])){const r=R[f][k];if(!r||fresher(l,r))localNewer=true}}
   if(!(S.resetAt>R.resetAt)){
@@ -5093,6 +5109,8 @@ function renderHome(){
   if(revN>0)sub.push(`<button id="go"><b>今日の復習だけ<small>テストだけ</small></b><span>${revN}語</span></button>`);
   if(pool)sub.push(`<button id="goEndless"><b>ひたすら覚える<small>復習と新しい語を混ぜて</small></b><span>›</span></button>`);
   if(total>8)sub.push(`<button id="goMini"><b>少しだけ</b><span>10問</span></button>`);
+  const starN=starList().length;
+  if(starN)sub.push(`<button class="stars" id="goStar"><b>${STAR}苦手だけテスト${starN>STARMAX?`<small>${STARMAX}語ずつ</small>`:''}</b><span>${starN}語</span></button>`);
   if(weak)sub.push(`<button class="weak" id="goWeak"><b>要注意を練習</b><span>${weak}語</span></button>`);
   const mode=S.set.mode;
   const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
@@ -5159,6 +5177,7 @@ function renderHome(){
   const gbt=$('#goBatch');if(gbt)gbt.onclick=()=>startStudy({batch:true});
   const gm=$('#goMini');if(gm)gm.onclick=()=>startStudy({mini:true});
   const gw=$('#goWeak');if(gw)gw.onclick=()=>startStudy({weak:true});
+  const gs=$('#goStar');if(gs)gs.onclick=()=>startStudy({star:true});
   const ns=$('#nextStage');if(ns)ns.onclick=()=>{const id=ns.dataset.id,unlock=ns.dataset.unlock==='1';if(!S.set.decks.includes(id)){S.set.decks=DECKS.map(d=>d.id).filter(x=>x===id||S.set.decks.includes(x));S.set.t=Date.now();save()}rememberFolds();renderHome();if(unlock)confetti()};
   if(openFolds){const ds=document.querySelectorAll('#home details');openFolds.forEach(i=>{if(ds[i])ds[i].open=true});openFolds=null}
   let anim=false;if(animateHome){animateHome=false;const d=homeDelay;homeDelay=0;if(!RM.matches){anim=true;introHome(d)}}
@@ -5227,7 +5246,7 @@ async function mvDecode(txt){
 function mvClean(o){
   if(!o||typeof o!=='object'||Array.isArray(o)||o.v!==2)return null;
   const isObj=x=>x&&typeof x==='object'&&!Array.isArray(x),int=(x,lo,hi)=>Number.isInteger(x)&&x>=lo&&x<=hi,tm=x=>typeof x==='number'&&Number.isFinite(x)&&x>=0;
-  const now=Date.now(),R={v:2,cards:{},en:{},days:{},memo:{},set:{}};
+  const now=Date.now(),R={v:2,cards:{},en:{},days:{},memo:{},wk:{},wke:{},set:{}};
   for(const f of['cards','en'])if(isObj(o[f]))for(const k of Object.keys(o[f])){const c=o[f][k];if(!own(BYKEY,k)||!isObj(c)||!int(c.b,0,MAXB)||!int(c.d,0,1e6)||!tm(c.t))continue;
     const x={b:c.b,d:c.d,l:int(c.l,0,1e6)?c.l:0,n:int(c.n,0,1e7)?c.n:0,t:Math.min(c.t,now)};if(int(c.ld,0,1e6))x.ld=c.ld;if(int(c.u,0,1e6))x.u=c.u;
     if(tm(c.h)&&c.h>0&&c.h<=now+2*HOUR&&int(c.hs,1,2)){x.h=c.h;x.hs=c.hs}R[f][k]=x}
@@ -5237,6 +5256,8 @@ function mvClean(o){
     const x={};for(const f of DAYF)x[f]=int(d[f],0,1e6)?d[f]:0;if(x.r||x.c||x.nw||x.a||x.nwe)R.days[k]=x}
   if(isObj(o.memo))for(const k of Object.keys(o.memo)){const m=o.memo[k];if(!own(BYKEY,k)||!isObj(m)||!tm(m.t))continue;
     const x={t:Math.min(m.t,now)};if(typeof m.x==='string'&&m.x.trim())x.x=m.x.slice(0,300);R.memo[k]=x}
+  for(const f of['wk','wke'])if(isObj(o[f]))for(const k of Object.keys(o[f])){const m=o[f][k];if(!own(BYKEY,k)||!isObj(m)||!tm(m.t))continue;
+    R[f][k]=m.s===1?{s:1,t:Math.min(m.t,now)}:{t:Math.min(m.t,now)}}
   const s=isObj(o.set)?o.set:{};
   R.set.t=tm(s.t)?Math.min(s.t,now):0;
   if([10,20,30,50].includes(s.goal))R.set.goal=s.goal;
@@ -5253,8 +5274,8 @@ function mvClean(o){
 const CLIDS=[...STAGES,...STAGES.map(id=>'en:'+id)];
 function mvMerge(base,R){
   const o=norm(JSON.parse(JSON.stringify(base))),floor=o.resetAt||0;let add=0,rp=0;
-  for(const f of['cards','en','memo'])for(const k of Object.keys(R[f]||{})){const r=R[f][k],l=o[f][k];
-    if(!l||r.t>(l.t||0)){o[f][k]=Object.assign({},r,{t:Math.max(r.t,floor+1)});if(f!=='memo'){if(l)rp++;else add++}}} // t above the local reset, so sync keeps it
+  for(const f of['cards','en','memo','wk','wke'])for(const k of Object.keys(R[f]||{})){const r=R[f][k],l=o[f][k];
+    if(!l||r.t>(l.t||0)){o[f][k]=Object.assign({},r,{t:Math.max(r.t,floor+1)});if(f==='cards'||f==='en'){if(l)rp++;else add++}}} // t above the local reset, so sync keeps it
   for(const k of Object.keys(R.days)){const rd=R.days[k],ld=o.days[k]||(o.days[k]={r:0,c:0,nw:0,a:0});for(const f of DAYF)ld[f]=Math.max(ld[f]||0,rd[f]||0)}
   const cl=[...new Set([...(o.set.cleared||[]),...R.set.cleared])];
   if(R.set.t>(o.set.t||0)){const r=Object.assign({},R.set);delete r.cleared;o.set=Object.assign(fresh().set,o.set,r)}
@@ -5343,21 +5364,21 @@ $('#home').addEventListener('change',async e=>{if(e.target.id!=='mvFile')return;
 let fStat='all',fDeck='all',limit=80,openKey=null;
 function renderWords(){
   {const h=document.querySelector('#words h2');if(h)h.textContent='単語の一覧・'+(S.set.mode==='en'?'単語だけ':'例文つき')+'コース'}
-  const counts={all:ALL.length,new:0,learn:0,done:0,weak:0};ALL.forEach(w=>counts[st(w)]++);
-  $('#fStat').innerHTML=[['all','すべて'],['weak','要注意'],['learn','学習中'],['done','定着'],['new','未学習']].map(([k,l])=>`<button data-s="${k}" aria-pressed="${fStat===k}">${l} <span class="num">${counts[k]}</span></button>`).join('');
+  const counts={all:ALL.length,star:starList().length,new:0,learn:0,done:0,weak:0};ALL.forEach(w=>counts[st(w)]++);
+  $('#fStat').innerHTML=[['all','すべて'],['star','苦手'],['weak','要注意'],['learn','学習中'],['done','定着'],['new','未学習']].map(([k,l])=>`<button data-s="${k}" aria-pressed="${fStat===k}">${l} <span class="num">${counts[k]}</span></button>`).join('');
   $('#fDeck').innerHTML=[['all','全レベル'],...DECKS.map(d=>[d.id,d.name])].map(([k,l])=>`<button data-d="${k}" aria-pressed="${fDeck===k}">${esc(l)}</button>`).join('');
   fillWords();
 }
 function fillWords(){
   const q=$('#q').value.trim().toLowerCase();
-  let items=ALL.filter(w=>(fDeck==='all'||w.deck.id===fDeck)&&(fStat==='all'||st(w)===fStat)&&(!q||w.en.toLowerCase().includes(q)||w.ja.includes(q)));
+  let items=ALL.filter(w=>(fDeck==='all'||w.deck.id===fDeck)&&(fStat==='all'||(fStat==='star'?starred(w.key):st(w)===fStat))&&(!q||w.en.toLowerCase().includes(q)||w.ja.includes(q)));
   const box=$('#wlist');
   if(!items.length){box.innerHTML=`<div class="empty">${q?'見つかりませんでした':'この条件の語はまだありません'}</div>`;return}
   box.innerHTML=items.slice(0,limit).map(wordRow).join('')+(items.length>limit?`<button class="more" id="more">続きを表示（残り ${items.length-limit} 語）</button>`:'');
 }
 function wordRow(w){const s=st(w),c=CS()[w.key],open=openKey===w.key,m=S.memo[w.key],mid='memo-'+w.key.replace(':','-');
   const r=c?pct(recall(c)):0,rb=c?`<span class="rbar s-${s}" role="img" aria-label="覚えている見込み ${r}%"><i style="width:${r}%"></i></span>`:'';
-  return `<div class="w" data-key="${w.key}"><button class="row" aria-expanded="${open}"><span class="en">${esc(w.en)}</span><span class="side"><span class="pill p-${s}">${STL[s]}</span>${rb}</span><span class="ja">${esc(w.ja)}</span></button>
+  return `<div class="w" data-key="${w.key}"><button class="row" aria-expanded="${open}"><span class="en">${esc(w.en)}</span><span class="side"><span class="pill p-${s}">${STL[s]}</span>${rb}</span><span class="ja">${esc(w.ja)}</span></button><button class="wstar" data-act="star" aria-pressed="${starred(w.key)}" aria-label="苦手の印">${STAR}</button>
   ${open?`<div class="detail"><div class="meta">${c?`${dotsHTML(c.b)}<span>覚えている見込み ${r}%</span><span>次の復習：${ago(c.d)}</span><span>まちがい ${c.l}回</span>`:'<span>まだ学習していません</span>'}<span>${esc(w.deck.name)}</span></div>
   ${exHTML(w)}<div><button class="sbtn" data-act="say">${SPK}発音を聞く</button></div>
   <label style="font-size:.8rem;color:var(--sub)" for="${mid}">自分の覚え方メモ（学習中にも表示されます）</label>
@@ -5368,6 +5389,8 @@ $('#q').addEventListener('input',()=>{limit=80;fillWords()});
 $('#wlist').addEventListener('click',e=>{
   if(e.target.id==='more'){limit+=200;fillWords();return}
   const row=e.target.closest('.w');if(!row)return;const w=BYKEY[row.dataset.key];
+  if(e.target.closest('[data-act="star"]')){const b=e.target.closest('[data-act="star"]');setStar(w.key,!starred(w.key));save();b.setAttribute('aria-pressed',starred(w.key));
+    const c=document.querySelector('#fStat [data-s="star"] .num');if(c)c.textContent=starList().length;return}
   if(e.target.closest('[data-act="say"]')){speak(w.en,true);return}
   if(e.target.closest('.row')){flushMemos();openKey=openKey===w.key?null:w.key;const y=row.getBoundingClientRect().top;fillWords();
     const nr=document.querySelector(`.w[data-key="${w.key}"]`);if(nr){window.scrollBy(0,nr.getBoundingClientRect().top-y);const dt=nr.querySelector('.detail');if(dt)dt.classList.add('anim')}
@@ -5402,6 +5425,7 @@ function startStudy(opt){
   sessCourse=null;clearTimeout(sumFxT);let q=[];const t=today();
   if(opt.weak){q=shuffle(ALL.filter(w=>st(w)==='weak')).slice(0,30).map(w=>({w,kind:CS()[w.key].b>=2&&CZD[w.key]&&CS()[w.key].ld!==today()&&Math.random()<CZRATE?'cloze':Math.random()<.5?'check':'rev',drill:true}))}
   else if(opt.batch){q=batchPool().slice(0,S.set.batch).map(w=>({w,kind:'memo'}))}
+  else if(opt.star){q=testItems(shuffle(starList()).slice(0,STARMAX),S.set.mode)}
   else if(!opt.endless){
     const dueAll=dueList(),due=dueAll.sort((a,b)=>CS()[a.key].d-CS()[b.key].d).slice(0,REVCAP);
     const nn=opt.revOnly?0:opt.extra?Math.min(opt.extra,newPool().length):newToday(dueAll.length);
@@ -5423,7 +5447,7 @@ function startStudy(opt){
   if(!q.length&&!(opt.endless&&ALL.length))return;
   const sn=stageNow();
   if(mode==='full')wakeSpeech(); // inside the tap: lets iOS play the sounds that come later on their own
-  sessCourse=mode;Q=q;qi=0;studying=true;af.paused=false;sess={batch:opt.batch?{keys:q.map(x=>x.w.key),phase:'memo',base:0}:null,n:0,ok:0,up:0,newn:0,q:0,tries:{},combo:0,mode,endless:!!opt.endless,later:[],st:{},brk:0,blk:{n:0,ok:0,newn:0},lateN:0,
+  sessCourse=mode;Q=q;qi=0;studying=true;af.paused=false;sess={batch:opt.batch?{keys:q.map(x=>x.w.key),phase:'memo',base:0,kind:'set'}:opt.star?{keys:q.map(x=>x.w.key),phase:'test',base:0,kind:'star'}:null,n:0,ok:0,up:0,newn:0,q:0,tries:{},combo:0,mode,endless:!!opt.endless,later:[],st:{},brk:0,blk:{n:0,ok:0,newn:0},lateN:0,
     l0:learnedCount(),stage:sn.gi>=0?{id:STAGES[sn.gi],dn:sn.stats[sn.gi].dn}:null};undoSnap=null;cardDir='in';
   clearTimeout(closeT);const el=$('#study');el.classList.remove('closing');el.classList.add('open');el.hidden=false;document.body.style.overflow='hidden';document.body.classList.add('in-study');showCombo();showItem();
   try{if(document.activeElement&&!el.contains(document.activeElement))document.activeElement.blur()}catch(e){} // Enter must not press the home button again
@@ -5496,13 +5520,14 @@ function grade(item,g){ // 0 = 分からない/不正解, 1 = あやふや, 2 = 
     c.d=Math.max(c.d,t+1);
   }else if(c.ld===t||early){ // already moved today, or early while still remembered: no promotion
     if(g===0){if(c.ld!==t)c.l++;c.d=Math.min(c.d,t+1);requeue({w,kind:'check',retry:true},4)}
-  }else if(g===2){const was=c.b;c.b=Math.min(MAXB,c.b+1);c.d=t+INT[c.b];if(was<DONE&&c.b>=DONE){sess.up++;c.l=0}}
+  }else if(g===2){const was=c.b;c.b=Math.min(MAXB,c.b+1);c.d=t+INT[c.b];if(was<DONE&&c.b>=DONE){sess.up++;c.l=0;setStar(w.key,false)}}
   else if(g===1){c.d=t+Math.max(1,Math.round(INT[c.b]/2));c.u=(c.u||0)+1;if(c.u>=2){c.u=0;requeue({w,kind:'check',retry:true},5)}}
   else{c.l++;c.b=Math.max(1,Math.floor(c.b/2));c.d=t+1;requeue({w,kind:'check',retry:true},4)}
   if(g===2)c.u=0;
   // same-day short reviews: missed → again in ~20 min; a short review answered right once its time has come → next step
   if(!isNew){if(g<2){c.h=now+SH1;c.hs=1}
     else if(g===2&&shortLive(c,now)&&now>=c.h-2*MIN){if(c.hs===1){c.h=now+SH2;c.hs=2}else{delete c.h;delete c.hs}}}
+  if(g===0)setStar(w.key,true); // missed / 分からない: marked 苦手
   if(!item.retry)c.ld=t;
   c.n++;c.t=now;save();
 }
@@ -5510,7 +5535,8 @@ function memoLine(w){const m=S.memo[w.key];return m&&m.x?`<div class="memoline">
 function kindLabel(item){const map={memo:'覚える',intro:'新しい語',check:'意味を選ぶ',rev:'英語を選ぶ',listen:'聞いて選ぶ',flip:'意味を思い出す',flipr:'英語を思い出す',cloze:'空欄に入る語'};
   const c=CS()[item.w.key];
   const pre=item.round?'もう1周 · ':item.again?'確かめ · ':item.retry?'もう一度 · ':item.short?'短い復習 · ':item.extra?'見直し · ':item.isNew?'新しい語 · ':'';
-  return `<div class="kind"><b style="${item.kind==='intro'?'color:var(--ink)':''}">${pre}${map[item.kind]}</b><span>${sess&&sess.mode==='en'&&!/^\d/.test(item.w.deck.name)?'':esc(item.w.deck.name)}${c?(sess&&sess.mode==='en'&&!/^\d/.test(item.w.deck.name)?'':' · ')+dotsHTML(c.b):''}</span></div>`}
+  const sb=`<button class="wkb" id="wkb" aria-pressed="${starred(item.w.key)}" aria-label="苦手の印"${item.kind==='memo'||item.kind==='intro'?'':' hidden'}>${STAR}苦手</button>`;
+  return `<div class="kind"><b style="${item.kind==='intro'?'color:var(--ink)':''}">${pre}${map[item.kind]}</b><span>${sess&&sess.mode==='en'&&!/^\d/.test(item.w.deck.name)?'':esc(item.w.deck.name)}${c?(sess&&sess.mode==='en'&&!/^\d/.test(item.w.deck.name)?'':' · ')+dotsHTML(c.b):''}${sb}</span></div>`}
 
 function bumpBar(){if(sess.batch){const b=sess.batch;$('#sBar').style.width=Math.min(100,(qi+1-b.base)/Math.max(1,Q.length-b.base)*100)+'%';return}
   if(sess.endless){$('#sBar').style.width=((sess.q%20||20)/20*100)+'%';$('#sCount').textContent=`${sess.q%20||20} / 20`;return}
@@ -5596,16 +5622,21 @@ function showGate(){ // between the two steps of set study
   $('#sBody').innerHTML=`<div class="sum gate"><div class="gnum"><b class="num">${n}</b>語</div><h3>ひととおり見ました</h3><p>ここからテストです。${sess.mode==='en'?'英語だけ見て意味を思い出し、めくって自分で判定します。':'4択と例文の穴埋めで答えます。'}<br>間違えた語は、最後にもう一度出ます。</p></div>`;
   $('#sFoot').innerHTML=`<button class="primary" id="toTest">テストを始める（${n}問）</button><button class="primary alt" id="reMemo">もう一度ながめる</button><button class="link" id="stopE">ここでやめる</button>`;
   $('#toTest').onclick=()=>batchPhase('test');$('#reMemo').onclick=()=>batchPhase('memo');$('#stopE').onclick=endStudy;$('#toTest').focus({preventScroll:true})}
-function batchPhase(ph){const b=sess.batch;b.phase=ph;b.base=Q.length;const ws=b.keys.map(k=>BYKEY[k]),isNew=w=>!CS()[w.key];
+// a set test: 単語だけ = flip and grade yourself, 例文つき = 4 choices / cloze (same shape for 苦手 and 「さっきの」 tests)
+const testItems=(ws,mode)=>shuffle(ws).map(w=>{const isNew=!CS()[w.key];return mode==='en'?{w,kind:'flip',isNew}:{w,kind:CZD[w.key]&&Math.random()<.6?'cloze':Math.random()<.5?'check':'rev',isNew}});
+function batchPhase(ph){const b=sess.batch;b.phase=ph;b.base=Q.length;const ws=b.keys.map(k=>BYKEY[k]);
   if(ph==='memo')Q.push(...ws.map(w=>({w,kind:'memo'})));
-  else Q.push(...shuffle(ws).map(w=>sess.mode==='en'?{w,kind:'flip',isNew:isNew(w)}:{w,kind:CZD[w.key]&&Math.random()<.6?'cloze':Math.random()<.5?'check':'rev',isNew:isNew(w)}));
+  else Q.push(...testItems(ws,sess.mode));
   cardDir='in';showItem()}
 function advance(){ // leave a 4-choice item: short fade, then the next card
   if(!studying||!cur||cur.leaving)return;cur.leaving=true;clearTimeout(autoT);if(RM.matches){next();return}
   $('#sBody').classList.add('leaving');$('#sFoot').classList.add('leaving');const it=cur;advT=setTimeout(()=>{if(studying&&cur===it)next()},120)}
 const tapNext=e=>{if(!cur||!cur.ch||!cur.done||!cur.ok||e.target.closest('.choice,.say,#nx,.exen'))return;advance()};
 $('#sBody').addEventListener('click',tapNext);$('#sFoot').addEventListener('click',tapNext);
-function reveal(){if(!cur||cur.revealed)return;cur.revealed=true;const w=cur.w;
+function wkShow(){const b=$('#wkb');if(!b||!cur)return;b.hidden=false;b.setAttribute('aria-pressed',starred(cur.w.key))}
+$('#sBody').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('#wkb');if(!b||!cur)return;e.stopPropagation();
+  setStar(cur.w.key,!starred(cur.w.key));save();wkShow()},true);
+function reveal(){if(!cur||cur.revealed)return;cur.revealed=true;const w=cur.w;wkShow();
   document.querySelectorAll('#face .pend').forEach(x=>x.classList.remove('pend'));
   const a=$('#ans');if(!a.textContent)a.textContent=cur.kind==='flip'?w.ja:w.en;a.classList.add('show');a.removeAttribute('aria-hidden');const mo=$('#memo');if(!mo.innerHTML)mo.innerHTML=memoLine(w);mo.classList.add('on');const xh=$('#exh');if(xh){xh.classList.add('on');xh.removeAttribute('aria-hidden');const xb=xh.querySelector('.exen');if(xb)xb.removeAttribute('tabindex')}$('#hint').textContent='左右にスワイプでも判定できます';
   if(cur.kind==='flipr'&&$('#say')){$('#say').style.visibility='';if(S.set.auto)speak(w.en)}
@@ -5622,7 +5653,7 @@ function nextLabel(w){const c=CS()[w.key],now=Date.now(),t=today();if(!c)return'
   return '次は'+ago(t+INT[Math.min(MAXB,c.b+1)])}
 const gradeCaps=w=>CS()[w.key]?[laterTxt(),'約20分後にもう一度',nextLabel(w)]:[laterTxt(),laterTxt(),nextLabel(w)]; // a brand-new word: あやふや also comes back in a few questions
 const shortCap=t=>t.replace('にもう一度','');
-function snapshot(){const k=cur.w.key,dk=dkey(today());return{qi,Q:Q.slice(),k,card:CS()[k]?JSON.parse(JSON.stringify(CS()[k])):null,day:S.days[dk]?Object.assign({},S.days[dk]):null,dk,sess:JSON.parse(JSON.stringify(sess))}}
+function snapshot(){const k=cur.w.key,dk=dkey(today());return{qi,Q:Q.slice(),k,wk:WK()[k]?Object.assign({},WK()[k]):null,card:CS()[k]?JSON.parse(JSON.stringify(CS()[k])):null,day:S.days[dk]?Object.assign({},S.days[dk]):null,dk,sess:JSON.parse(JSON.stringify(sess))}}
 function selfGrade(g){if(!cur||!cur.revealed||cur.graded||Date.now()<(cur.lock||0))return;cur.graded=true;if(g===0)buzz(30);
   const item=cur,face=$('#face'),snap=snapshot();grade(item,g);bumpBar(); // B4: recorded at once; only the card change waits
   const done=()=>{if(!studying||cur!==item)return;qi++;showItem();if(studying&&qi<Q.length){undoSnap=snap;showToast(['分からない','あやふや','分かった'][g],item.cap?item.cap[g]:whenNext(CS()[item.w.key]))}};
@@ -5637,11 +5668,12 @@ function showNote(text,ms,undo=true){const t=$('#toast');$('#undo').hidden=!undo
 $('#undo').onclick=()=>{if(mvUndo){const f=mvUndo;mvUndo=null;clearTimeout(toastT);$('#toast').hidden=true;f();return}
   const u=undoSnap;if(!u||!studying)return;undoSnap=null;hideToast();
   if(u.card)CS()[u.k]=Object.assign(u.card,{t:Date.now()});else delete CS()[u.k];
+  if(u.wk)WK()[u.k]=Object.assign(u.wk,{t:Date.now()});else if(WK()[u.k])WK()[u.k]={t:Date.now()};
   if(u.day)S.days[u.dk]=u.day;else delete S.days[u.dk];sess=u.sess;Q=u.Q;qi=u.qi;save();cardDir='back';showCombo();showItem()};
 function pick(i){if(!cur||cur.done||!cur.ch||!cur.ch[i])return;cur.done=true;undoSnap=null;hideToast();const w=cur.w,cz=cur.kind==='cloze',isOk=j=>cz?cur.ch[j].ok:cur.ch[j]===w,ok=isOk(i);cur.ok=ok;
   $('#sFoot').querySelectorAll('.choice').forEach((b,j)=>{b.disabled=true;const mk=b.querySelector('.mk');
     if(isOk(j)){b.classList.add('right');mk.textContent='✓'}else if(j===i){b.classList.add('wrong');mk.textContent='✕'}else b.classList.add('dim')});
-  const b0=(CS()[w.key]||{b:0}).b;grade(cur,ok?2:0);const b1=CS()[w.key].b,up=ok&&b1>b0;bumpBar();
+  const b0=(CS()[w.key]||{b:0}).b;grade(cur,ok?2:0);const b1=CS()[w.key].b,up=ok&&b1>b0;bumpBar();wkShow();
   if(cur.kind!=='check'||!S.set.auto)speak(cz?cur.ch.find(c=>c.ok).t:w.en);
   $('#aline').innerHTML=alineHTML(w,b1,up,up?'記憶の強さ +1':b1<b0?'強さが下がりました':ok?'よく覚えています':laterTxt(),!ok,false,cz,whenNext(CS()[w.key]));
   const fc=$('#face');if(fc)fc.classList.add('done',ok?'ok':'ng',cur.kind==='listen'?'lis':'seen'); // tighter card so the answer fits without scrolling
@@ -5727,7 +5759,7 @@ function showSummary(){
   whenLive(()=>{if(!sum.isConnected)return;[...sum.children].forEach((el,i)=>{el.style.animation=`up .4s cubic-bezier(.2,.7,.2,1) ${i*60}ms backwards`});
     drawIn($('#sBody .arc'),60);countUp($('#accT'),acc,700,'%');sum.querySelectorAll('[data-count]').forEach(el=>countUp(el,+el.dataset.count,600))});
   if(newly.length||mile||perfect){clearTimeout(sumFxT);sumFxT=setTimeout(()=>{if(studying)confetti()},350)}
-  const mb=missBtn(),nbN=sess.batch?Math.min(S.set.batch,batchPool().length):0,nb=nbN?`<button class="primary${mb?' alt':''}" id="nextB">次の ${nbN}語を覚える</button>`:'';
+  const mb=missBtn(),nbN=sess.batch&&sess.batch.kind==='set'?Math.min(S.set.batch,batchPool().length):0,nb=nbN?`<button class="primary${mb?' alt':''}" id="nextB">次の ${nbN}語を覚える</button>`:'';
   $('#sFoot').innerHTML=`${mb}${nb}<button class="${nb?'link':'primary'+(mb?' alt':'')}" id="fin">ホームへ</button>`;$('#fin').onclick=endStudy;if(mb)$('#missR').onclick=()=>startRound(true);
   if(nb)$('#nextB').onclick=()=>startStudy({batch:true});
 }
