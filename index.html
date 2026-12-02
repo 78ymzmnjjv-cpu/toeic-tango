@@ -9124,7 +9124,7 @@ function notifyHTML(){const now=Date.now(),sg=shortGroups(now).filter(x=>x[0]>no
     <p class="cnote">毎日の予定は1回入れれば続きます。何語あるかは、開いたときにこのアプリが出します。</p>`}
 const nextAt=h=>{const n=new Date();n.setHours(h,0,0,0);if(n.getTime()<Date.now())n.setDate(n.getDate()+1);return n.getTime()};
 const icsT=ms=>new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d+/,'');
-const appUrl=()=>location.href.split('#')[0];
+const appUrl=()=>APP_BUILD?location.href.split('#')[0]:'https://78ymzmnjjv-cpu.github.io/toeic-tango/'; // claude.ai runs in a frame whose address can't be opened from a calendar
 function gcal(title,at,daily){const p=new URLSearchParams({action:'TEMPLATE',text:title,dates:icsT(at)+'/'+icsT(at+15*MIN),details:'単語帳を開いて復習します：'+appUrl()});
   if(daily)p.set('recur','RRULE:FREQ=DAILY');return 'https://calendar.google.com/calendar/render?'+p.toString()}
 function icsFile(title,at,daily){const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//toeic-tango//JA','CALSCALE:GREGORIAN','BEGIN:VEVENT',
