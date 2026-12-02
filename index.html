@@ -47,7 +47,7 @@ html[data-book="gold"]{--hero:linear-gradient(160deg,#FFE4A6 0%,#FFF1D2 52%,#FFE
 html[data-book="gold"][data-time="day"]{--hero:linear-gradient(165deg,#FFEAB8 0%,#FFF6E0 52%,#FDEBD7 100%);--halfc:#FFDC86}
 html[data-book="gold"][data-time="night"]{--hero:linear-gradient(160deg,#EEDFAE 0%,#E2D9F2 60%,#E6DEFF 100%);--halfc:#D4BC70}
 html[data-book="silver"]{--hero:linear-gradient(160deg,#D8DFEE 0%,#EEF1F7 52%,#E3E8F3 100%);--halfc:#B8C2DA}
-html[data-book="silver"][data-time="night"]{--hero:linear-gradient(160deg,#C9D0E4 0%,#D8D3F3 60%,#E2DDFB 100%);--halfc:#9EA8C8}
+html[data-book="silver"][data-time="night"]{--hero:linear-gradient(160deg,#C4CBDD 0%,#D6DAE8 58%,#E1E2F2 100%);--halfc:#9AA3BE}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{background:var(--bg);color:var(--ink);margin:0}
@@ -18376,7 +18376,8 @@ function stageHTML(sn,active){
    Pace = new words a day over the last 7 days (today included) in this course; none yet = one set a day. Settling them
    (right after a week's gap) takes longer and is not forecast. */
 const FCP=[20,50,100,200];let fcPick=0; // words a day tried on the home (0 = own pace); not saved
-function fcPace(){let n=0;for(let i=0;i<7;i++)n+=nwOf(peekDay(today()-i));return n/7}
+function fcSpan(){let s=0;for(let i=0;i<7;i++)if(nwOf(peekDay(today()-i))>0)s=i+1;return s}
+function fcPace(){let n=0;for(let i=0;i<7;i++)n+=nwOf(peekDay(today()-i));const s=fcSpan();return s?n/s:0}
 function fcInner(sn=stageNow()){
   const mine=fcPace(),pace=fcPick||mine||S.set.batch,date=n=>mvDate(dkey(today()+Math.ceil(n/pace)));
   const sv=book()==='silver';let cum=0;
@@ -18387,7 +18388,7 @@ function fcInner(sn=stageNow()){
   const fmt=v=>v>=10?Math.round(v):Math.round(v*10)/10;
   const lead=fcPick?`1日 <b class="num">${fcPick}</b> 語なら`:'このペースなら';
   const what=head.id==='all'?'<b>全部の語</b>':head.id==='sv'?'<b>銀のフレーズ</b>の1000語':`<b>${head.lbl}</b>レベルの語`;
-  const why=fcPick?'':mine?`ペース：直近7日の平均で 1日 約${fmt(mine)}語`:`直近7日に新しく覚えた語がまだないので、「1回に覚える語数」の ${S.set.batch}語を1日1回やる前提で出しています`;
+  const why=fcPick?'':mine?`ペース：直近${fcSpan()}日の平均で 1日 約${fmt(mine)}語`:`直近7日に新しく覚えた語がまだないので、「1回に覚える語数」の ${S.set.batch}語を1日1回やる前提で出しています`;
   return `<p class="fchead">${lead}、${what}を学び終えるのは <b class="num">${date(head.cum)}</b>ごろ</p>${why?`<p class="fcsub">${why}</p>`:''}
     <div class="fclab">1日に覚える語数を変えると</div><div class="seg" id="fcSeg" role="group" aria-label="1日に覚える語数">${[0,...FCP].map(v=>`<button data-p="${v}" aria-pressed="${fcPick===v}">${v||'いま'}</button>`).join('')}</div>
     <ul class="fcl">${rows.map(r=>`<li${r===head?' class="cur"':''}><span>${r.lbl}<small>${r.sub?r.sub+'・':''}${r.l?`あと${r.l}語`:''}</small></span><b class="num">${r.l?date(r.cum)+'ごろ':'学習済み'}</b></li>`).join('')}</ul>
@@ -19018,7 +19019,7 @@ function reviewKind(w){const b=CS()[w.key].b,r=Math.random();
   if(b===3)return r<.5?'flip':'rev';
   return r<.35?'flipr':r<.6?'flip':r<.8?'rev':(canListen()?'listen':'flip')}
 function startStudy(opt){
-  if(mKey)closeCurve();
+  if(mKey)closeCurve();{const gd=$('#guide');if(gd&&!gd.hidden){gd.hidden=true;document.body.style.overflow=''}}
   sessCourse=null;clearTimeout(sumFxT);let q=[];const t=today();
   if(opt.weak){q=shuffle(ALL.filter(w=>st(w)==='weak')).slice(0,30).map(w=>({w,kind:CS()[w.key].b>=2&&canCz(w)&&CS()[w.key].ld!==today()&&Math.random()<czRate(w)?'cloze':Math.random()<.5?'check':'rev',drill:true}))}
   else if(opt.batchKeys){q=opt.batchKeys.map(k=>BYKEY[k]).filter(Boolean).map(w=>({w,kind:'memo'}))}
