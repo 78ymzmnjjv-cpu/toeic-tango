@@ -42,12 +42,12 @@
 html[data-time="day"]{--hero:linear-gradient(165deg,#FFE4D6 0%,#EEF2FF 52%,#DCE8FF 100%);--halfc:#BFD3FF}
 html[data-time="night"]{--hero:linear-gradient(160deg,#C8D6FF 0%,#D6D0FA 58%,#E3DBFF 100%);--halfc:#9F8EF0;--quarterc:#5D72E6}
 :root{--bk:#E0A514;--bk-line:#EBC35C}
-html[data-book="silver"]{--bk:#8D97AF;--bk-line:#B9C1D3}
+html[data-book="silver"]{--bk:#7B86A3;--bk-line:#A3ACC2}
 html[data-book="gold"]{--hero:linear-gradient(160deg,#FFE4A6 0%,#FFF1D2 52%,#FFE5D4 100%);--halfc:#FFD677}
 html[data-book="gold"][data-time="day"]{--hero:linear-gradient(165deg,#FFEAB8 0%,#FFF6E0 52%,#FDEBD7 100%);--halfc:#FFDC86}
-html[data-book="gold"][data-time="night"]{--hero:linear-gradient(160deg,#EEDFAE 0%,#E2D9F2 60%,#E6DEFF 100%);--halfc:#D4BC70}
+html[data-book="gold"][data-time="night"]{--hero:linear-gradient(160deg,#F2DE9E 0%,#F6E8C8 55%,#F1E3F3 100%);--halfc:#D9C27A}
 html[data-book="silver"]{--hero:linear-gradient(160deg,#D8DFEE 0%,#EEF1F7 52%,#E3E8F3 100%);--halfc:#B8C2DA}
-html[data-book="silver"][data-time="night"]{--hero:linear-gradient(160deg,#C4CBDD 0%,#D6DAE8 58%,#E1E2F2 100%);--halfc:#9AA3BE}
+html[data-book="silver"][data-time="night"]{--hero:linear-gradient(160deg,#CBD2E6 0%,#DCE0EE 58%,#E8EAF5 100%);--halfc:#A7B0CB}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{background:var(--bg);color:var(--ink);margin:0}
@@ -97,8 +97,8 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .bmt em{font-style:normal;font-size:.7rem;color:var(--sub);background:rgba(27,36,64,.06);border-radius:999px;padding:0 8px;line-height:1.7}
 .bmt .medal{background:var(--bk,#E0A514)}
 .bmn{margin-left:auto;font-family:var(--maru);font-weight:700;font-size:.95rem}.bmn small{font-family:var(--ja);font-weight:500;font-size:.72rem;color:var(--sub)}
-.bmbar{display:block;height:6px;border-radius:3px;background:rgba(27,36,64,.09);overflow:hidden}
-.bmbar span{display:block;height:100%;min-width:3px;border-radius:3px;background:var(--bk,#E0A514);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.bmbar{display:block;height:8px;border-radius:4px;background:rgba(27,36,64,.09);overflow:hidden}
+.bmbar span{display:block;height:100%;min-width:6px;border-radius:4px;background:var(--bk,#E0A514);transition:width .6s cubic-bezier(.2,.7,.2,1)}
 .bmw{font-size:.75rem;color:var(--sub);line-height:1.4}.bmw b{color:var(--ink);font-weight:700}
 .date{font-size:.85rem;color:#3A4560;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .date .streak{font-weight:700;color:var(--ink);background:rgba(255,255,255,.7);border-radius:999px;padding:1px 10px;font-size:.78rem}
@@ -172,7 +172,7 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .lanepick>summary::-webkit-details-marker{display:none}
 .lpk{font-size:.78rem;color:var(--sub);font-weight:500}
 .lanepick>summary b{font-family:var(--maru);font-weight:700;font-size:1rem}
-.lanepick>summary small{font-size:.74rem;color:var(--sub);margin-left:auto}
+.lanepick>summary small{font-size:.74rem;color:var(--sub);margin-left:auto}.lchg{font-size:.74rem;font-weight:700;color:var(--accent-text)}.lanepick[open] .lchg{visibility:hidden}
 .chev{width:8px;height:8px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:translateY(-2px) rotate(45deg);transition:transform .2s;flex:none;margin:0 2px 0 4px}
 .lanepick[open] .chev{transform:translateY(2px) rotate(225deg)}
 .lpin{padding:0 4px 10px}.lpin .modes{background:#fff}.lpin .mnote{margin:8px 8px 0}
@@ -357,14 +357,14 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .dockb span{flex:none}.dockb small{flex:1;min-width:0;font-family:var(--ja);font-weight:500;font-size:.76rem;color:#D5DAEA;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dockb i{font-style:normal;font-size:1.4rem;line-height:1;flex:none}
 .hasdock .shell{padding-bottom:calc(178px + env(safe-area-inset-bottom,0px))}
-.guide{position:fixed;inset:0;z-index:30}
-.ghole{position:fixed;border-radius:20px;box-shadow:0 0 0 200vmax rgba(20,27,50,.62);transition:left .35s var(--spring),top .35s var(--spring),width .35s var(--spring),height .35s var(--spring);pointer-events:none}
+.guide{position:fixed;inset:0;z-index:30;touch-action:none;overscroll-behavior:contain}
+.ghole{position:fixed;border-radius:20px;box-shadow:0 0 0 200vmax rgba(20,27,50,.55);transition:left .35s var(--spring),top .35s var(--spring),width .35s var(--spring),height .35s var(--spring);pointer-events:none}
 .ghole::after{content:'';position:absolute;inset:-3px;border-radius:23px;border:2.5px solid #fff;opacity:.9}
 .gcard{position:fixed;left:max(16px,calc(50% - 264px));right:max(16px,calc(50% - 264px));background:#fff;border-radius:22px;padding:16px 18px 10px;box-shadow:0 18px 40px -12px rgba(0,0,0,.45);transition:top .35s var(--spring)}
 .gcard.gin{animation:up .3s cubic-bezier(.2,.7,.2,1)}
 .gdots{display:flex;gap:6px;margin-bottom:8px}.gdots i{width:7px;height:7px;border-radius:50%;background:var(--faint)}.gdots i.on{width:20px;border-radius:4px;background:var(--navy)}
 .gcard h3{margin:0 0 4px;font-family:var(--maru);font-weight:700;font-size:1.08rem;display:flex;align-items:center;gap:8px}
-.gcard h3 .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--bk,#E0A514);color:#fff;font-size:.82rem;flex:none}
+.gcard h3 .num{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--navy);color:#fff;font-size:.82rem;flex:none}
 .gcard p{margin:0;font-size:.86rem;color:#3A4560;line-height:1.6}
 .gbtn{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px}.gbtn .primary{margin-left:auto;width:auto;min-width:128px;min-height:48px;padding:10px 22px}
 /* study overlay: soft peach → sky wash, white cards */
@@ -574,7 +574,7 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .study.open{animation:sheetIn .34s cubic-bezier(.2,.8,.2,1) backwards}
 .study.closing{animation:sheetOut .24s cubic-bezier(.5,0,.9,.4) both}
 .face.in{animation:cardIn .5s var(--spring) backwards}
-.face.next{animation:faceNext .26s cubic-bezier(.2,.75,.25,1) backwards}.face.back{animation:facePrev .26s cubic-bezier(.2,.75,.25,1) backwards}
+.face.fromL{animation:facePrev .26s cubic-bezier(.2,.75,.25,1) backwards}.face.next{animation:faceNext .26s cubic-bezier(.2,.75,.25,1) backwards}.face.back{animation:facePrev .26s cubic-bezier(.2,.75,.25,1) backwards}
 @keyframes faceNext{from{opacity:.35;transform:translateX(22px)}}@keyframes facePrev{from{opacity:.35;transform:translateX(-22px)}}
 .s-foot .choices{animation:halfIn .2s ease backwards}@keyframes halfIn{from{opacity:.45}}
 .mean.show{animation:ansIn .22s ease-out backwards}
@@ -18343,7 +18343,7 @@ const RING_DONE='<svg viewBox="0 0 84 84" class="sring" role="img" aria-label="�
 const RING_NONE='<svg viewBox="0 0 84 84" class="sring" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--panel)" stroke-width="8"/></svg>';
 function svStat(ws=SILVER){let dn=0,ln=0;ws.forEach(w=>{const x=st(w);if(x==='done')dn++;else if(x!=='new')ln++});const n=ws.length;return{n,dn,ln,nw:n-dn-ln,pct:n?dn/n:0}}
 function svChunks(){const out=[];for(let i=0;i<SILVER.length;i+=100){const ws=SILVER.slice(i,i+100);out.push(Object.assign(svStat(ws),{lbl:String(i+1).padStart(3,'0')+'–'+String(i+ws.length).padStart(3,'0'),from:i+1}))}return out}
-function bmarkHTML(sn){const sv=book()==='silver',ws=sv?SILVER:GOLD,n=ws.length,l=ws.reduce((a,w)=>a+(CS()[w.key]?1:0),0),left=n-l;
+function bmarkHTML(sn){const sv=book()==='silver',ws=(sv?SILVER:GOLD).filter(w=>laneOK(w)),n=ws.length,l=ws.reduce((a,w)=>a+(CS()[w.key]?1:0),0),left=n-l;
   const mine=fcPace(),pace=mine||S.set.batch,lvl=!sv&&sn.gi>=0?`<em>いま ${STAGES[sn.gi]}点</em>`:'';
   const when=!left?'ひととおり学びました。あとは復習で定着させます':`${mine?'この調子で':`1日${pace}語なら`} <b class="num">${mvDate(dkey(today()+Math.ceil(left/pace)))}</b>ごろ学び終わり`;
   return `<button class="bmark" id="bmark" aria-label="${BOOKN[book()]} ${l} / ${n}語。いまの目標を見る"><span class="bmt"><i class="medal" aria-hidden="true"></i><b>${BOOKN[book()]}</b>${lvl}<span class="bmn num">${l}<small> / ${n}</small></span></span><span class="bmbar" aria-hidden="true"><span style="width:${(l/n*100).toFixed(1)}%"></span></span><span class="bmw">${when}</span></button>`}
@@ -18377,7 +18377,7 @@ function stageHTML(sn,active){
    (right after a week's gap) takes longer and is not forecast. */
 const FCP=[20,50,100,200];let fcPick=0; // words a day tried on the home (0 = own pace); not saved
 function fcSpan(){let s=0;for(let i=0;i<7;i++)if(nwOf(peekDay(today()-i))>0)s=i+1;return s}
-function fcPace(){let n=0;for(let i=0;i<7;i++)n+=nwOf(peekDay(today()-i));const s=fcSpan();return s?n/s:0}
+function fcPace(){let n=0;for(let i=0;i<7;i++)n+=nwOf(peekDay(today()-i));const s=fcSpan();return s>=3?n/s:0}
 function fcInner(sn=stageNow()){
   const mine=fcPace(),pace=fcPick||mine||S.set.batch,date=n=>mvDate(dkey(today()+Math.ceil(n/pace)));
   const sv=book()==='silver';let cum=0;
@@ -18388,7 +18388,7 @@ function fcInner(sn=stageNow()){
   const fmt=v=>v>=10?Math.round(v):Math.round(v*10)/10;
   const lead=fcPick?`1日 <b class="num">${fcPick}</b> 語なら`:'このペースなら';
   const what=head.id==='all'?'<b>全部の語</b>':head.id==='sv'?'<b>銀のフレーズ</b>の1000語':`<b>${head.lbl}</b>レベルの語`;
-  const why=fcPick?'':mine?`ペース：直近${fcSpan()}日の平均で 1日 約${fmt(mine)}語`:`直近7日に新しく覚えた語がまだないので、「1回に覚える語数」の ${S.set.batch}語を1日1回やる前提で出しています`;
+  const why=fcPick?'':mine?`ペース：直近${fcSpan()}日の平均で 1日 約${fmt(mine)}語`:`記録がまだ3日分ないので、「1回に覚える語数」の ${S.set.batch}語を1日1回やる前提で出しています`;
   return `<p class="fchead">${lead}、${what}を学び終えるのは <b class="num">${date(head.cum)}</b>ごろ</p>${why?`<p class="fcsub">${why}</p>`:''}
     <div class="fclab">1日に覚える語数を変えると</div><div class="seg" id="fcSeg" role="group" aria-label="1日に覚える語数">${[0,...FCP].map(v=>`<button data-p="${v}" aria-pressed="${fcPick===v}">${v||'いま'}</button>`).join('')}</div>
     <ul class="fcl">${rows.map(r=>`<li${r===head?' class="cur"':''}><span>${r.lbl}<small>${r.sub?r.sub+'・':''}${r.l?`あと${r.l}語`:''}</small></span><b class="num">${r.l?date(r.cum)+'ごろ':'学習済み'}</b></li>`).join('')}</ul>
@@ -18510,7 +18510,7 @@ function renderHome(){
   const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const bws=bk==='silver'?SILVER:GOLD,cnt=(st,m)=>bws.reduce((n,w)=>n+(own(st,w.key)?1:0),0),ltot=m=>bws.reduce((n,w)=>n+(laneOK(w,m)?1:0),0);
   const lnN=m=>laneOn(m)?`${cnt(S[LANES[m].st],m)} / ${ltot(m)}語`:m==='snd'?'音が出ません':'準備中';
-  const modes=`<details class="lanepick" id="laneFold"><summary><span class="lpk">形式</span><b>${LANES[mode].n}</b><small class="num">${lnN(mode)}</small><i class="chev" aria-hidden="true"></i></summary><div class="lpin"><div class="modes lanes" role="group" aria-label="形式">${MODES.map(m=>`<button class="mode" data-mode="${m}" aria-pressed="${mode===m}"${laneOn(m)?'':' aria-disabled="true"'}><b>${CHK}${LANES[m].n}</b><small class="num">${lnN(m)}</small></button>`).join('')}</div><p class="mnote" id="mnote">${modeNote(mode)}。1回の中では混ぜず、記録も形式ごとに別です</p></div></details>`;
+  const modes=`<details class="lanepick" id="laneFold"><summary><span class="lpk">形式</span><b>${LANES[mode].n}</b><small class="num">${lnN(mode)}</small><span class="lchg">変える</span><i class="chev" aria-hidden="true"></i></summary><div class="lpin"><div class="modes lanes" role="group" aria-label="形式">${MODES.map(m=>`<button class="mode" data-mode="${m}" aria-pressed="${mode===m}"${laneOn(m)?'':' aria-disabled="true"'}><b>${CHK}${LANES[m].n}</b><small class="num">${lnN(m)}</small></button>`).join('')}</div><p class="mnote" id="mnote">${modeNote(mode)}。1回の中では混ぜず、記録も形式ごとに別です</p></div></details>`;
   const bkN=ws=>ws.reduce((n,w)=>n+(CS()[w.key]?1:0),0);
   const both=SILVER.filter(w=>!isSilver(w.deck.id)).length,nextSv=SILVER.find(w=>!CS()[w.key]&&laneOK(w));
   const bnote=bk==='silver'?(nextSv?`銀の本の順に出ます。次は <b>銀 ${svNo(nextSv)}</b> から。`:'銀の新しい語は出終わりました。')+`金と重なる${both}語は、どちらで覚えても1回で済みます`
@@ -19004,7 +19004,8 @@ function dockWatch(){const d=$('#dock'),g=$('#goFlow');if(dockIO){dockIO.disconn
   $('#dockL').textContent=g.querySelector('small')?g.querySelector('small').textContent:'';d.hidden=false;document.body.classList.add('hasdock');
   const nh=$('.nav').offsetHeight||64;document.documentElement.style.setProperty('--navh',nh+'px');
   if(!('IntersectionObserver' in window)){show(true);return}
-  dockIO=new IntersectionObserver(es=>{const e=es[es.length-1];show(e.intersectionRatio<.98)},{rootMargin:`0px 0px -${nh+12}px 0px`,threshold:[0,.5,.98,1]});
+  const lf=$('#laneFold');let vis=false;if(lf)lf.ontoggle=()=>show(vis&&!lf.open);
+  dockIO=new IntersectionObserver(es=>{const e=es[es.length-1];vis=e.intersectionRatio<.98;show(vis&&!(lf&&lf.open))},{rootMargin:`0px 0px -${nh+12}px 0px`,threshold:[0,.5,.98,1]});
   dockIO.observe(g)}
 $('#dockGo').onclick=()=>{const p=flowPlan();if(p)startStudy(p.opt)};
 
@@ -19191,7 +19192,7 @@ const w=cur.w,body=$('#sBody'),foot=$('#sFoot');let k=cur.kind,cz=null;
   if(full&&k!=='memo'){if(cz)seen[cz.id]=1;else if(EXK[w.key])seen[w.key]=1} // every kind shows one sentence of this word (at once or after answering)
   body.classList.toggle('low',k!=='intro'&&k!=='memo'&&k!=='flip'&&k!=='flipr');cur.xt='';
   if(k==='memo'){ // set study, step 1: word and meaning together, no grading, back and forth freely
-    body.innerHTML=kindLabel(cur)+`<div class="face ${dir}" id="face"><div class="big" lang="en">${esc(w.en)}</div><div class="mean">${esc(w.ja)}</div>${ptHTML(w)}${laneMemo(w)}${hintHTML(w)}${full?exHTML(w)+memoLine(w)+`<button class="say" id="say" aria-label="発音を聞く">${SPK}</button>`:memoLine(w)}</div>${qi===sess.batch.base?'<p class="swhint" aria-hidden="true">カードを右へ払うと次、左へ払うと戻ります</p>':''}`;
+    body.innerHTML=kindLabel(cur)+`<div class="face ${dir}" id="face"><div class="big" lang="en">${esc(w.en)}</div><div class="mean">${esc(w.ja)}</div>${ptHTML(w)}${laneMemo(w)}${hintHTML(w)}${full?exHTML(w)+memoLine(w)+`<button class="say" id="say" aria-label="発音を聞く">${SPK}</button>`:memoLine(w)}</div>${qi===sess.batch.base&&!localStorage.getItem('tango-swiped')?'<p class="swhint" aria-hidden="true">右へスワイプで次の語へ（左で戻る・タップでも進みます）</p>':''}`;
     foot.innerHTML=afRowHTML()+`<div class="mrow"><button class="primary alt" id="bk"${qi<=sess.batch.base?' disabled':''}>戻る</button><button class="primary" id="nx">次へ</button></div><div class="keys">Enter・→ で次へ · ← で戻る</div>`;
     $('#nx').onclick=next;$('#bk').onclick=()=>{if(S.set.flip)afPause();memoBack()};$('#face').onclick=e=>{if(e.target.closest('.say,.exen,.wkb')||Date.now()-memoSwAt<400)return;if(S.set.flip)afToggle();else next()};bindMemoSwipe($('#face'));
     $('#afT').onclick=()=>{S.set.flip=!S.set.flip;S.set.t=Date.now();save();af.paused=false;afReset()};
@@ -19300,7 +19301,7 @@ function selfGrade(g){if(!cur||!cur.revealed||cur.graded||Date.now()<(cur.lock||
   const item=cur,face=$('#face'),snap=snapshot();grade(item,g);bumpBar(); // B4: recorded at once; only the card change waits
   const done=()=>{if(!studying||cur!==item)return;qi++;cardDir='next';showItem();if(studying&&qi<Q.length){undoSnap=snap;showToast(['分からない','あやふや','分かった'][g],item.cap?item.cap[g]:whenNext(CS()[item.w.key]))}};
   if(RM.matches||!face){done();return}
-  face.classList.remove('in','back','next');face.classList.toggle('swipeR',g===2);face.classList.toggle('swipeL',g===0);
+  face.classList.remove('in','back','next','fromL');face.classList.toggle('swipeR',g===2);face.classList.toggle('swipeL',g===0);
   face.style.transition='transform .18s cubic-bezier(.4,0,1,1),opacity .18s,background-color .1s';face.style.opacity='0';
   face.style.transform=g===2?'translateX(110%) rotate(8deg)':g===0?'translateX(-110%) rotate(-8deg)':'translateY(24px)';
   gradeT=setTimeout(done,170)}
@@ -19381,15 +19382,17 @@ function bindSwipe(el){let x0=null,dx=0,id=null;
 let memoSwAt=0;
 function bindMemoSwipe(el){let x0=null,y0=0,dx=0,id=null,ax=null;
   const canBack=()=>!!sess&&!!sess.batch&&qi>sess.batch.base;
-  el.addEventListener('pointerdown',e=>{if(e.button>0||e.target.closest('.say,.exen,.wkb'))return;x0=e.clientX;y0=e.clientY;dx=0;id=e.pointerId;ax=null});
+  let it0=null,held=false;
+  el.addEventListener('pointerdown',e=>{if(e.button>0||e.target.closest('.say,.exen,.wkb'))return;x0=e.clientX;y0=e.clientY;dx=0;id=e.pointerId;ax=null;it0=cur;held=false});
   el.addEventListener('pointermove',e=>{if(x0===null||e.pointerId!==id)return;dx=e.clientX-x0;const dy=e.clientY-y0;
-    if(ax===null&&(Math.abs(dx)>8||Math.abs(dy)>8))ax=Math.abs(dx)>Math.abs(dy)?'x':'y';if(ax!=='x')return;
+    if(ax===null&&(Math.abs(dx)>8||Math.abs(dy)>8)){ax=Math.abs(dx)>Math.abs(dy)?'x':'y';if(ax==='x'&&S.set.flip&&!af.paused){afPause();held=true}}if(ax!=='x')return;
     const v=dx<0&&!canBack()?dx*.2:dx;el.style.transition='none';el.style.transform=`translateX(${v*.7}px) rotate(${v*.018}deg)`});
   const end=e=>{if(x0===null)return;const was=ax;x0=null;if(was!=='x'){el.style.transform='';return}
-    memoSwAt=Date.now();const go=e.type!=='pointercancel'&&cur&&cur.kind==='memo'?(dx>70?1:dx<-70&&canBack()?-1:0):0;
-    if(!go||RM.matches){el.style.transition='transform .2s var(--spring)';el.style.transform='';if(go>0)next();else if(go<0){if(S.set.flip)afPause();memoBack()}return}
+    memoSwAt=Date.now();const go=e.type!=='pointercancel'&&cur&&cur===it0&&cur.kind==='memo'?(dx>70?1:dx<-70&&canBack()?-1:0):0;
+    if(go){try{localStorage.setItem('tango-swiped','1')}catch(e){}af.paused=false}else if(held)afToggle();
+    if(!go||RM.matches){el.style.transition='transform .2s var(--spring)';el.style.transform='';if(go>0){cardDir='fromL';next()}else if(go<0){if(S.set.flip)afPause();memoBack()}return}
     const it=cur;el.style.transition='transform .14s ease-in,opacity .14s';el.style.opacity='.35';el.style.transform=`translateX(${go*70}%) rotate(${go*5}deg)`;
-    setTimeout(()=>{if(!studying||cur!==it)return;if(go>0)next();else{if(S.set.flip)afPause();memoBack()}},120)};
+    setTimeout(()=>{if(!studying||cur!==it)return;if(go>0){cardDir='fromL';next()}else{if(S.set.flip)afPause();memoBack()}},120)};
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
 function sparkle(el){if(!el||RM.matches||document.visibilityState!=='visible')return;const cols=['var(--c1)','var(--c4)','#fff','var(--c2)','var(--c5)','#fff'];
   for(let j=0;j<8;j++){const a=j/8*Math.PI*2+.3,d=26+(j%3)*8,sp=document.createElement('i');sp.className='spark';
@@ -19412,7 +19415,7 @@ function showBreak(){ // 「ひたすら覚える」: a small pause every 20 que
     <p>${soon||'ひと息ついたら、続けましょう。'}</p></div>`;
   const sum=$('#sBody .sum');
   whenLive(()=>{if(!sum.isConnected)return;sum.style.animation='land .7s var(--spring) backwards';drawIn($('#sBody .arc'),120);countUp($('#accT'),acc,700,'%');sum.querySelectorAll('[data-count]').forEach(el=>countUp(el,+el.dataset.count,600))});
-  const mb=missBtn();$('#sFoot').innerHTML=`${mb}<button class="primary${mb?' alt':''}" id="cont">続ける</button><button class="link" id="stopE">ここでやめる</button>`;
+  const mb=missBtn();$('#sFoot').innerHTML=`${mb}<button class="primary${mb?' alt':''}" id="cont">つづける</button><button class="link" id="stopE">ここでやめる</button>`;
   if(mb)$('#missR').onclick=()=>startRound(false);
   $('#cont').onclick=()=>{cardDir='in';showItem()};$('#stopE').onclick=showSummary;$('#cont').focus({preventScroll:true})}
 function showSummary(){
@@ -19439,10 +19442,10 @@ function showSummary(){
     const bar=sum.querySelector('.facc span');if(bar){const w=bar.style.width;bar.style.width='0';bar.getBoundingClientRect();setTimeout(()=>{bar.style.width=w},120)}
     sum.querySelectorAll('[data-count]').forEach(el=>countUp(el,+el.dataset.count,600))});
   if(newly.length||mile||perfect){clearTimeout(sumFxT);sumFxT=setTimeout(()=>{if(studying)confetti()},350)}
-  const mb=missBtn(),fp=flowPlan(),nb=!mb&&fp?`<button class="primary" id="nextB">つづける<small>${esc(fp.label)}</small></button>`:'';
-  $('#sFoot').innerHTML=`${mb}${nb}<button class="${mb||nb?'link':'primary'}" id="fin">ホームへ</button>`;$('#fin').onclick=endStudy;if(mb)$('#missR').onclick=()=>startRound(true);
+  const fp=flowPlan(),nb=fp?`<button class="primary" id="nextB">つづける<small>${esc(fp.label)}</small></button>`:'',mb=missBtn().replace('class="primary"',nb?'class="primary alt"':'class="primary"');
+  $('#sFoot').innerHTML=`${nb}${mb}<button class="${mb||nb?'link':'primary'}" id="fin">ホームへ</button>`;$('#fin').onclick=endStudy;if(mb)$('#missR').onclick=()=>startRound(true);
   if(nb)$('#nextB').onclick=()=>{const p=flowPlan();if(p)startStudy(p.opt)};
-  const fb=$('#missR')||$('#nextB');if(fb)fb.focus({preventScroll:true});
+  const fb=$('#nextB')||$('#missR');if(fb)fb.focus({preventScroll:true});
 }
 document.addEventListener('keydown',e=>{
   if(!studying||e.metaKey||e.ctrlKey||e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT')return;
@@ -19460,19 +19463,19 @@ document.addEventListener('keydown',e=>{
 
 /* ================= first-run guide (3 cards on the real home) ================= */
 const GKEY='tango-guide';
-const GUIDE=[{sel:'.books',t:'覚える本を選ぶ',p:'金のフレーズ（600 → 990点のレベル順）か、銀のフレーズ（本の順）。新しい語はこの本から出ます。2冊に共通の語は、記録も1つです。'},
-  {sel:'#laneFold',t:'形式を選ぶ',p:'例文の穴埋め・単語だけ・言い換え・音・間違い探しの5つ。押すと開きます。1回の中では混ざりません。'},
-  {sel:'#goFlow',t:'あとは「つづける」を押すだけ',p:'復習・新しい語の暗記・テストを、そのとき一番よい順に出します。毎日これだけで進みます。'}];
-let gSteps=[],gi2=0;
+const GUIDE=[{sel:'.books',t:'覚える本を選ぶ',p:'金はレベル順、銀は本の順に新しい語が出ます。あとからいつでも変えられます。'},
+  {sel:'#laneFold',t:'形式を選ぶ',p:'例文の穴埋め・単語だけ・言い換え・音・間違い探しの5つ。迷ったら「例文」のままで大丈夫です。'},
+  {sel:'#goFlow',t:'あとは「つづける」を押すだけ',p:'復習・新しい語・テストを、そのとき一番よい順に出します。毎日これだけで進みます。'}];
+let gSteps=[],gi2=0,gY=0;
 function guideNeeded(){try{if(localStorage.getItem(GKEY))return false}catch(e){return false}return MODES.every(m=>!Object.keys(S[LANES[m].st]||{}).length)}
 function openGuide(){if(studying)return;if(page!=='home'){rememberFolds();page='home';renderAll()}
-  gSteps=GUIDE.filter(x=>document.querySelector('#home '+x.sel));if(!gSteps.length)return;gi2=0;
+  gSteps=GUIDE.filter(x=>document.querySelector('#home '+x.sel));if(!gSteps.length)return;gi2=0;gY=scrollY;try{localStorage.setItem(GKEY,'1')}catch(e){}
   const g=$('#guide');g.hidden=false;document.body.style.overflow='hidden';paintGuide()}
-function closeGuide(){try{localStorage.setItem(GKEY,'1')}catch(e){}const g=$('#guide');g.hidden=true;document.body.style.overflow='';const f=$('#goFlow');if(f)f.focus({preventScroll:true})}
+function closeGuide(){try{localStorage.setItem(GKEY,'1')}catch(e){}const g=$('#guide');g.hidden=true;document.body.style.overflow='';window.scrollTo(0,gY);const f=$('#goFlow');if(f)f.focus({preventScroll:true})}
 function placeGuide(){const s=gSteps[gi2],el=s&&document.querySelector('#home '+s.sel);if(!el)return;
   const r=el.getBoundingClientRect(),pad=6,h=$('#ghole'),c=$('#gcard'),vh=innerHeight;
   Object.assign(h.style,{left:r.left-pad+'px',top:r.top-pad+'px',width:r.width+pad*2+'px',height:r.height+pad*2+'px'});
-  const below=vh-r.bottom-pad>c.offsetHeight+24;c.style.top=below?(r.bottom+pad+14)+'px':Math.max(12,r.top-pad-14-c.offsetHeight)+'px'}
+  const below=vh-r.bottom-pad>c.offsetHeight+30;c.style.top=below?(r.bottom+pad+18)+'px':Math.max(12,r.top-pad-18-c.offsetHeight)+'px'}
 function paintGuide(){const s=gSteps[gi2],n=gSteps.length,last=gi2===n-1,el=document.querySelector('#home '+s.sel);
   el.scrollIntoView({block:'center',behavior:'auto'});
   $('#gcard').innerHTML=`<div class="gdots" aria-label="${gi2+1} / ${n}">${gSteps.map((_,i)=>`<i${i===gi2?' class="on"':''}></i>`).join('')}</div><h3><span class="num">${gi2+1}</span>${s.t}</h3><p>${s.p}</p><div class="gbtn"><button class="link" id="gSkip">${last?'':'とばす'}</button><button class="primary" id="gNext">${last?'わかった':'次へ'}</button></div>`;
@@ -19480,6 +19483,8 @@ function paintGuide(){const s=gSteps[gi2],n=gSteps.length,last=gi2===n-1,el=docu
   const c=$('#gcard');c.classList.remove('gin');c.getBoundingClientRect();c.classList.add('gin');
   placeGuide();$('#gNext').focus({preventScroll:true})}
 addEventListener('resize',()=>{if(!$('#guide').hidden)placeGuide()});
+$('#guide').addEventListener('touchmove',e=>e.preventDefault(),{passive:false});
+$('#guide').addEventListener('click',e=>{if(e.target.closest('#gcard'))return;const h=$('#ghole').getBoundingClientRect();if(e.clientX>=h.left&&e.clientX<=h.right&&e.clientY>=h.top&&e.clientY<=h.bottom)$('#gNext').click()});
 document.addEventListener('keydown',e=>{if($('#guide').hidden)return;if(e.key==='Escape'){e.preventDefault();closeGuide()}},true);
 
 renderAll();
