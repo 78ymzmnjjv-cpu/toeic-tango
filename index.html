@@ -18344,7 +18344,7 @@ const RING_NONE='<svg viewBox="0 0 84 84" class="sring" aria-hidden="true"><circ
 function svStat(ws=SILVER){let dn=0,ln=0;ws.forEach(w=>{const x=st(w);if(x==='done')dn++;else if(x!=='new')ln++});const n=ws.length;return{n,dn,ln,nw:n-dn-ln,pct:n?dn/n:0}}
 function svChunks(){const out=[];for(let i=0;i<SILVER.length;i+=100){const ws=SILVER.slice(i,i+100);out.push(Object.assign(svStat(ws),{lbl:String(i+1).padStart(3,'0')+'–'+String(i+ws.length).padStart(3,'0'),from:i+1}))}return out}
 function bmarkHTML(sn){const sv=book()==='silver',ws=(sv?SILVER:GOLD).filter(w=>laneOK(w)),n=ws.length,l=ws.reduce((a,w)=>a+(CS()[w.key]?1:0),0),left=n-l;
-  const mine=fcPace(),pace=mine||S.set.batch,lvl=!sv&&sn.gi>=0?`<em>いま ${STAGES[sn.gi]}点</em>`:'';
+  if(!n)return '';const mine=fcPace(),pace=mine||S.set.batch,lvl=!sv&&sn.gi>=0?`<em>いま ${STAGES[sn.gi]}点</em>`:'';
   const when=!left?'ひととおり学びました。あとは復習で定着させます':`${mine?'この調子で':`1日${pace}語なら`} <b class="num">${mvDate(dkey(today()+Math.ceil(left/pace)))}</b>ごろ学び終わり`;
   return `<button class="bmark" id="bmark" aria-label="${BOOKN[book()]} ${l} / ${n}語。いまの目標を見る"><span class="bmt"><i class="medal" aria-hidden="true"></i><b>${BOOKN[book()]}</b>${lvl}<span class="bmn num">${l}<small> / ${n}</small></span></span><span class="bmbar" aria-hidden="true"><span style="width:${(l/n*100).toFixed(1)}%"></span></span><span class="bmw">${when}</span></button>`}
 function stageHTML(sn,active){
@@ -19192,7 +19192,7 @@ const w=cur.w,body=$('#sBody'),foot=$('#sFoot');let k=cur.kind,cz=null;
   if(full&&k!=='memo'){if(cz)seen[cz.id]=1;else if(EXK[w.key])seen[w.key]=1} // every kind shows one sentence of this word (at once or after answering)
   body.classList.toggle('low',k!=='intro'&&k!=='memo'&&k!=='flip'&&k!=='flipr');cur.xt='';
   if(k==='memo'){ // set study, step 1: word and meaning together, no grading, back and forth freely
-    body.innerHTML=kindLabel(cur)+`<div class="face ${dir}" id="face"><div class="big" lang="en">${esc(w.en)}</div><div class="mean">${esc(w.ja)}</div>${ptHTML(w)}${laneMemo(w)}${hintHTML(w)}${full?exHTML(w)+memoLine(w)+`<button class="say" id="say" aria-label="発音を聞く">${SPK}</button>`:memoLine(w)}</div>${qi===sess.batch.base&&!localStorage.getItem('tango-swiped')?'<p class="swhint" aria-hidden="true">右へスワイプで次の語へ（左で戻る・タップでも進みます）</p>':''}`;
+    body.innerHTML=kindLabel(cur)+`<div class="face ${dir}" id="face"><div class="big" lang="en">${esc(w.en)}</div><div class="mean">${esc(w.ja)}</div>${ptHTML(w)}${laneMemo(w)}${hintHTML(w)}${full?exHTML(w)+memoLine(w)+`<button class="say" id="say" aria-label="発音を聞く">${SPK}</button>`:memoLine(w)}</div>${qi===sess.batch.base&&!lsGet('tango-swiped')?'<p class="swhint" aria-hidden="true">右へスワイプで次の語へ（左で戻る・タップでも進みます）</p>':''}`;
     foot.innerHTML=afRowHTML()+`<div class="mrow"><button class="primary alt" id="bk"${qi<=sess.batch.base?' disabled':''}>戻る</button><button class="primary" id="nx">次へ</button></div><div class="keys">Enter・→ で次へ · ← で戻る</div>`;
     $('#nx').onclick=next;$('#bk').onclick=()=>{if(S.set.flip)afPause();memoBack()};$('#face').onclick=e=>{if(e.target.closest('.say,.exen,.wkb')||Date.now()-memoSwAt<400)return;if(S.set.flip)afToggle();else next()};bindMemoSwipe($('#face'));
     $('#afT').onclick=()=>{S.set.flip=!S.set.flip;S.set.t=Date.now();save();af.paused=false;afReset()};
@@ -19380,6 +19380,7 @@ function bindSwipe(el){let x0=null,dx=0,id=null;
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
 }
 let memoSwAt=0;
+const lsGet=k=>{try{return localStorage.getItem(k)}catch(e){return '1'}}; // storage blocked: treat hints as already seen
 function bindMemoSwipe(el){let x0=null,y0=0,dx=0,id=null,ax=null;
   const canBack=()=>!!sess&&!!sess.batch&&qi>sess.batch.base;
   let it0=null,held=false;
@@ -19428,7 +19429,7 @@ function showSummary(){
   const acc=sess.n?Math.round(sess.ok/sess.n*100):0,C=2*Math.PI*56;
   const tomorrow=ALL.filter(w=>{const c=CS()[w.key];return c&&c.d<=today()+1}).length;
   const notes=[...newly.map(id=>`${id}点マスター達成`),...(mile?[`学習した語が ${mile} 語を超えました`]:[]),...(perfect?['全問正解']:[])];
-  const nxt=soonText()?soonText().replace('次の短い復習：',''):tomorrow?`明日の復習 ${tomorrow}語`:'';
+  const nxt=soonText()?soonText().replace('次の短い復習：','短い復習 '):tomorrow?`明日の復習 ${tomorrow}語`:'';
   const got=[sess.newn?`<li><span><b class="num" data-count="${sess.newn}">${sess.newn}</b>語</span><small>新しく覚えた</small></li>`:'',sess.up?`<li><span><b class="num" data-count="${sess.up}">${sess.up}</b>語</span><small>定着に到達</small></li>`:'',sg&&dn1!==sg.dn?`<li><span><b class="num">${sg.dn}→${dn1}</b>語</span><small>${sg.id}点の定着</small></li>`:''].filter(Boolean);
   $('#sBody').innerHTML=`<div class="sum fin">
     ${sess.n?`<div class="fscore" role="img" aria-label="${sess.n}問中 ${sess.ok}問正解"><b class="num" data-count="${sess.ok}">${sess.ok}</b><span class="num">/ ${sess.n}</span></div>
