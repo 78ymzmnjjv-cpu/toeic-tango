@@ -83,8 +83,16 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .pts{left:14px;top:14px;width:96px;height:60px;background-image:radial-gradient(circle,rgba(27,36,64,.13) 1.4px,transparent 1.6px);background-size:12px 12px;
   -webkit-mask-image:linear-gradient(135deg,#000,transparent 80%);mask-image:linear-gradient(135deg,#000,transparent 80%)}
 .today{display:flex;flex-direction:column;gap:14px}
-.goalline{font-size:.8rem;color:#3A4560;font-weight:500;padding-right:96px}
-.goalline b{font-weight:700;color:var(--ink)}
+.bmark{display:flex;flex-direction:column;gap:6px;width:100%;text-align:left;border:0;background:rgba(255,255,255,.74);border-radius:18px;padding:9px 14px 10px;color:var(--ink);box-shadow:0 1px 2px rgba(27,36,64,.05)}
+.bmark:active{transform:scale(.99)}
+.bmt{display:flex;align-items:center;gap:7px;font-size:.86rem;white-space:nowrap;min-width:0}
+.bmt b{font-family:var(--maru);font-weight:700}
+.bmt em{font-style:normal;font-size:.7rem;color:var(--sub);background:rgba(27,36,64,.06);border-radius:999px;padding:0 8px;line-height:1.7}
+.bmt .medal{background:var(--bk,#E0A514)}
+.bmn{margin-left:auto;font-family:var(--maru);font-weight:700;font-size:.95rem}.bmn small{font-family:var(--ja);font-weight:500;font-size:.72rem;color:var(--sub)}
+.bmbar{display:block;height:6px;border-radius:3px;background:rgba(27,36,64,.09);overflow:hidden}
+.bmbar span{display:block;height:100%;min-width:3px;border-radius:3px;background:var(--bk,#E0A514);transition:width .6s cubic-bezier(.2,.7,.2,1)}
+.bmw{font-size:.75rem;color:var(--sub);line-height:1.4}.bmw b{color:var(--ink);font-weight:700}
 .date{font-size:.85rem;color:#3A4560;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .date .streak{font-weight:700;color:var(--ink);background:rgba(255,255,255,.7);border-radius:999px;padding:1px 10px;font-size:.78rem}
 .headline{font-family:var(--maru);font-size:clamp(1.42rem,7.2vw,1.8rem);font-weight:900;line-height:1.45;margin:0;letter-spacing:.01em;white-space:nowrap}
@@ -18299,11 +18307,10 @@ const RING_DONE='<svg viewBox="0 0 84 84" class="sring" role="img" aria-label="�
 const RING_NONE='<svg viewBox="0 0 84 84" class="sring" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--panel)" stroke-width="8"/></svg>';
 function svStat(ws=SILVER){let dn=0,ln=0;ws.forEach(w=>{const x=st(w);if(x==='done')dn++;else if(x!=='new')ln++});const n=ws.length;return{n,dn,ln,nw:n-dn-ln,pct:n?dn/n:0}}
 function svChunks(){const out=[];for(let i=0;i<SILVER.length;i+=100){const ws=SILVER.slice(i,i+100);out.push(Object.assign(svStat(ws),{lbl:String(i+1).padStart(3,'0')+'–'+String(i+ws.length).padStart(3,'0'),from:i+1}))}return out}
-function goalLine(sn){const {stats,gi,startI,lastCl,anySel}=sn;
-  if(book()==='silver'){const s=svStat();return `<div class="goalline">銀 · 学習した語 <b class="num">${s.dn+s.ln}</b> / ${s.n}</div>`}
-  if(gi>=0){const s=stats[gi];return `<div class="goalline">金 ${STAGES[gi]}点 · 学習した語 <b class="num">${s.dn+s.ln}</b> / ${s.n}</div>`}
-  if(startI<0)return `<div class="goalline">990点レベルまで達成</div>`;
-  if(anySel&&lastCl>=0)return `<div class="goalline">${STAGES[lastCl]}点レベル 達成</div>`;return ''}
+function bmarkHTML(sn){const sv=book()==='silver',ws=sv?SILVER:GOLD,n=ws.length,l=ws.reduce((a,w)=>a+(CS()[w.key]?1:0),0),left=n-l;
+  const mine=fcPace(),pace=mine||S.set.batch,lvl=!sv&&sn.gi>=0?`<em>いま ${STAGES[sn.gi]}点</em>`:'';
+  const when=!left?'ひととおり学びました。あとは復習で定着させます':`${mine?'この調子で':`1日${pace}語なら`} <b class="num">${mvDate(dkey(today()+Math.ceil(left/pace)))}</b>ごろ学び終わり`;
+  return `<button class="bmark" id="bmark" aria-label="${BOOKN[book()]} ${l} / ${n}語。いまの目標を見る"><span class="bmt"><i class="medal" aria-hidden="true"></i><b>${BOOKN[book()]}</b>${lvl}<span class="bmn num">${l}<small> / ${n}</small></span></span><span class="bmbar" aria-hidden="true"><span style="width:${(l/n*100).toFixed(1)}%"></span></span><span class="bmw">${when}</span></button>`}
 function stageHTML(sn,active){
   if(book()==='silver'){const s=svStat(),ch=svChunks(),cur=ch.findIndex(c=>c.nw>0);
     const hero=s.nw||s.ln?`${ringGoal(s)}<div><b>銀のフレーズを完璧に</b><span class="num">学習した語 ${s.dn+s.ln} / ${s.n}</span><span class="num">定着 ${s.dn}（1週間あけても正解できた語）</span></div>`:`${RING_DONE}<div><b>銀のフレーズ 達成</b><span class="num">定着 ${s.dn} / ${s.n}</span></div>`;
@@ -18484,7 +18491,7 @@ function renderHome(){
   <section class="hero">
     <div class="deco" aria-hidden="true"><i class="half"></i><i class="sun"></i></div>
     <div class="today">
-      ${goalLine(sn)}
+      ${bmarkHTML(sn)}
       <div class="date"><span>${now.getMonth()+1}月${now.getDate()}日（${wd}）</span>${sk?`<span class="streak">${sk}日連続</span>`:''}</div>
       <h1 class="headline">${head}</h1>
     </div>
@@ -18554,6 +18561,7 @@ function renderHome(){
   const gl=$('#goLater');if(gl)gl.onclick=()=>startStudy({later:true});
   const gm2=$('#goMem');if(gm2)gm2.onclick=()=>{rememberFolds();page='mem';renderAll();window.scrollTo(0,0)};
   try{if(APP_BUILD&&navigator.setAppBadge){const n=dueAll+shortN;(n?navigator.setAppBadge(n):navigator.clearAppBadge()).catch(()=>{})}}catch(e){}
+  const bm=$('#bmark');if(bm)bm.onclick=()=>{const g=$('#home .plane.mint');if(g)g.scrollIntoView({block:'start',behavior:RM.matches?'auto':'smooth'})};
   const gp=$('#goParts');if(gp)gp.onclick=()=>{const f=$('#ptFold');if(!f)return;f.classList.add('anim');f.open=true;f.scrollIntoView({block:'start',behavior:RM.matches?'auto':'smooth'})};
   lastLt=ltState();
   const ns=$('#nextStage');if(ns)ns.onclick=()=>{const id=ns.dataset.id,unlock=ns.dataset.unlock==='1';if(!S.set.decks.includes(id)){S.set.decks=DECKS.map(d=>d.id).filter(x=>x===id||S.set.decks.includes(x));S.set.t=Date.now();save()}rememberFolds();renderHome();if(unlock)confetti()};
