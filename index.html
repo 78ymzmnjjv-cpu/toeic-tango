@@ -134,6 +134,23 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .mode svg{width:13px;height:13px;flex:none;display:none}
 .mode[aria-pressed="true"] svg{display:block}
 .mnote{font-size:.78rem;color:#3A4560;margin:-4px 0 0}
+.medal{width:15px;height:15px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 2px rgba(255,255,255,.55)}
+.bookb.gold .medal{background:#E0A514}.bookb.silver .medal{background:#8D97AF}
+.books{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+.bookb{min-width:0;border:2px solid var(--line);background:#fff;border-radius:16px;padding:9px 6px 8px;min-height:62px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;color:var(--sub);transition:background-color .15s,border-color .15s,color .15s}
+.bookb b{font-family:var(--maru);font-weight:700;font-size:clamp(.9rem,4.2vw,1.02rem);line-height:1.35;white-space:nowrap;display:inline-flex;align-items:center;gap:6px}
+.bookb small{font-size:.72rem;line-height:1.4;white-space:nowrap}
+.bookb[aria-pressed="true"]{color:var(--ink)}.bookb[aria-pressed="true"] small{color:var(--ink);font-weight:700}
+.bookb.gold[aria-pressed="true"]{background:#FFF3CF;border-color:#D9A012}
+.bookb.silver[aria-pressed="true"]{background:#EDF0F6;border-color:#7E89A3}
+.bookb:active{transform:scale(.985)}
+.bnote b{font-family:var(--maru);color:var(--ink)}.books + .bnote{margin:0 0 2px}
+.svroad{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin-top:18px;align-items:end}
+.svseg{display:flex;flex-direction:column;align-items:center;gap:4px;min-width:0}
+.svseg span{width:100%;height:44px;border-radius:6px;background:var(--panel);display:flex;flex-direction:column-reverse;overflow:hidden}
+.svseg span b{display:block;width:100%}.svseg span b.d{background:var(--c3)}.svseg span b.l{background:#A9C0FA}
+.svseg em{font-style:normal;font-size:.62rem;color:var(--hint);font-family:var(--maru);font-weight:700}
+.svseg.cur span{box-shadow:inset 0 0 0 2px var(--c2)}.svseg.cur em{color:var(--ink)}
 .modes.lanes{grid-template-columns:repeat(6,minmax(0,1fr))}.modes.lanes .mode{grid-column:span 2;min-height:48px;padding:6px 4px}.modes.lanes .mode:nth-child(n+4){grid-column:span 3}
 .mode[aria-disabled="true"]{opacity:.5}
 .cta.flow{flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;padding:12px 22px;min-height:66px;line-height:1.35;text-align:left}.cta.flow span{font-size:1.15rem}
@@ -17835,12 +17852,76 @@ sv5:100|reback,inin,ment|reimbursement = re（元へ）＋ im（中へ）＋ bur
 sv5:101|en|endeavor = en（〜にする）＋ deavor（義務）→ 義務として励む → 努力する
 `;
 
+const SVORDER = `
+sv1:0,s6:36,sv1:1,sv1:2,600:3,sv1:3,sv1:4,s6:23,sv1:5,sv1:6,sv1:7,sv1:8,600:11,sv1:9,sv1:10,sv1:11,sv1:12,sv1:13,sv1:14,sv1:15
+sv1:16,sv1:17,sv1:18,600:25,sv1:19,s2:3,sv1:20,sv1:21,sv1:22,860:131,sv1:23,sv1:24,sv1:25,sv1:26,sv1:27,sv1:28,sv1:29,sv1:30,sv1:31,s6:28
+sv1:32,sv1:33,s6:10,sv1:34,sv1:35,sv1:36,600:60,sv1:37,sv1:38,sv1:39,sv1:40,sv1:41,sv1:42,sv1:43,sv1:44,600:63,sv1:45,s6:31,sv1:46,s2:0
+sv1:47,sv1:48,sv1:49,sv1:50,sv1:51,600:265,sv1:52,sv1:53,sv1:54,sv1:55,sv1:56,s6:27,600:95,sv1:57,sv1:58,sv1:59,sv1:60,sv1:61,sv1:62,sv1:63
+s6:9,600:26,s2:4,sv1:64,s6:17,sv1:65,s2:10,sv1:66,sv1:67,sv1:68,sv1:69,sv1:70,sv1:71,sv1:72,s4:9,sv1:73,sv1:74,sv1:75,sv1:76,sv1:77
+sv2:0,sv2:1,sv2:2,sv2:3,sv2:4,sv2:5,sv2:6,sv2:7,s6:7,sv2:8,sv2:9,sv2:10,sv2:11,sv2:12,sv2:13,sv2:14,sv2:15,sv2:16,sv2:17,sv2:18
+sv2:19,sv2:20,sv2:21,sv2:22,600:2,sv2:23,sv2:24,sv2:25,sv2:26,sv2:27,sv2:28,sv2:29,sv2:30,sv2:31,sv2:32,sv2:33,s1:13,600:4,600:6,600:10
+sv2:34,sv2:35,600:5,sv2:36,sv2:37,sv2:38,sv2:39,sv2:40,600:17,sv2:41,s2:24,600:19,600:18,sv2:42,sv2:43,600:27,600:24,s1:15,sv2:44,600:35
+sv2:45,sv2:46,sv2:47,600:28,sv2:48,s6:1,sv2:49,sv2:50,sv2:51,600:33,sv2:52,sv2:53,600:36,s6:29,s6:4,600:54,600:73,600:51,sv2:54,sv2:55
+sv2:56,sv2:57,600:79,sv2:58,600:39,s6:33,sv2:59,600:49,600:61,600:103,600:85,600:94,600:77,sv2:60,sv2:61,sv2:62,600:66,600:129,sv2:63,s6:12
+s1:17,600:105,600:100,sv3:0,sv3:1,sv3:2,600:124,600:98,sv3:3,600:93,sv3:4,sv3:5,sv3:6,600:136,sv3:7,sv3:8,sv3:9,sv3:10,sv3:11,600:130
+600:86,sv3:12,sv3:13,sv3:14,sv3:15,sv3:16,sv3:17,sv3:18,600:134,sv3:19,sv3:20,sv3:21,sv3:22,sv3:23,sv3:24,sv3:25,sv3:26,sv3:27,sv3:28,sv3:29
+s2:16,s1:18,sv3:30,sv3:31,sv3:32,sv3:33,sv3:34,sv3:35,sv3:36,s1:2,sv3:37,sv3:38,s6:13,sv3:39,sv3:40,600:162,sv3:41,600:183,600:160,600:171
+600:174,sv3:42,600:196,600:180,sv3:43,600:158,600:68,600:165,730:26,sv3:44,sv3:45,sv3:46,sv3:47,600:155,730:86,600:195,600:207,sv3:48,sv3:49,sv3:50
+860:162,600:211,sv3:51,sv3:52,sv3:53,sv3:54,sv3:55,600:148,sv3:56,600:222,sv3:57,600:218,600:274,600:209,sv3:58,s2:21,600:178,sv3:59,600:142,sv3:60
+600:232,sv4:0,600:199,600:212,sv4:1,sv4:2,sv4:3,sv4:4,sv4:5,s6:18,600:304,600:213,600:301,sv4:6,600:240,sv4:7,600:228,600:220,600:167,sv4:8
+600:241,sv4:9,sv4:10,s6:2,sv4:11,600:238,sv4:12,sv4:13,600:152,sv4:14,sv4:15,sv4:16,sv4:17,s2:17,600:278,600:290,sv4:18,600:261,sv4:19,sv4:20
+600:203,sv4:21,sv4:22,sv4:23,sv4:24,600:221,sv4:25,600:310,sv4:26,sv4:27,sv4:28,sv4:29,sv4:30,600:262,sv4:31,sv4:32,600:327,sv4:33,s6:34,600:252
+600:254,600:328,sv4:34,sv4:35,sv4:36,600:311,s6:5,600:263,sv4:37,600:340,600:339,sv4:38,sv4:39,sv4:40,600:317,sv4:41,sv4:42,sv4:43,sv4:44,600:362
+600:272,sv4:45,s2:18,sv4:46,600:348,sv4:47,sv4:48,sv4:49,600:316,600:0,sv4:50,sv4:51,600:312,sv4:52,600:377,sv4:53,600:352,sv4:54,sv4:55,sv4:56
+600:371,600:1,600:341,600:389,sv4:57,600:356,sv4:58,sv4:59,sv4:60,sv4:61,730:274,sv4:62,sv4:63,sv4:64,600:329,sv4:65,sv4:66,600:392,600:7,s2:63
+600:9,600:8,600:12,600:20,600:15,600:23,600:14,sv4:67,sv4:68,600:29,600:32,600:31,600:34,600:47,600:44,600:46,600:37,600:41,sv4:69,600:30
+sv4:70,600:38,600:42,600:43,s2:62,600:67,600:59,sv4:71,600:40,600:45,600:57,600:53,600:65,s6:21,s6:14,600:90,600:74,600:50,sv4:72,600:99
+600:87,600:81,600:101,600:62,600:69,600:88,600:75,600:89,sv4:73,600:48,600:56,600:80,600:96,600:127,600:102,600:64,sv4:74,600:104,600:133,sv4:75
+600:114,sv4:76,600:106,600:84,600:116,sv4:77,600:120,600:107,600:118,600:97,600:223,600:92,600:144,600:125,600:266,600:83,600:121,sv4:78,600:145,sv4:79
+600:91,sv4:80,sv4:81,600:111,600:173,sv4:82,600:141,600:16,600:147,600:109,600:166,600:119,sv4:83,600:138,730:156,sv4:84,sv4:85,600:139,sv4:86,600:143
+600:122,sv4:87,sv4:88,600:126,600:149,sv4:89,600:216,600:201,600:128,s2:37,sv4:90,600:55,600:191,600:58,600:140,600:176,sv4:91,sv4:92,s6:35,600:182
+600:229,s1:14,600:113,sv4:93,600:217,600:214,sv4:94,600:258,sv4:95,sv4:96,600:181,600:156,600:210,sv4:97,600:151,600:159,sv4:98,s1:5,s6:15,730:17
+600:192,sv4:99,600:184,600:185,sv4:100,730:40,600:206,600:186,600:190,sv4:101,600:189,600:13,600:235,600:146,sv4:102,sv4:103,s2:90,600:219,sv4:104,sv4:105
+600:177,600:202,sv4:106,600:239,sv4:107,600:187,sv4:108,730:23,600:154,sv4:109,600:200,600:193,600:233,600:227,600:194,600:208,sv4:110,600:188,600:237,600:198
+600:250,600:236,sv5:0,600:260,600:248,600:230,600:282,600:256,sv5:1,600:271,sv5:2,600:231,sv5:3,600:285,730:117,600:353,sv5:4,sv5:5,600:215,600:243
+sv5:6,600:288,sv5:7,600:244,600:163,600:197,sv5:8,600:280,sv5:9,600:168,600:307,sv5:10,sv5:11,600:297,sv5:12,sv5:13,600:246,sv5:14,600:291,sv5:15
+600:251,600:294,600:169,600:242,600:314,sv5:16,600:273,s2:67,sv5:17,600:247,600:293,sv5:18,sv5:19,860:176,600:335,600:255,600:277,sv5:20,600:249,600:224
+730:59,600:300,600:226,600:315,s2:35,sv5:21,600:360,sv5:22,sv5:23,sv5:24,sv5:25,600:268,730:32,600:309,730:3,600:321,600:330,730:82,600:313,600:350
+600:325,600:337,600:283,600:253,sv5:26,600:298,600:284,730:162,600:296,sv5:27,600:286,sv5:28,600:342,sv5:29,600:349,600:343,730:69,sv5:30,600:351,600:332
+600:303,600:354,sv5:31,600:336,600:390,sv5:32,600:386,600:320,600:387,730:133,sv5:33,sv5:34,s2:74,sv5:35,600:281,sv5:36,sv5:37,600:257,600:334,600:375
+sv5:38,s6:32,730:97,600:379,600:370,600:287,600:333,sv5:39,600:372,sv5:40,sv5:41,sv5:42,730:87,s5:9,730:75,730:79,sv5:43,sv5:44,730:108,600:357
+600:292,600:369,600:365,600:319,sv5:45,730:76,600:318,600:331,600:383,600:299,730:163,730:196,sv5:46,600:338,730:150,600:302,600:346,sv5:47,730:183,730:138
+730:184,600:385,730:109,sv5:48,600:376,600:355,sv5:49,730:290,600:366,730:197,730:155,730:154,sv5:50,600:359,600:70,730:277,600:382,600:326,600:259,730:222
+sv5:51,600:395,sv5:52,730:175,sv5:53,730:223,sv5:54,sv5:55,600:378,730:204,600:393,730:264,sv5:56,600:394,730:237,sv5:57,730:215,730:275,600:388,sv5:58
+600:345,730:103,sv5:59,sv5:60,730:181,730:240,730:286,sv5:61,730:272,s5:27,600:368,600:361,sv5:62,sv5:63,sv5:64,sv5:65,600:52,sv5:66,s5:28,600:72
+600:76,600:110,600:82,600:108,600:132,sv5:67,600:78,600:161,600:115,600:112,600:153,730:10,730:6,600:175,730:25,600:179,730:12,600:234,sv5:68,730:35
+730:44,730:29,730:37,600:225,730:67,600:322,sv5:69,730:30,730:21,sv5:70,730:54,sv5:71,730:66,sv5:72,730:81,730:135,sv5:73,730:39,sv5:74,600:245
+730:28,730:61,730:120,730:166,730:13,730:48,sv5:75,730:65,s1:25,s5:24,730:80,sv5:76,730:96,600:264,sv5:77,730:148,730:186,730:118,730:90,730:99
+730:207,730:83,s3:63,730:144,600:306,730:140,730:257,730:176,730:230,730:187,730:190,730:178,sv5:78,730:254,sv5:79,sv5:80,730:24,730:4,600:308,sv5:81
+730:42,730:1,730:51,730:31,730:11,730:38,sv5:82,s6:0,730:68,730:50,sv5:83,730:71,730:55,730:73,730:128,730:70,sv5:84,730:129,730:94,sv5:85
+600:344,730:122,sv5:86,730:172,730:126,730:107,730:121,sv5:87,s2:108,730:119,sv5:88,sv5:89,730:114,sv5:90,730:112,730:147,860:57,730:221,730:159,730:228
+600:21,sv5:91,730:18,730:5,600:172,600:117,600:137,sv5:92,sv5:93,730:16,730:22,730:27,730:14,730:74,860:1,730:53,sv5:94,sv5:95,730:62,730:158
+730:139,860:9,730:123,s2:105,730:0,sv5:96,730:2,730:15,600:164,sv5:97,s5:18,860:3,730:43,730:57,sv5:98,730:72,860:18,sv5:99,730:52,730:77
+860:64,860:26,730:124,860:43,860:15,860:19,730:9,600:135,730:8,860:6,730:19,s1:26,860:54,730:33,730:45,730:89,730:49,sv5:100,730:47,sv5:101
+`;
+
 /* ================= data ================= */
 const DECKS=[];let _d=null;
 RAW.split('\n').forEach(l=>{l=l.trim();if(!l)return;
   if(l[0]==='#'){const [id,name,sub]=l.slice(1).split('|');_d={id,name,sub,items:[]};DECKS.push(_d);return}
   const i=l.indexOf('|');_d.items.push({en:l.slice(0,i).trim(),ja:l.slice(i+1).trim(),key:_d.id+':'+_d.items.length,deck:_d})});
 const ALL=DECKS.flatMap(d=>d.items);const isSilver=id=>/^sv\d+$/.test(id);const BYKEY=Object.fromEntries(ALL.map(w=>[w.key,w]));
+/* two books: 金 = the levels + supplements (every deck that is not sv*), 銀 = SVORDER, the 1000 words of the silver book in
+   its own order (a word both books have keeps its 金 key, so the record is shared). S.set.book says which one new words come from. */
+const SILVER=SVORDER.split(/[\s,]+/).map(k=>BYKEY[k]).filter(Boolean),SVNO=new Map(SILVER.map((w,i)=>[w.key,i+1]));
+const GOLD=ALL.filter(w=>!isSilver(w.deck.id));
+const BOOKS=['gold','silver'],BOOKN={gold:'金のフレーズ',silver:'銀のフレーズ'};
+const book=()=>S.set.book==='silver'&&SILVER.length?'silver':'gold';
+const svNo=w=>String(SVNO.get(w.key)).padStart(3,'0');
+const srcName=w=>book()==='silver'&&SVNO.has(w.key)?'銀 '+svNo(w):w.deck.name; // where a card comes from, in the book being studied
+const DFILT=()=>[['all','全部の本'],['gold',BOOKN.gold],['silver',BOOKN.silver],...DECKS.filter(d=>!isSilver(d.id)).map(d=>[d.id,d.name])];
+const inFilt=(w,f)=>f==='all'||(f==='gold'?!isSilver(w.deck.id):f==='silver'?SVNO.has(w.key):w.deck.id===f);
+const filtSort=(ws,f)=>f==='silver'?SILVER:ws; // the silver book in its own order
 // example sentences: key|English with **word**|Japanese with 【word】 (keys must match RAW's deck:index keys)
 const EXK={};EX.split('\n').forEach(l=>{l=l.trim();if(!l||l[0]==='#')return;const a=l.split('|');if(a.length<3||!BYKEY[a[0].trim()])return;EXK[a[0].trim()]={en:a[1].trim(),ja:a.slice(2).join('|').trim()}});
 // fill-in-the-blank wrong options, hand-picked: key|wrong1|wrong2|wrong3 (same form / part of speech as the answer). Only these words get a cloze.
@@ -17987,7 +18068,7 @@ const norm=s=>{const f=fresh();const legacy=!!s&&!s.split;const o=Object.assign(
   {const src=o.nt&&typeof o.nt==='object'?o.nt:{},m={};for(const c of MODES){const v=src[c];if(!v||typeof v.t!=='number'||!Number.isFinite(v.t))continue;
     m[c]=Array.isArray(v.k)&&typeof v.at==='number'&&Number.isFinite(v.at)?{k:v.k.filter(x=>typeof x==='string').slice(0,50),at:v.at,t:v.t}:{t:v.t}}o.nt=m}
   {const src=o.lt&&typeof o.lt==='object'?o.lt:{},m={};for(const c of MODES){const v=src[c];if(!v||typeof v.t!=='number'||!Number.isFinite(v.t))continue;
-    m[c]=Array.isArray(v.k)&&typeof v.at==='number'&&Number.isFinite(v.at)?{k:v.k.filter(x=>typeof x==='string').slice(0,500),at:v.at,t:v.t}:{t:v.t}}o.lt=m}if(!Array.isArray(o.set.cleared))o.set.cleared=[];if(!MODES.includes(o.set.mode))o.set.mode='full';if(!BATCHES.includes(o.set.batch))o.set.batch=20;if(typeof o.set.flip!=='boolean')o.set.flip=false;if(!FLIPS.includes(o.set.flipS))o.set.flipS=2;if(!Array.isArray(o.set.decks))o.set.decks=['600'];if(!RETS.includes(o.set.ret))o.set.ret=90;o.fit=cleanFit(o.fit);
+    m[c]=Array.isArray(v.k)&&typeof v.at==='number'&&Number.isFinite(v.at)?{k:v.k.filter(x=>typeof x==='string').slice(0,500),at:v.at,t:v.t}:{t:v.t}}o.lt=m}if(!Array.isArray(o.set.cleared))o.set.cleared=[];if(!MODES.includes(o.set.mode))o.set.mode='full';if(!BATCHES.includes(o.set.batch))o.set.batch=20;if(typeof o.set.flip!=='boolean')o.set.flip=false;if(!FLIPS.includes(o.set.flipS))o.set.flipS=2;if(!Array.isArray(o.set.decks))o.set.decks=['600'];if(!BOOKS.includes(o.set.book))o.set.book=o.set.decks.some(isSilver)?'silver':'gold';o.set.decks=o.set.decks.filter(id=>!isSilver(id));if(!o.set.decks.length)o.set.decks=['600'];if(!RETS.includes(o.set.ret))o.set.ret=90;o.fit=cleanFit(o.fit);
   {const now=Date.now(),clean=src=>{const cs={};for(const [k,c] of Object.entries(src&&typeof src==='object'?src:{})){ // drop broken cards so one bad entry can't blank the home screen
     if(!c||typeof c!=='object'||!Number.isInteger(c.b)||c.b<0||c.b>MAXB||!Number.isInteger(c.d))continue;
     if(typeof c.t!=='number'||!Number.isFinite(c.t))c.t=0;if('x' in c&&!(Number.isInteger(c.x)&&c.x>=0&&c.x<=99))delete c.x;if('s' in c&&!(typeof c.s==='number'&&c.s>0&&c.s<=36500)){delete c.s;delete c.df}if('df' in c&&!(typeof c.df==='number'&&c.df>=1&&c.df<=10))delete c.df;if('p' in c&&!(Number.isInteger(c.p)&&c.p>=0&&c.p<=3))delete c.p;if('h' in c&&!(typeof c.h==='number'&&Number.isFinite(c.h)&&c.h<=now+2*HOUR)){delete c.h;delete c.hs}cs[k]=c}return cs};for(const f of STORES)o[f]=clean(o[f])}
@@ -18152,8 +18233,9 @@ const learnedCount=()=>ALL.reduce((n,w)=>n+(CS()[w.key]?1:0),0);
 
 /* ================= scheduling ================= */
 function dueList(){const t=today();return ALL.filter(w=>{const c=CS()[w.key];return c&&c.d<=t})}
-function newPool(){return S.set.decks.flatMap(id=>(DECKS.find(d=>d.id===id)||{items:[]}).items).filter(w=>!CS()[w.key]&&laneOK(w))}
-// set study never runs dry while any word is left: the chosen levels first, then every other group in book order
+function newPool(){const src=book()==='silver'?SILVER:S.set.decks.filter(id=>!isSilver(id)).flatMap(id=>(DECKS.find(d=>d.id===id)||{items:[]}).items);
+  return src.filter(w=>!CS()[w.key]&&laneOK(w))}
+// set study never runs dry while any word is left: the chosen book / levels first, then every other word in book order
 function batchPool(){const a=newPool(),seen=new Set(a);return a.concat(ALL.filter(w=>!CS()[w.key]&&!seen.has(w)&&laneOK(w)))}
 /* 一本道: what 「つづける」 does next. One pure run at a time (test only, or 暗記 → テスト of a set), chosen in this order:
    the 20-min retest of the set just learned · this morning's test of last night's words · tonight's 3 minutes (21–2 時) ·
@@ -18197,11 +18279,20 @@ function ringGoal(s){const C=2*Math.PI*34,L=s.dn+s.ln,arc=(f,col)=>`<circle clas
   return `<svg viewBox="0 0 84 84" class="sring" role="img" aria-label="学習した語 ${L} / ${s.n}、定着 ${s.dn}"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--panel)" stroke-width="8"/>${arc(L/s.n,'#B5C8FA')}${arc(s.dn/s.n,'var(--c2)')}<text x="42" y="45" text-anchor="middle" font-family="Zen Maru Gothic, Hiragino Maru Gothic ProN, sans-serif" font-size="19" font-weight="600" fill="var(--ink)">${L}</text><text x="42" y="58" text-anchor="middle" font-family="Zen Maru Gothic, Hiragino Maru Gothic ProN, sans-serif" font-size="9" fill="var(--sub)">/ ${s.n}</text></svg>`}
 const RING_DONE='<svg viewBox="0 0 84 84" class="sring" role="img" aria-label="達成"><circle cx="42" cy="42" r="34" fill="var(--good-soft)" stroke="var(--good)" stroke-width="8"/><text x="42" y="51" text-anchor="middle" font-size="26" font-weight="700" fill="var(--good)">✓</text></svg>';
 const RING_NONE='<svg viewBox="0 0 84 84" class="sring" aria-hidden="true"><circle cx="42" cy="42" r="34" fill="none" stroke="var(--panel)" stroke-width="8"/></svg>';
+function svStat(ws=SILVER){let dn=0,ln=0;ws.forEach(w=>{const x=st(w);if(x==='done')dn++;else if(x!=='new')ln++});const n=ws.length;return{n,dn,ln,nw:n-dn-ln,pct:n?dn/n:0}}
+function svChunks(){const out=[];for(let i=0;i<SILVER.length;i+=100){const ws=SILVER.slice(i,i+100);out.push(Object.assign(svStat(ws),{lbl:String(i+1).padStart(3,'0')+'–'+String(i+ws.length).padStart(3,'0'),from:i+1}))}return out}
 function goalLine(sn){const {stats,gi,startI,lastCl,anySel}=sn;
-  if(gi>=0){const s=stats[gi];return `<div class="goalline">${STAGES[gi]}点レベル · 学習した語 <b class="num">${s.dn+s.ln}</b> / ${s.n}</div>`}
+  if(book()==='silver'){const s=svStat();return `<div class="goalline">銀 · 学習した語 <b class="num">${s.dn+s.ln}</b> / ${s.n}</div>`}
+  if(gi>=0){const s=stats[gi];return `<div class="goalline">金 ${STAGES[gi]}点 · 学習した語 <b class="num">${s.dn+s.ln}</b> / ${s.n}</div>`}
   if(startI<0)return `<div class="goalline">990点レベルまで達成</div>`;
   if(anySel&&lastCl>=0)return `<div class="goalline">${STAGES[lastCl]}点レベル 達成</div>`;return ''}
 function stageHTML(sn,active){
+  if(book()==='silver'){const s=svStat(),ch=svChunks(),cur=ch.findIndex(c=>c.nw>0);
+    const hero=s.nw||s.ln?`${ringGoal(s)}<div><b>銀のフレーズを完璧に</b><span class="num">学習した語 ${s.dn+s.ln} / ${s.n}</span><span class="num">定着 ${s.dn}（1週間あけても正解できた語）</span></div>`:`${RING_DONE}<div><b>銀のフレーズ 達成</b><span class="num">定着 ${s.dn} / ${s.n}</span></div>`;
+    const road=`<div class="svroad" aria-label="銀のフレーズ 100語ごとの進み具合">${ch.map((c,i)=>`<div class="svseg${i===cur?' cur':''}" title="銀 ${c.lbl}：学習した語 ${c.dn+c.ln} / ${c.n}・定着 ${c.dn}"><span><b class="d" style="height:${c.dn/c.n*100}%"></b><b class="l" style="height:${c.ln/c.n*100}%"></b></span><em class="num">${c.from}</em></div>`).join('')}</div>`;
+    const note=cur>=0?`<p class="roadnote">いまは 銀 ${ch[cur].lbl} のあたり。新しい語は本の順に出ます</p>`:`<p class="roadnote">銀の新しい語は出終わりました。あとは復習で定着させます${GOLD.some(w=>!CS()[w.key])?'（「つづける」の新しい語は、金のフレーズの残りへ進みます）':''}</p>`;
+    const fc=ALL.some(w=>!CS()[w.key])?`<div class="fc" id="fc">${fcInner(sn)}</div>`:'';
+    return `<section class="block plane mint"><h2>いまの目標</h2><div class="card"><div class="stage">${hero}</div>${road}${note}${fc}</div></section>`}
   const {stats,gi,ni,offer,startI,lastCl,anySel}=sn,cl=clNow();
   const road=STAGES.map((id,i)=>{const x=stats[i],state=cl.includes(id)?'done':S.set.decks.includes(id)?'on':'lock';
     const prev=STAGES[i-1],rw=i?(cl.includes(prev)?100:Math.round(stats[i-1].pct*100)):0;
@@ -18214,7 +18305,7 @@ function stageHTML(sn,active){
       +(offer?`<button class="cta" id="nextStage" data-id="${STAGES[ni]}" data-unlock="1" style="margin-top:16px"><span>${STAGES[ni]}点レベルへ進む</span></button>`
         :ni>0?`<p class="roadnote">定着が80%になると、${STAGES[ni]}点レベルへ進めます（いま ${pct}%）。</p>`:'');
   }else if(startI<0){hero=`${RING_DONE}<div><b>990点レベルまで達成</b><span>復習で維持しましょう</span></div>`}
-  else if(!anySel){hero=`${RING_NONE}<div><b>レベルが選ばれていません</b><span>いまは補助の単語・銀のフレーズのうち、選んだものから新しい語が出ます。</span></div>`;
+  else if(!anySel){hero=`${RING_NONE}<div><b>レベルが選ばれていません</b><span>いまは補助の単語のうち、選んだものから新しい語が出ます。</span></div>`;
     foot=`<button class="cta" id="nextStage" data-id="${STAGES[startI]}" style="margin-top:16px"><span>${STAGES[startI]}点レベルを始める</span></button>`}
   else{const L=STAGES[lastCl],s=stats[lastCl];hero=`${RING_DONE}<div><b>${L}点レベル 達成</b><span class="num">定着 ${s.dn} / ${s.n}</span></div>`;
     foot=`<button class="cta" id="nextStage" data-id="${STAGES[startI]}" data-unlock="1" style="margin-top:16px"><span>${STAGES[startI]}点レベルを始める</span></button>`}
@@ -18227,12 +18318,14 @@ const FCP=[20,50,100,200];let fcPick=0; // words a day tried on the home (0 = ow
 function fcPace(){let n=0;for(let i=0;i<7;i++)n+=nwOf(peekDay(today()-i));return n/7}
 function fcInner(sn=stageNow()){
   const mine=fcPace(),pace=fcPick||mine||S.set.batch,date=n=>mvDate(dkey(today()+Math.ceil(n/pace)));
-  let cum=0;const rows=STAGES.map(id=>{const l=DECKS.find(d=>d.id===id).items.filter(w=>!CS()[w.key]).length;cum+=l;return{id,lbl:id+'点',l,cum}});
-  const all=ALL.filter(w=>!CS()[w.key]).length;rows.push({id:'all',lbl:'全部',sub:'補助の単語も',l:all,cum:all});
-  const head=rows.slice(Math.max(0,sn.gi)).find(r=>r.l>0)||rows[rows.length-1];
+  const sv=book()==='silver';let cum=0;
+  const rows=sv?svChunks().filter((c,i,a)=>c.nw>0||i===a.length-1).slice(0,1).map(c=>({id:'svc',lbl:'銀 '+c.lbl,l:c.nw,cum:c.nw})).concat((()=>{const l=SILVER.filter(w=>!CS()[w.key]).length;return[{id:'sv',lbl:'銀のフレーズ',l,cum:l}]})())
+    :STAGES.map(id=>{const l=DECKS.find(d=>d.id===id).items.filter(w=>!CS()[w.key]).length;cum+=l;return{id,lbl:id+'点',l,cum}});
+  const all=ALL.filter(w=>!CS()[w.key]).length;rows.push({id:'all',lbl:sv?'金と銀の全部':'全部',sub:sv?'重なりは1回':'補助・銀だけの語も',l:all,cum:all});
+  const head=sv?(rows.find(r=>r.id==='sv'&&r.l>0)||rows[rows.length-1]):rows.slice(Math.max(0,sn.gi)).find(r=>r.l>0)||rows[rows.length-1];
   const fmt=v=>v>=10?Math.round(v):Math.round(v*10)/10;
   const lead=fcPick?`1日 <b class="num">${fcPick}</b> 語なら`:'このペースなら';
-  const what=head.id==='all'?'<b>全部の語</b>':`<b>${head.lbl}</b>レベルの語`;
+  const what=head.id==='all'?'<b>全部の語</b>':head.id==='sv'?'<b>銀のフレーズ</b>の1000語':`<b>${head.lbl}</b>レベルの語`;
   const why=fcPick?'':mine?`ペース：直近7日の平均で 1日 約${fmt(mine)}語`:`直近7日に新しく覚えた語がまだないので、「1回に覚える語数」の ${S.set.batch}語を1日1回やる前提で出しています`;
   return `<p class="fchead">${lead}、${what}を学び終えるのは <b class="num">${date(head.cum)}</b>ごろ</p>${why?`<p class="fcsub">${why}</p>`:''}
     <div class="fclab">1日に覚える語数を変えると</div><div class="seg" id="fcSeg" role="group" aria-label="1日に覚える語数">${[0,...FCP].map(v=>`<button data-p="${v}" aria-pressed="${fcPick===v}">${v||'いま'}</button>`).join('')}</div>
@@ -18332,7 +18425,6 @@ function renderHome(){
   const now=new Date(Date.now());const wd='日月火水木金土'[now.getDay()];
   const acc=td.r?Math.round(td.c/td.r*100):null;
   const weak=ALL.filter(w=>st(w)==='weak').length;
-  const totalDone=ALL.filter(w=>st(w)==='done').length;
   const sk=streak(),learned=learnedCount(),sn=stageNow();
   const tomorrow=ALL.filter(w=>{const c=CS()[w.key];return c&&c.d<=today()+1}).length;
   const N=v=>`<span class="n" data-count="${v}" style="min-width:${String(v).length}ch">${v}</span>`;
@@ -18352,10 +18444,15 @@ function renderHome(){
   if(starN)sub.push(`<button class="stars" id="goStar"><b>${STAR}苦手だけテスト${starN>STARMAX?`<small>${STARMAX}語ずつ</small>`:''}</b><span>${starN}語</span></button>`);
   if(PTLIST.length)sub.push(`<button id="goParts"><b>パーツで覚える<small>re- などの部品ごとに</small></b><span>›</span></button>`);
   if(weak)sub.push(`<button class="weak" id="goWeak"><b>要注意を練習</b><span>${weak}語</span></button>`);
-  const mode=S.set.mode;
+  const mode=S.set.mode,bk=book();
   const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
-  const cnt=st=>{let n=0;for(const k in st)if(own(BYKEY,k))n++;return n};
-  const modes=`<h3 class="mhead">形式<small>1回の中で混ぜません・記録は別々</small></h3><div class="modes lanes" role="group" aria-label="形式">${MODES.map(m=>{const ok=laneOn(m);return `<button class="mode" data-mode="${m}" aria-pressed="${mode===m}"${ok?'':' aria-disabled="true"'}><b>${CHK}${LANES[m].n}</b><small class="num">${ok?`${cnt(S[LANES[m].st])} / ${laneTotal(m)}語`:m==='snd'?'音が出ません':'準備中'}</small></button>`}).join('')}</div><p class="mnote" id="mnote">${modeNote(mode)}</p>`;
+  const bws=bk==='silver'?SILVER:GOLD,cnt=(st,m)=>bws.reduce((n,w)=>n+(own(st,w.key)?1:0),0),ltot=m=>bws.reduce((n,w)=>n+(laneOK(w,m)?1:0),0);
+  const modes=`<h3 class="mhead">形式<small>1回の中で混ぜません・形式ごとに記録は別</small></h3><div class="modes lanes" role="group" aria-label="形式">${MODES.map(m=>{const ok=laneOn(m);return `<button class="mode" data-mode="${m}" aria-pressed="${mode===m}"${ok?'':' aria-disabled="true"'}><b>${CHK}${LANES[m].n}</b><small class="num">${ok?`${cnt(S[LANES[m].st],m)} / ${ltot(m)}語`:m==='snd'?'音が出ません':'準備中'}</small></button>`}).join('')}</div><p class="mnote" id="mnote">${modeNote(mode)}</p>`;
+  const bkN=ws=>ws.reduce((n,w)=>n+(CS()[w.key]?1:0),0);
+  const both=SILVER.filter(w=>!isSilver(w.deck.id)).length,nextSv=SILVER.find(w=>!CS()[w.key]&&laneOK(w));
+  const bnote=bk==='silver'?(nextSv?`銀の本の順に出ます。次は <b>銀 ${svNo(nextSv)}</b> から。`:'銀の新しい語は出終わりました。')+`金と重なる${both}語は、どちらで覚えても1回で済みます`
+    :`600 → 730 → 860 → 990点の順に出ます。銀と重なる${both}語は、どちらで覚えても1回で済みます`;
+  const books=`<h3 class="mhead">覚える本<small>新しい語をどちらの本から出すか</small></h3><div class="books" role="group" aria-label="覚える本">${[['gold',GOLD],['silver',SILVER]].map(([b,ws])=>`<button class="bookb ${b}" data-book="${b}" aria-pressed="${bk===b}"><b><i class="medal" aria-hidden="true"></i>${BOOKN[b]}</b><small class="num">${bk===b?'選択中・':''}${bkN(ws)} / ${ws.length}語</small></button>`).join('')}</div><p class="mnote bnote">${bnote}</p>`;
   let bars='';const max=Math.max(10,...Array.from({length:14},(_,i)=>peekDay(today()-13+i).r));
   for(let i=0;i<14;i++){const n=today()-13+i,r=peekDay(n).r;bars+=`<div title="${dkey(n)}：${r}回"><span class="${i===13?'td':r?'on':''}" style="height:${Math.max(3,r/max*58)}px"></span><em>${new Date(n*DAY).getUTCDate()}</em></div>`}
   const deckRow=d=>{const n=d.items.length;let dn=0,ln=0;d.items.forEach(w=>{const s=st(w);if(s==='done')dn++;else if(s!=='new')ln++});
@@ -18373,6 +18470,7 @@ function renderHome(){
       <h1 class="headline">${head}</h1>
     </div>
     <div class="card float">
+      ${SILVER.length?books:''}
       ${total>0?`<div class="breakdown"><span><i class="k2"></i>復習<b>${due}</b></span>${shortN?`<span><i class="k3"></i>短い復習<b>${shortN}</b></span>`:''}<span><i class="k1"></i>新しい語<b>${nl}</b></span>${nl<want?`<span>復習が多いので新しい語は${nl}語</span>`:''}${dueAll>REVCAP?`<span>残り${dueAll-REVCAP}語は明日以降</span>`:''}</div>`:''}
       <div class="soon" id="soon">${soonText()}</div>
       ${ltHTML}
@@ -18396,12 +18494,15 @@ function renderHome(){
   <div class="block folds">
   ${PTLIST.length?`<details class="fold" id="ptFold"><summary>パーツで覚える<small>${PTLIST.length}パーツ</small></summary><div class="in">
     <p>re-（もう一度）のような語の部品ごとに、同じ部品をもつ語をまとめて覚えます。選ぶと、まだの語から暗記 → テストします。</p><div id="ptIn">${ptListHTML()}</div></div></details>`:''}
-  <details class="fold"><summary>レベル・補助・銀のフレーズ<small>定着 ${totalDone} / ${ALL.length}</small></summary><div class="in">
+  ${bk==='silver'?`<details class="fold"><summary>銀のフレーズの進み具合<small>学習 ${bkN(SILVER)} / ${SILVER.length}</small></summary><div class="in">
+    <p>銀の本の順に、100語ずつの進み具合です。新しい語は 001 から順に出ます。金のフレーズと同じ語は、金で覚えた分もここに入ります。金のレベルの選択は、金に戻すとそのまま使えます。</p>
+    <div class="legend"><span><i style="background:var(--c3)"></i>定着</span><span><i style="background:#A9C0FA"></i>学習中</span><span><i style="background:var(--panel)"></i>未学習</span></div>
+    ${svChunks().map(c=>`<div class="deck"><div class="nm">銀 ${c.lbl}</div><div class="bar"><span class="d" style="width:${c.dn/c.n*100}%"></span><span class="l" style="width:${c.ln/c.n*100}%"></span></div><div class="ct num">定着 ${c.dn}・学習中 ${c.ln}・未学習 ${c.n-c.dn-c.ln}</div></div>`).join('')}</div></details>`
+  :`<details class="fold"><summary>レベルと補助の単語<small>定着 ${GOLD.filter(w=>st(w)==='done').length} / ${GOLD.length}</small></summary><div class="in">
     <p>「新しい語を出す」にしたものから、新しい語が順に出ます。レベルは 600 → 730 → 860 → 990 の順です。</p>
     <div class="legend"><span><i style="background:var(--c3)"></i>定着</span><span><i style="background:#A9C0FA"></i>学習中</span><span><i style="background:var(--panel)"></i>未学習</span></div>
     <h3 class="deckgrp">レベル</h3>${DECKS.filter(d=>STAGES.includes(d.id)).map(deckRow).join('')}
-    <h3 class="deckgrp">補助の単語</h3>${DECKS.filter(d=>!STAGES.includes(d.id)&&!isSilver(d.id)).map(deckRow).join('')}
-    ${DECKS.some(d=>isSilver(d.id))?`<h3 class="deckgrp">銀のフレーズ</h3><p class="cnote">銀のフレーズ1000語のうち、金のフレーズにない${DECKS.filter(d=>isSilver(d.id)).reduce((n,d)=>n+d.items.length,0)}語です。残りの語は上のレベル・補助の単語に入っていて、記録も同じです。</p>${DECKS.filter(d=>isSilver(d.id)).map(deckRow).join('')}`:''}</div></details>
+    <h3 class="deckgrp">補助の単語</h3>${DECKS.filter(d=>!STAGES.includes(d.id)&&!isSilver(d.id)).map(deckRow).join('')}</div></details>`}
   <details class="fold"><summary>覚え方のしくみ</summary><div class="in">
     <p>人は覚えたことを、20分で約4割、1時間で約半分忘れると言われます。そこで、新しく覚えた語とまちがえた語は、約20分後と約1時間後にもう一度出ます。</p>
     <p>そのあとは、語ごとに「覚えている見込み」が目標（いまは${pct(target())}%）まで下がるころに復習が来ます。正解するたびに、その語の覚えやすさに合わせて間隔がのびます。得意な語は早く間隔が開き、間違えた語は短く戻ります（翌日にもう一度）。「あやふや」は少しだけのびます。</p>
@@ -18410,7 +18511,8 @@ function renderHome(){
     <p>形式は5つ。1回の学習の中では、選んだ形式の問題しか出ません。「単語だけ」は英単語を見て意味を思い出し、自分で判定。「例文」は例文の穴埋め（Part 5）。「言い換え」は例文の語を同じ意味の言い方に置きかえる（Part 3・4・7 でよく出る言い換え）。「音」は読み上げを聞いて、似た音の語の中から選ぶ（Part 2 の引っかけ）。「間違い探し」は例文の中のまぎらわしい語を見つけて正しく直します。記録は形式ごとに別々です。</p>
     <p>「つづける」を押すだけで、次にやることを選びます。20分後の確かめ → 朝のテスト → 寝る前の3分（21時〜2時）→ 復習（忘れかけの語から20語ずつ）→ 新しい語の暗記 → テスト、の順です。2日以上あいて復習がたまったときは、まず忘れかけの20語だけにします。</p>
     <p>「合格」は、別々の日に3回正解すること（●●●）。同じ日に何度正解しても1回です。間違えると0に戻ります。3回の合格と、次の復習まで2週間以上あくことの両方で「定着」です。何度も間違えた語には、覚え方のヒントが出ます。</p>
-    <p>「まとめて覚える」は、選んだ語数をまず全部ながめて覚え（暗記）、そのあと全部まとめてテストします。暗記の途中では記録を付けません。テストで間違えた語は最後にもう一度出ます。選んだレベルの語が出終わると、次のレベル・補助の単語・銀のフレーズへ本の順に進みます。</p>
+    <p>「まとめて覚える」は、選んだ語数をまず全部ながめて覚え（暗記）、そのあと全部まとめてテストします。暗記の途中では記録を付けません。テストで間違えた語は最後にもう一度出ます。選んだ本（レベル）の語が出終わると、残りの語へ本の順に進みます。</p>
+    <p>「覚える本」で金のフレーズと銀のフレーズを切り替えられます。切り替わるのは新しい語の出どころだけで、復習は両方の語から出ます。2冊に共通の語は記録も1つです。</p>
     <p>レベルの定着が80%になると次のレベルへ進め、95%で「マスター」です。</p>
     <p class="cnote">いまの設定で、毎回正解した語の例（前の復習からの間隔。語ごとに変わります）</p>
     <div class="ladder">${ladderHTML()}</div></div></details>
@@ -18458,6 +18560,8 @@ $('#home').addEventListener('click',e=>{
   const fp=e.target.closest('#fcSeg button');if(fp){fcPick=+fp.dataset.p;const el=$('#fc');if(el)el.innerHTML=fcInner();return}
   const pr=e.target.closest('.ptrow');if(pr){startStudy({part:pr.dataset.pt});return}
   const pk=e.target.closest('#ptSeg button');if(pk){ptKind=pk.dataset.k;const el=$('#ptIn');if(el)el.innerHTML=ptListHTML();return}
+  const bb0=e.target.closest('.bookb');
+  if(bb0){if(book()!==bb0.dataset.book){S.set.book=bb0.dataset.book;S.set.t=Date.now();save();rememberFolds();animateHome=false;renderAll()}return}
   const md=e.target.closest('.mode');
   if(md){if(md.getAttribute('aria-disabled')==='true'){showNote(md.dataset.mode==='snd'?'この端末では英語の読み上げが使えません':'この形式は準備中です',2500,false);return}if(S.set.mode!==md.dataset.mode){S.set.mode=md.dataset.mode;S.set.t=Date.now();save();rememberFolds();renderAll()}return} // each course has its own record: redraw everything
   const bb=e.target.closest('#batch button');if(bb){S.set.batch=+bb.dataset.b;S.set.t=Date.now();save();rememberFolds();renderHome();return}
@@ -18535,7 +18639,8 @@ function mvClean(o){
   if(FLIPS.includes(s.flipS))R.set.flipS=s.flipS;
   if(MODES.includes(s.mode))R.set.mode=s.mode;
   if(RETS.includes(s.ret))R.set.ret=s.ret;
-  if(Array.isArray(s.decks)){const d=DECKS.map(x=>x.id).filter(id=>s.decks.includes(id));if(d.length)R.set.decks=d}
+  if(Array.isArray(s.decks)){const d=DECKS.map(x=>x.id).filter(id=>s.decks.includes(id)&&!isSilver(id));if(d.length)R.set.decks=d;if(!BOOKS.includes(s.book)&&s.decks.some(isSilver))R.set.book='silver'}
+  if(BOOKS.includes(s.book))R.set.book=s.book;
   R.set.cleared=Array.isArray(s.cleared)?CLIDS.filter(id=>s.cleared.includes(id)):[];
   if(R.legacyEn){delete R.legacyEn;R.set.cleared=[...new Set(R.set.cleared.map(id=>/^en:/.test(id)?id:'en:'+id))]}
   return R}
@@ -18633,14 +18738,14 @@ $('#home').addEventListener('change',async e=>{if(e.target.id!=='mvFile')return;
 let fStat='all',fDeck='all',limit=80,openKey=null;
 function renderWords(){
   {const h=document.querySelector('#words h2');if(h)h.textContent='単語の一覧・'+laneName(S.set.mode)}
-  const counts={all:ALL.length,star:starList().length,new:0,learn:0,done:0,weak:0};ALL.forEach(w=>counts[st(w)]++);
+  const inF=ALL.filter(w=>inFilt(w,fDeck)),counts={all:inF.length,star:inF.filter(w=>starred(w.key)).length,new:0,learn:0,done:0,weak:0};inF.forEach(w=>counts[st(w)]++);
   $('#fStat').innerHTML=[['all','すべて'],['star','苦手'],['weak','要注意'],['learn','学習中'],['done','定着'],['new','未学習']].map(([k,l])=>`<button data-s="${k}" aria-pressed="${fStat===k}">${l} <span class="num">${counts[k]}</span></button>`).join('');
-  $('#fDeck').innerHTML=[['all','全レベル'],...DECKS.map(d=>[d.id,d.name])].map(([k,l])=>`<button data-d="${k}" aria-pressed="${fDeck===k}">${esc(l)}</button>`).join('');
+  $('#fDeck').innerHTML=DFILT().map(([k,l])=>`<button data-d="${k}" aria-pressed="${fDeck===k}">${esc(l)}</button>`).join('');
   fillWords();
 }
 function fillWords(){
   const q=$('#q').value.trim().toLowerCase();
-  let items=ALL.filter(w=>(fDeck==='all'||w.deck.id===fDeck)&&(fStat==='all'||(fStat==='star'?starred(w.key):st(w)===fStat))&&(!q||w.en.toLowerCase().includes(q)||w.ja.includes(q)));
+  let items=filtSort(ALL,fDeck).filter(w=>inFilt(w,fDeck)&&(fStat==='all'||(fStat==='star'?starred(w.key):st(w)===fStat))&&(!q||w.en.toLowerCase().includes(q)||w.ja.includes(q)));
   const box=$('#wlist');
   if(!items.length){box.innerHTML=`<div class="empty">${q?'見つかりませんでした':'この条件の語はまだありません'}</div>`;return}
   box.innerHTML=items.slice(0,limit).map(wordRow).join('')+(items.length>limit?`<button class="more" id="more">続きを表示（残り ${items.length-limit} 語）</button>`:'');
@@ -18648,7 +18753,7 @@ function fillWords(){
 function wordRow(w){const s=st(w),c=CS()[w.key],open=openKey===w.key,m=S.memo[w.key],mid='memo-'+w.key.replace(':','-');
   const r=c?pct(recall(c)):0,rb=c?`<span class="rbar s-${s}" role="img" aria-label="覚えている見込み ${r}%"><i style="width:${r}%"></i></span>`:'';
   return `<div class="w" data-key="${w.key}"><button class="row" aria-expanded="${open}"><span class="en">${esc(w.en)}</span><span class="side"><span class="pill p-${s}">${STL[s]}</span>${rb}</span><span class="ja">${esc(w.ja)}</span></button><button class="wstar" data-act="star" aria-pressed="${starred(w.key)}" aria-label="苦手の印">${STAR}</button>
-  ${open?`<div class="detail">${ptHTML(w)}<div class="meta">${c?`${dotsHTML(c.b)}<span>覚えている見込み ${r}%</span><span>次の復習：${ago(c.d)}</span><span>まちがい ${c.l}回</span>`:'<span>まだ学習していません</span>'}<span>${esc(w.deck.name)}</span></div>${c?`<div><button class="sbtn" data-act="curve">記憶の曲線と今の位置</button></div>`:''}
+  ${open?`<div class="detail">${ptHTML(w)}<div class="meta">${c?`${dotsHTML(c.b)}<span>覚えている見込み ${r}%</span><span>次の復習：${ago(c.d)}</span><span>まちがい ${c.l}回</span>`:'<span>まだ学習していません</span>'}<span>${esc(w.deck.name)}</span>${SVNO.has(w.key)?`<span>銀 ${svNo(w)}</span>`:''}</div>${c?`<div><button class="sbtn" data-act="curve">記憶の曲線と今の位置</button></div>`:''}
   ${exHTML(w)}${ex2HTML(w)}<div><button class="sbtn" data-act="say">${SPK}発音を聞く</button></div>
   <label style="font-size:.8rem;color:var(--sub)" for="${mid}">自分の覚え方メモ（学習中にも表示されます）</label>
   <textarea class="memo" id="${mid}" maxlength="300" placeholder="例：ex（外へ）+ pire（息）→ 息が切れる → 期限が切れる">${esc(m&&m.x?m.x:'')}</textarea></div>`:''}</div>`}
@@ -18686,7 +18791,7 @@ const inDays=x=>x<1/24?'1時間以内':x<1?`約${Math.round(x*24)}時間`:x<30?`
 let mDeck='all',mAll=false,mSort='book',mDay=null,mRisk=15,mKey=null,mSheetT=null;
 const NTK='toeic-tango-ntime';
 const ntime=()=>{try{const v=+localStorage.getItem(NTK);return v>=5&&v<=23?v:8}catch(e){return 8}};
-function memWords(){return ALL.filter(w=>(mDeck==='all'||w.deck.id===mDeck)&&(mAll||CS()[w.key]))}
+function memWords(){return filtSort(ALL,mDeck).filter(w=>inFilt(w,mDeck)&&(mAll||CS()[w.key]))}
 function mapTiles(now=Date.now()){let ws=memWords();
   if(mSort==='low')ws=ws.map(w=>[CS()[w.key]?recall(CS()[w.key],now):-1,w]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
   return ws.map(w=>{const c=CS()[w.key];if(!c)return `<button class="mt" data-k="${w.key}" aria-label="${esc(w.en)} 未学習"></button>`;const r=recall(c,now);
@@ -18745,7 +18850,7 @@ function renderMem(){const now=Date.now(),learned=learnedCount(),cn=laneName();
     <p class="lead">${learned?`学習した ${learned} 語の「覚えている見込み」。色は今この瞬間の値で、開いている間も動きます。`:'まだ学習した語がありません。覚えると、ここに1語ずつ色の付いた四角が並びます。'}</p>
     <div class="card"><h3 class="mh">記憶の地図<small>押すとその語の曲線</small></h3>
       <div class="mleg" id="mLeg">${mapLegend(now)}</div>
-      <div class="chips mchips" id="mDeck">${[['all','全レベル'],...DECKS.map(d=>[d.id,d.name])].map(([k,l])=>`<button data-d="${k}" aria-pressed="${mDeck===k}">${esc(l)}</button>`).join('')}</div>
+      <div class="chips mchips" id="mDeck">${DFILT().map(([k,l])=>`<button data-d="${k}" aria-pressed="${mDeck===k}">${esc(l)}</button>`).join('')}</div>
       <div class="seg mseg" id="mOpt"><button data-o="book" aria-pressed="${mSort==='book'}">本の順</button><button data-o="low" aria-pressed="${mSort==='low'}">低い順</button><button data-o="all" aria-pressed="${mAll}">未学習も</button></div>
       <div class="mmap" id="mMap">${mapTiles(now)}</div></div>
   </section>
@@ -18967,7 +19072,7 @@ function kindLabel(item){const map={memo:'覚える',intro:'新しい語',check:
   const c=CS()[item.w.key];
   const pre=item.round?'もう1周 · ':item.again?'確かめ · ':item.retry?'もう一度 · ':item.short?'短い復習 · ':item.extra?'見直し · ':item.isNew?'新しい語 · ':'';
   const sb=`<button class="wkb" id="wkb" aria-pressed="${starred(item.w.key)}" aria-label="苦手の印"${item.kind==='memo'||item.kind==='intro'?'':' hidden'}>${STAR}苦手</button>`;
-  return `<div class="kind"><b style="${item.kind==='intro'?'color:var(--ink)':''}">${pre}${map[item.kind]}</b><span>${sess&&sess.mode==='en'&&!/^\d/.test(item.w.deck.name)?'':esc(item.w.deck.name)}${c?(sess&&sess.mode==='en'&&!/^\d/.test(item.w.deck.name)?'':' · ')+dotsHTML(c.b)+passHTML(c):''}${sb}</span></div>`}
+  return `<div class="kind"><b style="${item.kind==='intro'?'color:var(--ink)':''}">${pre}${map[item.kind]}</b><span>${sess&&sess.mode==='en'&&!/^\d/.test(item.w.deck.name)?'':esc(srcName(item.w))}${c?(sess&&sess.mode==='en'&&!/^\d/.test(item.w.deck.name)?'':' · ')+dotsHTML(c.b)+passHTML(c):''}${sb}</span></div>`}
 
 function bumpBar(){if(sess.batch){const b=sess.batch;$('#sBar').style.width=Math.min(100,(qi+1-b.base)/Math.max(1,Q.length-b.base)*100)+'%';return}
   if(sess.endless){$('#sBar').style.width=((sess.q%20||20)/20*100)+'%';$('#sCount').textContent=`${sess.q%20||20} / 20`;return}

@@ -181,6 +181,27 @@ def main():
         body = src[a:b]
         lead = '\n' if body.startswith('\n') else ''
         src = src[:a] + lead + strip_sv(body) + ''.join(l + '\n' for l in out[name]) + src[b:]
+    # SVORDER: the whole silver book (tools/silver/words.txt, 1000 words) in its own order, as keys. A word the app
+    # already had keeps that key (first deck that has it), the others are the sv keys written above.
+    a, b = block(src, 'RAW')
+    first, deck, n = {}, None, 0
+    for line in src[a:b].split('\n'):
+        line = line.strip()
+        if not line:
+            continue
+        if line[0] == '#':
+            deck, n = line[1:].split('|')[0], 0
+            continue
+        first.setdefault(line.split('|')[0].strip().lower(), '%s:%d' % (deck, n))
+        n += 1
+    book = [w.strip() for w in open(os.path.join(SV, 'words.txt'), encoding='utf-8') if w.strip()]
+    lost = [w for w in book if w.lower() not in first]
+    if lost:
+        sys.exit('中止：銀の語が RAW に見つかりません: %s' % ', '.join(lost[:20]))
+    order = [first[w.lower()] for w in book]
+    a, b = block(src, 'SVORDER')
+    src = src[:a] + '\n' + ''.join(','.join(order[i:i + 20]) + '\n' for i in range(0, len(order), 20)) + src[b:]
+    print('銀の本の順: %d 語（うち sv の語 %d）' % (len(order), sum(k.startswith('sv') for k in order)))
     with open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8') as fh:
         fh.write(src)
     ver = hashlib.sha1(src.encode('utf-8')).hexdigest()[:10]
