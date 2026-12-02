@@ -14319,8 +14319,8 @@ function flowPlan(now=Date.now()){
   const la=lastActive();
   if(due.length>30&&!(peekDay().r>0)&&la!==null&&t-la>=2)return{opt:{keys:byR(due).slice(0,FLOWN),bk:'back'},label:`おかえりなさい：まず忘れかけの${FLOWN}語だけ`,why:`たまった ${due.length}語は気にしなくて大丈夫。少しずつ戻します`};
   if(due.length)return{opt:{keys:byR(due).slice(0,FLOWN),bk:'due'},label:`復習 ${Math.min(FLOWN,due.length)}語をテスト`,why:due.length>FLOWN?`忘れかけの語から。残り ${due.length-FLOWN}語は次の「つづける」で`:'忘れかけの語から'};
-  const pool=batchPool().length;if(pool)return{opt:{batch:true},label:`新しい ${Math.min(S.set.batch,pool)}語：暗記 → テスト`,why:'全部ながめてから、全部テスト'};
-  if(learned.length)return{opt:{keys:byR(learned).slice(0,10),bk:'extra'},label:'見直し：忘れかけの10語をテスト',why:'今日の分はおわりました'};
+  const pool=batchPool().length,left=Math.max(0,S.set.goal-nwOf(peekDay()));if(pool&&left)return{opt:{batch:true,cap:left},label:`新しい ${Math.min(S.set.batch,pool,left)}語：暗記 → テスト`,why:'全部ながめてから、全部テスト'};
+  if(learned.length)return{opt:{keys:byR(learned).slice(0,10),bk:'extra'},label:'見直し：忘れかけの10語をテスト',why:pool&&!left?`今日の新しい語は目標の ${S.set.goal}語に届きました`:'今日の分はおわりました'};
   return null}
 function newToday(due){ // fewer new words when reviews pile up
   let n=Math.max(0,S.set.goal-nwOf(peekDay()));if(due>REVCAP)n=0;else if(due>30)n=Math.min(n,5);return Math.min(n,newPool().length)}
@@ -14986,8 +14986,8 @@ function startStudy(opt){
   sessCourse=null;clearTimeout(sumFxT);let q=[];const t=today();
   if(opt.weak){q=shuffle(ALL.filter(w=>st(w)==='weak')).slice(0,30).map(w=>({w,kind:CS()[w.key].b>=2&&canCz(w)&&CS()[w.key].ld!==today()&&Math.random()<czRate(w)?'cloze':Math.random()<.5?'check':'rev',drill:true}))}
   else if(opt.batchKeys){q=opt.batchKeys.map(k=>BYKEY[k]).filter(Boolean).map(w=>({w,kind:'memo'}))}
-  else if(opt.batch){q=batchPool().slice(0,S.set.batch).map(w=>({w,kind:'memo'}))}
-  else if(opt.part){const ws=ptWords(opt.part),nw=ws.filter(w=>!CS()[w.key]);
+  else if(opt.batch){q=batchPool().slice(0,Math.min(S.set.batch,opt.cap||Infinity)).map(w=>({w,kind:'memo'}))}
+  else if(opt.part){const ws=ptWords(opt.part).filter(w=>laneOK(w)||CS()[w.key]),nw=ws.filter(w=>!CS()[w.key]);
     q=nw.length?[...nw,...ws.filter(w=>CS()[w.key])].slice(0,S.set.batch).map(w=>({w,kind:'memo'})):testItems(shuffle(ws).slice(0,S.set.batch),S.set.mode)}
   else if(opt.star){q=testItems(shuffle(starList()).slice(0,STARMAX),S.set.mode)}
   else if(opt.keys){q=testItems(opt.keys.map(k=>BYKEY[k]).filter(Boolean),S.set.mode)}
