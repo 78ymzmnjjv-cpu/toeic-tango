@@ -41,6 +41,13 @@
   --bounce:linear(0,.102,.343,.631,.894,1.091,1.206,1.243,1.221,1.164,1.095,1.03,.98,.951,.941,.945,.959,.976,.992,1.004,1.012,1.014,1.013,1.01,1.006,1.002,.999,.997,.997,1)}}
 html[data-time="day"]{--hero:linear-gradient(165deg,#FFE4D6 0%,#EEF2FF 52%,#DCE8FF 100%);--halfc:#BFD3FF}
 html[data-time="night"]{--hero:linear-gradient(160deg,#C8D6FF 0%,#D6D0FA 58%,#E3DBFF 100%);--halfc:#9F8EF0;--quarterc:#5D72E6}
+:root{--bk:#E0A514;--bk-line:#EBC35C}
+html[data-book="silver"]{--bk:#8D97AF;--bk-line:#B9C1D3}
+html[data-book="gold"]{--hero:linear-gradient(160deg,#FFE4A6 0%,#FFF1D2 52%,#FFE5D4 100%);--halfc:#FFD677}
+html[data-book="gold"][data-time="day"]{--hero:linear-gradient(165deg,#FFEAB8 0%,#FFF6E0 52%,#FDEBD7 100%);--halfc:#FFDC86}
+html[data-book="gold"][data-time="night"]{--hero:linear-gradient(160deg,#EEDFAE 0%,#E2D9F2 60%,#E6DEFF 100%);--halfc:#D4BC70}
+html[data-book="silver"]{--hero:linear-gradient(160deg,#D8DFEE 0%,#EEF1F7 52%,#E3E8F3 100%);--halfc:#B8C2DA}
+html[data-book="silver"][data-time="night"]{--hero:linear-gradient(160deg,#C9D0E4 0%,#D8D3F3 60%,#E2DDFB 100%);--halfc:#9EA8C8}
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{background:var(--bg);color:var(--ink);margin:0}
@@ -369,7 +376,7 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .kind > span{text-align:right}
 .kind .dots{margin-left:6px}
 .face{position:relative;border-radius:22px;padding:30px 20px 24px;text-align:center;min-height:270px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;background:#fff;
-  box-shadow:var(--shadow);touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:background-color .15s}
+  box-shadow:inset 0 4px 0 var(--bk-line),var(--shadow);touch-action:pan-y;user-select:none;-webkit-user-select:none;transition:background-color .15s}
 .face.short{min-height:170px;padding:22px 18px 18px}
 .face.short .big{font-size:clamp(2.1rem,9.5vw,2.9rem)}
 .face.short > .say:not(.huge){position:absolute;right:12px;top:12px;margin:0}
@@ -18952,6 +18959,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mKey)closeCurve()})
 let page='home';
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{flushMemos();rememberFolds();page=b.dataset.page;renderAll();window.scrollTo(0,0)}));
 function renderAll(){
+  document.documentElement.dataset.book=book();
   pendingRender=false;if(mKey&&page!=='mem'&&page!=='words')closeCurve();
   document.querySelectorAll('.nav button').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   $('#home').hidden=page!=='home';$('#words').hidden=page!=='words';$('#mem').hidden=page!=='mem';
