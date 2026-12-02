@@ -548,7 +548,10 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .in-study #home *,.in-study #home *::after{animation-play-state:paused!important}
 .study.open{animation:sheetIn .34s cubic-bezier(.2,.8,.2,1) backwards}
 .study.closing{animation:sheetOut .24s cubic-bezier(.5,0,.9,.4) both}
-.face.in,.face.back{animation:cardIn .5s var(--spring) backwards}
+.face.in{animation:cardIn .5s var(--spring) backwards}
+.face.next{animation:faceNext .26s cubic-bezier(.2,.75,.25,1) backwards}.face.back{animation:facePrev .26s cubic-bezier(.2,.75,.25,1) backwards}
+@keyframes faceNext{from{opacity:.35;transform:translateX(22px)}}@keyframes facePrev{from{opacity:.35;transform:translateX(-22px)}}
+.s-foot .choices{animation:halfIn .2s ease backwards}@keyframes halfIn{from{opacity:.45}}
 .mean.show{animation:ansIn .22s ease-out backwards}
 .choice{animation:fade .12s linear backwards}
 .choice.right{animation:fade .12s linear backwards,pop .4s var(--bounce)}
@@ -557,7 +560,7 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .choice.dim{animation:fade .12s linear backwards}
 .spark{animation:spark .55s cubic-bezier(.2,.7,.3,1) forwards}
 .grades button{animation:fade .12s linear backwards}
-#sBody.leaving,#sFoot.leaving{opacity:0;transition:opacity .12s linear}
+#sBody.leaving .face{opacity:.4;transform:translateX(-14px);transition:opacity .12s linear,transform .12s ease-in}#sFoot.leaving{pointer-events:none}
 .memohold{visibility:hidden;width:100%;display:flex;justify-content:center}.memohold.on{visibility:visible}
 .answerline.pre{visibility:hidden}
 .grades button:active,.primary:active,.choice:not(:disabled):active{transform:scale(.975)}
@@ -19202,7 +19205,7 @@ const w=cur.w,body=$('#sBody'),foot=$('#sFoot');let k=cur.kind,cz=null;
     if(k==='listen'||k==='snd')setTimeout(()=>{if(cur&&cur.w===w)speak(w.en)},150);else if(k==='check'&&S.set.auto)speak(w.en);
   }
 }
-function next(){qi++;showItem()}
+function next(){qi++;if(cardDir==='in')cardDir='next';showItem()}
 const laterTxt=()=>sess&&sess.batch?'最後にもう一度':'数問あとにもう一度';
 /* auto-flip (set study, memo step): the next card comes by itself. Tapping the card or 戻る pauses, tapping the card again
    resumes. After the last word the gate screen waits (the test never starts on its own). With the example course and
@@ -19266,9 +19269,9 @@ const shortCap=t=>t.replace('にもう一度','');
 function snapshot(){const k=cur.w.key,dk=dkey(today());return{qi,Q:Q.slice(),k,wk:WK()[k]?Object.assign({},WK()[k]):null,card:CS()[k]?JSON.parse(JSON.stringify(CS()[k])):null,day:S.days[dk]?Object.assign({},S.days[dk]):null,dk,fk:LTK(),fit:S.fit[LTK()]?JSON.parse(JSON.stringify(S.fit[LTK()])):null,sess:JSON.parse(JSON.stringify(sess))}}
 function selfGrade(g){if(!cur||!cur.revealed||cur.graded||Date.now()<(cur.lock||0))return;cur.graded=true;if(g===0)buzz(30);
   const item=cur,face=$('#face'),snap=snapshot();grade(item,g);bumpBar(); // B4: recorded at once; only the card change waits
-  const done=()=>{if(!studying||cur!==item)return;qi++;showItem();if(studying&&qi<Q.length){undoSnap=snap;showToast(['分からない','あやふや','分かった'][g],item.cap?item.cap[g]:whenNext(CS()[item.w.key]))}};
+  const done=()=>{if(!studying||cur!==item)return;qi++;cardDir='next';showItem();if(studying&&qi<Q.length){undoSnap=snap;showToast(['分からない','あやふや','分かった'][g],item.cap?item.cap[g]:whenNext(CS()[item.w.key]))}};
   if(RM.matches||!face){done();return}
-  face.classList.remove('in','back');face.classList.toggle('swipeR',g===2);face.classList.toggle('swipeL',g===0);
+  face.classList.remove('in','back','next');face.classList.toggle('swipeR',g===2);face.classList.toggle('swipeL',g===0);
   face.style.transition='transform .18s cubic-bezier(.4,0,1,1),opacity .18s,background-color .1s';face.style.opacity='0';
   face.style.transform=g===2?'translateX(110%) rotate(8deg)':g===0?'translateX(-110%) rotate(-8deg)':'translateY(24px)';
   gradeT=setTimeout(done,170)}
