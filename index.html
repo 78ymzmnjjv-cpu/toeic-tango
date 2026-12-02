@@ -474,6 +474,8 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .g2{background:var(--navy);border:0;color:#fff}
 .g2 small{opacity:.85}
 .primary{border:0;border-radius:999px;background:var(--navy);color:#fff;font-weight:700;padding:16px;min-height:56px;font-size:1rem;width:100%;font-family:var(--maru)}
+.swhint{display:none;font-size:.76rem;color:var(--sub);text-align:center;margin:10px 0 0}
+@media (hover:none),(pointer:coarse){.swhint{display:block}}
 .keys{font-size:.75rem;color:var(--hint);text-align:center}
 @media (hover:none),(pointer:coarse){.keys{display:none}}
 .toast{position:fixed;left:50%;transform:translateX(-50%);top:calc(env(safe-area-inset-top,0px) + 66px);z-index:30;background:var(--navy);color:#fff;border-radius:999px;padding:6px 6px 6px 16px;display:flex;gap:10px;align-items:center;font-size:.84rem;box-shadow:0 6px 18px -6px rgba(27,36,64,.25);white-space:nowrap;width:max-content;max-width:calc(100vw - 32px)}
@@ -19162,9 +19164,9 @@ const w=cur.w,body=$('#sBody'),foot=$('#sFoot');let k=cur.kind,cz=null;
   if(full&&k!=='memo'){if(cz)seen[cz.id]=1;else if(EXK[w.key])seen[w.key]=1} // every kind shows one sentence of this word (at once or after answering)
   body.classList.toggle('low',k!=='intro'&&k!=='memo'&&k!=='flip'&&k!=='flipr');cur.xt='';
   if(k==='memo'){ // set study, step 1: word and meaning together, no grading, back and forth freely
-    body.innerHTML=kindLabel(cur)+`<div class="face ${dir}" id="face"><div class="big" lang="en">${esc(w.en)}</div><div class="mean">${esc(w.ja)}</div>${ptHTML(w)}${laneMemo(w)}${hintHTML(w)}${full?exHTML(w)+memoLine(w)+`<button class="say" id="say" aria-label="発音を聞く">${SPK}</button>`:memoLine(w)}</div>`;
+    body.innerHTML=kindLabel(cur)+`<div class="face ${dir}" id="face"><div class="big" lang="en">${esc(w.en)}</div><div class="mean">${esc(w.ja)}</div>${ptHTML(w)}${laneMemo(w)}${hintHTML(w)}${full?exHTML(w)+memoLine(w)+`<button class="say" id="say" aria-label="発音を聞く">${SPK}</button>`:memoLine(w)}</div>${qi===sess.batch.base?'<p class="swhint" aria-hidden="true">カードを右へ払うと次、左へ払うと戻ります</p>':''}`;
     foot.innerHTML=afRowHTML()+`<div class="mrow"><button class="primary alt" id="bk"${qi<=sess.batch.base?' disabled':''}>戻る</button><button class="primary" id="nx">次へ</button></div><div class="keys">Enter・→ で次へ · ← で戻る</div>`;
-    $('#nx').onclick=next;$('#bk').onclick=()=>{if(S.set.flip)afPause();memoBack()};$('#face').onclick=e=>{if(e.target.closest('.say,.exen,.wkb'))return;if(S.set.flip)afToggle();else next()};
+    $('#nx').onclick=next;$('#bk').onclick=()=>{if(S.set.flip)afPause();memoBack()};$('#face').onclick=e=>{if(e.target.closest('.say,.exen,.wkb')||Date.now()-memoSwAt<400)return;if(S.set.flip)afToggle();else next()};bindMemoSwipe($('#face'));
     $('#afT').onclick=()=>{S.set.flip=!S.set.flip;S.set.t=Date.now();save();af.paused=false;afReset()};
     $('#afS').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.set.flipS=+b.dataset.s;S.set.t=Date.now();save();afReset()};
     if(full){$('#say').onclick=e=>{e.stopPropagation();speak(w.en,true)};if(S.set.auto)speak(w.en)}
@@ -19349,6 +19351,19 @@ function bindSwipe(el){let x0=null,dx=0,id=null;
     if(dx>90)selfGrade(2);else if(dx<-90)selfGrade(0)};
   el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end);
 }
+let memoSwAt=0;
+function bindMemoSwipe(el){let x0=null,y0=0,dx=0,id=null,ax=null;
+  const canBack=()=>!!sess&&!!sess.batch&&qi>sess.batch.base;
+  el.addEventListener('pointerdown',e=>{if(e.button>0||e.target.closest('.say,.exen,.wkb'))return;x0=e.clientX;y0=e.clientY;dx=0;id=e.pointerId;ax=null});
+  el.addEventListener('pointermove',e=>{if(x0===null||e.pointerId!==id)return;dx=e.clientX-x0;const dy=e.clientY-y0;
+    if(ax===null&&(Math.abs(dx)>8||Math.abs(dy)>8))ax=Math.abs(dx)>Math.abs(dy)?'x':'y';if(ax!=='x')return;
+    const v=dx<0&&!canBack()?dx*.2:dx;el.style.transition='none';el.style.transform=`translateX(${v*.7}px) rotate(${v*.018}deg)`});
+  const end=e=>{if(x0===null)return;const was=ax;x0=null;if(was!=='x'){el.style.transform='';return}
+    memoSwAt=Date.now();const go=e.type!=='pointercancel'&&cur&&cur.kind==='memo'?(dx>70?1:dx<-70&&canBack()?-1:0):0;
+    if(!go||RM.matches){el.style.transition='transform .2s var(--spring)';el.style.transform='';if(go>0)next();else if(go<0){if(S.set.flip)afPause();memoBack()}return}
+    const it=cur;el.style.transition='transform .14s ease-in,opacity .14s';el.style.opacity='.35';el.style.transform=`translateX(${go*70}%) rotate(${go*5}deg)`;
+    setTimeout(()=>{if(!studying||cur!==it)return;if(go>0)next();else{if(S.set.flip)afPause();memoBack()}},120)};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
 function sparkle(el){if(!el||RM.matches||document.visibilityState!=='visible')return;const cols=['var(--c1)','var(--c4)','#fff','var(--c2)','var(--c5)','#fff'];
   for(let j=0;j<8;j++){const a=j/8*Math.PI*2+.3,d=26+(j%3)*8,sp=document.createElement('i');sp.className='spark';
     sp.style.cssText=`--x:${30+(j%4)*8}px;--c:${cols[j%cols.length]};--dx:${Math.cos(a)*d}px;--dy:${Math.sin(a)*d*.7}px`;el.appendChild(sp);setTimeout(()=>sp.remove(),700)}}
