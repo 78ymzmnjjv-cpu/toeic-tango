@@ -1,0 +1,78 @@
+sv1:0|begin|
+sv1:1|company|
+sv1:2|order|My order number is 600 / place an order
+sv1:3|information|
+sv1:4|receive|
+sv1:5|need|
+sv1:6|travel|
+sv1:7|job|
+sv1:8|find|
+sv1:9|check|
+sv1:10|visit|
+sv1:11|also|
+sv1:12|sure|
+sv1:13|leave|
+sv1:14|sales|
+sv1:15|move|
+sv1:16|arrive|
+sv1:17|hold|Hold an event
+sv1:18|return|I'll return on Wednesday
+sv1:19|soon|
+sv1:20|able|
+sv1:21|few|
+sv1:22|pay|
+sv1:23|sell|
+sv1:24|several|
+sv1:25|hear|
+sv1:26|still|
+sv1:27|later|
+sv1:28|different|
+sv1:29|close|The hotel is close to the airport（近い）
+sv1:30|stay|
+sv1:31|already|
+sv1:32|factory|
+sv1:33|interested|
+sv1:34|choose|
+sv1:35|apartment|
+sv1:36|paper|She's filing some papers（書類）
+sv1:37|both|
+sv1:38|either|
+sv1:39|neither|
+sv1:40|ago|
+sv1:41|finish|
+sv1:42|hope|
+sv1:43|part|
+sv1:44|important|
+sv1:45|once|
+sv1:46|bring|
+sv1:47|become|
+sv1:48|ready|
+sv1:49|closed|Our stores are closed on weekends
+sv1:50|enter|
+sv1:51|happen|
+sv1:52|past|
+sv1:53|same|
+sv1:54|early|
+sv1:55|join|
+sv1:56|decide|
+sv1:57|enough|
+sv1:58|film|
+sv1:59|case|In that case
+sv1:60|meal|
+sv1:61|someone|
+sv1:62|always|
+sv1:63|piece|a piece of paper
+sv1:64|remember|
+sv1:65|dish|
+sv1:66|sound|That sounds great
+sv1:67|break|Let's take a lunch break
+sv1:68|seem|
+sv1:69|build|
+sv1:70|necessary|
+sv1:71|believe|
+sv1:72|grow|
+sv1:73|kind|What kind of business
+sv1:74|miss|I missed the train
+sv1:75|spend|
+sv1:76|busy|
+sv1:77|save|Save time and money

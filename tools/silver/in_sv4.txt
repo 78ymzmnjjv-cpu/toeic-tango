@@ -1,0 +1,111 @@
+sv4:0|collect|Collect information
+sv4:1|gather|Gather opinions
+sv4:2|unable|unable to attend
+sv4:3|officer|A bank officer
+sv4:4|role|Play an important role
+sv4:5|bit|I'm a bit late
+sv4:6|twice|Twice a year
+sv4:7|central|central London
+sv4:8|positive|positive results
+sv4:9|rather|It's rather cold
+sv4:10|surprised|surprised to hear that
+sv4:11|education|University education
+sv4:12|automobile|an automobile salesperson
+sv4:13|garage|a parking garage
+sv4:14|knowledge|Knowledge of computer software
+sv4:15|private|A private event
+sv4:16|realize|Realize a dream
+sv4:17|reply|Please reply to this email
+sv4:18|heating|heating system
+sv4:19|plastic|A plastic bag
+sv4:20|steel|Steel products
+sv4:21|distance|Long distance travel
+sv4:22|easily|get there easily
+sv4:23|pleasure|It was a pleasure working with you
+sv4:24|remain|Please remain seated
+sv4:25|carefully|Drive carefully
+sv4:26|common|Common mistakes
+sv4:27|compare|Compare two products
+sv4:28|electricity|The cost of electricity
+sv4:29|whole|The whole family
+sv4:30|abroad|Travel abroad
+sv4:31|borrow|borrow your pen
+sv4:32|bottom|The bottom of the form
+sv4:33|separate|separate offices
+sv4:34|formal|a formal request
+sv4:35|suit|This product will suit your needs
+sv4:36|worried|I'm really worried
+sv4:37|lift|They're lifting a desk
+sv4:38|respect|I have great respect for your work
+sv4:39|single|in a single day
+sv4:40|wing|the east wing of the building
+sv4:41|anywhere|I'm not going anywhere
+sv4:42|guess|I guess so
+sv4:43|length|The length of a story
+sv4:44|solve|solve the problem
+sv4:45|chapter|the first chapter
+sv4:46|custom|Custom designs（特注の）
+sv4:47|bright|A bright red dress
+sv4:48|century|two centuries
+sv4:49|scientific|scientific research
+sv4:50|match|a job that matches your skills
+sv4:51|object|A small metal object
+sv4:52|regard|He is highly regarded
+sv4:53|stair|Take the stairs
+sv4:54|cross|People are crossing the street
+sv4:55|divide|divided into three parts
+sv4:56|empty|The room is empty
+sv4:57|normal|Normal business hours
+sv4:58|waste|a waste of time
+sv4:59|grateful|grateful for all your help
+sv4:60|afterwards|meet each of you afterwards
+sv4:61|gain|Gain experience
+sv4:62|serious|A serious mistake
+sv4:63|exact|the exact date
+sv4:64|imagine|As you can imagine
+sv4:65|prove|The work proved difficult
+sv4:66|strength|Strengths and weaknesses
+sv4:67|location|
+sv4:68|interview|
+sv4:69|quality|
+sv4:70|advertisement|
+sv4:71|session|Attend a training session
+sv4:72|performance|a theater performance
+sv4:73|select|I was selected as the leader
+sv4:74|membership|
+sv4:75|cancel|
+sv4:76|per|$10 per person
+sv4:77|gallery|
+sv4:78|sponsor|
+sv4:79|reception|Attend a reception（歓迎会）
+sv4:80|campaign|
+sv4:81|replacement|
+sv4:82|employment|
+sv4:83|organization|
+sv4:84|senior|a senior sales manager
+sv4:85|technical|
+sv4:86|publication|
+sv4:87|operation|hours of operation
+sv4:88|exhibition|
+sv4:89|receipt|
+sv4:90|association|
+sv4:91|description|
+sv4:92|variety|
+sv4:93|response|
+sv4:94|expert|
+sv4:95|series|a new television series
+sv4:96|requirement|
+sv4:97|recommendation|
+sv4:98|promotion|
+sv4:99|celebration|
+sv4:100|coworker|They are my coworkers
+sv4:101|convention|a medical convention
+sv4:102|convenient|Convenient location
+sv4:103|exchange|Exchange a ticket
+sv4:104|government|a government official
+sv4:105|major|A major reason
+sv4:106|responsibility|Job responsibilities
+sv4:107|missing|My mobile phone is missing
+sv4:108|nearby|a hotel nearby
+sv4:109|honor|Honor Mr. Kato（表彰する）
+sv4:110|real estate|a real estate agency

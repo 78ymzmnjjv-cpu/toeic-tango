@@ -1,0 +1,716 @@
+R|sv1:0|始まる、始める
+E|sv1:0|The training session will **begin** at nine o'clock tomorrow morning.|研修は明日の朝9時に【始まります】。
+C|sv1:0|began|begun|beginning
+X|sv1:0|We should **begin** the meeting as soon as everyone arrives.|全員が到着したらすぐに会議を【始める】べきです。|began|begun|beginning
+X|sv1:0|The renovation of the lobby has **begun** this week.|ロビーの改装工事が今週【始まりました】。|begin|began|beginning
+P|sv1:0|The concert **began** at seven in the evening.|started|ended|moved|stopped
+S|sv1:0|begging|bargain|beguine
+F|sv1:0|The show will {begging} at noon.|begin|ショーは正午に始まります。
+H|sv1:0|begin-began-begun と a・u に変化する不規則動詞
+R|sv1:1|会社、同席、仲間
+E|sv1:1|This **company** has offered free shipping since last year.|この【会社】は昨年から送料無料を提供しています。
+C|sv1:1|companies|accompany|accompanied
+X|sv1:1|She has worked for a single **company** for ten years.|彼女は10年間ずっと1つの【会社】で働いています。|companies|accompany|accompanied
+X|sv1:1|Thank you for keeping me **company** during the long flight.|長いフライトの間、私の【相手をして】くれてありがとう。|companies|accompany|accompanied
+P|sv1:1|The **company** hired three new engineers last month.|firm|customer|supplier|visitor
+S|sv1:1|compass|comedy|compound
+F|sv1:1|Our {companion} was founded in 1998.|company|当社は1998年に設立されました。
+H|sv1:1|com（共に）＋pan（パン）→ パンを分ける仲間→会社
+R|sv1:2|注文、注文する、順序、命令する
+E|sv1:2|Please place an **order** before noon to receive free delivery.|送料無料にするには正午までに【注文して】ください。
+C|sv1:2|ordered|ordering|orders
+X|sv1:2|The customer cancelled an **order** for a new printer.|その客はプリンターの【注文】をキャンセルしました。|orders|ordered|ordering
+X|sv1:2|We need to **order** more paper before Friday.|金曜までにさらに紙を【注文する】必要があります。|orders|ordered|ordering
+P|sv1:2|The manager **ordered** the staff to leave the building.|instructed|allowed|invited|thanked
+S|sv1:2|border|odor|older
+F|sv1:2|Please place an {border} before noon.|order|正午までにご注文ください。
+H|sv1:2|「順序」が元の意味→命令→注文。in order to は「〜するため」
+R|sv1:3|情報、案内
+E|sv1:3|Please send me more **information** about your hotel packages.|ホテルのパッケージについての詳しい【情報】を送ってください。
+C|sv1:3|inform|informed|informative
+X|sv1:3|The **information** on the website is updated every Monday.|ウェブサイトの【情報】は毎週月曜日に更新されます。|inform|informed|informative
+X|sv1:3|For more **information**, please contact the front desk.|詳しい【情報】は、フロントにお問い合わせください。|informed|informing|informative
+P|sv1:3|The brochure contains useful **information** about local tours.|details|prices|discounts|invitations
+S|sv1:3|formation|inflation|invitation
+F|sv1:3|Please check the {formation} on the sign.|information|看板の情報を確認してください。
+H|sv1:3|inform の名詞形。数えられないので informations は×
+T|sv1:3|inin,form|information = in（中へ）＋ form（形）＋ -ation → 頭に形を入れること → 知らせる内容 → 情報
+R|sv1:4|受け取る、受ける
+E|sv1:4|Customers will **receive** a confirmation e-mail within an hour.|お客様は1時間以内に確認メールを【受け取ります】。
+C|sv1:4|received|receiving|receipt
+X|sv1:4|You must show your ticket to **receive** the discount.|割引を【受ける】には、チケットを提示しなければなりません。|received|receiving|receipt
+X|sv1:4|We have **received** your payment, thank you.|お支払いを【受け取りました】、ありがとうございます。|receive|receiving|receipt
+P|sv1:4|Ms. Lee **received** an award for her sales results.|got|bought|lost|made
+S|sv1:4|deceive|perceive|receipt
+F|sv1:4|We have {deceived} your order.|received|ご注文を受け取りました。
+H|sv1:4|re＋ceive（取る）→受け取る。cの後は ei
+R|sv1:5|必要とする、〜する必要がある
+E|sv1:5|We **need** to confirm the date of the seminar by Friday.|金曜までにセミナーの日程を確認する【必要があります】。
+C|sv1:5|needs|needing|needy
+X|sv1:5|Does she **need** a ride to the airport?|彼女は空港までの車が【必要です】か。|needs|needed|needing
+X|sv1:5|There is no **need** to bring your own tools.|ご自分の道具を持参する【必要】はありません。|needs|needy|needed
+P|sv1:5|Travelers **need** a valid passport to enter the country.|require|refuse|borrow|forget
+S|sv1:5|knead|neat|feed
+F|sv1:5|You {feed} to sign the form here.|need|ここに署名する必要があります。
+H|sv1:5|need to ＋原形。3単現は needs
+R|sv1:6|旅行する、出張する、移動する、旅行
+E|sv1:6|We will **travel** to Seoul next week to meet our clients.|来週、顧客に会うためソウルへ【出張します】。
+C|sv1:6|travels|traveled|traveling
+X|sv1:6|She hates to **travel** during the holiday season.|彼女は連休の時期に【旅行する】のが嫌いです。|travels|traveled|traveling
+X|sv1:6|Rising fuel costs have affected air **travel** this year.|燃料費の高騰は今年の航空【旅行】に影響しました。|traveler|traveled|traveling
+P|sv1:6|Our sales team **travels** to Europe every spring.|goes|writes|waits|talks
+S|sv1:6|trouble|travail|gravel
+F|sv1:6|We will {gravel} to Seoul next week.|travel|来週ソウルへ出張します。
+H|sv1:6|travail（苦労）と同語源→昔は大変な旅
+R|sv1:7|仕事、職、務め
+E|sv1:7|She applied for a **job** at a large travel agency.|彼女は大手旅行会社の【仕事】に応募しました。
+C|sv1:7|jobs|jobless|joblessness
+X|sv1:7|The **job** requires at least two years of experience.|その【仕事】には少なくとも2年の経験が必要です。|jobs|jobless|joblessness
+X|sv1:7|You did a great **job** on the presentation.|あなたはプレゼンで素晴らしい【仕事】をしました。|jobs|jobless|joblessness
+P|sv1:7|He is looking for a full-time **job** in sales.|position|vacation|salary|meeting
+S|sv1:7|jog|jab|joke
+F|sv1:7|She applied for a {jog} at a travel agency.|job|彼女は旅行会社の仕事に応募しました。
+H|sv1:7|job は数えられる（a job）。work は数えられない
+R|sv1:8|見つける、気づく、わかる
+E|sv1:8|Customers can easily **find** the information on our website.|お客様は当社のウェブサイトで簡単に情報を【見つける】ことができます。
+C|sv1:8|finds|finding|finder
+X|sv1:8|I couldn't **find** my badge anywhere in the office.|オフィスのどこにもバッジが【見つかり】ませんでした。|finds|found|finding
+X|sv1:8|She was happy to **find** a seat near the window.|彼女は窓際の席を【見つけられ】て喜んでいました。|finds|found|finding
+P|sv1:8|The inspector **found** several mistakes in the invoice.|discovered|repaired|ignored|printed
+S|sv1:8|fined|fond|fund
+F|sv1:8|Customers can easily {fund} the information.|find|お客様は簡単に情報を見つけられます。
+H|sv1:8|find-found-found。別語 found（創立する）と混同注意
+R|sv1:9|確認する、点検する、小切手、勘定書
+E|sv1:9|Please **check** the schedule before you book a meeting room.|会議室を予約する前に予定表を【確認して】ください。
+C|sv1:9|checks|checked|checking
+X|sv1:9|Staff must **check** in at the front desk every morning.|スタッフは毎朝、受付で【チェックインし】なければなりません。|checks|checked|checking
+X|sv1:9|The cashier gave me a **check** for the full amount.|レジ係は私に全額の【小切手】をくれました。|checks|checked|checking
+P|sv1:9|An engineer will **check** the machines tomorrow.|inspect|build|sell|move
+S|sv1:9|chick|chuck|chic
+F|sv1:9|Please {chick} the schedule before booking.|check|予約する前に予定表を確認してください。
+H|sv1:9|チェックする。小切手・勘定書も同じ綴り check
+R|sv1:10|訪問する、訪れる、訪問
+E|sv1:10|We would like to **visit** your factory next month.|来月、御社の工場を【訪問し】たいと思います。
+C|sv1:10|visits|visited|visiting
+X|sv1:10|The inspector made a short **visit** to the plant.|検査官は工場を短時間【訪問し】ました。|visits|visited|visiting
+X|sv1:10|The guests are **visiting** our head office on Tuesday.|客は火曜日に本社を【訪問します】。|visit|visited|visits
+P|sv1:10|Mr. Kim **visited** our branch last week.|stopped by|closed|joined|ordered
+S|sv1:10|visa|vista|vision
+F|sv1:10|We would like to {vision} your factory next month.|visit|来月、御社の工場を訪問したいと思います。
+H|sv1:10|vis（見る）→ 見に行く→訪問する
+T|sv1:10|vis|visit = vis（見る）＋ it（行く）→ 見に行く → 訪問する
+R|sv1:11|〜もまた、さらに
+E|sv1:11|Our store sells shoes and **also** offers repair services.|当店は靴を販売し、修理サービス【も】提供しています。
+C|sv1:11|although|either|too
+X|sv1:11|Ms. Park is a designer and **also** teaches at a local college.|パクさんはデザイナーで、【さらに】地元の大学で教えています。|too|either|while
+X|sv1:11|I will **also** attend the workshop on Thursday.|木曜日のワークショップに私【も】出席します。|too|besides|although
+P|sv1:11|He speaks English and **also** Korean.|additionally|never|rarely|seldom
+S|sv1:11|always|almost|alto
+F|sv1:11|Our store sells shoes and {almost} offers repair services.|also|当店は靴を販売し、修理サービスも提供しています。
+H|sv1:11|all＋so →「そのうえ」。also は動詞の前、too は文末
+R|sv1:12|確かな、確信して
+E|sv1:12|Please make **sure** that all the doors are locked before you leave.|帰る前にすべてのドアに鍵がかかっているか【確かめて】ください。
+C|sv1:12|surely|ensure|assure
+X|sv1:12|I am not **sure** which room the meeting is in.|会議がどの部屋なのか【よくわかり】ません。|surely|ensure|assure
+X|sv1:12|She is **sure** to get the promotion this year.|今年、彼女は【きっと】昇進するでしょう。|surely|ensure|insure
+P|sv1:12|I am **sure** that the shipment will arrive on time.|certain|worried|afraid|doubtful
+S|sv1:12|shore|shower|pure
+F|sv1:12|I am not {pure} which room the meeting is in.|sure|会議がどの部屋なのかよくわかりません。
+H|sv1:12|make sure＝確かめる。Sure! は「もちろん」
+R|sv1:13|出発する、去る、残す、休暇
+E|sv1:13|The next train will **leave** from platform three at ten.|次の電車は10時に3番線から【出発します】。
+C|sv1:13|leaves|left|leaving
+X|sv1:13|Please **leave** a message after the tone.|発信音の後に伝言を【残して】ください。|leaves|left|leaving
+X|sv1:13|She is on maternity **leave** until March.|彼女は3月まで産前産後【休暇】中です。|leaves|left|leaving
+P|sv1:13|The manager **left** the office early today.|departed|entered|cleaned|visited
+S|sv1:13|live|leaf|league
+F|sv1:13|The next train will {leaf} from platform three.|leave|次の電車は3番線から出発します。
+H|sv1:13|leave-left-left の不規則変化。leaf（葉）と混同注意
+R|sv1:14|売上、営業、販売
+E|sv1:14|Total **sales** rose sharply during the holiday season.|休暇シーズン中、総【売上】は大幅に伸びました。
+C|sv1:14|sell|sold|seller
+X|sv1:14|Ms. Ito works in **sales** at a software company.|イトウさんはソフトウェア会社で【営業】として働いています。|sell|sold|seller
+X|sv1:14|Our **sales** representatives will call you tomorrow.|当社の【営業】担当者が明日お電話します。|sell|sold|seller
+P|sv1:14|The shop's **sales** reached a record high in July.|revenue|wages|taxes|rents
+S|sv1:14|sails|sells|seals
+F|sv1:14|Total {sells} rose sharply during the holiday season.|sales|休暇シーズン中、総売上は大幅に伸びました。
+H|sv1:14|sell の名詞形。sales は複数形のまま「売上、営業」
+R|sv1:15|動く、移転する、動かす、引っ越す
+E|sv1:15|The company plans to **move** its headquarters to Osaka next year.|同社は来年、本社を大阪に【移転する】予定です。
+C|sv1:15|moves|moved|moving
+X|sv1:15|Could you **move** your car so the truck can pass?|トラックが通れるように、車を【動かして】いただけますか。|moves|moved|moving
+X|sv1:15|That was a smart **move** for the company.|それは会社にとって賢い【一手】でした。|moves|moved|moving
+P|sv1:15|We **moved** the meeting to Thursday.|shifted|attended|recorded|ended
+S|sv1:15|mood|movie|mop
+F|sv1:15|The company plans to {mood} its headquarters to Osaka.|move|同社は本社を大阪に移転する予定です。
+H|sv1:15|mov（動かす）→ movie は「動く絵」
+T|sv1:15|mot|move = mov（動かす）→ 動かす → 移動する、引っ越す
+R|sv1:16|到着する、着く
+E|sv1:16|Guests will **arrive** at the hotel around six o'clock.|宿泊客は6時ごろホテルに【到着します】。
+C|sv1:16|arrives|arrived|arriving
+X|sv1:16|Please **arrive** at least fifteen minutes before the interview.|面接の少なくとも15分前に【到着して】ください。|arrives|arrived|arriving
+X|sv1:16|Our package finally **arrived** yesterday.|荷物が昨日やっと【届きました】。|arrive|arrives|arriving
+P|sv1:16|The shipment **arrived** a day late.|reached|left|sold|cancelled
+S|sv1:16|derive|archive|alive
+F|sv1:16|Guests will {derive} at the hotel around six o'clock.|arrive|宿泊客は6時ごろホテルに到着します。
+H|sv1:16|ar（〜へ）＋rive（岸）→ 岸に着く→到着する
+R|sv1:17|開催する、持つ、保留する、保つ
+E|sv1:17|The city will **hold** an international food festival in May.|市は5月に国際食フェスティバルを【開催します】。
+C|sv1:17|holds|held|holding
+X|sv1:17|The seminar will be **held** in Conference Room B.|セミナーは会議室Bで【開催されます】。|hold|holds|holder
+X|sv1:17|Could you **hold** the line for a moment, please?|少々電話を切らずに【お待ち】いただけますか。|holds|held|holding
+P|sv1:17|The firm **holds** its annual meeting in March.|hosts|ends|skips|cancels
+S|sv1:17|hole|hood|hall
+F|sv1:17|The city will {hole} an international food festival in May.|hold|市は5月に国際食フェスティバルを開催します。
+H|sv1:17|hold-held-held。手に持つ→会を持つ＝開催する
+R|sv1:18|戻る、返す、返品する、返却
+E|sv1:18|I will **return** to the office on Wednesday afternoon.|水曜日の午後にオフィスに【戻ります】。
+C|sv1:18|returns|returned|returning
+X|sv1:18|Customers can **return** unused items within thirty days.|お客様は未使用品を30日以内に【返品する】ことができます。|returns|returned|returning
+X|sv1:18|The **return** policy is printed on the back of the receipt.|【返品】規定は領収書の裏に印刷されています。|returned|returning|returnable
+P|sv1:18|Mr. Wood **returned** the book to the library.|brought back|borrowed|lost|bought
+S|sv1:18|retain|retire|rerun
+F|sv1:18|I will {retire} to the office on Wednesday afternoon.|return|水曜日の午後にオフィスに戻ります。
+H|sv1:18|re（元へ）＋turn（回る）→ 元へ回る→戻る
+T|sv1:18|reback|return = re（元へ）＋ turn（回る）→ 元の所へ回る → 戻る、返す
+R|sv1:19|まもなく、すぐに
+E|sv1:19|Please call me as **soon** as you arrive at the airport.|空港に到着したら【すぐ】私に電話してください。
+C|sv1:19|sooner|soonest|noon
+X|sv1:19|The results will be announced **soon** after the meeting.|結果は会議の【直後に】発表されます。|sooner|soonest|sudden
+X|sv1:19|It is too **soon** to decide.|決めるにはまだ【早すぎ】ます。|sooner|soonest|sun
+P|sv1:19|The doctor will see you **soon**.|shortly|never|yesterday|hardly
+S|sv1:19|sun|noon|spoon
+F|sv1:19|The new menu will be available {noon}.|soon|新しいメニューはまもなく利用できます。
+H|sv1:19|as soon as ＝〜するとすぐに
+R|sv1:20|〜できる、有能な
+E|sv1:20|Customers are **able** to track their orders online.|お客様はオンラインで注文を追跡【できます】。
+C|sv1:20|ability|ably|enable
+X|sv1:20|She was not **able** to attend the conference.|彼女は会議に出席【できません】でした。|ability|ably|enable
+X|sv1:20|Ms. Gray is an **able** manager who solves problems quickly.|グレイさんは問題を素早く解決する【有能な】部長です。|ability|ably|enable
+P|sv1:20|She is an **able** engineer.|skilled|careless|retired|lazy
+S|sv1:20|cable|table|label
+F|sv1:20|Customers are {cable} to track their orders online.|able|お客様はオンラインで注文を追跡できます。
+H|sv1:20|be able to ＝できる。反対は unable、名詞は ability
+R|sv1:21|ほとんどない、少数の
+E|sv1:21|Only a **few** seats are left for tonight's performance.|今夜の公演の席は【少し】しか残っていません。
+C|sv1:21|little|much|fewer
+X|sv1:21|We have received **few** complaints since the renovation.|改装以来、苦情は【ほとんど】寄せられていません。|little|much|a little
+X|sv1:21|A **few** of our employees work from home.|従業員の【数人】は在宅で働いています。|many|much|fewer
+P|sv1:21|**Few** people attended the lecture.|Not many|Many|Most|All
+S|sv1:21|feud|fuel|view
+F|sv1:21|Only a {fuel} seats are left for tonight's performance.|few|今夜の公演の席は少ししか残っていません。
+H|sv1:21|数えられる名詞に使う。a few は「少しある」、few は「ほぼない」
+R|sv1:22|支払う、給料、報酬
+E|sv1:22|Guests can **pay** by credit card at the front desk.|宿泊客はフロントでクレジットカードで【支払う】ことができます。
+C|sv1:22|pays|paid|paying
+X|sv1:22|You will **pay** no extra fee for early check-in.|早めのチェックインに追加料金を【支払う】必要はありません。|pays|paid|paying
+X|sv1:22|The **pay** for this position is competitive.|このポジションの【給与】は他社に負けません。|pays|paid|payer
+P|sv1:22|The firm will **pay** the travel expenses.|cover|hide|refuse|estimate
+S|sv1:22|pie|pray|play
+F|sv1:22|Guests can {play} by credit card at the front desk.|pay|宿泊客はフロントでクレジットカードで支払えます。
+H|sv1:22|pay-paid-paid（payed は誤り）
+R|sv1:23|売る、販売する
+E|sv1:23|We plan to **sell** fresh vegetables at the market every Sunday.|毎週日曜日に市場で新鮮な野菜を【販売する】予定です。
+C|sv1:23|sells|sold|selling
+X|sv1:23|Could you **sell** me two tickets for the evening show?|夜の公演のチケットを2枚【売って】いただけますか。|sells|sold|selling
+X|sv1:23|Their latest model is **selling** very well this month.|今月、最新モデルはとてもよく【売れて】います。|sell|sells|seller
+P|sv1:23|The bakery **sells** fresh bread every morning.|offers|borrows|cancels|wastes
+S|sv1:23|cell|sail|seal
+F|sv1:23|We plan to {cell} fresh vegetables at the market.|sell|市場で新鮮な野菜を販売する予定です。
+H|sv1:23|sell-sold-sold。反対語は buy
+R|sv1:24|数人の、いくつかの
+E|sv1:24|**Several** employees asked for a longer lunch break.|【数人の】従業員がもっと長い昼休みを求めました。
+C|sv1:24|Severe|Severance|Severely
+X|sv1:24|**Several** of the guests arrived late.|客の【数人】は遅れて到着しました。|Severe|Severance|Severely
+X|sv1:24|We waited for **several** hours before the flight left.|【数】時間待ってから飛行機が出発しました。|severe|severance|severely
+P|sv1:24|**Several** customers complained about the delay.|A number of|No|Neither|One
+S|sv1:24|seven|severe|sever
+F|sv1:24|{Severe} employees asked for a longer lunch break.|Several|数人の従業員がもっと長い昼休みを求めました。
+H|sv1:24|separate と同語源。いくつかに分かれた→数人の
+R|sv1:25|聞こえる、聞く、耳にする
+E|sv1:25|We were glad to **hear** about your promotion.|ご昇進のことを【聞いて】うれしく思いました。
+C|sv1:25|hears|heard|hearing
+X|sv1:25|Can you **hear** me clearly from the back of the room?|部屋の後ろから私の声がはっきり【聞こえ】ますか。|hears|heard|hearing
+X|sv1:25|Please let me **hear** from you by Friday.|金曜日までに【ご連絡】をいただけるとありがたいです。|hears|heard|hearing
+P|sv1:25|We **heard** that the store will close.|learned|asked|doubted|forgot
+S|sv1:25|here|hair|heart
+F|sv1:25|Can you {here} me clearly from the back of the room?|hear|部屋の後ろから私の声がはっきり聞こえますか。
+H|sv1:25|hear の中に ear（耳）。hear-heard-heard
+R|sv1:26|まだ、今でも、それでも
+E|sv1:26|The restaurant is **still** open at midnight.|そのレストランは真夜中でも【まだ】開いています。
+C|sv1:26|stills|stilled|stillness
+X|sv1:26|We are **still** waiting for a reply from the supplier.|納入業者からの返事を【まだ】待っています。|stills|stilled|stillness
+X|sv1:26|Please remain **still** while the photo is taken.|写真を撮る間は【じっと】していてください。|stills|stillness|stilling
+P|sv1:26|He is **still** at the office.|even now|already|never|hardly
+S|sv1:26|steel|steal|skill
+F|sv1:26|The restaurant is {skill} open at midnight.|still|そのレストランは真夜中でもまだ開いています。
+H|sv1:26|still＝動かない→今も変わらず「まだ」
+R|sv1:27|後で、もっと遅く
+E|sv1:27|We will send the invoice **later** than we planned.|予定より【遅れて】請求書をお送りします。
+C|sv1:27|late|latest|latter
+X|sv1:27|Let's discuss this **later**.|これについては【後で】話し合いましょう。|latest|latter|lately
+X|sv1:27|The store opens **later** on Sundays than on weekdays.|店は平日より日曜日のほうが【遅く】開きます。|late|latest|latter
+P|sv1:27|Let's talk about it **later**.|afterward|yesterday|earlier|never
+S|sv1:27|letter|ladder|latter
+F|sv1:27|We will send the invoice {latter} than we planned.|later|予定より遅れて請求書をお送りします。
+H|sv1:27|late の比較級。latter（後者）と混同注意
+R|sv1:28|違う、異なる、さまざまな
+E|sv1:28|This model is **different** from the one we ordered.|このモデルは注文したものと【違います】。
+C|sv1:28|differ|difference|differently
+X|sv1:28|We offer several **different** sizes of this jacket.|こちらのジャケットは【さまざまな】サイズをご用意しています。|differ|difference|differently
+X|sv1:28|The two branches operate in very **different** ways.|2つの支店は【まったく違う】やり方で運営されています。|differ|difference|differently
+P|sv1:28|Her new design is completely **different** from the old one.|distinct from|similar to|identical to|equal to
+S|sv1:28|diffident|distant|indifferent
+F|sv1:28|This model is {distant} from the one we ordered.|different|このモデルは注文したものと違います。
+H|sv1:28|dif（離れて）＋fer（運ぶ）→別々に運ぶ→違う
+T|sv1:28|dis,fer|different = dif（離れて）＋ fer（運ぶ）＋ -ent → 別々の方向へ運ばれた → 違う
+R|sv1:29|近い、親しい、閉める、閉まる
+E|sv1:29|The hotel is **close** to the airport and the train station.|そのホテルは空港と駅に【近い】です。
+C|sv1:29|closely|closet|closure
+X|sv1:29|She is a **close** friend of the director.|彼女は部長の【親しい】友人です。|closely|closet|closure
+X|sv1:29|The deadline is **close**, so we must hurry.|締め切りが【近い】ので急がなければなりません。|closely|closet|closure
+P|sv1:29|The shop is **close** to the station.|near|far from|above|inside
+S|sv1:29|clothes|clause|closet
+F|sv1:29|The hotel is {closet} to the airport and the train station.|close|そのホテルは空港と駅に近いです。
+H|sv1:29|clos（閉じる）→すき間なく閉じた→近い、閉める
+T|sv1:29|clud|close = clos（閉じる）→ 閉じる、閉まる → すき間がない → 近い
+R|sv1:30|滞在する、とどまる、滞在
+E|sv1:30|Guests can **stay** at the hotel for three nights for free.|宿泊客は3泊まで無料でホテルに【滞在でき】ます。
+C|sv1:30|stays|stayed|staying
+X|sv1:30|Please **stay** seated until the plane stops.|飛行機が止まるまで座席に【とどまって】ください。|stays|stayed|staying
+X|sv1:30|Our **stay** in Tokyo was short but pleasant.|東京での【滞在】は短かったですが快適でした。|stays|stayed|stray
+P|sv1:30|She will **stay** at the office until nine.|remain|arrive|leave|return
+S|sv1:30|stray|stage|stare
+F|sv1:30|Guests can {stage} at the hotel for three nights for free.|stay|宿泊客は3泊まで無料でホテルに滞在できます。
+H|sv1:30|stay in（泊まる）、stay with（〜の家に滞在）
+R|sv1:31|すでに、もう
+E|sv1:31|The report has **already** been sent to the client.|報告書は【すでに】顧客に送られています。
+C|sv1:31|ready|ago|although
+X|sv1:31|The seminar is **already** full, so we cannot accept more participants.|セミナーは【すでに】満席なので、これ以上参加者を受け入れられません。|ready|ago|although
+X|sv1:31|I have **already** booked the conference room for Monday.|月曜日の会議室は【すでに】予約しました。|ready|ago|although
+P|sv1:31|The train has **already** left the station.|by now|never|soon|later
+S|sv1:31|alter|ready|alleged
+F|sv1:31|The report has {ready} been sent to the client.|already|報告書はすでに顧客に送られています。
+H|sv1:31|all＋ready→すっかり準備済み→すでに。lは1つ
+R|sv1:32|工場
+E|sv1:32|The company built a new **factory** near the port.|会社は港の近くに新しい【工場】を建てました。
+C|sv1:32|factories|factual|factoring
+X|sv1:32|The **factory** is closed for maintenance today.|【工場】は今日、整備のため閉鎖されています。|factories|factual|factoring
+X|sv1:32|She is a manager at a clothing **factory**.|彼女は衣料【工場】の管理者です。|factories|factual|factoring
+P|sv1:32|The **factory** produces about five hundred cars a day.|plant|showroom|warehouse|dealership
+S|sv1:32|factor|fact|actor
+F|sv1:32|The company built a new {factor} near the port.|factory|会社は港の近くに新しい工場を建てました。
+H|sv1:32|fact（作る）＋ory（場所）→作る所→工場
+T|sv1:32|fact|factory = fact（作る）＋ -ory（場所）→ 作る場所 → 工場
+R|sv1:33|興味がある、関心がある
+E|sv1:33|Many customers are **interested** in our new service plan.|多くの顧客が当社の新しいサービスプランに【興味を持って】います。
+C|sv1:33|interest|interesting|interests
+X|sv1:33|I am **interested** in the sales position at your company.|御社の営業職に【興味があります】。|interest|interesting|interests
+X|sv1:33|Are you **interested** in joining our team?|私たちのチームに加わることに【興味はあります】か。|interest|interesting|interests
+P|sv1:33|He is **interested** in photography.|keen on|bored with|afraid of|tired of
+S|sv1:33|interest|entrusted|interior
+F|sv1:33|I am {interesting} in the sales position at your company.|interested|御社の営業職に興味があります。
+H|sv1:33|人が興味を持つ→interested、物が面白い→interesting
+R|sv1:34|選ぶ、選択する
+E|sv1:34|Customers can **choose** from five different colors.|お客様は5色の中から【選ぶ】ことができます。
+C|sv1:34|chooses|chose|chosen
+X|sv1:34|We had to **choose** between two suppliers.|私たちは2つの納入業者のうちどちらかを【選ば】なければなりませんでした。|chooses|chose|choosing
+X|sv1:34|She was **chosen** to lead the new project.|彼女は新プロジェクトを率いる者に【選ばれました】。|choose|chose|choice
+P|sv1:34|Mr. Lee **chose** a seat by the window.|selected|rejected|left|painted
+S|sv1:34|chews|shoes|choice
+F|sv1:34|Customers can {choice} from five different colors.|choose|お客様は5色の中から選ぶことができます。
+H|sv1:34|choose-chose-chosen。名詞は choice（綴りが違う）
+R|sv1:35|アパート、マンション
+E|sv1:35|She rents a small **apartment** near her office.|彼女は職場の近くの小さな【アパート】を借りています。
+C|sv1:35|apartments|departments|appointments
+X|sv1:35|The **apartment** has two bedrooms and a balcony.|その【アパート】には寝室が2つとバルコニーがあります。|apartments|departments|appointments
+X|sv1:35|We are looking for an **apartment** close to the station.|駅に近い【アパート】を探しています。|apartments|departments|appointments
+P|sv1:35|He lives in a large **apartment** downtown.|flat|office|shop|garage
+S|sv1:35|department|appointment|apart
+F|sv1:35|She rents a small {department} near her office.|apartment|彼女は職場の近くの小さなアパートを借りています。
+H|sv1:35|a（離れて）＋part（部分）→仕切った一戸→アパート
+T|sv1:35|part,ment|apartment = a（離れて）＋ part（部分）＋ -ment（もの）→ 仕切られた一戸 → アパート
+R|sv1:36|書類、紙、新聞、論文
+E|sv1:36|Please sign these **papers** and return them by Friday.|これらの【書類】に署名して金曜日までに返送してください。
+C|sv1:36|paper|papery|papering
+X|sv1:36|We need a few sheets of **paper** for the meeting.|会議のために数枚の【紙】が必要です。|papers|papery|papering
+X|sv1:36|A local **paper** published an article about our store.|地元の【新聞】が当店の記事を掲載しました。|papers|papery|papering
+P|sv1:36|He read the **paper** on the train.|newspaper|bill|map|sign
+S|sv1:36|pepper|paler|pager
+F|sv1:36|Please sign these {pepper} and return them by Friday.|papers|これらの書類に署名して金曜日までに返送してください。
+H|sv1:36|paper は「紙」だが複数形 papers で「書類」
+R|sv1:37|両方の、両方
+E|sv1:37|**Both** candidates have experience in the travel industry.|【両方の】候補者が旅行業界での経験を持っています。
+C|sv1:37|Each|Either|Neither
+X|sv1:37|We offer **both** breakfast and dinner at the hotel.|ホテルでは朝食と夕食の【両方】をご提供しています。|either|neither|each
+X|sv1:37|**Both** the manager and the assistant attended the meeting.|部長とアシスタントの【両方】が会議に出席しました。|Either|Neither|Each
+P|sv1:37|**Both** offices are closed on Sunday.|The two|Every|None of the|Several
+S|sv1:37|bath|booth|growth
+F|sv1:37|{Booth} candidates have experience in the travel industry.|Both|両方の候補者が旅行業界での経験を持っています。
+H|sv1:37|both A and B ＝AもBも両方
+R|sv1:38|どちらか、どちらも〜ない、〜も（ない）
+E|sv1:38|You can pay **either** by cash or by credit card.|現金かクレジットカードの【どちらか】でお支払いいただけます。
+C|sv1:38|neither|both|each
+X|sv1:38|I don't like the red one, and I don't like the blue one **either**.|赤いものは気に入らないし、青いもの【も】気に入りません。|neither|too|also
+X|sv1:38|**Either** Monday or Tuesday works for me.|月曜日か火曜日の【どちらか】なら私は大丈夫です。|Both|Each|Other
+P|sv1:38|You may take **either** seat.|whichever|neither|both|none
+S|sv1:38|eater|ether|other
+F|sv1:38|You can pay {ether} by cash or by credit card.|either|現金かクレジットカードのどちらかでお支払いいただけます。
+H|sv1:38|either A or B（AかB）。否定文の「〜も」にも使う
+R|sv1:39|どちらも〜ない
+E|sv1:39|We offer **neither** free parking nor a shuttle bus.|無料駐車場も送迎バスも【どちらも】ご用意しておりません。
+C|sv1:39|either|both|none
+X|sv1:39|**Neither** the manager nor his assistant was at the meeting.|部長も助手も【どちらも】会議にいませんでした。|Either|Both|Each
+X|sv1:39|I don't know the answer, and **neither** does Tom.|私は答えを知りませんし、トム【も】知りません。|either|too|none
+P|sv1:39|**Neither** of the answers was correct.|None|Both|Either|Each
+S|sv1:39|nether|neighbor|rather
+F|sv1:39|{Neighbor} of the two proposals was accepted by the board.|Neither|2つの提案のどちらも委員会に承認されませんでした。
+H|sv1:39|ne（否）＋either→どちらも〜ない。neither A nor B
+R|sv1:40|〜前に
+E|sv1:40|The new branch opened two years **ago** in Busan.|新支店は2年【前】に釜山に開店しました。
+C|sv1:40|while|last|during
+X|sv1:40|I spoke with Mr. Kato a few minutes **ago**.|数分【前】にカトウさんと話しました。|while|last|during
+X|sv1:40|How long **ago** did the delivery arrive?|配達はどれくらい【前に】届きましたか。|past|since|during
+P|sv1:40|Mr. Ito called an hour **ago**.|before now|from now|later|ahead
+S|sv1:40|ego|agog|aggro
+F|sv1:40|The new branch opened two years {ego} in Busan.|ago|新支店は2年前に釜山に開店しました。
+H|sv1:40|期間＋ago＝〜前に。過去形と一緒に使う
+R|sv1:41|終える、仕上げる、終わる
+E|sv1:41|Please **finish** the report before you leave the office today.|今日退社する前に報告書を【仕上げて】ください。
+C|sv1:41|finishes|finished|finishing
+X|sv1:41|The workers hope to **finish** the repairs by Friday.|作業員は金曜日までに修理を【終える】ことを望んでいます。|finishes|finished|finishing
+X|sv1:41|I have **finished** reading the contract.|契約書を読み【終えました】。|finish|finishing|finishes
+P|sv1:41|The team **finished** the project ahead of schedule.|completed|started|delayed|postponed
+S|sv1:41|Finnish|furnish|vanish
+F|sv1:41|Please {furnish} the report before you leave the office today.|finish|今日退社する前に報告書を仕上げてください。
+H|sv1:41|fin（終わり）＋ish→終わらせる。finish -ing の形で使う
+T|sv1:41|fin|finish = fin（終わり）＋ -ish（〜にする）→ 終わらせる → 終える、仕上げる
+R|sv1:42|望む、願う、希望
+E|sv1:42|We are **hoping** to open the new store in April.|4月に新店舗を開店したいと【願って】います。
+C|sv1:42|hope|hopes|hoped
+X|sv1:42|There is little **hope** that the flight will leave on time.|飛行機が定刻に出発する【見込み】はほとんどありません。|hopes|hopeful|hopeless
+X|sv1:42|Let's **hope** the weather improves by the weekend.|週末までに天気が回復することを【祈り】ましょう。|hopes|hoped|hoping
+P|sv1:42|We **hope** to finish by noon.|wish|refuse|forget|fear
+S|sv1:42|hop|hoop|rope
+F|sv1:42|We are {hopping} to open the new store in April.|hoping|4月に新店舗を開店したいと願っています。
+H|sv1:42|hope to ＋動詞／hope that ＋文
+R|sv1:43|部分、一部、役割、部品
+E|sv1:43|Customer service is an important **part** of our business.|顧客サービスは当社の事業の大切な【一部】です。
+C|sv1:43|parts|partly|partial
+X|sv1:43|She plays a major **part** in the project.|彼女はそのプロジェクトで大きな【役割】を果たしています。|parts|partly|partial
+X|sv1:43|We need a spare **part** for the copy machine.|コピー機の交換【部品】が必要です。|parts|partly|partial
+P|sv1:43|This is only a small **part** of the problem.|portion|cause|result|solution
+S|sv1:43|park|party|pact
+F|sv1:43|Customer service is an important {party} of our business.|part|顧客サービスは当社の事業の大切な一部です。
+H|sv1:43|part＝部分。take part in＝〜に参加する
+R|sv1:44|重要な、大切な
+E|sv1:44|It is **important** to back up your files every day.|毎日ファイルをバックアップすることが【重要】です。
+C|sv1:44|importance|importantly|import
+X|sv1:44|Mr. Davis has an **important** meeting at noon.|デイビスさんは正午に【重要な】会議があります。|importance|importantly|import
+X|sv1:44|This is the most **important** point in the contract.|これが契約書の中で最も【重要な】点です。|importance|importantly|import
+P|sv1:44|Safety is the most **important** thing for us.|crucial|minor|optional|cheap
+S|sv1:44|import|impart|improve
+F|sv1:44|It is {importance} to back up your files every day.|important|毎日ファイルをバックアップすることが重要です。
+H|sv1:44|im（中へ）＋port（運ぶ）→持ち込むべき→重要な
+T|sv1:44|inin,port|important = im（中へ）＋ port（運ぶ）＋ -ant → 中へ運び込むべき → 重要な
+R|sv1:45|一度、1回、かつて、いったん〜すると
+E|sv1:45|We hold a staff meeting **once** a month.|当社は月【1回】スタッフ会議を開きます。
+C|sv1:45|one|ones|first
+X|sv1:45|The machine broke down **once** during the trial period.|試用期間中、機械が【一度】故障しました。|one|ones|onto
+X|sv1:45|**Once** the order is shipped, we will send you a tracking number.|注文品が出荷【され次第】、追跡番号をお送りします。|One|Ones|Onto
+P|sv1:45|I have visited Paris **once**.|one time|twice|three times|never
+S|sv1:45|wants|ones|wins
+F|sv1:45|We hold a staff meeting {ones} a month.|once|当社は月に1回スタッフ会議を開きます。
+H|sv1:45|one＋ce→1回。at once＝すぐに
+R|sv1:46|持ってくる、連れてくる
+E|sv1:46|Please **bring** your passport to the check-in desk.|チェックインカウンターにパスポートを【持って来て】ください。
+C|sv1:46|brings|brought|bringing
+X|sv1:46|Visitors may **bring** a guest to the reception.|来訪者は歓迎会に同伴者を【連れて来て】構いません。|brings|brought|bringing
+X|sv1:46|She **brought** the documents to the meeting yesterday.|彼女は昨日、会議に資料を【持って来ました】。|bring|brings|bringing
+P|sv1:46|Mr. Lee **brought** his laptop to the meeting.|carried|lost|sold|repaired
+S|sv1:46|brink|brain|brine
+F|sv1:46|Please {brink} your passport to the check-in desk.|bring|チェックインカウンターにパスポートを持って来てください。
+H|sv1:46|bring-brought-brought。話し手の所へ持ってくる
+R|sv1:47|〜になる
+E|sv1:47|She will **become** the new sales director next month.|来月、彼女は新しい営業部長に【なります】。
+C|sv1:47|becomes|became|becoming
+X|sv1:47|The new policy has **become** popular among employees.|新しい方針は従業員の間で人気に【なりました】。|became|becomes|becoming
+X|sv1:47|It can **become** crowded on weekends.|週末は混雑した状態に【なる】ことがあります。|becomes|became|becoming
+P|sv1:47|The weather will **become** warmer in April.|get|stay|remain|keep
+S|sv1:47|income|welcome|outcome
+F|sv1:47|She will {income} the new sales director next month.|become|来月、彼女は新しい営業部長になります。
+H|sv1:47|become-became-become。be＋come→〜の状態に来る
+R|sv1:48|準備ができた、用意ができた
+E|sv1:48|The conference room will be **ready** by nine o'clock.|会議室は9時までに【準備できて】います。
+C|sv1:48|readily|readiness|reader
+X|sv1:48|Are you **ready** to place your order?|ご注文の【準備はできて】いますか。|readily|readiness|reader
+X|sv1:48|Dinner is **ready**, so please come to the table.|夕食の【用意ができました】ので、どうぞテーブルへ。|readily|readiness|reader
+P|sv1:48|The samples are **ready** for inspection.|prepared|broken|missing|expensive
+S|sv1:48|reedy|rowdy|ruddy
+F|sv1:48|The conference room will be {reedy} by nine o'clock.|ready|会議室は9時までに準備できています。
+H|sv1:48|ready は ea を「エ」と読む。get ready＝準備する
+R|sv1:49|閉まった、休業の、閉鎖された
+E|sv1:49|Our stores are **closed** on weekends and public holidays.|当店は週末と祝日は【休業】です。
+C|sv1:49|close|closure|closely
+X|sv1:49|The library is **closed** for renovation until March.|図書館は3月まで改装のため【閉館】しています。|closely|closure|closet
+X|sv1:49|All the windows were **closed** when the manager arrived.|部長が着いたとき、すべての窓は【閉まって】いました。|closure|closely|closet
+P|sv1:49|The shop is **closed** today.|shut|open|busy|crowded
+S|sv1:49|closet|clothed|cloned
+F|sv1:49|Our stores are {clothed} on weekends and public holidays.|closed|当店は週末と祝日は休業です。
+H|sv1:49|close の過去分詞。Closed の札＝閉店中
+T|sv1:49|clud|closed = clos（閉じる）＋ -ed → 閉じられた → 閉まっている、休業の
+R|sv1:50|入る、入力する、参加する
+E|sv1:50|Visitors must **enter** the building through the main gate.|来訪者は正門から建物に【入ら】なければなりません。
+C|sv1:50|enters|entered|entering
+X|sv1:50|Please **enter** your password to log in.|ログインするにはパスワードを【入力して】ください。|enters|entered|entering
+X|sv1:50|Anyone who wishes to **enter** the contest must register first.|コンテストに【参加】したい人は、まず登録しなければなりません。|enters|entered|entering
+P|sv1:50|He **entered** the room quietly.|went into|left|cleaned|locked
+S|sv1:50|center|entire|inter
+F|sv1:50|Visitors must {center} the building through the main gate.|enter|来訪者は正門から建物に入らなければなりません。
+H|sv1:50|enter は他動詞。enter into ではなく enter the room
+R|sv1:51|起こる、生じる
+E|sv1:51|A power failure may **happen** during the storm.|嵐の間に停電が【起こる】かもしれません。
+C|sv1:51|happens|happened|happening
+X|sv1:51|What will **happen** if the supplier cannot deliver on time?|納入業者が期限に間に合わないと、何が【起こる】でしょうか。|happens|happened|happening
+X|sv1:51|The accident **happened** at about nine last night.|事故は昨夜9時ごろに【起こりました】。|happen|happens|happening
+P|sv1:51|The meeting **happened** on Monday.|took place|was canceled|was missed|was moved
+S|sv1:51|happy|haven|hanging
+F|sv1:51|What will {happy} if the supplier cannot deliver on time?|happen|納入業者が期限に間に合わないと、何が起こるでしょうか。
+H|sv1:51|hap（偶然）＋en→偶然起こる。happy も同じ語源
+R|sv1:52|過去の、過ぎた、〜を過ぎて、過去
+E|sv1:52|Sales have increased steadily over the **past** three years.|売上はこの【過去】3年間で着実に伸びています。
+C|sv1:52|passed|pass|passage
+X|sv1:52|The post office is just **past** the bank on your left.|郵便局は銀行を【過ぎた】すぐ左側にあります。|pass|passage|passes
+X|sv1:52|In the **past**, we used paper forms for all requests.|【以前は】すべての申請に紙の用紙を使っていました。|passed|pass|passes
+P|sv1:52|The deadline is **past**, so we cannot accept applications.|over|near|far|coming
+S|sv1:52|passed|pest|pasta
+F|sv1:52|Sales have increased steadily over the {passed} three years.|past|売上はこの過去3年間で着実に伸びています。
+H|sv1:52|passed は動詞、past は「過去」「〜を過ぎて」
+R|sv1:53|同じ、同一の
+E|sv1:53|The two printers use the **same** type of ink cartridge.|2台のプリンターは【同じ】種類のインクカートリッジを使います。
+C|sv1:53|sameness|alike|sane
+X|sv1:53|We stay at the **same** hotel every time we visit Seoul.|ソウルを訪れるたびに【同じ】ホテルに泊まります。|sameness|alike|sane
+X|sv1:53|Thank you, and the **same** to you!|ありがとう、あなたにも【同様に】！|similar|sameness|alike
+P|sv1:53|We bought the **same** model last year.|identical|different|opposite|latest
+S|sv1:53|seem|sane|sale
+F|sv1:53|The two printers use the {sane} type of ink cartridge.|same|2台のプリンターは同じ種類のインクカートリッジを使います。
+H|sv1:53|the same ＋名詞。the を忘れない
+R|sv1:54|早い、早く、初期の
+E|sv1:54|We arrived too **early** to meet the manager.|私たちは部長に会うには【早く】到着しすぎました。
+C|sv1:54|earlier|earliest|yearly
+X|sv1:54|Please contact us as **early** as possible.|できるだけ【早く】ご連絡ください。|earlier|earliest|yearly
+X|sv1:54|Please send the form at your **earliest** convenience.|ご都合が【つき次第】、用紙をお送りください。|early|earlier|earliness
+P|sv1:54|He arrived **early** for the interview.|ahead of time|late|twice|slowly
+S|sv1:54|curly|pearly|yearly
+F|sv1:54|Please contact us as {yearly} as possible.|early|できるだけ早くご連絡ください。
+H|sv1:54|early は形容詞にも副詞にもなる。-ly 副詞ではない
+R|sv1:55|加わる、参加する、入会する、つなぐ
+E|sv1:55|Please **join** us for lunch after the meeting.|会議の後、ぜひ私たちと昼食を【ご一緒して】ください。
+C|sv1:55|joins|joined|joining
+X|sv1:55|Several new employees will **join** our team in April.|4月に数名の新入社員がチームに【加わります】。|joins|joined|joining
+X|sv1:55|Ms. Cho **joined** the company in 2018.|チョウさんは2018年に同社に【入社しました】。|join|joins|joining
+P|sv1:55|Mr. Lee **joined** the board last year.|became a member of|left|criticized|ignored
+S|sv1:55|coin|joint|joy
+F|sv1:55|Please {joint} us for lunch after the meeting.|join|会議の後、ぜひ私たちと昼食をご一緒してください。
+H|sv1:55|join us のように直接目的語。join with は不要
+R|sv1:56|決める、決定する
+E|sv1:56|We need to **decide** which supplier to use by Friday.|金曜日までにどの納入業者を使うか【決め】なければなりません。
+C|sv1:56|decides|decided|deciding
+X|sv1:56|Customers often take time to **decide** what to order.|お客様は何を注文するかを【決める】のに時間がかかることがよくあります。|decides|decided|deciding
+X|sv1:56|The committee has **decided** to postpone the vote.|委員会は投票の延期を【決定しました】。|decide|decides|deciding
+P|sv1:56|They **decided** to move the meeting to Friday.|chose|forgot|refused|hated
+S|sv1:56|divide|decade|deride
+F|sv1:56|We need to {divide} which supplier to use by Friday.|decide|金曜日までにどの納入業者を使うか決めなければなりません。
+H|sv1:56|de（離れて）＋cide（切る）→切って決める
+T|sv1:56|de|decide = de（離れて）＋ cide（切る）→ 迷いを切り離す → 決める
+R|sv1:57|十分な、十分に
+E|sv1:57|We do not have **enough** chairs for all the guests.|招待客全員分の椅子が【十分に】ありません。
+C|sv1:57|too|very|so
+X|sv1:57|The room is big **enough** for fifty people.|その部屋は50人が入れる【十分な】広さがあります。|too|very|so
+X|sv1:57|She was kind **enough** to give me a ride.|彼女は【親切にも】私を車に乗せてくれました。|too|very|so
+P|sv1:57|We have **enough** time to finish the report.|sufficient|little|no|limited
+S|sv1:57|rough|tough|stuff
+F|sv1:57|We do not have {tough} chairs for all the guests.|enough|招待客全員分の椅子が十分にありません。
+H|sv1:57|形容詞の後ろに enough、名詞の前に enough
+R|sv1:58|映画、撮影する、フィルム
+E|sv1:58|The company will **film** a commercial at the beach next week.|同社は来週、浜辺でコマーシャルを【撮影します】。
+C|sv1:58|films|filmed|filming
+X|sv1:58|The documentary **film** was shown at the community center.|そのドキュメンタリー【映画】は公民館で上映されました。|films|filmed|firm
+X|sv1:58|Visitors are not allowed to **film** inside the museum.|来館者は館内で【撮影する】ことを禁じられています。|films|filmed|filming
+P|sv1:58|The crew **filmed** the opening ceremony.|recorded|cancelled|ignored|announced
+S|sv1:58|firm|fill|flame
+F|sv1:58|The company will {firm} a commercial at the beach next week.|film|同社は来週、浜辺でコマーシャルを撮影します。
+H|sv1:58|film＝薄い膜→写真のフィルム→映画
+R|sv1:59|場合、事例、訴訟、箱
+E|sv1:59|In that **case**, we should cancel the reservation.|その【場合】は、予約をキャンセルした方がいいでしょう。
+C|sv1:59|cases|casing|cased
+X|sv1:59|In **case** it rains, the picnic will be held indoors.|雨が降る【場合に備えて】、ピクニックは屋内で開催されます。|cases|casing|cased
+X|sv1:59|This is a typical **case** of poor communication.|これは連絡不足の典型的な【事例】です。|cases|casing|cased
+P|sv1:59|The law firm won the **case** last week.|lawsuit|festival|invoice|holiday
+S|sv1:59|cash|cause|chase
+F|sv1:59|In that {cash}, we should cancel the reservation.|case|その場合は、予約をキャンセルした方がいいでしょう。
+H|sv1:59|in that case＝その場合は。in case＝〜に備えて
+R|sv1:60|食事
+E|sv1:60|The hotel serves a free **meal** to all guests on arrival.|ホテルは到着した全宿泊客に無料の【食事】を出します。
+C|sv1:60|meals|medal|meant
+X|sv1:60|We had a light **meal** before the meeting started.|会議が始まる前に軽い【食事】をとりました。|meals|medal|meant
+X|sv1:60|This **meal** includes a drink and dessert.|この【食事】には飲み物とデザートが付きます。|meals|medal|meant
+P|sv1:60|The restaurant serves a hot **meal** every evening.|dinner|napkin|bill|menu
+S|sv1:60|mill|mail|mild
+F|sv1:60|The hotel serves a free {mail} to all guests on arrival.|meal|ホテルは到着した全宿泊客に無料の食事を出します。
+H|sv1:60|1回分の食事。朝・昼・夜それぞれが a meal
+R|sv1:61|誰か、ある人
+E|sv1:61|**Someone** from the front desk will bring your luggage.|フロントの【誰か】がお荷物をお持ちします。
+C|sv1:61|Somewhere|Sometime|Somehow
+X|sv1:61|I am looking for **someone** who speaks Korean.|韓国語を話せる【人】を探しています。|somewhere|sometime|somehow
+X|sv1:61|Could **someone** please open the window?|【誰か】窓を開けてもらえませんか。|Somewhere|Sometime|Somehow
+P|sv1:61|**Someone** left a bag in the lobby.|A person|Nobody|Everyone|No one
+S|sv1:61|summon|somber|sum
+F|sv1:61|{Summon} from the front desk will bring your luggage.|Someone|フロントの誰かがお荷物をお持ちします。
+H|sv1:61|some＋one→誰か。疑問文・否定文では anyone
+R|sv1:62|いつも、常に
+E|sv1:62|Our staff **always** greets guests with a smile.|当店のスタッフは【いつも】笑顔でお客様をお迎えします。
+C|sv1:62|alike|alive|alert
+X|sv1:62|He is **always** the first to arrive at the office.|彼は【いつも】一番に出社します。|alike|alive|alert
+X|sv1:62|I **always** check my e-mail before lunch.|私は昼食前に【必ず】メールを確認します。|alike|alive|alert
+P|sv1:62|Ms. Brown is **always** on time.|consistently|seldom|never|hardly
+S|sv1:62|alloys|airways|hallways
+F|sv1:62|Our staff {airways} greets guests with a smile.|always|当店のスタッフはいつも笑顔でお客様をお迎えします。
+H|sv1:62|all＋ways→あらゆる場合に→いつも。頻度副詞は一般動詞の前
+R|sv1:63|1つ、1枚、1個、作品
+E|sv1:63|Could I have a **piece** of paper and a pen, please?|紙を1【枚】とペンをいただけますか。
+C|sv1:63|peace|pieces|pierce
+X|sv1:63|This **piece** of equipment needs to be repaired.|この機器の【1つ】は修理が必要です。|peace|pieces|pierce
+X|sv1:63|The museum bought a rare **piece** of art.|美術館は希少な美術【作品】を購入しました。|peace|pieces|pierce
+P|sv1:63|She gave me a **piece** of advice.|bit|pair|dozen|set
+S|sv1:63|peace|peas|pierce
+F|sv1:63|Could I have a {peace} of paper and a pen, please?|piece|紙を1枚とペンをいただけますか。
+H|sv1:63|a piece of ＋数えられない名詞（paper, advice）
+R|sv1:64|覚えている、思い出す
+E|sv1:64|Please **remember** to turn off the lights when you leave.|帰るときは電気を消すことを【忘れないで】ください。
+C|sv1:64|remembers|remembered|remembering
+X|sv1:64|Do you **remember** where we parked the car?|どこに車を停めたか【覚えて】いますか。|remembers|remembered|remembering
+X|sv1:64|She tried to **remember** the password but could not.|彼女はパスワードを【思い出そ】うとしましたができませんでした。|remembers|remembered|remembering
+P|sv1:64|Do you **remember** his phone number?|recall|forget|change|lose
+S|sv1:64|member|remind|remainder
+F|sv1:64|Please {remind} to turn off the lights when you leave.|remember|帰るときは電気を消すことを覚えておいてください。
+H|sv1:64|re（再び）＋member（記憶）→再び心に思う
+T|sv1:64|reagain,memor|remember = re（再び）＋ mem（記憶）＋ -ber → 再び心に呼び戻す → 覚えている、思い出す
+R|sv1:65|料理、皿
+E|sv1:65|The chef recommends this **dish** to first-time customers.|シェフは初めてのお客様にこの【料理】をおすすめします。
+C|sv1:65|dishes|dished|dishing
+X|sv1:65|Please wash the **dish** and put it back on the shelf.|その【皿】を洗って棚に戻してください。|dishes|dished|dishing
+X|sv1:65|The restaurant's special **dish** is grilled salmon.|そのレストランの特別な【料理】は焼きサケです。|dishes|dished|dishing
+P|sv1:65|This **dish** is made with fresh vegetables.|course|tool|bill|table
+S|sv1:65|fish|wish|dash
+F|sv1:65|The chef recommends this {fish} to first-time customers.|dish|シェフは初めてのお客様にこの料理をおすすめします。
+H|sv1:65|dish＝皿→のせた料理。do the dishes＝皿洗い
+R|sv1:66|〜に聞こえる、〜のようだ、音
+E|sv1:66|That **sounds** great, so let's start the meeting now.|それはよさ【そうです】ね、では今から会議を始めましょう。
+C|sv1:66|sound|sounding|soundly
+X|sv1:66|The proposal **sounds** reasonable to me.|その提案は私には妥当に【聞こえ】ます。|sound|sounding|soundly
+X|sv1:66|We heard a loud **sound** from the warehouse.|倉庫から大きな【音】が聞こえました。|sounds|sounding|soundly
+P|sv1:66|Your idea **sounds** interesting.|seems|costs|stops|breaks
+S|sv1:66|sand|round|found
+F|sv1:66|We heard a loud {sand} from the warehouse.|sound|倉庫から大きな音が聞こえました。
+H|sv1:66|sound＋形容詞＝〜に聞こえる（sounds good）
+R|sv1:67|休憩、壊れる、壊す
+E|sv1:67|Let's take a lunch **break** at twelve thirty.|12時30分に昼食【休憩】をとりましょう。
+C|sv1:67|breaks|broke|broken
+X|sv1:67|The machine may **break** if you use too much force.|力を入れすぎると機械が【壊れる】かもしれません。|breaks|broke|broken
+X|sv1:67|Our coffee **break** is from ten to ten fifteen.|コーヒー【休憩】は10時から10時15分までです。|breaks|broke|broken
+P|sv1:67|The printer **broke** yesterday.|stopped working|started|was sold|was cleaned
+S|sv1:67|brake|bread|brick
+F|sv1:67|Let's take a lunch {brake} at twelve thirty.|break|12時30分に昼食休憩をとりましょう。
+H|sv1:67|break-broke-broken。brake（ブレーキ）と同じ発音
+R|sv1:68|〜のように思える、〜に見える
+E|sv1:68|She does not **seem** satisfied with the results.|彼女は結果に満足している【ようには見え】ません。
+C|sv1:68|seems|seemed|seeming
+X|sv1:68|The price might **seem** high at first.|価格は最初は高い【ように思える】かもしれません。|seems|seemed|seeming
+X|sv1:68|Does it **seem** too late to change the schedule?|予定を変更するには遅すぎる【ように思え】ますか。|seems|seemed|seeming
+P|sv1:68|He **seems** tired after the long flight.|appears|wants|prefers|refuses
+S|sv1:68|seam|seen|steam
+F|sv1:68|She does not {seam} satisfied with the results.|seem|彼女は結果に満足しているようには見えません。
+H|sv1:68|seem＋形容詞／to不定詞。進行形にしない
+R|sv1:69|建てる、築く、作り上げる
+E|sv1:69|The city plans to **build** a new library near the station.|市は駅の近くに新しい図書館を【建てる】計画です。
+C|sv1:69|builds|built|building
+X|sv1:69|We should **build** a stronger relationship with our clients.|私たちは顧客とより強い関係を【築く】べきです。|builds|built|building
+X|sv1:69|The factory was **built** in 1995.|その工場は1995年に【建てられました】。|build|builds|building
+P|sv1:69|They **built** a bridge over the river.|constructed|removed|painted|crossed
+S|sv1:69|bill|bold|bullet
+F|sv1:69|The city plans to {bill} a new library near the station.|build|市は駅の近くに新しい図書館を建てる計画です。
+H|sv1:69|build-built-built。build up＝築き上げる
+R|sv1:70|必要な、必須の
+E|sv1:70|It is **necessary** to book the conference room in advance.|会議室は事前に予約することが【必要】です。
+C|sv1:70|necessarily|necessity|necessitate
+X|sv1:70|A passport is **necessary** for international travel.|パスポートは海外旅行に【必要です】。|necessarily|necessity|necessitate
+X|sv1:70|We will take all **necessary** steps to fix the problem.|問題を解決するために【必要な】あらゆる手段を講じます。|necessarily|necessity|necessitate
+P|sv1:70|Please bring only the **necessary** documents.|required|optional|old|extra
+S|sv1:70|nursery|cemetery|secretary
+F|sv1:70|It is {necessity} to book the conference room in advance.|necessary|会議室は事前に予約することが必要です。
+H|sv1:70|ne（否）＋cess（行く）→避けて通れない→必要な
+T|sv1:70|ced|necessary = ne（〜ない）＋ cess（行く）＋ -ary → 避けて通れない → 必要な
+R|sv1:71|信じる、思う
+E|sv1:71|It is hard to **believe** that the project is already finished.|プロジェクトがもう終わったとは【信じ】がたいです。
+C|sv1:71|believes|believed|believing
+X|sv1:71|Do you **believe** that the rumor is true?|その噂が本当だと【思い】ますか。|believes|believed|believing
+X|sv1:71|She has always **believed** in teamwork.|彼女は常にチームワークを【信じて】きました。|believe|believes|believing
+P|sv1:71|Mr. Park **believes** the schedule is realistic.|thinks|doubts|denies|forgets
+S|sv1:71|belief|relieve|receive
+F|sv1:71|It is hard to {relieve} that the project is already finished.|believe|プロジェクトがもう終わったとは信じがたいです。
+H|sv1:71|動詞 believe、名詞 belief（v→f）
+R|sv1:72|成長する、増える、育てる
+E|sv1:72|Our online sales continue to **grow** every year.|当社のオンライン売上は毎年【伸び】続けています。
+C|sv1:72|grows|grew|growing
+X|sv1:72|The company has **grown** rapidly since last year.|同社は昨年から急速に【成長しました】。|grow|grew|growing
+X|sv1:72|The number of customers is **growing** steadily.|顧客数は着実に【増えて】います。|grow|grows|grew
+P|sv1:72|The city has **grown** quickly.|expanded|shrunk|closed|vanished
+S|sv1:72|glow|grove|grope
+F|sv1:72|Our online sales continue to {glow} every year.|grow|当社のオンライン売上は毎年伸び続けています。
+H|sv1:72|grow-grew-grown。名詞は growth
+R|sv1:73|種類、親切な
+E|sv1:73|What **kind** of business do you run?|どんな【種類】の事業を営んでいますか。
+C|sv1:73|kindly|kindness|kindle
+X|sv1:73|This **kind** of software is easy to use.|この【種類】のソフトは使いやすいです。|kindly|kindness|kindle
+X|sv1:73|It was very **kind** of you to help us.|手伝ってくださるとは、あなたはとても【親切です】。|kindness|kindle|kinds
+P|sv1:73|The clerk was very **kind** to us.|friendly|rude|busy|late
+S|sv1:73|find|mind|blind
+F|sv1:73|What {mind} of business do you run?|kind|どんな種類の事業を営んでいますか。
+H|sv1:73|「種類」と「親切な」は同じ綴り。同じ仲間→種類→優しい
+R|sv1:74|逃す、乗り遅れる、恋しく思う
+E|sv1:74|I **missed** the last train and had to take a taxi.|私は終電を【逃して】タクシーに乗らなければなりませんでした。
+C|sv1:74|miss|misses|missing
+X|sv1:74|Please do not **miss** the deadline for applications.|申込みの締め切りを【逃さ】ないでください。|misses|missed|missing
+X|sv1:74|She was **missing** from the meeting this morning.|彼女は今朝の会議に【いません】でした。|miss|misses|mess
+P|sv1:74|He **missed** the bus this morning.|failed to catch|caught|boarded|cleaned
+S|sv1:74|mess|mist|mass
+F|sv1:74|I {mist} the last train and had to take a taxi.|missed|私は終電を逃してタクシーに乗らなければなりませんでした。
+H|sv1:74|miss＝逃す（電車・機会）、恋しく思う
+R|sv1:75|使う、費やす、過ごす
+E|sv1:75|We do not want to **spend** too much on advertising.|広告にお金を【使い】すぎたくはありません。
+C|sv1:75|spends|spent|spending
+X|sv1:75|She plans to **spend** the weekend at a spa.|彼女は週末をスパで【過ごす】つもりです。|spends|spent|spending
+X|sv1:75|We have **spent** all of our budget.|私たちは予算をすべて【使い切りました】。|spend|spends|spending
+P|sv1:75|The company **spent** two million yen on training.|paid|earned|saved|received
+S|sv1:75|spin|speed|spell
+F|sv1:75|We do not want to {speed} too much on advertising.|spend|広告にお金を使いすぎたくはありません。
+H|sv1:75|spend-spent-spent。spend A on B（BにAを使う）
+R|sv1:76|忙しい、混んでいる、話し中の
+E|sv1:76|The restaurant is very **busy** on Friday evenings.|そのレストランは金曜の夜はとても【混んで】います。
+C|sv1:76|business|busies|busied
+X|sv1:76|Ms. Gomez is **busy** preparing for the audit.|ゴメスさんは監査の準備で【忙しい】です。|business|busies|busied
+X|sv1:76|I am sorry, but the line is **busy** right now.|申し訳ありませんが、ただ今回線は【話し中】です。|business|busies|busied
+P|sv1:76|I am too **busy** to attend the lunch.|occupied|free|available|ready
+S|sv1:76|dizzy|bossy|bushy
+F|sv1:76|The restaurant is very {dizzy} on Friday evenings.|busy|そのレストランは金曜の夜はとても混んでいます。
+H|sv1:76|busy の u は「イ」と読む。名詞は business
+R|sv1:77|節約する、保存する、救う、取っておく
+E|sv1:77|Online booking can **save** you time and money.|オンライン予約は時間とお金を【節約】できます。
+C|sv1:77|saves|saved|saving
+X|sv1:77|Please **save** the file before you close the program.|プログラムを閉じる前にファイルを【保存して】ください。|saves|saved|saving
+X|sv1:77|Thank you for **saving** me a seat.|席を【取っておいて】くれてありがとう。|save|saved|saves
+P|sv1:77|He **saved** a seat for me.|reserved|wasted|sold|lost
+S|sv1:77|safe|shave|wave
+F|sv1:77|Online booking can {shave} you time and money.|save|オンライン予約は時間とお金を節約できます。
+H|sv1:77|save＝救う→取っておく→節約・保存する

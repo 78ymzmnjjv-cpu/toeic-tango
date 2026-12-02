@@ -1,0 +1,64 @@
+sv2:0|map|
+sv2:1|ride|
+sv2:2|almost|
+sv2:3|goods|
+sv2:4|quickly|
+sv2:5|wide|
+sv2:6|famous|
+sv2:7|power|
+sv2:8|wrong|
+sv2:9|play|I saw the play last night（劇）
+sv2:10|usual|
+sv2:11|certain|
+sv2:12|difficult|
+sv2:13|store|Store files in a cabinet（保管する）
+sv2:14|clear|His answer was clear
+sv2:15|forget|
+sv2:16|rise|Sales rose 20%
+sv2:17|chance|
+sv2:18|draw|A woman is drawing a picture
+sv2:19|glad|
+sv2:20|warm|
+sv2:21|matter|questions about this matter
+sv2:22|useful|
+sv2:23|safe|
+sv2:24|simple|
+sv2:25|discover|
+sv2:26|park|Some cars are parked along the street
+sv2:27|promise|
+sv2:28|proud|
+sv2:29|pretty|I'm pretty busy（かなり）
+sv2:30|noise|
+sv2:31|perhaps|
+sv2:32|farm|
+sv2:33|product|
+sv2:34|report|A sales report
+sv2:35|problem|
+sv2:36|request|
+sv2:37|cost|How much does a ticket cost?
+sv2:38|complete|
+sv2:39|form|Fill out a form
+sv2:40|experience|
+sv2:41|announce|
+sv2:42|purpose|
+sv2:43|discuss|
+sv2:44|tour|
+sv2:45|discount|
+sv2:46|research|
+sv2:47|hire|
+sv2:48|main|
+sv2:49|international|
+sv2:50|copy|
+sv2:51|probably|
+sv2:52|result|
+sv2:53|president|
+sv2:54|public|
+sv2:55|yet|
+sv2:56|possible|
+sv2:57|furniture|
+sv2:58|notice|
+sv2:59|prepare|
+sv2:60|press|Please press one
+sv2:61|weather|
+sv2:62|support|Thank you for your support
+sv2:63|add|

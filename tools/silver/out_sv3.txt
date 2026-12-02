@@ -1,0 +1,562 @@
+R|sv3:0|本拠を置いた、基づいた
+E|sv3:0|Our head office is **based** in Osaka, but we have branches abroad.|当社の本社は大阪に【拠点を置いて】いますが、海外にも支店があります。
+C|sv3:0|basis|basic|basing
+X|sv3:0|The new pricing plan is **based** on last year's sales figures.|新しい価格プランは昨年の売上高に【基づいて】います。|basis|basic|bases
+X|sv3:0|A Tokyo-**based** firm won the contract to renovate the hotel lobby.|ホテルのロビーを改装する契約を【東京に拠点を置く】会社が獲得しました。|basis|bases|basically
+P|sv3:0|The decision was **based** on customer surveys.|founded|separated|ordered|collected
+S|sv3:0|baste|bust|biased
+F|sv3:0|Our head office is {biased} in Osaka, but we have branches abroad.|based|当社の本社は大阪に拠点を置いていますが、海外にも支店があります。
+H|sv3:0|base（土台）→ 土台を置く→拠点を置く、基づく
+R|sv3:1|自分自身の、所有する
+E|sv3:1|Mr. Tanaka started his **own** consulting firm after leaving the bank.|田中さんは銀行を辞めた後、【自分自身の】コンサルティング会社を立ち上げました。
+C|sv3:1|owner|owning|owned
+X|sv3:1|The company **owns** three warehouses near the port.|その会社は港の近くに倉庫を3つ【所有して】います。|own|owner|owning
+X|sv3:1|Each guest must bring their **own** towel to the pool.|各宿泊客はプールに【自分の】タオルを持参しなければなりません。|owner|owns|owned
+P|sv3:1|She **owns** a small bakery downtown.|has|visits|closes|orders
+S|sv3:1|owe|known|loan
+F|sv3:1|Mr. Tanaka started his {owner} consulting firm after leaving the bank.|own|田中さんは銀行を辞めた後、自分自身のコンサルティング会社を立ち上げました。
+H|sv3:1|own＝自分の。owner（持ち主）の元の形
+R|sv3:2|開発する、発展させる、伸ばす
+E|sv3:2|The team will **develop** a new mobile app for our customers.|チームは顧客向けの新しいモバイルアプリを【開発する】予定です。
+C|sv3:2|development|developed|developing
+X|sv3:2|The city plans to **develop** the waterfront into a shopping area.|市は水辺の地区を商業地区に【開発する】計画です。|development|developer|developing
+X|sv3:2|Our training program helps new staff **develop** their communication skills.|当社の研修は、新入社員が会話力を【伸ばす】のを助けます。|development|developed|developer
+P|sv3:2|The firm **developed** a new cleaning product last spring.|created|cancelled|borrowed|inspected
+S|sv3:2|envelop|devote|devalue
+F|sv3:2|The team will {envelop} a new mobile app for our customers.|develop|チームは顧客向けの新しいモバイルアプリを開発する予定です。
+H|sv3:2|envelop（包む）の逆→包みを解く→伸ばす、開発する
+R|sv3:3|生産する、製造する、提示する、制作する
+E|sv3:3|The factory can **produce** over five thousand units every week.|その工場は毎週5,000個以上を【生産する】ことができます。
+C|sv3:3|production|productive|producer
+X|sv3:3|The film company will **produce** a documentary about local farmers.|映画会社は地元の農家についてのドキュメンタリーを【制作する】予定です。|product|productive|producing
+X|sv3:3|Please **produce** your ticket at the gate when asked.|求められたら、改札で切符を【提示して】ください。|product|production|producing
+P|sv3:3|The company **produces** electric bicycles in Vietnam.|makes|sells|repairs|rents
+S|sv3:3|reduce|deduce|induce
+F|sv3:3|The factory can {deduce} over five thousand units every week.|produce|その工場は毎週5,000個以上を生産することができます。
+H|sv3:3|pro（前へ）＋duc（導く）→ 前へ導き出す→作り出す
+T|sv3:3|pro,duc|produce = pro（前へ）＋ duc（導く）→ 前へ導き出す → 生産する、作り出す
+R|sv3:4|説明する
+E|sv3:4|The manager will **explain** the new schedule at tomorrow's meeting.|部長は明日の会議で新しいスケジュールを【説明し】ます。
+C|sv3:4|explanation|explained|explaining
+X|sv3:4|Could you **explain** how to use this ticket machine?|この券売機の使い方を【説明して】いただけますか。|explanation|explained|explanatory
+X|sv3:4|She tried to **explain** why the shipment was delayed.|彼女は荷物が遅れた理由を【説明し】ようとしました。|explanation|explains|explained
+P|sv3:4|He **explained** the refund policy to the customer.|described|cancelled|ignored|reserved
+S|sv3:4|explode|explore|exclaim
+F|sv3:4|She tried to {explode} why the shipment was delayed.|explain|彼女は荷物が遅れた理由を説明しようとしました。
+H|sv3:4|ex（外へ）＋plain（平らに）→ 平らにして見せる→説明する
+R|sv3:5|より少ない、より少なく
+E|sv3:5|We need to spend **less** money on office supplies this year.|今年は事務用品に【より少ない】お金を使う必要があります。
+C|sv3:5|lessen|lest|lessened
+X|sv3:5|The new model uses **less** electricity than the old one.|新型は旧型より使う電気が【少ない】です。|lessen|lest|loss
+X|sv3:5|The tickets cost **less** than we expected.|チケットは予想より【安く】済みました。|little|lessen|lest
+P|sv3:5|We received **less** than we expected.|a smaller amount|a greater amount|an equal amount|a longer amount
+S|sv3:5|lest|loss|lass
+F|sv3:5|We need to spend {loss} money on office supplies this year.|less|今年は事務用品により少ないお金を使う必要があります。
+H|sv3:5|little - less - least の順。much の反対側
+R|sv3:6|乗客、旅客
+E|sv3:6|Every **passenger** must show a boarding pass before entering the gate.|すべての【乗客】は、搭乗口に入る前に搭乗券を見せなければなりません。
+C|sv3:6|passengers|passage|passing
+X|sv3:6|The airline apologized to each **passenger** for the long delay.|航空会社は長い遅延について【乗客】一人ひとりに謝罪しました。|passengers|passage|passing
+X|sv3:6|A **passenger** left a black umbrella on the train.|【乗客】の一人が黒い傘を電車に忘れました。|passengers|passage|passing
+P|sv3:6|The bus can carry fifty **passengers** at a time.|riders|drivers|engineers|planes
+S|sv3:6|messenger|passage|massage
+F|sv3:6|Every {passage} must show a boarding pass before entering the gate.|passenger|すべての乗客は、搭乗口に入る前に搭乗券を見せなければなりません。
+H|sv3:6|passage（通り道）を行く人→乗客
+R|sv3:7|活動、行事、活気
+E|sv3:7|The hotel offers many outdoor **activities** for families in summer.|そのホテルは夏に家族向けの野外【アクティビティ】を数多く用意しています。
+C|sv3:7|activity|active|activate
+X|sv3:7|Please record all sales **activity** in the monthly report.|月次報告書にはすべての販売【活動】を記録してください。|active|actively|activate
+X|sv3:7|Business **activity** slowed down during the holiday season.|休暇シーズン中は、商取引の【動き】が鈍くなりました。|active|actively|activate
+P|sv3:7|Our club plans several **activities** for new members.|events|prices|salaries|complaints
+S|sv3:7|action|actor|attitude
+F|sv3:7|Please record all sales {activate} in the monthly report.|activity|月次報告書にはすべての販売活動を記録してください。
+H|sv3:7|act（動く）＋ity→ 動いている状態→活動
+T|sv3:7|act,ity|activity = act（動く、行う）＋ ity（状態）→ 動いている状態 → 活動
+R|sv3:8|率いる、導く、案内する
+E|sv3:8|She was chosen to **lead** the company through a difficult period.|彼女は困難な時期に会社を【率いる】ために選ばれました。
+C|sv3:8|leader|leading|led
+X|sv3:8|Mr. Park will **lead** the sales team starting next month.|パクさんは来月から営業チームを【率い】ます。|leader|led|leading
+X|sv3:8|This road will **lead** you to the main station.|この道を行けば中央駅へ【通じて】います。|leader|led|leads
+P|sv3:8|An experienced staff member will **lead** the tour group.|guide|follow|leave|join
+S|sv3:8|lid|lied|leaf
+F|sv3:8|She was chosen to {read} the company through a difficult period.|lead|彼女は困難な時期に会社を率いるために選ばれました。
+H|sv3:8|lead - led - led。leader（指導者）の元の動詞
+R|sv3:9|交通（量）、渋滞、往来
+E|sv3:9|Heavy **traffic** delayed our delivery trucks by nearly an hour.|ひどい【交通渋滞】のせいで、配達トラックが1時間近く遅れました。
+C|sv3:9|tragic|traffics|trafficked
+X|sv3:9|The city is trying to reduce **traffic** in the downtown area.|市は中心街の【交通量】を減らそうとしています。|tragic|traffics|trafficked
+X|sv3:9|Road **traffic** is expected to increase during the festival.|祭りの期間中、道路の【交通量】が増える見込みです。|tragic|trafficked|traffics
+P|sv3:9|There was a lot of **traffic** on the highway.|vehicles|shops|rules|trees
+S|sv3:9|terrific|tragic|graphic
+F|sv3:9|Heavy {tragic} delayed our delivery trucks by nearly an hour.|traffic|ひどい交通渋滞のせいで、配達トラックが1時間近く遅れました。
+H|sv3:9|トラフィック＝道路や回線を行き来する流れ
+R|sv3:10|実は、実際には、本当に
+E|sv3:10|I thought the meeting was at ten, but it is **actually** at eleven.|会議は10時だと思っていましたが、【実際は】11時です。
+C|sv3:10|actual|actuality|actuate
+X|sv3:10|The hotel is **actually** closer to the airport than the map shows.|そのホテルは地図で見るより【実際は】空港に近いです。|actual|actuality|actuals
+X|sv3:10|Did the delivery **actually** arrive on Monday?|配達は【本当に】月曜日に届いたのですか。|actual|actuality|actualize
+P|sv3:10|The task was **actually** finished yesterday.|in fact|hardly|nearly|rarely
+S|sv3:10|exactly|accurately|actual
+F|sv3:10|I thought the meeting was at ten, but it is {actual} at eleven.|actually|会議は10時だと思っていましたが、実際は11時です。
+H|sv3:10|actual（実際の）＋ly。予想と違うときに使う
+R|sv3:11|従う、ついて行く、後に続く
+E|sv3:11|Please **follow** the instructions on the screen to complete your order.|注文を完了するには、画面の指示に【従って】ください。
+C|sv3:11|following|followed|follower
+X|sv3:11|New employees should **follow** the safety rules at all times.|新入社員は常に安全規則に【従う】べきです。|following|followed|follows
+X|sv3:11|Please **follow** me to the conference room.|会議室まで私に【ついて来て】ください。|following|followed|follower
+P|sv3:11|The assistant **followed** the manager's advice.|accepted|refused|forgot|corrected
+S|sv3:11|fellow|hollow|swallow
+F|sv3:11|Please {fellow} the instructions on the screen to complete your order.|follow|注文を完了するには、画面の指示に従ってください。
+H|sv3:11|あとについて行く→従う。follower（フォロワー）
+R|sv3:12|最終の、最後の、決定的な
+E|sv3:12|The **final** report is due on the last day of March.|【最終】報告書の期限は3月の最終日です。
+C|sv3:12|finally|finalize|finalizes
+X|sv3:12|This is the **final** call for passengers to Osaka.|これは大阪行きの乗客への【最終】案内です。|finally|finalize|finalizes
+X|sv3:12|We will make a **final** decision after the board meeting.|取締役会の後に【最終】決定を行います。|finally|finalize|finalizes
+P|sv3:12|The **final** version of the contract is attached.|last|rough|early|trial
+S|sv3:12|finale|funnel|fennel
+F|sv3:12|The {finally} report is due on the last day of March.|final|最終報告書の期限は3月の最終日です。
+H|sv3:12|fin（終わり）＋al→ 終わりの→最終の
+T|sv3:12|fin|final = fin（終わり）＋ al（〜の）→ 終わりの → 最終の
+R|sv3:13|専門的な、プロの、専門家
+E|sv3:13|Our **professional** staff will help you plan your trip.|当社の【プロの】スタッフが旅行の計画をお手伝いします。
+C|sv3:13|profession|professionally|professionals
+X|sv3:13|She gave me **professional** advice on how to invest.|彼女は投資の仕方について【専門的な】助言をくれました。|profession|professionally|professionals
+X|sv3:13|The **professional** photographer took pictures at the wedding.|【プロの】カメラマンが結婚式で写真を撮りました。|profession|professionally|professionalism
+P|sv3:13|The firm provides **professional** translation services.|expert|casual|amateur|temporary
+S|sv3:13|profession|professor|profusion
+F|sv3:13|Our {profession} staff will help you plan your trip.|professional|当社のプロのスタッフが旅行の計画をお手伝いします。
+H|sv3:13|profession（職業）＋al→ プロの、専門的な
+R|sv3:14|改善する、向上させる、良くなる
+E|sv3:14|We need to **improve** our customer service before the busy season.|繁忙期の前に、顧客対応を【改善する】必要があります。
+C|sv3:14|improvement|improved|improving
+X|sv3:14|The new system should **improve** our delivery times.|新システムは配送時間を【改善する】はずです。|improvement|improved|improving
+X|sv3:14|Sales **improved** steadily over the last three quarters.|過去3四半期にわたり売上は着実に【改善し】ました。|improvement|improving|improves
+P|sv3:14|Regular training will **improve** your skills.|enhance|reduce|measure|hide
+S|sv3:14|approve|impose|remove
+F|sv3:14|We need to {impose} our customer service before the busy season.|improve|繁忙期の前に、顧客対応を改善する必要があります。
+H|sv3:14|improve（良くする）→ 名詞は improvement
+R|sv3:15|医療の、医学の
+E|sv3:15|The company provides **medical** insurance for all full-time staff.|その会社は全正社員に【医療】保険を提供しています。
+C|sv3:15|medic|medically|medicate
+X|sv3:15|Please bring your **medical** records to the first appointment.|初回の予約には【医療】記録をお持ちください。|medic|medically|medicate
+X|sv3:15|The clinic needs more **medical** equipment this year.|そのクリニックは今年さらに【医療】機器を必要としています。|medic|medically|medicates
+P|sv3:15|She works in the **medical** field.|health care|legal|financial|retail
+S|sv3:15|medal|meddle|metal
+F|sv3:15|The company provides {medal} insurance for all full-time staff.|medical|その会社は全正社員に医療保険を提供しています。
+H|sv3:15|メディカル。medal（メダル）と間違えない
+R|sv3:16|公式の、公の、職員、役人
+E|sv3:16|The **official** announcement will be made on Friday morning.|【公式な】発表は金曜日の朝に行われます。
+C|sv3:16|officially|officiate|officiating
+X|sv3:16|An **official** from the city office visited our factory.|市役所の【職員】が当社の工場を訪れました。|officials|officially|officiate
+X|sv3:16|Please use the **official** website to check train schedules.|列車の時刻表の確認には【公式】ウェブサイトをご利用ください。|officially|officiate|officiating
+P|sv3:16|The **official** documents must be signed by the director.|formal|rough|private|damaged
+S|sv3:16|office|officer|offal
+F|sv3:16|The {officially} announcement will be made on Friday morning.|official|公式な発表は金曜日の朝に行われます。
+H|sv3:16|office（職務）＋ial→ 職務上の→公式の
+R|sv3:17|続ける、続く、再開する
+E|sv3:17|The sale will **continue** until the end of the month.|セールは月末まで【続き】ます。
+C|sv3:17|continuous|continued|continually
+X|sv3:17|Please **continue** to the next section of the form.|引き続き用紙の次の項目へ【進んで】ください。|continuous|continued|continuing
+X|sv3:17|We will **continue** the meeting after lunch.|昼食後に会議を【再開し】ます。|continuation|continued|continuing
+P|sv3:17|The rain **continued** all afternoon.|went on|stopped|started|ended
+S|sv3:17|contain|content|contend
+F|sv3:17|The sale will {contain} until the end of the month.|continue|セールは月末まで続きます。
+H|sv3:17|con（共に）＋tinue（保つ）→ 保ち続ける
+T|sv3:17|con,tain|continue = con（すっかり）＋ tinue（保つ）→ 保ち続ける → 続ける
+R|sv3:18|合計の、全体の、合計、合計〜になる
+E|sv3:18|The **total** cost of the trip came to about two thousand dollars.|旅行の【合計】費用はおよそ2,000ドルになりました。
+C|sv3:18|totally|totals|totaling
+X|sv3:18|What is the **total** for these three items?|この3点の【合計】はいくらですか。|totally|totals|totaling
+X|sv3:18|The repairs will **total** about five hundred dollars.|修理は【合計】約500ドルになるでしょう。|totally|totaling|totality
+P|sv3:18|The **total** amount was higher than expected.|entire|partial|extra|average
+S|sv3:18|tidal|tonal|toddle
+F|sv3:18|The {totally} cost of the trip came to about two thousand dollars.|total|旅行の合計費用はおよそ2,000ドルになりました。
+H|sv3:18|トータル。名詞・形容詞・動詞で使う
+R|sv3:19|入口、入ること、入場
+E|sv3:19|Please meet me at the main **entrance** of the museum.|美術館の正面【入口】で私と待ち合わせてください。
+C|sv3:19|enter|entering|entered
+X|sv3:19|The **entrance** fee is ten dollars for adults.|大人の【入場】料は10ドルです。|enter|entered|enters
+X|sv3:19|There is a bicycle rack near the **entrance**.|【入口】の近くに駐輪場があります。|enter|entered|enters
+P|sv3:19|Students must pay a fee for **entrance** to the pool.|admission|exit|repair|rental
+S|sv3:19|entrants|enhance|entrench
+F|sv3:19|Please meet me at the main {entrant} of the museum.|entrance|美術館の正面入口で私と待ち合わせてください。
+H|sv3:19|enter（入る）＋ance→ 入る場所→入口
+R|sv3:20|見本市、フェア、公平な、まずまずの
+E|sv3:20|The city will hold a job **fair** at the convention center next week.|市は来週、コンベンションセンターで就職【フェア】を開催します。
+C|sv3:20|fairly|fare|fairs
+X|sv3:20|We exhibited our new products at the trade **fair**.|私たちは貿易【見本市】で新製品を展示しました。|fairly|fare|fairs
+X|sv3:20|The manager promised to give every applicant a **fair** chance.|部長はすべての応募者に【公平な】機会を与えると約束しました。|fairly|fairness|fairs
+P|sv3:20|The prices at this shop are quite **fair**.|reasonable|extreme|hidden|random
+S|sv3:20|fare|fear|far
+F|sv3:20|The city will hold a job {fare} at the convention center next week.|fair|市は来週、コンベンションセンターで就職フェアを開催します。
+H|sv3:20|fair＝見本市・公平な。fare（運賃）と区別
+R|sv3:21|注意、注目、関心
+E|sv3:21|Please pay close **attention** to the safety instructions.|安全上の指示に細心の【注意】を払ってください。
+C|sv3:21|attend|attentive|attentively
+X|sv3:21|The new poster drew a lot of **attention** from customers.|新しいポスターは客の【注目】を大いに集めました。|attend|attentive|attentively
+X|sv3:21|Ladies and gentlemen, may I have your **attention**, please?|皆様、【ご注目】いただけますでしょうか。|attend|attentive|attentively
+P|sv3:21|Customers are paying more **attention** to price.|heed|money|credit|rent
+S|sv3:21|intention|retention|tension
+F|sv3:21|Please pay close {intention} to the safety instructions.|attention|安全上の指示に細心の注意を払ってください。
+H|sv3:21|at（〜へ）＋tend（伸ばす）→ 心を向ける→注意
+T|sv3:21|ad,tend,tion|attention = at（〜へ）＋ tend（伸ばす）＋ tion（こと）→ 心を伸ばすこと → 注意
+R|sv3:22|掃除の、清掃、クリーニング
+E|sv3:22|The **cleaning** staff arrives at six every morning.|【清掃】スタッフは毎朝6時に到着します。
+C|sv3:22|cleanly|cleaned|cleans
+X|sv3:22|Hotel guests may request daily room **cleaning**.|ホテルの宿泊客は毎日の客室【清掃】を頼むことができます。|cleanly|cleaned|cleans
+X|sv3:22|Please stay away from the lobby during **cleaning**.|【清掃】中はロビーに近づかないでください。|cleanly|clean|cleaned
+P|sv3:22|The office **cleaning** service comes on Tuesdays.|housekeeping|catering|delivery|printing
+S|sv3:22|leaning|cleansing|gleaning
+F|sv3:22|The {leaning} staff arrives at six every morning.|cleaning|清掃スタッフは毎朝6時に到着します。
+H|sv3:22|clean（きれい）＋ing→ 掃除。cleaning staff＝清掃員
+R|sv3:23|高価な、値段の高い
+E|sv3:23|This hotel is too **expensive** for a short business trip.|このホテルは短い出張には【高すぎ】ます。
+C|sv3:23|expense|expensively|expenses
+X|sv3:23|The **expensive** camera was stored in a locked cabinet.|【高価な】カメラは鍵のかかった棚に保管されました。|expense|expensively|expenses
+X|sv3:23|These tools are too **expensive** for our small shop.|これらの道具は私たちの小さな店には【高価すぎ】ます。|expense|expensively|expenses
+P|sv3:23|The jewelry in that shop is very **expensive**.|costly|cheap|common|ordinary
+S|sv3:23|extensive|expansive|expressive
+F|sv3:23|This hotel is too {expense} for a short business trip.|expensive|このホテルは短い出張には高すぎます。
+H|sv3:23|ex（外へ）＋pens（支払う）→ 出ていくお金が多い→高い
+T|sv3:23|ex,pend,ive|expensive = ex（外へ）＋ pens（重さを量る、払う）＋ ive（〜の性質）→ 出ていくお金が大きい → 高価な
+R|sv3:24|座っている、着席した
+E|sv3:24|Please remain **seated** until the plane has completely stopped.|飛行機が完全に止まるまで【着席した】ままでいてください。
+C|sv3:24|sit|seat|seating
+X|sv3:24|Some people are **seated** at tables on the terrace.|何人かがテラスのテーブルに【座って】います。|sit|seat|seats
+X|sv3:24|All guests were **seated** before the ceremony began.|式が始まる前に、招待客は全員【着席して】いました。|sit|seat|seats
+P|sv3:24|The audience was **seated** in the front rows.|sitting|standing|moving|selling
+S|sv3:24|seeded|sided|cited
+F|sv3:24|Please remain {seeded} until the plane has completely stopped.|seated|飛行機が完全に止まるまで着席したままでいてください。
+H|sv3:24|seat（席）→ seated＝席についた状態
+R|sv3:25|共有する、分け合う、分担する
+E|sv3:25|Please **share** the meeting notes with everyone on the team.|会議のメモをチームの全員と【共有して】ください。
+C|sv3:25|sharing|shared|shares
+X|sv3:25|Employees can **share** office supplies with other departments.|従業員は事務用品をほかの部署と【共有して】構いません。|sharing|shared|shares
+X|sv3:25|The two companies agreed to **share** the cost of the project.|2社はプロジェクトの費用を【分担する】ことに同意しました。|sharing|shared|shares
+P|sv3:25|He **shared** the cost with his colleagues.|split|hid|doubled|forgot
+S|sv3:25|chair|shear|shore
+F|sv3:25|Please {chair} the meeting notes with everyone on the team.|share|会議のメモをチームの全員と共有してください。
+H|sv3:25|シェア＝分け合う。share - shared - shared
+R|sv3:26|毎日の、日々の、日刊の
+E|sv3:26|The shop owner checks the **daily** sales figures every evening.|店主は毎晩、【毎日の】売上高を確認します。
+C|sv3:26|dally|dailies|days
+X|sv3:26|Our team holds a **daily** meeting at nine o'clock.|私たちのチームは9時に【毎日の】ミーティングを開きます。|dally|dailies|dailiest
+X|sv3:26|Employees receive a **daily** allowance for meals during business trips.|従業員は出張中、食事のための【日額の】手当を受け取ります。|dally|dailies|dailiest
+P|sv3:26|Her **daily** routine begins at six.|everyday|yearly|rare|unusual
+S|sv3:26|dairy|diary|dally
+F|sv3:26|The shop owner checks the {dally} sales figures every evening.|daily|店主は毎晩、毎日の売上高を確認します。
+H|sv3:26|day＋ly→ 毎日の。dairy（酪農）・diary（日記）に注意
+R|sv3:27|その代わりに、〜ではなく
+E|sv3:27|The printer is broken, so please use the one upstairs **instead**.|プリンターが壊れているので、【代わりに】上の階のものを使ってください。
+C|sv3:27|instead of|stead|steady
+X|sv3:27|I will take the train **instead** of driving to the airport.|空港へは車を運転する【代わりに】電車に乗ります。|stead|instance|insist
+X|sv3:27|Our manager is away, so Ms. Lee will attend **instead**.|部長は不在なので、【代わりに】リーさんが出席します。|instead of|instance|stead
+P|sv3:27|Jim ordered tea **instead** of coffee.|rather than|as well as|along with|in addition to
+S|sv3:27|instant|instance|install
+F|sv3:27|I will take the train {instant} of driving to the airport.|instead|空港へは車を運転する代わりに電車に乗ります。
+H|sv3:27|in＋stead（場所）→ その場所に→代わりに
+R|sv3:28|全国的な、国の、国民の、国立の
+E|sv3:28|The company is planning a **national** sales campaign next spring.|会社は来春に【全国的な】販売キャンペーンを計画しています。
+C|sv3:28|nation|nationally|nationality
+X|sv3:28|Tokyo has several **national** museums near Ueno Park.|東京の上野公園の近くには【国立の】博物館がいくつかあります。|nation|nationally|nationality
+X|sv3:28|The **national** holiday falls on a Monday this year.|今年の【国民の】祝日は月曜日にあたります。|nation|nationally|nationality
+P|sv3:28|The company runs a **national** delivery network.|countrywide|local|nearby|private
+S|sv3:28|rational|notional|natural
+F|sv3:28|The company is planning a {nationality} sales campaign next spring.|national|会社は来春に全国的な販売キャンペーンを計画しています。
+H|sv3:28|nation（国）＋al→ 国の→全国的な
+R|sv3:29|行う、実行する、演じる、機能する
+E|sv3:29|Employees must **perform** their duties carefully.|従業員は自分の職務を注意深く【遂行し】なければなりません。
+C|sv3:29|performance|performer|performing
+X|sv3:29|The band will **perform** at the hotel on Saturday night.|バンドは土曜の夜にホテルで【演奏する】予定です。|performance|performer|performing
+X|sv3:29|This new laptop **performs** better than the older models.|この新しいノートパソコンは旧モデルより高い性能で【動作し】ます。|performance|performing|perform
+P|sv3:29|The technician **performed** the repair quickly.|carried out|ordered|postponed|cancelled
+S|sv3:29|perfume|reform|inform
+F|sv3:29|Employees must {inform} their duties carefully.|perform|従業員は自分の職務を注意深く遂行しなければなりません。
+H|sv3:29|per（すっかり）＋form（形）→ 形にし切る→実行する
+T|sv3:29|per,form|perform = per（すっかり）＋ form（形）→ 形を完全に作る → 実行する、演じる
+R|sv3:30|道案内、方向、指示
+E|sv3:30|Could you give me **directions** to the nearest train station?|最寄りの駅までの【道順】を教えていただけますか。
+C|sv3:30|direct|directly|directing
+X|sv3:30|The shop is in the opposite **direction** from the post office.|その店は郵便局とは反対【方向】にあります。|direct|directly|directing
+X|sv3:30|Please follow the **directions** on the package carefully.|包装に書かれた【指示】に注意深く従ってください。|direct|directly|directing
+P|sv3:30|The company is moving in a new **direction**.|course|building|budget|season
+S|sv3:30|correction|detection|section
+F|sv3:30|Could you give me {corrections} to the nearest train station?|directions|最寄りの駅までの道順を教えていただけますか。
+H|sv3:30|direct（まっすぐ）＋ion→ まっすぐ示すもの→方向、指示
+T|sv3:30|rect,tion|direction = di（離れて）＋ rect（まっすぐ）＋ tion（こと）→ まっすぐ示すこと → 方向、指示
+R|sv3:31|表す、述べる、示す、急行の、速達の
+E|sv3:31|Several customers have **expressed** interest in our new line of bags.|何人かの客が当社の新しいバッグシリーズへの関心を【示し】ました。
+C|sv3:31|express|expressing|expression
+X|sv3:31|Please **express** your opinion freely at the meeting.|会議では遠慮なくご意見を【述べて】ください。|expressed|expression|expressing
+X|sv3:31|I took the **express** train to save time.|時間を節約するために【急行】電車に乗りました。|expression|expressed|expressly
+P|sv3:31|She **expressed** her thanks to the staff.|showed|hid|doubted|measured
+S|sv3:31|impress|compress|depress
+F|sv3:31|Several customers have {impressed} interest in our new line of bags.|expressed|何人かの客が当社の新しいバッグシリーズへの関心を示しました。
+H|sv3:31|ex（外へ）＋press（押す）→ 気持ちを押し出す→表現する
+T|sv3:31|ex|express = ex（外へ）＋ press（押す）→ 外へ押し出す → 表す、述べる
+R|sv3:32|量、金額、総額、〜に達する
+E|sv3:32|A large **amount** of data was lost during the system failure.|システム障害の間に【大量の】データが失われました。
+C|sv3:32|amounts|amounted|amounting
+X|sv3:32|Please check the **amount** on your invoice before paying.|支払う前に請求書の【金額】を確認してください。|amounted|amounting|surmount
+X|sv3:32|Repair costs will **amount** to nearly ten thousand dollars.|修理費は1万ドル近くに【達する】でしょう。|amounts|amounted|amounting
+P|sv3:32|A small **amount** of milk is left.|quantity|group|series|price
+S|sv3:32|mount|account|count
+F|sv3:32|A large {mount} of data was lost during the system failure.|amount|システム障害の間に大量のデータが失われました。
+H|sv3:32|a＋mount（山）→ 山のように積む→総量、総額
+R|sv3:33|個人の、個人的な
+E|sv3:33|Please do not use office computers for **personal** email.|事務所のコンピューターを【個人】のメールに使わないでください。
+C|sv3:33|person|personally|persons
+X|sv3:33|He took a **personal** day off to visit his family.|彼は家族を訪ねるために【私用の】休暇を取りました。|person|personally|persons
+X|sv3:33|I will **personally** deliver the package to your office.|私が【直接】その荷物をあなたのオフィスにお届けします。|personal|person|personality
+P|sv3:33|This is a **personal** matter.|private|public|legal|urgent
+S|sv3:33|personnel|persona|parson
+F|sv3:33|Please do not use office computers for {personally} email.|personal|事務所のコンピューターを個人のメールに使わないでください。
+H|sv3:33|person（人）＋al→ 個人の。personnel（人事）と区別
+R|sv3:34|出版（の）、出版業
+E|sv3:34|She works for a **publishing** company in downtown Chicago.|彼女はシカゴの中心街にある【出版】会社で働いています。
+C|sv3:34|publish|publicly|published
+X|sv3:34|The **publishing** industry has changed because of e-books.|電子書籍のせいで【出版】業界は変化しました。|publish|publicly|published
+X|sv3:34|They are **publishing** a travel guide to Kyoto this fall.|彼らは今秋、京都の旅行ガイドブックを【出版する】予定です。|publish|publisher|publication
+P|sv3:34|The firm is **publishing** a new magazine.|releasing|deleting|renting|cancelling
+S|sv3:34|punishing|polishing|pushing
+F|sv3:34|She works for a {publicly} company in downtown Chicago.|publishing|彼女はシカゴの中心街にある出版会社で働いています。
+H|sv3:34|publish（公にする）＋ing→ 出版
+R|sv3:35|眺め、景色、見方、意見、見る
+E|sv3:35|The hotel room has a beautiful **view** of the harbor.|そのホテルの部屋からは港の美しい【眺め】が楽しめます。
+C|sv3:35|viewed|views|reviewing
+X|sv3:35|In my **view**, the schedule is too tight.|私の【考え】では、スケジュールは厳しすぎます。|viewed|viewer|reviewed
+X|sv3:35|Visitors can **view** the exhibit from nine to five.|訪問者は9時から5時まで展示を【見る】ことができます。|viewed|views|viewing
+P|sv3:35|We **viewed** the apartment yesterday.|looked at|sold|painted|cleaned
+S|sv3:35|review|preview|vow
+F|sv3:35|The hotel room has a beautiful {review} of the harbor.|view|そのホテルの部屋からは港の美しい眺めが楽しめます。
+H|sv3:35|見る(view)→ 見えるもの＝眺め。review＝再び見る
+R|sv3:36|望む、願う、〜したい
+E|sv3:36|If you **wish** to attend the seminar, please register online.|セミナーに出席【したい】場合は、オンラインでご登録ください。
+C|sv3:36|wishes|wishing|wishful
+X|sv3:36|We **wish** you a pleasant stay at our hotel.|当ホテルでの快適な滞在を【お祈り】します。|wishes|wishing|wishful
+X|sv3:36|She made a **wish** before blowing out the candles.|彼女はろうそくを吹き消す前に【願い事】をしました。|wishes|wishing|wishful
+P|sv3:36|I **wish** to speak with the manager.|want|refuse|fail|pretend
+S|sv3:36|fish|wash|witch
+F|sv3:36|If you {fish} to attend the seminar, please register online.|wish|セミナーに出席したい場合は、オンラインでご登録ください。
+H|sv3:36|wish to＝want to の丁寧な言い方
+R|sv3:37|手配、準備、取り決め、配置
+E|sv3:37|We made **arrangements** for the guests to be picked up at the airport.|客が空港で出迎えられるよう【手配】をしました。
+C|sv3:37|arrange|arranged|arranging
+X|sv3:37|The seating **arrangement** was changed at the last minute.|座席の【配置】は直前に変更されました。|arrange|arranged|arranging
+X|sv3:37|Please check the **arrangements** for tomorrow's conference.|明日の会議の【準備】を確認してください。|arrange|arranged|arranging
+P|sv3:37|We have a special **arrangement** with the supplier.|agreement|argument|complaint|competition
+S|sv3:37|assignment|engagement|agreement
+F|sv3:37|We made {arguments} for the guests to be picked up at the airport.|arrangements|客が空港で出迎えられるよう手配をしました。
+H|sv3:37|arrange（整える）＋ment→ 整えること→手配
+T|sv3:37|ment|arrangement = arrange（整える）＋ ment（こと）→ 整えること → 手配、配置
+R|sv3:38|管理する、経営する、なんとか〜する
+E|sv3:38|She was asked to **manage** the new branch in Osaka.|彼女は大阪の新しい支店を【管理する】よう頼まれました。
+C|sv3:38|management|manager|managing
+X|sv3:38|We **managed** to finish the report before the deadline.|私たちは締め切り前に報告書を【なんとか】仕上げることができました。|management|manager|managing
+X|sv3:38|Mr. Ito will **manage** the budget for the event.|伊藤さんがイベントの予算を【管理し】ます。|management|manager|managing
+P|sv3:38|He **manages** a small hotel.|runs|rents|visits|designs
+S|sv3:38|manner|menace|marriage
+F|sv3:38|She was asked to {menace} the new branch in Osaka.|manage|彼女は大阪の新しい支店を管理するよう頼まれました。
+H|sv3:38|man（手）→ 手で扱う→うまく扱う、管理する
+R|sv3:39|有給の、支払われた、支払い済みの
+E|sv3:39|Full-time employees receive ten days of **paid** vacation each year.|正社員は毎年10日間の【有給】休暇を受け取ります。
+C|sv3:39|payment|payer|paying
+X|sv3:39|The invoice has been **paid** in full.|請求書は全額【支払い済み】です。|pay|paying|pays
+X|sv3:39|Interns are not **paid** during the first month.|インターンは最初の1か月は【給料が支払われ】ません。|pay|pays|payment
+P|sv3:39|She received **paid** leave for two weeks.|compensated|unpaid|cancelled|expired
+S|sv3:39|played|pained|plaid
+F|sv3:39|Full-time employees receive ten days of {played} vacation each year.|paid|正社員は毎年10日間の有給休暇を受け取ります。
+H|sv3:39|pay の過去分詞。paid vacation＝給料が出る休暇
+R|sv3:40|同意する、賛成する、一致する
+E|sv3:40|Both companies **agree** that the project should start in May.|両社とも、プロジェクトは5月に開始すべきだと【同意して】います。
+C|sv3:40|agreement|agreeable|agreeing
+X|sv3:40|I **agree** with your suggestion to extend the deadline.|締め切りを延ばすというご提案に【賛成します】。|agreement|agreeable|agreeing
+X|sv3:40|They **agreed** to reduce the price by ten percent.|彼らは価格を10%下げることに【同意し】ました。|agreement|agreeable|agreeing
+P|sv3:40|The board **agreed** to the proposal.|consented|objected|refused|resisted
+S|sv3:40|degree|agile|ago
+F|sv3:40|Both companies {degree} that the project should start in May.|agree|両社とも、プロジェクトは5月に開始すべきだと同意しています。
+H|sv3:40|a（〜へ）＋gree（気に入る）→ 気持ちが向く→同意する
+R|sv3:41|損害、被害、傷める、損なう
+E|sv3:41|The storm caused serious **damage** to the roof of our warehouse.|嵐は当社の倉庫の屋根に深刻な【被害】を与えました。
+C|sv3:41|damaged|damaging|damagingly
+X|sv3:41|Be careful not to **damage** the screen when you clean it.|掃除するときは画面を【傷つけ】ないよう気をつけてください。|damaged|damages|damaging
+X|sv3:41|The packages were **damaged** during shipping.|荷物は輸送中に【破損し】ました。|damage|damages|damager
+P|sv3:41|The flood **damaged** several homes.|harmed|built|cleaned|painted
+S|sv3:41|damp|image|damn
+F|sv3:41|The storm caused serious {damp} to the roof of our warehouse.|damage|嵐は当社の倉庫の屋根に深刻な被害を与えました。
+H|sv3:41|ダメージ。名詞（損害）も動詞（傷める）も同形
+R|sv3:42|梱包、包装
+E|sv3:42|We are **packaging** each item in recycled paper.|私たちは各商品を再生紙で【包装して】います。
+C|sv3:42|package|packaged|packages
+X|sv3:42|Workers are **packaging** the orders for delivery.|作業員は配送のために注文品を【梱包して】います。|package|packaged|packs
+X|sv3:42|Good **packaging** can protect products during shipping.|良い【包装】は輸送中に商品を守ってくれます。|packaged|packager|packed
+P|sv3:42|The firm uses recycled **packaging**.|wrapping|ink|fuel|furniture
+S|sv3:42|packing|backing|parking
+F|sv3:42|We are {parking} each item in recycled paper.|packaging|私たちは各商品を再生紙で包装しています。
+H|sv3:42|package（包み）＋ing→ 包装
+R|sv3:43|かなり、とても、まったく
+E|sv3:43|The new software is **quite** easy to learn.|新しいソフトウェアは【かなり】簡単に習得できます。
+C|sv3:43|quiet|quit|quote
+X|sv3:43|It was **quite** a long meeting, lasting nearly three hours.|ほぼ3時間続く、【かなり】長い会議でした。|quiet|quit|quote
+X|sv3:43|The restaurant was **quite** busy on Friday night.|そのレストランは金曜の夜は【かなり】混んでいました。|quiet|quit|quote
+P|sv3:43|The room is **quite** large.|fairly|barely|never|hardly
+S|sv3:43|quiet|quit|quote
+F|sv3:43|The new software is {quiet} easy to learn.|quite|新しいソフトウェアはかなり簡単に習得できます。
+H|sv3:43|quiet（静か）と並び替え。quite は t が先
+R|sv3:44|修理する、固定する、決める
+E|sv3:44|A technician will **fix** the copy machine this afternoon.|技術者が今日の午後にコピー機を【修理し】ます。
+C|sv3:44|fixed|fixing|fixture
+X|sv3:44|Please **fix** the date for the next meeting by Friday.|次回の会議の日程を金曜までに【決め】てください。|fixed|fixing|fixture
+X|sv3:44|The leak in the kitchen was **fixed** yesterday.|台所の水漏れは昨日【修理され】ました。|fix|fixes|fixture
+P|sv3:44|Mr. Brown **fixed** the broken door.|repaired|opened|painted|measured
+S|sv3:44|fax|fits|mix
+F|sv3:44|A technician will {mix} the copy machine this afternoon.|fix|技術者が今日の午後にコピー機を修理します。
+H|sv3:44|ピタッと固定→直す・決める。fix は両方の意味
+R|sv3:45|意見、考え、評価
+E|sv3:45|I would like to hear your **opinion** about the new design.|新しいデザインについてあなたの【意見】をお聞きしたいです。
+C|sv3:45|opine|opinionated|opinionate
+X|sv3:45|In my **opinion**, we should hire two more people.|私の【意見】では、あと2人採用すべきです。|opine|opinionated|opining
+X|sv3:45|The survey shows public **opinion** is divided on the plan.|調査は、その計画について【世論】が分かれていることを示しています。|opine|opinions|opinionated
+P|sv3:45|Please tell us your honest **opinion**.|view|price|order|schedule
+S|sv3:45|onion|union|minion
+F|sv3:45|In my {onion}, we should hire two more people.|opinion|私の意見では、あと2人採用すべきです。
+H|sv3:45|オピニオン＝意見。onion（玉ねぎ）と間違えない
+R|sv3:46|協会、会、社会
+E|sv3:46|He joined the local history **society** last year.|彼は昨年、地元の歴史【協会】に入会しました。
+C|sv3:46|socially|sociable|socialize
+X|sv3:46|The music **society** holds a concert every spring.|その音楽【協会】は毎春コンサートを開きます。|socially|societies|sociable
+X|sv3:46|Technology has changed **society** in many ways.|テクノロジーは多くの点で【社会】を変えました。|sociology|social|sociable
+P|sv3:46|He is a member of the photography **society**.|club|shop|factory|hotel
+S|sv3:46|variety|anxiety|sobriety
+F|sv3:46|He joined the local history {variety} last year.|society|彼は昨年、地元の歴史協会に入会しました。
+H|sv3:46|social（社交の）の名詞。人の集まり→会、社会
+R|sv3:47|状態、条件、体調
+E|sv3:47|The used car is in excellent **condition** and very cheap.|その中古車はとても良い【状態】で、非常に安いです。
+C|sv3:47|conditional|conditioned|conditionally
+X|sv3:47|The contract has several **conditions** that you must read.|契約書には、お読みいただく必要のあるいくつかの【条件】があります。|condition|conditional|conditioned
+X|sv3:47|Please check the **condition** of the goods upon delivery.|配達時に商品の【状態】を確認してください。|conditional|conditioned|conditionally
+P|sv3:47|The patient is in stable **condition**.|state|price|location|rule
+S|sv3:47|addition|tradition|dictation
+F|sv3:47|The used car is in excellent {tradition} and very cheap.|condition|その中古車はとても良い状態で、非常に安いです。
+H|sv3:47|con（共に）＋dit（言う）→ 取り決めた事→条件・状態
+T|sv3:47|con,dict,tion|condition = con（共に）＋ dict（言う）＋ tion（こと）→ 話し合って決めたこと → 条件、状態
+R|sv3:48|特に、とりわけ
+E|sv3:48|We are **especially** busy during the holiday season.|私たちは休暇シーズン中は【特に】忙しいです。
+C|sv3:48|special|specialty|specialize
+X|sv3:48|The hotel is popular, **especially** with young families.|そのホテルは、【特に】若い家族連れに人気です。|special|specialty|specialize
+X|sv3:48|I like all the desserts, **especially** the chocolate cake.|デザートはどれも好きですが、【特に】チョコレートケーキが好きです。|special|specialist|specialize
+P|sv3:48|It is **especially** cold today.|particularly|rarely|barely|hardly
+S|sv3:48|specially|essentially|spatially
+F|sv3:48|We are {specialty} busy during the holiday season.|especially|私たちは休暇シーズン中は特に忙しいです。
+H|sv3:48|e（外へ）＋special→ 際立って→特に
+R|sv3:49|期間、時期、時代
+E|sv3:49|The sale will run for a limited **period** of two weeks.|セールは2週間という限られた【期間】で行われます。
+C|sv3:49|periods|periodic|periodically
+X|sv3:49|Please submit the form within a one-month **period**.|1か月の【期間】内に用紙を提出してください。|periods|periodic|periodically
+X|sv3:49|Sales fell sharply during the **period** of the economic crisis.|景気悪化の【時期】に売上は急落しました。|periodic|periodically|periodicity
+P|sv3:49|The warranty covers a **period** of one year.|term|price|route|size
+S|sv3:49|pirate|parrot|perish
+F|sv3:49|The sale will run for a limited {perish} of two weeks.|period|セールは2週間という限られた期間で行われます。
+H|sv3:49|peri（まわり）＋od（道）→ ひと巡りの道→期間
+R|sv3:50|教授
+E|sv3:50|The **professor** will give a lecture on international trade tomorrow.|【教授】は明日、国際貿易についての講義を行います。
+C|sv3:50|profession|professing|profess
+X|sv3:50|Our **professor** invited a famous economist to the class.|私たちの【教授】は有名な経済学者を授業に招きました。|profession|professing|profess
+X|sv3:50|Dr. Kim, a **professor** at the university, wrote the report.|大学の【教授】であるキム博士が報告書を書きました。|professing|profess|professes
+P|sv3:50|She is a **professor** of chemistry.|university teacher|student|engineer|clerk
+S|sv3:50|profession|professional|prophet
+F|sv3:50|The {profession} will give a lecture on international trade tomorrow.|professor|教授は明日、国際貿易についての講義を行います。
+H|sv3:50|profess（公言する）＋or→ 学問を語る人→教授
+R|sv3:51|下げる、低くする、より低い
+E|sv3:51|The store plans to **lower** prices on all winter coats.|その店は冬物コートすべての価格を【下げる】予定です。
+C|sv3:51|lowered|lowering|lowly
+X|sv3:51|We will **lower** the temperature in the warehouse tonight.|今夜、倉庫の温度を【下げ】ます。|lowered|lowering|lowly
+X|sv3:51|Our rates are **lower** than those of other hotels.|当ホテルの料金は他のホテルより【安い】です。|low|lowest|lowly
+P|sv3:51|The company **lowered** its prices.|reduced|raised|printed|posted
+S|sv3:51|lover|layer|lawyer
+F|sv3:51|The store plans to {lover} prices on all winter coats.|lower|その店は冬物コートすべての価格を下げる予定です。
+H|sv3:51|low の比較級→ より低くする→下げる
+R|sv3:52|理由、わけ、道理
+E|sv3:52|Please tell us the **reason** for your late arrival.|遅刻の【理由】をお知らせください。
+C|sv3:52|reasonable|reasonably|reasoned
+X|sv3:52|There is no **reason** to change the plan.|計画を変える【理由】はありません。|reasonable|reasonably|reasoned
+X|sv3:52|For some **reason**, the website is not working today.|【どういうわけか】、今日はウェブサイトが動きません。|reasonable|reasonably|reasoned
+P|sv3:52|The **reason** for the change is cost.|cause|result|effect|benefit
+S|sv3:52|season|raisin|treason
+F|sv3:52|Please tell us the {season} for your late arrival.|reason|遅刻の理由をお知らせください。
+H|sv3:52|reason＝筋道。reasonable（筋の通った）へ
+R|sv3:53|似ている、同様の
+E|sv3:53|The two products have **similar** features, but different prices.|その2つの製品は【似た】機能を持っていますが、価格が違います。
+C|sv3:53|similarly|similarity|simulate
+X|sv3:53|Our hotel is **similar** to the one near the station.|当ホテルは駅の近くのホテルと【似て】います。|similarly|similarity|simulate
+X|sv3:53|Ms. Ito had a **similar** problem at her previous job.|伊藤さんは前の職場で【似た】問題を抱えました。|similarly|similarity|similarities
+P|sv3:53|We offer **similar** services at lower prices.|comparable|unrelated|expensive|opposite
+S|sv3:53|simple|simulate|seminar
+F|sv3:53|The two products have {simulate} features, but different prices.|similar|その2つの製品は似た機能を持っていますが、価格が違います。
+H|sv3:53|sim（同じ）＋ilar→ 同じような→似ている
+R|sv3:54|収まる、合う、合わせる、適した
+E|sv3:54|That table will **fit** in the corner of the lobby.|そのテーブルはロビーの隅に【収まり】ます。
+C|sv3:54|fits|fitting|fitted
+X|sv3:54|These shoes do not **fit** me very well.|この靴は私にはあまり【合い】ません。|fits|fitting|fitted
+X|sv3:54|The candidate is a good **fit** for our team.|その候補者は当社のチームに【ぴったりの】人材です。|fits|fitted|fitly
+P|sv3:54|This key doesn't **fit** the lock.|match|break|damage|cost
+S|sv3:54|fat|feat|fist
+F|sv3:54|That table will {fat} in the corner of the lobby.|fit|そのテーブルはロビーの隅に収まります。
+H|sv3:54|フィット。fit - fit - fit（過去形も同じ）
+R|sv3:55|意図された、〜向けの、予定された
+E|sv3:55|This information is **intended** for members of the sales team only.|この情報は営業チームのメンバー【向け】のみです。
+C|sv3:55|intend|intention|intending
+X|sv3:55|The new system is **intended** to simplify ordering.|新システムは注文を簡単にすることを【目的として】います。|intend|intention|intends
+X|sv3:55|Our **intended** destination was closed for repairs.|私たちの【目的の】行き先は修理のため閉まっていました。|intend|intention|intending
+P|sv3:55|The meeting was **intended** to solve the problem.|designed|forbidden|refused|delayed
+S|sv3:55|attended|extended|tended
+F|sv3:55|This information is {attended} for members of the sales team only.|intended|この情報は営業チームのメンバー向けのみです。
+H|sv3:55|in（〜に向けて）＋tend（伸ばす）→ 心を向ける→意図する
+T|sv3:55|inin,tend|intended = in（〜に向けて）＋ tend（伸ばす）＋ ed → 心を向けて伸ばした → 意図された、〜向けの
+R|sv3:56|患者、がまん強い
+E|sv3:56|The nurse asked each new **patient** to fill out a form.|看護師は新しい【患者】一人ひとりに用紙への記入を頼みました。
+C|sv3:56|patients|patience|patiently
+X|sv3:56|The clinic welcomes new **patients** every week.|そのクリニックは毎週新しい【患者】を迎えています。|patient|patience|patiently
+X|sv3:56|Please be **patient** while we update your account.|アカウントを更新する間、【辛抱して】お待ちください。|patients|patience|patiently
+P|sv3:56|The hospital treated over fifty **patients** today.|sick people|visitors|doctors|students
+S|sv3:56|patience|patent|potion
+F|sv3:56|The nurse asked each new {patience} to fill out a form.|patient|看護師は新しい患者一人ひとりに用紙への記入を頼みました。
+H|sv3:56|耐える人＝患者。patience は名詞（忍耐）
+R|sv3:57|確かに、もちろん、間違いなく
+E|sv3:57|The new menu will **certainly** attract more customers.|新しいメニューは【間違いなく】より多くの客を引きつけるでしょう。
+C|sv3:57|certain|certainty|certify
+X|sv3:57|Yes, I can **certainly** send the files by noon.|はい、正午までにファイルを【もちろん】お送りできます。|certain|certainty|certify
+X|sv3:57|Mr. Roth is **certainly** the best candidate for the job.|ロスさんは【間違いなく】その仕事に最適な候補者です。|certain|certainty|certify
+P|sv3:57|She will **certainly** accept the offer.|definitely|rarely|hardly|slowly
+S|sv3:57|curtain|cartoon|curtly
+F|sv3:57|The new menu will {certain} attract more customers.|certainly|新しいメニューは間違いなく、より多くの客を引きつけるでしょう。
+H|sv3:57|certain（確か）＋ly。Certainly. は丁寧な「承知しました」
+R|sv3:58|法律、法、規則
+E|sv3:58|It is against the **law** to park in front of the fire exit.|非常口の前に駐車することは【法律】違反です。
+C|sv3:58|lawful|lawfully|lawlessly
+X|sv3:58|Companies must follow the **law** when they hire workers.|企業は労働者を雇うとき【法律】に従わなければなりません。|lawful|lawfully|lawless
+X|sv3:58|The government passed a new **law** on workplace safety.|政府は職場の安全に関する新しい【法律】を可決しました。|lawful|lawfully|lawless
+P|sv3:58|The new **law** bans smoking in offices.|regulation|price|menu|salary
+S|sv3:58|lore|raw|low
+F|sv3:58|It is against the {raw} to park in front of the fire exit.|law|非常口の前に駐車することは法律違反です。
+H|sv3:58|law＝法律。lawyer（弁護士）、lawful（合法の）へ
+R|sv3:59|役に立つ、親切な
+E|sv3:59|The staff at the front desk were very **helpful** during our stay.|フロントのスタッフは滞在中、とても【親切】でした。
+C|sv3:59|help|helpfully|helping
+X|sv3:59|Your comments were very **helpful** in improving our service.|あなたのご意見は私たちのサービス改善にとても【役立ち】ました。|help|helpfully|helping
+X|sv3:59|This map is **helpful** for finding the museum.|この地図は美術館を見つけるのに【役立ち】ます。|helpfully|helping|helps
+P|sv3:59|Her advice was **helpful**.|useful|harmful|late|costly
+S|sv3:59|hopeful|helpless|helmet
+F|sv3:59|The staff at the front desk were very {helpfully} during our stay.|helpful|フロントのスタッフは滞在中、とても親切でした。
+H|sv3:59|help（助け）＋ful（満ちた）→ 助けに満ちた→役立つ
+R|sv3:60|価値、値打ち、評価する、大切にする
+E|sv3:60|The **value** of the house has risen by twenty percent.|その家の【価値】は20%上がりました。
+C|sv3:60|valuable|valued|valuate
+X|sv3:60|We **value** our customers' feedback highly.|私たちはお客様の意見を高く【評価して】います。|valuable|valuation|valuables
+X|sv3:60|This watch has little **value** because it is damaged.|この時計は壊れているのであまり【価値】がありません。|valuable|valued|valuate
+P|sv3:60|The jeweler measured the **value** of the ring.|worth|color|shape|size
+S|sv3:60|valley|volume|volley
+F|sv3:60|The {valley} of the house has risen by twenty percent.|value|その家の価値は20%上がりました。
+H|sv3:60|val（価値）。valuable、evaluate へ広がる
+T|sv3:60|val|value = val（価値、強い）＋ ue → 価値があること → 価値

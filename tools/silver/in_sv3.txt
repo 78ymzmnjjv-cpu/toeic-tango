@@ -1,0 +1,61 @@
+sv3:0|based|The company is based in Mumbai
+sv3:1|own|I started my own business
+sv3:2|develop|
+sv3:3|produce|
+sv3:4|explain|
+sv3:5|less|
+sv3:6|passenger|
+sv3:7|activity|
+sv3:8|lead|Lead a company
+sv3:9|traffic|
+sv3:10|actually|
+sv3:11|follow|Follow advice
+sv3:12|final|
+sv3:13|professional|
+sv3:14|improve|
+sv3:15|medical|
+sv3:16|official|
+sv3:17|continue|
+sv3:18|total|
+sv3:19|entrance|
+sv3:20|fair|Hold a book fair（見本市）
+sv3:21|attention|
+sv3:22|cleaning|Cleaning staff
+sv3:23|expensive|
+sv3:24|seated|Some people are seated at tables
+sv3:25|share|Share information
+sv3:26|daily|
+sv3:27|instead|
+sv3:28|national|
+sv3:29|perform|
+sv3:30|direction|Give directions to an event
+sv3:31|express|Express interest
+sv3:32|amount|
+sv3:33|personal|
+sv3:34|publishing|a publishing company
+sv3:35|view|The restaurant has a great view
+sv3:36|wish|If you wish to attend
+sv3:37|arrangement|Make travel arrangements
+sv3:38|manage|
+sv3:39|paid|Paid vacation
+sv3:40|agree|
+sv3:41|damage|
+sv3:42|packaging|packaging materials
+sv3:43|quite|
+sv3:44|fix|
+sv3:45|opinion|
+sv3:46|society|A music society
+sv3:47|condition|in good condition
+sv3:48|especially|
+sv3:49|period|a short period of time
+sv3:50|professor|
+sv3:51|lower|Lower the price（動詞）
+sv3:52|reason|
+sv3:53|similar|
+sv3:54|fit|that table will fit
+sv3:55|intended|For whom is the information intended?
+sv3:56|patient|Welcome new patients（名詞）
+sv3:57|certainly|
+sv3:58|law|
+sv3:59|helpful|
+sv3:60|value|The value of a house

@@ -1,0 +1,102 @@
+sv5:0|overseas|An overseas branch
+sv5:1|newly|a newly opened store
+sv5:2|compete|compete with other businesses
+sv5:3|quantity|a large quantity
+sv5:4|average|Below average
+sv5:5|chart|Make a chart
+sv5:6|lecture|Listen to a lecture
+sv5:7|unique|a unique idea
+sv5:8|exciting|exciting news
+sv5:9|industrial|Industrial development
+sv5:10|edition|The Sunday edition
+sv5:11|historical|Historical facts
+sv5:12|environment|a safe work environment
+sv5:13|growth|The growth of a company
+sv5:14|temperature|high temperatures
+sv5:15|frequent|a frequent customer
+sv5:16|guided|a guided tour
+sv5:17|signature|I need your signature
+sv5:18|inn|Stay at an inn
+sv5:19|renovate|A newly renovated hotel
+sv5:20|loan|Apply for a loan
+sv5:21|jewelry|a jewelry store
+sv5:22|chemical|Handle chemicals
+sv5:23|concerning|questions concerning the interview
+sv5:24|decrease|The number decreased
+sv5:25|sometime|sometime in August
+sv5:26|particularly|particularly popular
+sv5:27|decorate|Decorate a room
+sv5:28|source|A source of water
+sv5:29|challenge|Meet a challenge
+sv5:30|simply|I simply forgot
+sv5:31|involved|involved with the project
+sv5:32|novel|Read a popular novel（小説）
+sv5:33|situation|explained the situation
+sv5:34|recognition|international recognition
+sv5:35|institution|a financial institution
+sv5:36|represent|represents the company
+sv5:37|saving|Cost savings
+sv5:38|regularly|Exercise regularly
+sv5:39|loss|500 job losses
+sv5:40|social|A social event
+sv5:41|treat|Treat customers well
+sv5:42|amazing|That's amazing
+sv5:43|academic|Academic year
+sv5:44|afford|We can afford to do so
+sv5:45|surface|Road surface
+sv5:46|failure|success and failure
+sv5:47|ancient|Ancient Egypt
+sv5:48|appoint|appointed vice president
+sv5:49|relationship|Build a relationship
+sv5:50|enjoyable|An enjoyable experience
+sv5:51|absolutely|Absolutely necessary
+sv5:52|comparison|A comparison of new products
+sv5:53|contrast|In contrast to
+sv5:54|laundry|a laundry service
+sv5:55|occasionally|occasionally
+sv5:56|elect|Elect a leader
+sv5:57|population|a large population
+sv5:58|conflict|a scheduling conflict
+sv5:59|measurement|Take the measurements of a room
+sv5:60|thorough|Thorough preparation
+sv5:61|typical|A typical example
+sv5:62|equally|equally important
+sv5:63|stress|Stress the importance（強調する）
+sv5:64|shipping|A shipping company
+sv5:65|reservation|Make a reservation
+sv5:66|advertising|An advertising agency
+sv5:67|rental|A rental apartment
+sv5:68|promotional|promotional materials
+sv5:69|guideline|Follow guidelines
+sv5:70|inspect|Inspect equipment
+sv5:71|extensive|extensive experience
+sv5:72|on-site|Perform on-site repairs
+sv5:73|worldwide|100 factories worldwide
+sv5:74|contemporary|Contemporary art
+sv5:75|competitive|Competitive prices
+sv5:76|preference|Color preferences
+sv5:77|phase|The first phase of a project
+sv5:78|accomplished|An accomplished singer
+sv5:79|participant|Seminar participants
+sv5:80|registration|A registration form
+sv5:81|newsletter|a monthly newsletter
+sv5:82|inquiry|Thank you for your inquiry
+sv5:83|authorize|An authorized service center
+sv5:84|inexpensive|an inexpensive car
+sv5:85|circulation|international circulation（発行部数）
+sv5:86|mentoring|a mentoring program
+sv5:87|refreshment|Refreshments will be served
+sv5:88|acknowledge|Acknowledge a mistake
+sv5:89|nomination|Nominations for employee awards
+sv5:90|premises|made on the premises（敷地・店内）
+sv5:91|submission|Accept submissions from readers
+sv5:92|supplier|Find a new supplier
+sv5:93|catering|a catering service
+sv5:94|luncheon|Attend a luncheon
+sv5:95|auditorium|a lecture in an auditorium
+sv5:96|shipment|Damage during shipment
+sv5:97|upgrade|Upgrade a system
+sv5:98|quarterly|published quarterly
+sv5:99|workplace|workplace safety
+sv5:100|reimbursement|Apply for reimbursement
+sv5:101|endeavor|Best of luck in your future endeavors
