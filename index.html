@@ -152,6 +152,16 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .svseg em{font-style:normal;font-size:.62rem;color:var(--hint);font-family:var(--maru);font-weight:700}
 .svseg.cur span{box-shadow:inset 0 0 0 2px var(--c2)}.svseg.cur em{color:var(--ink)}
 .modes.lanes{grid-template-columns:repeat(6,minmax(0,1fr))}.modes.lanes .mode{grid-column:span 2;min-height:48px;padding:6px 4px}.modes.lanes .mode:nth-child(n+4){grid-column:span 3}
+.lanepick{background:var(--panel);border-radius:16px}
+.lanepick>summary{list-style:none;display:flex;align-items:center;gap:8px;min-height:48px;padding:6px 14px;cursor:pointer;border-radius:16px}
+.lanepick>summary::-webkit-details-marker{display:none}
+.lpk{font-size:.78rem;color:var(--sub);font-weight:500}
+.lanepick>summary b{font-family:var(--maru);font-weight:700;font-size:1rem}
+.lanepick>summary small{font-size:.74rem;color:var(--sub);margin-left:auto}
+.chev{width:8px;height:8px;border-right:2px solid var(--sub);border-bottom:2px solid var(--sub);transform:translateY(-2px) rotate(45deg);transition:transform .2s;flex:none;margin:0 2px 0 4px}
+.lanepick[open] .chev{transform:translateY(2px) rotate(225deg)}
+.lpin{padding:0 4px 10px}.lpin .modes{background:#fff}.lpin .mnote{margin:8px 8px 0}
+.lanepick[open] .lpin{animation:fade .2s ease}
 .mode[aria-disabled="true"]{opacity:.5}
 .cta.flow{flex-direction:column;justify-content:center;align-items:flex-start;gap:2px;padding:12px 22px;min-height:66px;line-height:1.35;text-align:left}.cta.flow span{font-size:1.15rem}
 .flowwhy{font-size:.78rem;color:var(--sub);margin:-6px 4px 0}
@@ -18447,7 +18457,8 @@ function renderHome(){
   const mode=S.set.mode,bk=book();
   const CHK='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
   const bws=bk==='silver'?SILVER:GOLD,cnt=(st,m)=>bws.reduce((n,w)=>n+(own(st,w.key)?1:0),0),ltot=m=>bws.reduce((n,w)=>n+(laneOK(w,m)?1:0),0);
-  const modes=`<h3 class="mhead">形式<small>1回の中で混ぜません・形式ごとに記録は別</small></h3><div class="modes lanes" role="group" aria-label="形式">${MODES.map(m=>{const ok=laneOn(m);return `<button class="mode" data-mode="${m}" aria-pressed="${mode===m}"${ok?'':' aria-disabled="true"'}><b>${CHK}${LANES[m].n}</b><small class="num">${ok?`${cnt(S[LANES[m].st],m)} / ${ltot(m)}語`:m==='snd'?'音が出ません':'準備中'}</small></button>`}).join('')}</div><p class="mnote" id="mnote">${modeNote(mode)}</p>`;
+  const lnN=m=>laneOn(m)?`${cnt(S[LANES[m].st],m)} / ${ltot(m)}語`:m==='snd'?'音が出ません':'準備中';
+  const modes=`<details class="lanepick" id="laneFold"><summary><span class="lpk">形式</span><b>${LANES[mode].n}</b><small class="num">${lnN(mode)}</small><i class="chev" aria-hidden="true"></i></summary><div class="lpin"><div class="modes lanes" role="group" aria-label="形式">${MODES.map(m=>`<button class="mode" data-mode="${m}" aria-pressed="${mode===m}"${laneOn(m)?'':' aria-disabled="true"'}><b>${CHK}${LANES[m].n}</b><small class="num">${lnN(m)}</small></button>`).join('')}</div><p class="mnote" id="mnote">${modeNote(mode)}。1回の中では混ぜず、記録も形式ごとに別です</p></div></details>`;
   const bkN=ws=>ws.reduce((n,w)=>n+(CS()[w.key]?1:0),0);
   const both=SILVER.filter(w=>!isSilver(w.deck.id)).length,nextSv=SILVER.find(w=>!CS()[w.key]&&laneOK(w));
   const bnote=bk==='silver'?(nextSv?`銀の本の順に出ます。次は <b>銀 ${svNo(nextSv)}</b> から。`:'銀の新しい語は出終わりました。')+`金と重なる${both}語は、どちらで覚えても1回で済みます`
@@ -18563,7 +18574,7 @@ $('#home').addEventListener('click',e=>{
   const bb0=e.target.closest('.bookb');
   if(bb0){if(book()!==bb0.dataset.book){S.set.book=bb0.dataset.book;S.set.t=Date.now();save();rememberFolds();animateHome=false;renderAll()}return}
   const md=e.target.closest('.mode');
-  if(md){if(md.getAttribute('aria-disabled')==='true'){showNote(md.dataset.mode==='snd'?'この端末では英語の読み上げが使えません':'この形式は準備中です',2500,false);return}if(S.set.mode!==md.dataset.mode){S.set.mode=md.dataset.mode;S.set.t=Date.now();save();rememberFolds();renderAll()}return} // each course has its own record: redraw everything
+  if(md){if(md.getAttribute('aria-disabled')==='true'){showNote(md.dataset.mode==='snd'?'この端末では英語の読み上げが使えません':'この形式は準備中です',2500,false);return}const lf=$('#laneFold');if(lf)lf.open=false;if(S.set.mode!==md.dataset.mode){S.set.mode=md.dataset.mode;S.set.t=Date.now();save();rememberFolds();renderAll()}return} // each course has its own record: redraw everything
   const bb=e.target.closest('#batch button');if(bb){S.set.batch=+bb.dataset.b;S.set.t=Date.now();save();rememberFolds();renderHome();return}
   const gb=e.target.closest('#goal button');if(gb){S.set.goal=+gb.dataset.g;S.set.t=Date.now();save();rememberFolds();renderHome();return}
   const rb=e.target.closest('#ret button');if(rb){S.set.ret=+rb.dataset.r;S.set.t=Date.now();save();rememberFolds();renderHome();return}
