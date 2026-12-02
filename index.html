@@ -183,10 +183,10 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .sig{display:inline-block;width:11px;height:11px;border-radius:50%;flex:none}.sig.red{background:var(--bad)}.sig.yel{background:#EDBE35}.sig.grn{background:var(--c3)}
 .sigsum{display:flex;gap:16px;font-size:.9rem;margin-bottom:4px}.sigsum span{display:flex;align-items:center;gap:6px}.sigsum b{font-family:var(--maru);font-size:1.2rem}
 .cta.risk{margin:12px 0 8px;width:100%}
-.mrow{display:flex;align-items:center;gap:10px;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:8px 2px;text-align:left;min-height:50px;color:var(--ink)}
-.mrow .en{font-family:var(--en);font-weight:700;font-size:.98rem;white-space:nowrap}
-.mrow .ja{flex:1;min-width:0;font-size:.76rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.mrow .pc{font-family:var(--maru);font-weight:700;text-align:right;white-space:nowrap;font-size:.95rem}.mrow .pc small{display:block;font-size:.64rem;color:var(--sub);font-weight:500}
+.memrow{display:flex;align-items:center;gap:10px;width:100%;border:0;border-top:1px solid var(--line);background:none;padding:8px 2px;text-align:left;min-height:50px;color:var(--ink)}
+.memrow .en{font-family:var(--en);font-weight:700;font-size:.98rem;white-space:nowrap}
+.memrow .ja{flex:1;min-width:0;font-size:.76rem;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.memrow .pc{font-family:var(--maru);font-weight:700;text-align:right;white-space:nowrap;font-size:.95rem}.memrow .pc small{display:block;font-size:.64rem;color:var(--sub);font-weight:500}
 .nbtns{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}.nbtns .sbtn{text-decoration:none;color:inherit}
 #nTime{font:inherit;padding:6px 10px;border-radius:10px;border:1px solid var(--line);background:#fff}
 .msheet{position:fixed;inset:0;z-index:30;display:flex;align-items:flex-end;justify-content:center;background:rgba(27,36,64,.38)}
@@ -194,10 +194,10 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .msheet>div{background:#fff;width:100%;max-width:560px;border-radius:26px 26px 0 0;padding:18px 18px calc(20px + env(safe-area-inset-bottom,0px));max-height:92vh;overflow:auto;animation:sheetUp .28s cubic-bezier(.2,.8,.2,1)}
 @keyframes sheetUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .mshead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.mshead .en{font-family:var(--en);font-weight:800;font-size:1.5rem}.mshead .ja{color:var(--sub);font-size:.9rem}
-.mshead .x{border:0;background:var(--panel);width:40px;height:40px;border-radius:50%;font-size:1.3rem;flex:none}
+.mshead .mclose{box-shadow:none;border:0;background:var(--panel);width:40px;height:40px;border-radius:50%;font-size:1.3rem;flex:none}
 .mnow{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;margin:10px 0 2px}.mnow b{font-family:var(--maru);font-size:2.4rem;line-height:1}.mnow em{font-style:normal;font-size:.76rem;color:var(--sub);width:100%}
 .mnow .sig{align-self:center}
-.mcurve svg{width:100%;height:auto;display:block}.cl.now{fill:#C2511F;font-weight:700}
+.mcurve svg{width:100%;height:auto;display:block}.mcurve .cl{fill:var(--hint);font-size:10px;font-family:var(--ja)}.cl.now{fill:#C2511F;font-weight:700}
 .legend2 i.p{border:0;height:0;border-top:2.4px dashed #9DB5F5}
 .mfacts{margin:10px 0 0;padding-left:1.1em;font-size:.84rem;line-height:1.7}.mfacts .dots{vertical-align:middle}
 .pulse{transform-box:fill-box;transform-origin:center;animation:mpulse 1.8s ease-out infinite}
@@ -9101,7 +9101,7 @@ function schedHTML(){const t=today(),a=schedCounts(),max=Math.max(5,...a),sg=sho
     ${sg.length?`<div class="today-s"><b>今日このあとの短い復習</b>${sg.slice(0,6).map(([at,n])=>`<span>${at<=Date.now()+5*MIN?'いま':hm(at)}<b>${n}語</b></span>`).join('')}</div>`:''}
     <div id="mDayList">${mDay===null?'':dayListHTML(mDay)}</div>`}
 function mrow(w,now,extra){const c=CS()[w.key],r=recall(c,now),s=sigOf(r);
-  return `<button class="mrow" data-k="${w.key}"><i class="sig ${s}" aria-label="${SIGL[s]}"></i><span class="en">${esc(w.en)}</span><span class="ja">${esc(w.ja)}</span><span class="pc">${pct(r)}%${extra?`<small>${extra}</small>`:''}</span></button>`}
+  return `<button class="memrow" data-k="${w.key}"><i class="sig ${s}" role="img" aria-label="${SIGL[s]}"></i><span class="en">${esc(w.en)}</span><span class="ja">${esc(w.ja)}</span><span class="pc">${pct(r)}%${extra?`<small>${extra}</small>`:''}</span></button>`}
 function dayListHTML(i){const t=today(),now=Date.now(),ws=ALL.filter(w=>{const c=CS()[w.key];return c&&Math.max(0,c.d-t)===i});
   if(!ws.length)return `<p class="cnote">${i===0?'今日':md(dayStart(t+i))}の復習はありません。</p>`;
   ws.sort((a,b)=>recall(CS()[a.key],now)-recall(CS()[b.key],now));
@@ -9152,7 +9152,9 @@ function renderMem(){const now=Date.now(),learned=learnedCount(),cn=course()==='
 function memTick(){if(page!=='mem'||studying)return;const now=Date.now();
   const m=$('#mMap');if(m){m.querySelectorAll('.mt[data-k]').forEach(b=>{const c=CS()[b.dataset.k];if(!c)return;const r=recall(c,now),cl='mt b'+binOf(r);if(b.className!==cl)b.className=cl;b.setAttribute('aria-label',BYKEY[b.dataset.k].en+' '+pct(r)+'%')})}
   const l=$('#mLeg');if(l)l.innerHTML=mapLegend(now);
-  const rb=$('#mRiskBox');if(rb){const y=window.scrollY;rb.innerHTML=riskHTML(now);window.scrollTo(0,y)}}
+  const busy=el=>el&&el.contains(document.activeElement)&&document.activeElement!==document.body;
+  const rb=$('#mRiskBox');if(rb&&!busy(rb)){const y=window.scrollY;rb.innerHTML=riskHTML(now);window.scrollTo(0,y)}
+  const nb=$('#mNotify');if(nb&&!busy(nb))nb.innerHTML=notifyHTML()}
 $('#mem').addEventListener('click',e=>{
   const t=e.target.closest('[data-k]');if(t){openCurve(t.dataset.k);return}
   const dk=e.target.closest('#mDeck button');if(dk){mDeck=dk.dataset.d;renderMem();return}
@@ -9163,9 +9165,9 @@ $('#mem').addEventListener('click',e=>{
   if(e.target.closest('#icsDaily')){icsFile('TOEIC単語：今日の復習',nextAt(ntime()),true);return}
   if(e.target.closest('#icsShort')){const sg=shortGroups().filter(x=>x[0]>Date.now()+MIN);if(sg.length)icsFile(`TOEIC単語：短い復習 ${sg[0][1]}語`,sg[0][0],false);return}
 });
-$('#mem').addEventListener('change',e=>{if(e.target.id==='nTime'){try{localStorage.setItem(NTK,e.target.value)}catch(x){}$('#mNotify').innerHTML=notifyHTML()}});
+$('#mem').addEventListener('change',e=>{if(e.target.id==='nTime'){try{localStorage.setItem(NTK,e.target.value)}catch(x){}const g=$('#gDaily');if(g)g.href=gcal('TOEIC単語：今日の復習',nextAt(ntime()),true)}});
 // one word: its forgetting curve from the last answer, "今ここ" moving with the clock, the review day and what a review on that day does
-function curveSVG(c,now){const t0=c.t||now,e=Math.max(0,(now-t0)/DAY),due=Math.max(c.d,today()),dueMs=Math.max(dayStart(due)+ntime()*HOUR,now),eD=(dueMs-t0)/DAY;
+function curveSVG(c,now){const t0=Math.min(c.t||0,now),e=Math.max(0,(now-t0)/DAY),due=Math.max(Number.isFinite(c.d)?c.d:today(),today()),dueMs=Math.max(dayStart(due)+ntime()*HOUR,now),eD=(dueMs-t0)/DAY;
   const R=x=>c.s>0?fR(x,c.s*KK()):Math.pow(.9,Math.max(0,x)/HD(c.b));
   const p=plan(c,2,due),ivN=p.iv,after=x=>fR(x-eD,p.s*KK()),span=Math.max(eD,e,.05)+Math.min(ivN,Math.max(eD,1)*1.4);
   let lo=1;for(let i=0;i<=40;i++){const x=span*i/40;lo=Math.min(lo,R(x),x>eD?after(x):1)}lo=Math.min(.7,Math.floor((lo-.04)*10)/10); // y axis: from just under the lowest point
@@ -9187,25 +9189,25 @@ function curveSVG(c,now){const t0=c.t||now,e=Math.max(0,(now-t0)/DAY),due=Math.m
     <circle id="mcNow" cx="${X(e)}" cy="${Y(rn)}" r="6" fill="#F07A4A" stroke="#fff" stroke-width="2"/>
     <text id="mcNowT" class="cl now" x="${Math.min(X(e),x1-30)}" y="${Math.max(Y(rn)-12,12)}" text-anchor="middle">今ここ</text></svg>`}
 function sheetInner(k){const w=BYKEY[k],c=CS()[w.key],now=Date.now();
-  if(!c)return `<div class="mshead"><div><div class="en">${esc(w.en)}</div><div class="ja">${esc(w.ja)}</div></div><button class="x" id="mClose" aria-label="閉じる">×</button></div><p class="cnote">まだ学習していません。覚えると、ここに忘れていく曲線が出ます。</p>`;
-  const r=recall(c,now),s=sigOf(r),due=Math.max(c.d,today()),drop=(r-recall(c,now+DAY))*100;
+  if(!c)return `<div class="mshead"><div><div class="en">${esc(w.en)}</div><div class="ja">${esc(w.ja)}</div></div><button class="mclose" id="mClose" aria-label="閉じる">×</button></div><p class="cnote">まだ学習していません。覚えると、ここに忘れていく曲線が出ます。</p>`;
+  const r=recall(c,now),s=sigOf(r),due=Math.max(Number.isFinite(c.d)?c.d:today(),today()),drop=(r-recall(c,now+DAY))*100;
   const shortT=shortLive(c,now)&&c.h>now?`約${Math.max(1,Math.round((c.h-now)/MIN))}分後に短い復習・`:shortDue(c,now)?'短い復習の時間です・':'';
-  return `<div class="mshead"><div><div class="en">${esc(w.en)}</div><div class="ja">${esc(w.ja)}</div></div><button class="x" id="mClose" aria-label="閉じる">×</button></div>
+  return `<div class="mshead"><div><div class="en">${esc(w.en)}</div><div class="ja">${esc(w.ja)}</div></div><button class="mclose" id="mClose" aria-label="閉じる">×</button></div>
     <div class="mnow"><i class="sig ${s}"></i><span>いま</span><b id="mcPct">${(r*100).toFixed(1)}</b><span>%</span><em id="mcDrop">このままだと1日で −${drop.toFixed(1)}ポイント</em></div>
     <div class="mcurve" id="mcSvg">${curveSVG(c,now)}</div>
     <div class="legend2"><span><i class="g"></i>覚えている見込み</span><span><i></i>復習しない場合</span><span><i class="m"></i>ここで復習</span><span><i class="p"></i>復習したあと</span></div>
     <ul class="mfacts"><li>前回答えたのは ${md(c.t||now)} ${hm(c.t||now)}（${now-(c.t||now)<HOUR?'さっき':inDays((now-(c.t||now))/DAY)+'前'}）</li>
-    <li>${shortT}次の復習は ${due<=today()?'<b>今日</b>':md(dayStart(due))}（そのころ約${pct(recallOn(c,due))}%）</li>
+    <li>${shortT}次の復習は ${due<=today()?'<b>今日</b>':md(dayStart(due))+' '+ntime()+'時ごろ'}（そのころ約${pct(recall(c,Math.max(dayStart(due)+ntime()*HOUR,now)))}%）</li>
     <li>${s==='red'?'忘れかけています。今日のうちに復習を。':`${s==='yel'?'赤':'黄'}になるまで ${inDays(Math.max(0,daysTo(c,s==='yel'?fade():target(),now)))}`}</li>
     <li>予定どおり復習すると、次の間隔は ${plan(c,2,due).iv}日にのびます</li><li>まちがい ${c.l}回・${dotsHTML(c.b)}</li></ul>`}
-function openCurve(k){mKey=k;let el=$('#msheet');if(!el){el=document.createElement('div');el.id='msheet';el.className='msheet';el.setAttribute('role','dialog');el.setAttribute('aria-label','この語の記憶');
+function openCurve(k){mKey=k;let el=$('#msheet');if(!el){el=document.createElement('div');el.id='msheet';el.className='msheet';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','この語の記憶');
     el.addEventListener('click',e=>{if(e.target===el||e.target.closest('#mClose'))closeCurve()});document.body.appendChild(el)}
   el.innerHTML=`<div>${sheetInner(k)}</div>`;el.hidden=false;document.body.style.overflow='hidden';clearInterval(mSheetT);
   mSheetT=setInterval(()=>{if(document.hidden||!mKey)return;const c=CS()[mKey];if(!c)return;const now=Date.now(),r=recall(c,now),p=$('#mcPct');if(p)p.textContent=(r*100).toFixed(1);
     const d=$('#mcDrop');if(d)d.textContent=`このままだと1日で −${((r-recall(c,now+DAY))*100).toFixed(1)}ポイント`;
     const g=$('#mcSvg');if(g&&!(+g.dataset.n>0&&now-g.dataset.n<20000)){g.dataset.n=now;g.innerHTML=curveSVG(c,now)}},3000);
   const x=$('#mClose');if(x)x.focus({preventScroll:true})}
-function closeCurve(){mKey=null;clearInterval(mSheetT);const el=$('#msheet');if(el)el.hidden=true;if(!studying)document.body.style.overflow=''}
+function closeCurve(){const k=mKey;mKey=null;setTimeout(()=>{const t=k&&document.querySelector(`#mem [data-k="${k}"],#wlist [data-act="curve"]`);if(t)t.focus({preventScroll:true})},0);clearInterval(mSheetT);const el=$('#msheet');if(el)el.hidden=true;if(!studying)document.body.style.overflow=''}
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mKey)closeCurve()});
 
 /* ================= nav ================= */
