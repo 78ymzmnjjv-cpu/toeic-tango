@@ -335,6 +335,13 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .nav button svg{width:22px;height:22px}
 .nav button[aria-current="page"]{color:var(--ink)}
 .nav button[aria-current="page"] svg{color:var(--c1)}
+.dock{position:fixed;left:0;right:0;bottom:calc(var(--navh,64px) + 10px);z-index:6;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));pointer-events:none;opacity:0;transform:translateY(18px);transition:transform .3s var(--spring),opacity .16s ease}
+.dock.on{opacity:1;transform:none}.dock.on .dockb{pointer-events:auto}
+.dockb{max-width:528px;width:100%;margin:0 auto;display:flex;align-items:center;gap:12px;border:0;border-radius:999px;background:var(--navy);color:#fff;min-height:56px;padding:6px 20px 6px 24px;box-shadow:0 12px 26px -10px rgba(27,36,64,.55),0 2px 6px rgba(27,36,64,.12);font-family:var(--maru);font-weight:700;font-size:1.06rem;text-align:left;pointer-events:none}
+.dockb:active{transform:scale(.985);background:#111831}
+.dockb span{flex:none}.dockb small{flex:1;min-width:0;font-family:var(--ja);font-weight:500;font-size:.76rem;color:#D5DAEA;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dockb i{font-style:normal;font-size:1.4rem;line-height:1;flex:none}
+.hasdock .shell{padding-bottom:calc(178px + env(safe-area-inset-bottom,0px))}
 /* study overlay: soft peach → sky wash, white cards */
 .study{position:fixed;inset:0;z-index:20;background:linear-gradient(172deg,#FFF0E8 0%,#F6F4FF 42%,#EEF3FF 100%);display:flex;flex-direction:column;
   padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px))}
@@ -587,6 +594,7 @@ html,body{overscroll-behavior-y:none}
   <button id="nav-words" data-page="words"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/></svg>単語</button>
   <button id="nav-mem" data-page="mem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4v16h18"/><path d="M6 7c3 0 3.5 8 7 8.5 2.5.4 4.5-1.5 7-1.5"/><circle cx="13" cy="15.5" r="1.6" fill="currentColor"/></svg>記憶</button>
 </div></nav>
+<div class="dock" id="dock" hidden><button class="dockb" id="dockGo" tabindex="-1"><span>つづける</span><small id="dockL"></small><i aria-hidden="true">›</i></button></div>
 
 <div class="study" id="study" hidden role="dialog" aria-label="学習">
   <div class="s-top"><button class="x" id="sClose" aria-label="学習をやめる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="s-bar"><span id="sBar"></span></div><span class="combo" id="combo" hidden></span><span class="s-count" id="sCount"></span></div>
@@ -18552,6 +18560,7 @@ function renderHome(){
   if(openFolds){const ds=document.querySelectorAll('#home details');openFolds.forEach(i=>{if(ds[i])ds[i].open=true});openFolds=null}
   let anim=false;if(animateHome){animateHome=false;const d=homeDelay;homeDelay=0;if(!RM.matches){anim=true;introHome(d)}}
   if(newly.length)setTimeout(confetti,anim?700:0);
+  dockWatch();
 }
 // keep "◯分後に◯語" and the sun / moon current while the home page stays open
 let lastShortN=-1,lastLt='';
@@ -18938,8 +18947,18 @@ function renderAll(){
   pendingRender=false;if(mKey&&page!=='mem'&&page!=='words')closeCurve();
   document.querySelectorAll('.nav button').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   $('#home').hidden=page!=='home';$('#words').hidden=page!=='words';$('#mem').hidden=page!=='mem';
-  if(page==='home')renderHome();else if(page==='mem')renderMem();else renderWords();
+  if(page==='home')renderHome();else{if(page==='mem')renderMem();else renderWords();dockWatch()}
 }
+let dockIO=null;
+function dockWatch(){const d=$('#dock'),g=$('#goFlow');if(dockIO){dockIO.disconnect();dockIO=null}
+  const show=on=>{d.classList.toggle('on',on);$('#dockGo').tabIndex=on?0:-1;d.setAttribute('aria-hidden',String(!on))};
+  if(!g||page!=='home'){show(false);d.hidden=true;document.body.classList.remove('hasdock');return}
+  $('#dockL').textContent=g.querySelector('small')?g.querySelector('small').textContent:'';d.hidden=false;document.body.classList.add('hasdock');
+  const nh=$('.nav').offsetHeight||64;document.documentElement.style.setProperty('--navh',nh+'px');
+  if(!('IntersectionObserver' in window)){show(true);return}
+  dockIO=new IntersectionObserver(es=>{const e=es[es.length-1];show(e.intersectionRatio<.98)},{rootMargin:`0px 0px -${nh+12}px 0px`,threshold:[0,.5,.98,1]});
+  dockIO.observe(g)}
+$('#dockGo').onclick=()=>{const p=flowPlan();if(p)startStudy(p.opt)};
 
 /* ================= study ================= */
 const CZRATE=.3,CZRATE2=.5; // review cloze share: words with only the card sentence / words with unseen extra sentences
