@@ -9076,7 +9076,7 @@ const SIGL={red:'赤',yel:'黄',grn:'緑'};
 function daysTo(c,thr,now=Date.now()){const e=(now-(c.t||0))/DAY;
   return (c.s>0?c.s*KK()/FF*(Math.pow(thr,1/FC)-1):HD(c.b)*Math.log(thr)/Math.log(.9))-e}
 const hm=ms=>{const d=new Date(ms);return d.getHours()+':'+String(d.getMinutes()).padStart(2,'0')};
-const md=ms=>{const d=new Date(ms);return `${d.getMonth()+1}月${d.getDate()}日（${'日月火水木金土'[d.getDay()]}）`};
+const md=ms=>{const d=new Date(ms);return `${d.getFullYear()!==new Date().getFullYear()?d.getFullYear()+'年':''}${d.getMonth()+1}月${d.getDate()}日（${'日月火水木金土'[d.getDay()]}）`};
 const inDays=x=>x<1/24?'1時間以内':x<1?`約${Math.round(x*24)}時間`:x<30?`約${Math.round(x)}日`:`約${Math.round(x/30)}か月`;
 let mDeck='all',mAll=false,mSort='book',mDay=null,mRisk=15,mKey=null,mSheetT=null;
 const NTK='toeic-tango-ntime';
@@ -9187,7 +9187,7 @@ function curveSVG(c,now){const t0=Math.min(c.t||0,now),e=Math.max(0,(now-t0)/DAY
     <circle cx="${X(eD)}" cy="${Y(rd)}" r="5" fill="#fff" stroke="#4C7FF0" stroke-width="2.4"/>
     <circle id="mcNow2" class="pulse" cx="${X(e)}" cy="${Y(rn)}" r="6" fill="#F07A4A"/>
     <circle id="mcNow" cx="${X(e)}" cy="${Y(rn)}" r="6" fill="#F07A4A" stroke="#fff" stroke-width="2"/>
-    <text id="mcNowT" class="cl now" x="${Math.min(X(e),x1-30)}" y="${Math.max(Y(rn)-12,12)}" text-anchor="middle">今ここ</text></svg>`}
+    <text id="mcNowT" class="cl now" x="${clamp(X(e),x0+26,x1-26)}" y="${Math.max(Y(rn)-12,12)}" text-anchor="middle">今ここ</text></svg>`}
 function sheetInner(k){const w=BYKEY[k],c=CS()[w.key],now=Date.now();
   if(!c)return `<div class="mshead"><div><div class="en">${esc(w.en)}</div><div class="ja">${esc(w.ja)}</div></div><button class="mclose" id="mClose" aria-label="閉じる">×</button></div><p class="cnote">まだ学習していません。覚えると、ここに忘れていく曲線が出ます。</p>`;
   const r=recall(c,now),s=sigOf(r),due=Math.max(Number.isFinite(c.d)?c.d:today(),today()),drop=(r-recall(c,now+DAY))*100;
@@ -9196,7 +9196,7 @@ function sheetInner(k){const w=BYKEY[k],c=CS()[w.key],now=Date.now();
     <div class="mnow"><i class="sig ${s}"></i><span>いま</span><b id="mcPct">${(r*100).toFixed(1)}</b><span>%</span><em id="mcDrop">このままだと1日で −${drop.toFixed(1)}ポイント</em></div>
     <div class="mcurve" id="mcSvg">${curveSVG(c,now)}</div>
     <div class="legend2"><span><i class="g"></i>覚えている見込み</span><span><i></i>復習しない場合</span><span><i class="m"></i>ここで復習</span><span><i class="p"></i>復習したあと</span></div>
-    <ul class="mfacts"><li>前回答えたのは ${md(c.t||now)} ${hm(c.t||now)}（${now-(c.t||now)<HOUR?'さっき':inDays((now-(c.t||now))/DAY)+'前'}）</li>
+    <ul class="mfacts">${c.t?'':'<li>前回答えた時刻の記録がありません</li>'}<li${c.t?'':' hidden'}>前回答えたのは ${md(c.t||now)} ${hm(c.t||now)}（${now-(c.t||now)<HOUR?'さっき':inDays((now-(c.t||now))/DAY)+'前'}）</li>
     <li>${shortT}次の復習は ${due<=today()?'<b>今日</b>':md(dayStart(due))+' '+ntime()+'時ごろ'}（そのころ約${pct(recall(c,Math.max(dayStart(due)+ntime()*HOUR,now)))}%）</li>
     <li>${s==='red'?'忘れかけています。今日のうちに復習を。':`${s==='yel'?'赤':'黄'}になるまで ${inDays(Math.max(0,daysTo(c,s==='yel'?fade():target(),now)))}`}</li>
     <li>予定どおり復習すると、次の間隔は ${plan(c,2,due).iv}日にのびます</li><li>まちがい ${c.l}回・${dotsHTML(c.b)}</li></ul>`}
@@ -9214,7 +9214,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mKey)closeCurve()})
 let page='home';
 document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>{flushMemos();rememberFolds();page=b.dataset.page;renderAll();window.scrollTo(0,0)}));
 function renderAll(){
-  pendingRender=false;
+  pendingRender=false;if(mKey&&page!=='mem'&&page!=='words')closeCurve();
   document.querySelectorAll('.nav button').forEach(b=>{if(b.dataset.page===page)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current')});
   $('#home').hidden=page!=='home';$('#words').hidden=page!=='words';$('#mem').hidden=page!=='mem';
   if(page==='home')renderHome();else if(page==='mem')renderMem();else renderWords();
@@ -9231,6 +9231,7 @@ function reviewKind(w){const b=CS()[w.key].b,r=Math.random();
   if(b===3)return r<.5?'flip':'rev';
   return r<.35?'flipr':r<.6?'flip':r<.8?'rev':(canListen()?'listen':'flip')}
 function startStudy(opt){
+  if(mKey)closeCurve();
   sessCourse=null;clearTimeout(sumFxT);let q=[];const t=today();
   if(opt.weak){q=shuffle(ALL.filter(w=>st(w)==='weak')).slice(0,30).map(w=>({w,kind:CS()[w.key].b>=2&&canCz(w)&&CS()[w.key].ld!==today()&&Math.random()<czRate(w)?'cloze':Math.random()<.5?'check':'rev',drill:true}))}
   else if(opt.batch){q=batchPool().slice(0,S.set.batch).map(w=>({w,kind:'memo'}))}
