@@ -49,7 +49,7 @@ E|sv3:5|We need to spend **less** money on office supplies this year.|今年は�
 C|sv3:5|lessen|lest|lessened
 X|sv3:5|The new model uses **less** electricity than the old one.|新型は旧型より使う電気が【少ない】です。|lessen|lest|loss
 X|sv3:5|The tickets cost **less** than we expected.|チケットは予想より【安く】済みました。|little|lessen|lest
-P|sv3:5|We received **less** than we expected.|a smaller amount|a greater amount|an equal amount|a longer amount
+P|sv3:5|We received **less** than we expected.|a smaller amount|a greater amount|an equal amount|a separate amount
 S|sv3:5|lest|loss|lass
 F|sv3:5|We need to spend {loss} money on office supplies this year.|less|今年は事務用品により少ないお金を使う必要があります。
 H|sv3:5|little - less - least の順。much の反対側
@@ -252,7 +252,7 @@ E|sv3:27|The printer is broken, so please use the one upstairs **instead**.|プ�
 C|sv3:27|instead of|stead|steady
 X|sv3:27|I will take the train **instead** of driving to the airport.|空港へは車を運転する【代わりに】電車に乗ります。|stead|instance|insist
 X|sv3:27|Our manager is away, so Ms. Lee will attend **instead**.|部長は不在なので、【代わりに】リーさんが出席します。|instead of|instance|stead
-P|sv3:27|Jim ordered tea **instead** of coffee.|rather than|as well as|along with|in addition to
+P|sv3:27|Mr. Lee could not attend, so his assistant went **instead**.|in his place|as well|in advance|on purpose
 S|sv3:27|instant|instance|install
 F|sv3:27|I will take the train {instant} of driving to the airport.|instead|空港へは車を運転する代わりに電車に乗ります。
 H|sv3:27|in＋stead（場所）→ その場所に→代わりに

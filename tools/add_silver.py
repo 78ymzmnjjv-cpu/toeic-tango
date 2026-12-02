@@ -7,6 +7,8 @@ Reads tools/silver/in_sv*.txt (key|word|hint) and tools/silver/out_sv*.txt (R/E/
 tools/silver/SPEC.md). Every line is checked with the same rules the app uses when it reads the data; bad lines are
 dropped and listed. A word is added only when its R and E lines are good (the other kinds are optional per word).
 Running it again replaces the earlier sv lines, so the result is the same. sw.js gets a new VERSION.
+A word's key is its position in its deck, so the run stops (writes nothing) unless every input word has R and E:
+never drop or reorder words in in_sv*.txt once people have records; only add new words at the end of a deck.
 """
 import glob
 import hashlib
@@ -75,8 +77,10 @@ def main():
     for p in sorted(glob.glob(os.path.join(SV, 'in_sv*.txt'))):
         for line in open(p, encoding='utf-8'):
             if line.strip():
-                k, w, _ = line.rstrip('\n').split('|')
-                words[k] = w
+                f = line.rstrip('\n').split('|')
+                if len(f) != 3 or not re.fullmatch(r'sv\d+:\d+', f[0]) or not f[1].strip():
+                    sys.exit('%s: 入力の行が key|word|hint の形でない: %s' % (os.path.basename(p), line.strip()))
+                words[f[0]] = f[1].strip()
     rec, bad = defaultdict(lambda: defaultdict(list)), []
     for p in sorted(glob.glob(os.path.join(SV, 'out_sv*.txt'))):
         for i, line in enumerate(open(p, encoding='utf-8'), 1):
@@ -102,6 +106,14 @@ def main():
 
     keep = [k for k in words if rec[k]['R'] and rec[k]['E']]
     missing = [k for k in words if k not in keep]
+    # keys are positions inside a deck, so a missing word would shift every later word onto another word's record
+    if not keep or (missing and not dry):
+        sys.exit('中止：R と E がそろっていない語があります（%d 語）。key がずれるので書き換えません: %s' % (
+            len(missing), ', '.join('%s(%s)' % (k, words[k]) for k in missing[:20])))
+    for d, _, _ in DECKS:
+        ks = sorted((int(k.split(':')[1]) for k in words if k.split(':')[0] == d))
+        if ks != list(range(len(ks))):
+            sys.exit('中止：%s の番号が 0 から連続していません' % d)
     # renumber per deck so keys stay dense (key = deck:index into RAW)
     out = defaultdict(list)
     newkey = {}
@@ -147,6 +159,10 @@ def main():
         print('  - %s %s | %s' % (where, why, line[:100]))
     if dry:
         print('（--dry-run: 書き換えていません）'); return
+    swp = os.path.join(HERE, 'sw.js')
+    sw = open(swp, encoding='utf-8').read()
+    if len(re.findall(r"const VERSION = '[^']*';", sw)) != 1:
+        sys.exit('sw.js: VERSION の行が見つかりません（何も書き換えていません）')
 
     def strip_sv(text, is_raw=False):
         if is_raw:
@@ -168,8 +184,6 @@ def main():
     with open(os.path.join(HERE, 'index.html'), 'w', encoding='utf-8') as fh:
         fh.write(src)
     ver = hashlib.sha1(src.encode('utf-8')).hexdigest()[:10]
-    swp = os.path.join(HERE, 'sw.js')
-    sw = open(swp, encoding='utf-8').read()
     sw2, n = re.subn(r"const VERSION = '[^']*';", "const VERSION = '%s';" % ver, sw)
     if n != 1:
         sys.exit('sw.js: VERSION の行が見つかりません')

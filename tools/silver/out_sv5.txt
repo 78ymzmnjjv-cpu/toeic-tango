@@ -495,7 +495,7 @@ E|sv5:53|In **contrast** to last year, this year's sales are strong.|昨年と�
 C|sv5:53|contrasting|contrasted|contrastive
 X|sv5:53|There is a clear **contrast** between the two designs.|2つのデザインには明確な【違い】があります。|contrasting|contrasted|contrastive
 X|sv5:53|The report **contrasts** our costs with those of competitors.|報告書は当社の費用を競合他社の費用と【対比して】います。|contrast|contrasting|contrastive
-P|sv5:53|The two stores are in sharp **contrast**.|difference|similarity|agreement|merger
+P|sv5:53|Sales fell in Europe. In **contrast**, sales in Asia rose sharply.|comparison|similarity|agreement|summary
 S|sv5:53|contract|contrary|constrain
 F|sv5:53|In {contract} to last year, this year's sales are strong.|contrast|昨年と対照的に、今年の売上は好調です。
 H|sv5:53|contra（反して）＋st（立つ）→ 逆に立つ→対照
