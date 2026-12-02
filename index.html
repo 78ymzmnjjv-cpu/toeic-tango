@@ -322,7 +322,8 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .s-body > *{flex-shrink:0}.s-body > :first-child{margin-top:auto}.s-body > :last-child{margin-bottom:auto}
 .s-foot{max-width:560px;width:100%;margin:0 auto;padding:0 10px 16px;display:flex;flex-direction:column;gap:10px}
 .kind{display:flex;justify-content:space-between;align-items:center;font-size:.78rem;color:var(--sub);margin-bottom:10px;gap:10px}
-.kind b{font-weight:700;color:var(--accent-text);font-family:var(--maru);font-size:.86rem}
+.kind b{font-weight:700;color:var(--accent-text);font-family:var(--maru);font-size:clamp(.74rem,3.4vw,.86rem);white-space:nowrap;flex:none}
+.kind > span .dots{display:none}.pass em{font-style:normal;font-size:.66rem;color:var(--sub);margin-right:3px}
 .kind > span{text-align:right}
 .kind .dots{margin-left:6px}
 .face{position:relative;border-radius:22px;padding:30px 20px 24px;text-align:center;min-height:270px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;background:#fff;
@@ -14153,7 +14154,7 @@ const peekDay=(n=today())=>S.days[dkey(n)]||{r:0,c:0,nw:0,a:0};
 // 合格: right on 3 different days (a record from before counts by its dots); 定着 needs both the long gap and 3 passes
 const pOf=c=>Number.isInteger(c.p)?c.p:c.b>=DONE?3:c.b>=3?2:c.b>=2?1:0;
 const isDone=c=>!!c&&c.b>=DONE&&pOf(c)>=3;
-const passHTML=c=>{const p=c?pOf(c):0;return `<span class="pass" aria-label="合格 ${p}/3">${[0,1,2].map(i=>`<i class="${i<p?'on':''}"></i>`).join('')}</span>`};
+const passHTML=c=>{const p=c?pOf(c):0;return `<span class="pass" aria-label="合格 ${p}/3"><em aria-hidden="true">合格</em>${[0,1,2].map(i=>`<i class="${i<p?'on':''}"></i>`).join('')}</span>`};
 function st(w){const c=CS()[w.key];if(!c)return'new';if(isDone(c))return'done';if(c.l>=3)return'weak';return'learn'}
 const STL={new:'未学習',learn:'学習中',done:'定着',weak:'要注意'};
 
