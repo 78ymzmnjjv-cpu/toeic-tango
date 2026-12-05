@@ -19874,7 +19874,7 @@ function sieveEnd(){sv.done=true;const nk=sv.known.length,nu=sv.unk.length,n=nk+
   $('#sBody').innerHTML=`<div class="sum fin svend"><div class="svres"><div class="k"><b class="num" data-count="${nk}">${nk}</b><small>知ってる</small></div><div class="u"><b class="num" data-count="${nu}">${nu}</b><small>知らない</small></div></div>
     <h3>${n}語をふるい分けました</h3>
     ${n?`<p class="sumnote">1語あたり 平均 <b class="num">${Math.max(.1,avg).toFixed(1)}</b>秒${avg>0&&avg<=1.5?'・いいペースです':''}</p>`:''}
-    <ul class="svnote">${nk?`<li>知ってる ${nk}語は新しい語として出しません。7日後に確かめのテストに出ます</li>`:''}${nu?`<li>知らない ${nu}語は、まとめて覚えるで最初に出ます</li>`:''}</ul></div>`;
+    <ul class="svnote">${nk?`<li>知ってる ${nk}語は新しい語として出しません。${sieveCard().d-today()}日後に確かめのテストに出ます</li>`:''}${nu?`<li>知らない ${nu}語は、まとめて覚えるで最初に出ます</li>`:''}</ul></div>`;
   const sum=$('#sBody .sum');whenLive(()=>{if(!sum.isConnected)return;[...sum.children].forEach((el,i)=>{el.style.animation=`up .4s cubic-bezier(.2,.7,.2,1) ${i*60}ms backwards`});sum.querySelectorAll('[data-count]').forEach(el=>countUp(el,+el.dataset.count,600))});
   $('#sFoot').innerHTML=`${nu?`<button class="primary" id="svLearn">知らない ${b}語をまとめて覚える<small>暗記 → テスト</small></button>`:''}${left?`<button class="primary${nu?' alt':''}" id="svMore">続けてふるい分け<small>あと ${left}語</small></button>`:''}<div class="svrow"><button class="link" id="svUndo"${sv.undo.length?'':' disabled'}>1つ戻す</button><button class="link" id="svHome">ホームへ</button></div>`;
   const lb=$('#svLearn');if(lb)lb.onclick=()=>{const ks=sv.unk.slice(0,S.set.batch);startStudy({batchKeys:ks})};
