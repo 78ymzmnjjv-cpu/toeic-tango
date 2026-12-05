@@ -2,7 +2,6 @@
 // sentences shows the pattern plainly. Keep this short; a scanned pattern always wins.  key|pattern with **word**|source
 600:311|be **aware** of ～|e1
 600:215|a **complaint** about ～|e0
-990:28|**Congratulations** on ～|e0
 600:148|an **invitation** to ～|e0
 730:213|**consist** of ～|e2
 730:225|**differ** from ～|e0

@@ -147,8 +147,30 @@ recommend convince entitle'''.split())
 # which prepositions count after which kind of word (others start an adjunct: "rafting on the river", "suite at the hotel")
 A_PREPS = {'verb': {'to', 'for', 'with', 'of', 'in', 'on', 'at', 'from', 'about', 'into', 'against', 'as', 'upon'},
            'adj': {'to', 'for', 'with', 'of', 'in', 'on', 'at', 'from', 'about', 'by', 'as', 'against', 'toward', 'towards'},
-           'noun': {'to', 'for', 'with', 'of', 'on', 'about', 'between', 'among', 'against', 'toward', 'towards'}}
-NEED = {('noun', 'of'): 3, ('noun', 'on'): 3, ('noun', 'with'): 3, ('adj', 'on'): 3, ('adj', 'at'): 3,
+           'noun': {'to', 'for', 'with', 'of', 'on', 'about', 'in', 'between', 'among', 'against', 'toward', 'towards'}}
+# a noun + preposition is kept only when it is a known pattern of that noun (a range of, demand for, access to, ...);
+# other pairs ("souvenir for", "podcast about", "value of") are only where the sentence happened to put them
+NOUN_OK = {p: set(w.split()) for p, w in {
+    'of': 'range variety series number lack shortage assortment selection amount piece fraction portion pile couple '
+          'majority quantity knowledge proof awareness copy',
+    'for': 'demand request need reason deadline candidate reputation compensation substitute replacement preference '
+           'eligibility requirement nomination recognition reward responsibility applicant application qualification',
+    'to': 'solution response approach access invitation contribution commitment adjustment exposure admission entry '
+          'alternative sequel reply answer damage attention',
+    'about': 'complaint concern inquiry information question',
+    'on': 'congratulations effect impact emphasis influence restriction tax ban focus',
+    'with': 'problem relationship deal',
+    'in': 'increase decrease rise drop interest experience decline participation investment',
+    'between': 'difference relationship',
+}.items()}
+# prep + word + prep is kept only for these fixed expressions
+FIXED = {'in charge of', 'on behalf of', 'in accordance with', 'in the vicinity of', 'in comparison with',
+         'on the premises of', 'at the bottom of', 'in terms of', 'in addition to', 'in favor of', 'in response to',
+         'in light of', 'on top of', 'in front of', 'at the end of', 'in exchange for', 'in honor of',
+         'in celebration of', 'in place of', 'in advance of', 'on the basis of', 'by means of', 'in spite of',
+         'with regard to', 'in the middle of', 'at the top of', 'on account of', 'in keeping with', 'in line with',
+         'in collaboration with', 'in conjunction with', 'in contrast to', 'in relation to', 'with respect to'}
+NEED = {('adj', 'on'): 3, ('adj', 'at'): 3,
         ('verb', 'at'): 3}  # weaker signals need more sentences (default 2)
 # "V A for B" / "V A with B" / "V A on B" only for verbs that take that shape; with others the prep belongs to A
 # ("create a logo for the product", "dominate the market for coffee")
@@ -157,6 +179,9 @@ credit criticize fine apologize mistake trade swap recognize select choose prepa
 penalize screen test qualify sign'''.split()),
           'with': set('''share provide supply equip replace stock fill help assist compare combine associate present
 furnish treat commemorate credit entrust acquaint familiarize reward trust coordinate consult'''.split()),
+          'from': set('''import retrieve select remove prevent unload sweep infer solicit distinguish borrow receive
+separate protect exclude translate keep stop ban prohibit discourage derive obtain collect order purchase buy
+recover transfer withdraw'''.split()),
           'on': set('''congratulate compliment base focus spend blame impose model concentrate waste brief consult
 advise'''.split())}
 ADVERB = re.compile(r'^[^、／]*に([、／]|$)')  # the first meaning ends in に: an adverb (directly 直接に), no pattern
@@ -184,6 +209,42 @@ def verb_lemma(t):
         if t.endswith(suf) and (t[:-len(suf)] + rep) in GIVE | V_ONLY['for']:
             return t[:-len(suf)] + rep
     return t
+
+
+VCTX = set('''to will would can could should must may might please not also i we you they he she it who that which and
+or did does do often always usually never sometimes quickly carefully easily help let 'll still just has have had
+is are was were be been am 're 've'''.split())
+
+
+def verb_use(pre, form, en):
+    """the word is used as a verb in this sentence ("The courier will charge", "Farmers apply"), not as a noun
+    ("A small charge applies", "an award for")"""
+    j = len(pre) - 1
+    while j >= 0 and pre[j] in ADVS:
+        j -= 1
+    if j < 0:
+        return True  # sentence start: an imperative
+    p = pre[j]
+    if p in VCTX:
+        return True
+    if p in NOUNISH or p in {'of', 'for', 'with', 'in', 'on', 'at', 'from', 'by', 'about', "'s"}:
+        return False
+    lf = form.lower()
+    return (p.endswith('s') and len(p) > 3) or (lf != en.lower() and lf.endswith(('ed', 'es')))
+
+
+def meanings(ja):
+    return [re.sub(r'（[^）]*）|\([^)]*\)', '', m).strip() for m in re.split(r'[、／,]', ja) if m.strip()]
+
+
+def verb_only(ja):
+    """every meaning is a verb (belong 属する): the word is a verb whatever stands before it"""
+    return all('する' in m or VERB_END.search(m) and not re.search(r'(ある|いる|ない|できる)$', m) for m in meanings(ja))
+
+
+def adj_only(ja):
+    """every meaning is an adjective / participle (related 関連した, eligible 資格のある)"""
+    return all(re.search(r'(な|い|した|された|の|ある|的)$', m) for m in meanings(ja))
 
 
 def candidates(key, en, ja, sents, verbs):
@@ -220,7 +281,8 @@ def candidates(key, en, ja, sents, verbs):
         passive = lf != le and lf.endswith(('ed', 'en', 'wn', 'ld', 'ht', 'id', 'un'))
         ing = lf.endswith('ing') and not le.endswith('ing')  # "is reaching for": progressive, not an adjective
         be = j >= 0 and pre[j] in BE and not ing  # after be: an adjective or a passive participle
-        kind = 'adj' if be else 'verb' if v else 'noun'
+        vu = v and (verb_only(ja) or verb_use(pre, form, en))
+        kind = 'adj' if be or adj_only(ja) else 'verb' if vu else 'noun'
         if kind == 'noun' and nxt in {'to', 'for'}:  # "attach your resume to", "sent the bill to": the prep belongs to the verb
             j2 = len(pre) - 1
             while j2 >= 0 and len(pre) - j2 <= 3 and (pre[j2] in NOUNISH or pre[j2] in ADVS):
@@ -239,7 +301,7 @@ def candidates(key, en, ja, sents, verbs):
             out.append(('A', (be, nxt, slot, kind, prev in {'a', 'an'}, be and j > 0 and pre[j - 1] == 'it', ' '.join(post[:3])), srcn, form))
             continue
         # V: verb + A + prep + B  ("allocate A to B", "remind A of B", "advise A to do")
-        if v and not be and single and prev not in NOUNISH and nxt.isalpha() and nxt not in STOP_GAP and nxt not in PREPS:
+        if vu and not be and single and nxt.isalpha() and nxt not in STOP_GAP and nxt not in PREPS:
             for g in range(1, min(5, len(post))):
                 t = post[g]
                 if not t[0].isalpha() or (t in STOP_GAP and t != 'to') or (t in verbs and t not in GAP_PREPS):
@@ -266,6 +328,8 @@ def build(key, en, ja, sents, verbs):
     # F: a fixed phrase; one sentence is enough for the strong shape (in / on / by + word + of / with / to), else 2
     fs = Counter(pat for pat, _ in dict.fromkeys((p[0], p[2]) for k, p, _, _ in cs if k == 'F'))  # same continuation counts once (ordered: same result every run)
     for pat, n in fs.most_common():
+        if pat.replace('**', '').replace(' ～', '').lower() not in FIXED:
+            continue
         strong = any(k == 'F' and p[0] == pat and p[1] for k, p, _, _ in cs)
         if n >= 2 or strong:
             return pat, next(s for k, p, s, _ in cs if k == 'F' and p[0] == pat), 'F'
@@ -275,7 +339,7 @@ def build(key, en, ja, sents, verbs):
         # sentences that go on with the same words count once ("arrange a taxi to the airport" twice is one example)
         c = Counter(g for g, _ in dict.fromkeys((((p[3], p[1]) if kind == 'A' else ('verb', p[0])), p[-1]) for k, p, _, _ in cs if k == kind))
         for (wk, prep), n in c.most_common():
-            if n < NEED.get((wk, prep), 2):
+            if n < NEED.get((wk, prep), 2) or (wk == 'noun' and en.lower() not in NOUN_OK.get(prep, ())):
                 continue
             hits = [(p, s, f) for k, p, s, f in cs if k == kind and ((p[3], p[1]) if kind == 'A' else ('verb', p[0])) == (wk, prep)]
             if not best or n > best[0]:
@@ -286,7 +350,7 @@ def build(key, en, ja, sents, verbs):
     n, kind, prep, hits = best
     src = hits[0][1]
     if kind == 'A':
-        be = hits[0][0][0]
+        be = sum(1 for p, _, _ in hits if p[0]) * 2 >= len(hits)  # "be convenient for" even if one sentence had no be
         slots = [p[2] for p, _, _ in hits]
         slot = '～' if '～' in slots else 'do'  # "to change" can be either; one clear noun ("to inspection") decides
         form = Counter(f.lower() for _, _, f in hits).most_common(1)[0][0]
