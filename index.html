@@ -610,6 +610,35 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .shell{padding-top:calc(12px + env(safe-area-inset-top,0px))}
 @media (min-width:700px){.shell{padding-top:calc(28px + env(safe-area-inset-top,0px))}}
 html,body{overscroll-behavior-y:none}
+/* 1語1秒のふるい分け: entry under つづける, big flick buttons, the result */
+.sieveb{display:flex;align-items:center;gap:12px;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:18px;padding:8px 14px 8px 10px;min-height:56px;text-align:left;color:var(--ink);transition:border-color .15s,transform .12s}
+.sieveb:active{transform:scale(.985)}
+.sieveb b{flex:1;min-width:0;font-family:var(--maru);font-weight:700;font-size:.96rem;line-height:1.35}
+.sieveb small{display:block;font-family:var(--ja);font-weight:500;font-size:.74rem;color:var(--sub);line-height:1.45}
+.sieveb .go{font-family:var(--maru);font-weight:700;color:var(--sub);font-size:1.1rem}
+.svi{flex:none;position:relative;width:36px;height:36px;border-radius:12px;background:#151B33}
+.svi i{position:absolute;top:50%;width:11px;height:11px;margin-top:-5.5px;border-radius:50%}
+.svi i:first-child{left:6px;background:rgba(255,255,255,.28)}.svi i:last-child{right:6px;background:#FFD166}
+@media (hover:hover){.sieveb:hover{border-color:var(--faint)}}
+.face.sieve{min-height:280px;cursor:pointer}
+.svmean{visibility:hidden;min-height:1.5em}.svmean.on{visibility:visible;animation:ansIn .18s ease-out backwards}
+.svbtns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+.svbtns button{height:84px;border-radius:20px;font-family:var(--maru);font-weight:800;font-size:1.2rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;transition:transform .1s}
+.svbtns button:active{transform:scale(.97)}
+.svbtns small{font-family:var(--ja);font-weight:500;font-size:.72rem;opacity:.85}
+.svno{background:#fff;border:1.5px solid color-mix(in srgb,var(--bad) 40%,var(--line));color:#B8312D}
+.svyes{background:#151B33;border:0;color:#fff}.svyes small{color:#FFD166;opacity:1}
+.svrow{display:flex;justify-content:space-between;align-items:center;gap:12px;min-height:44px}
+.svrow .link{align-self:center}.svrow .link:disabled{opacity:.4;cursor:default;text-decoration:none}
+.svtally{font-size:.78rem;color:var(--sub)}
+.svres{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%}
+.svres > div{border-radius:20px;padding:14px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:2px}
+.svres b{font-family:var(--maru);font-weight:900;font-size:3rem;line-height:1}.svres small{font-size:.8rem;font-weight:700;font-family:var(--maru)}
+.svres .k{background:#151B33;color:#fff}.svres .k small{color:#FFD166}
+.svres .u{background:var(--bad-soft);color:#B8312D}
+.svnote{list-style:none;margin:0;padding:0;font-size:.82rem;color:var(--sub);text-align:left;display:flex;flex-direction:column;gap:4px}
+.svnote:empty{display:none}.svnote li{padding-left:1em;text-indent:-1em}.svnote li::before{content:"・"}
+#svLearn small,#svMore small{display:block;font-family:var(--ja);font-weight:500;font-size:.76rem;opacity:.85}
 </style>
 </head>
 <body>
@@ -18095,7 +18124,7 @@ const MODES=Object.keys(LANES),STORES=MODES.map(m=>LANES[m].st),WKS=MODES.map(m=
 const BATCHES=[10,20,30,50,100];
 const DAYF=['r','c','nw','a','nwe','nwp','nws','nwf']; // per day: answers, correct, new words (例文つき), all answers, new words (単語だけ)
 const nwOf=d=>d[LANES[course()].nw]||0;
-const fresh=()=>({v:2,split:1,resetAt:0,cards:{},en:{},para:{},snd:{},fix:{},days:{},memo:{},wk:{},wke:{},wkp:{},wks:{},wkf:{},lt:{},nt:{},fit:{},set:{goal:20,batch:20,decks:['600'],auto:true,cleared:[],mode:'full',flip:false,flipS:2,ret:90,t:0}});
+const fresh=()=>({v:2,split:1,resetAt:0,cards:{},en:{},para:{},snd:{},fix:{},days:{},memo:{},wk:{},wke:{},wkp:{},wks:{},wkf:{},lt:{},nt:{},sq:{},fit:{},set:{goal:20,batch:20,decks:['600'],auto:true,cleared:[],mode:'full',flip:false,flipS:2,ret:90,t:0}});
 // personal adjustment per course, kept only when well-formed (sync / import / local copy)
 function cleanFit(src,now=Date.now()){const m={};if(!src||typeof src!=='object'||Array.isArray(src))return m;
   for(const c of MODES){const v=src[c];if(!v||typeof v!=='object'||typeof v.t!=='number'||!Number.isFinite(v.t)||v.t<0)continue;
@@ -18121,6 +18150,10 @@ function laterNow(now=Date.now()){const o=S.lt[LTK()];if(!ltLive(o,now))return n
 function recordLater(keys){const now=Date.now(),o=S.lt[LTK()],live=ltLive(o,now);S.lt[LTK()]={k:[...new Set([...(live?o.k:[]),...keys])].slice(0,500),at:live?o.at:now,t:now}}
 function clearLater(){S.lt[LTK()]={t:Date.now()}}
 const laterText=(lt,now=Date.now())=>`さっきの ${lt.k.length}語は あと${Math.max(1,Math.ceil((lt.at+SH1-now)/MIN))}分でもう一度`;
+/* 「知らない」 from the 1-second sort (ふるい分け), per course: {k:[keys in the order flicked],t}. まとめて覚える and the new
+   set of 「つづける」 take these words first. A word leaves the list by itself once it has a card in this course. */
+const SQMAX=2000;
+const sqKeys=()=>{const o=S.sq[course()];return o&&Array.isArray(o.k)?o.k.filter(k=>own(BYKEY,k)&&!CS()[k]&&laneOK(BYKEY[k])):[]};
 const STARMAX=100; // one 苦手 test asks at most this many
 const STAR='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.6l2.55 5.2 5.7.83-4.13 4.02.98 5.68L12 16.65l-5.1 2.68.98-5.68L3.75 9.63l5.7-.83z"/></svg>';
 const clId=id=>(course()==='full'?'':course()+':')+id; // "mastered" marks are per course too
@@ -18130,7 +18163,9 @@ const norm=s=>{const f=fresh();const legacy=!!s&&!s.split;const o=Object.assign(
   {const src=o.nt&&typeof o.nt==='object'?o.nt:{},m={};for(const c of MODES){const v=src[c];if(!v||typeof v.t!=='number'||!Number.isFinite(v.t))continue;
     m[c]=Array.isArray(v.k)&&typeof v.at==='number'&&Number.isFinite(v.at)?{k:v.k.filter(x=>typeof x==='string').slice(0,50),at:v.at,t:v.t}:{t:v.t}}o.nt=m}
   {const src=o.lt&&typeof o.lt==='object'?o.lt:{},m={};for(const c of MODES){const v=src[c];if(!v||typeof v.t!=='number'||!Number.isFinite(v.t))continue;
-    m[c]=Array.isArray(v.k)&&typeof v.at==='number'&&Number.isFinite(v.at)?{k:v.k.filter(x=>typeof x==='string').slice(0,500),at:v.at,t:v.t}:{t:v.t}}o.lt=m}if(!Array.isArray(o.set.cleared))o.set.cleared=[];if(!MODES.includes(o.set.mode))o.set.mode='full';if(!BATCHES.includes(o.set.batch))o.set.batch=20;if(typeof o.set.flip!=='boolean')o.set.flip=false;if(!FLIPS.includes(o.set.flipS))o.set.flipS=2;if(!Array.isArray(o.set.decks))o.set.decks=['600'];if(!BOOKS.includes(o.set.book))o.set.book=o.set.decks.some(isSilver)?'silver':'gold';o.set.decks=o.set.decks.filter(id=>!isSilver(id));if(!o.set.decks.length)o.set.decks=['600'];if(!RETS.includes(o.set.ret))o.set.ret=90;o.fit=cleanFit(o.fit);
+    m[c]=Array.isArray(v.k)&&typeof v.at==='number'&&Number.isFinite(v.at)?{k:v.k.filter(x=>typeof x==='string').slice(0,500),at:v.at,t:v.t}:{t:v.t}}o.lt=m}
+  {const src=o.sq&&typeof o.sq==='object'?o.sq:{},m={};for(const c of MODES){const v=src[c];if(!v||typeof v.t!=='number'||!Number.isFinite(v.t))continue;
+    m[c]={k:Array.isArray(v.k)?[...new Set(v.k.filter(x=>typeof x==='string'))].slice(0,SQMAX):[],t:v.t}}o.sq=m}if(!Array.isArray(o.set.cleared))o.set.cleared=[];if(!MODES.includes(o.set.mode))o.set.mode='full';if(!BATCHES.includes(o.set.batch))o.set.batch=20;if(typeof o.set.flip!=='boolean')o.set.flip=false;if(!FLIPS.includes(o.set.flipS))o.set.flipS=2;if(!Array.isArray(o.set.decks))o.set.decks=['600'];if(!BOOKS.includes(o.set.book))o.set.book=o.set.decks.some(isSilver)?'silver':'gold';o.set.decks=o.set.decks.filter(id=>!isSilver(id));if(!o.set.decks.length)o.set.decks=['600'];if(!RETS.includes(o.set.ret))o.set.ret=90;o.fit=cleanFit(o.fit);
   {const now=Date.now(),clean=src=>{const cs={};for(const [k,c] of Object.entries(src&&typeof src==='object'?src:{})){ // drop broken cards so one bad entry can't blank the home screen
     if(!c||typeof c!=='object'||!Number.isInteger(c.b)||c.b<0||c.b>MAXB||!Number.isInteger(c.d))continue;
     if(typeof c.t!=='number'||!Number.isFinite(c.t))c.t=0;if('x' in c&&!(Number.isInteger(c.x)&&c.x>=0&&c.x<=99))delete c.x;if('s' in c&&!(typeof c.s==='number'&&c.s>0&&c.s<=36500)){delete c.s;delete c.df}if('df' in c&&!(typeof c.df==='number'&&c.df>=1&&c.df<=10))delete c.df;if('p' in c&&!(Number.isInteger(c.p)&&c.p>=0&&c.p<=3))delete c.p;if('h' in c&&!(typeof c.h==='number'&&Number.isFinite(c.h)&&c.h<=now+2*HOUR)){delete c.h;delete c.hs}cs[k]=c}return cs};for(const f of STORES)o[f]=clean(o[f])}
@@ -18167,7 +18202,7 @@ function merge(R){ // newest-wins per card / memo / settings; per-day max; a new
   if(R.resetAt>S.resetAt){S=R;return{changed:true,localNewer:false}}
   let changed=false,localNewer=S.resetAt>R.resetAt;const lc=(S.set.cleared||[]).slice();
   const fresher=(a,b)=>(a.t||0)>(b.t||0);
-  for(const f of[...STORES,'memo',...WKS,'lt','nt','fit']){
+  for(const f of[...STORES,'memo',...WKS,'lt','nt','sq','fit']){
     for(const [k,r] of Object.entries(R[f])){if((r.t||0)<S.resetAt)continue;const l=S[f][k];if(!l||fresher(r,l)){S[f][k]=Object.assign({},r);changed=true}}
     for(const [k,l] of Object.entries(S[f])){const r=R[f][k];if(!r||fresher(l,r))localNewer=true}}
   if(!(S.resetAt>R.resetAt)){
@@ -18298,7 +18333,8 @@ function dueList(){const t=today();return ALL.filter(w=>{const c=CS()[w.key];ret
 function newPool(){const src=book()==='silver'?SILVER:S.set.decks.filter(id=>!isSilver(id)).flatMap(id=>(DECKS.find(d=>d.id===id)||{items:[]}).items);
   return src.filter(w=>!CS()[w.key]&&laneOK(w))}
 // set study never runs dry while any word is left: the chosen book / levels first, then every other word in book order
-function batchPool(){const a=newPool(),seen=new Set(a);return a.concat(ALL.filter(w=>!CS()[w.key]&&!seen.has(w)&&laneOK(w)))}
+function batchPool(){const q=sqKeys().map(k=>BYKEY[k]),seen=new Set(q),a=newPool().filter(w=>!seen.has(w));a.forEach(w=>seen.add(w)); // ふるい分けの「知らない」 first
+  return q.concat(a,ALL.filter(w=>!CS()[w.key]&&!seen.has(w)&&laneOK(w)))}
 /* 一本道: what 「つづける」 does next. One pure run at a time (test only, or 暗記 → テスト of a set), chosen in this order:
    the 20-min retest of the set just learned · this morning's test of last night's words · tonight's 3 minutes (21–2 時) ·
    after 2+ days away with a pile-up, only the 20 most-forgotten · due + short reviews, least remembered first, 20 at a time ·
@@ -18497,8 +18533,11 @@ function renderHome(){
   // main action: memorise a set in one go, then test the whole set (input and output are not mixed)
   const fp=flowPlan(),on=laneOn(S.set.mode);
   const cta=!on?`<p class="flowwhy">${S.set.mode==='snd'?'この端末では英語の読み上げが使えないため、音の形式は使えません':'この形式の問題は準備中です'}</p>`:fp?`<button class="cta flow" id="goFlow"><span>つづける</span><small>${esc(fp.label)}</small></button><p class="flowwhy">${esc(fp.why||'')}</p>`:`<p class="flowwhy">この形式で出せる語がありません</p>`;
+  const sqN=on?sqKeys().length:0,svN=on?sieveWords().length:0;
+  // 1語1秒のふるい分け: flick away the words already known before they are taught
+  const sieveB=svN?`<button class="sieveb" id="goSieve"><span class="svi" aria-hidden="true"><i></i><i></i></span><b>1語1秒でふるい分け<small>知ってる語を先に外す・未学習 <span class="num">${svN}</span>語${sqN?`・知らない ${sqN}語は次に覚えます`:''}</small></b><span class="go" aria-hidden="true">›</span></button>`:'';
   const sub=[];
-  if(on&&pool)sub.push(`<button id="goBatch"><b>まとめて覚える<small>${bn}語を暗記 → テスト</small></b><span>›</span></button>`);
+  if(on&&pool)sub.push(`<button id="goBatch"><b>まとめて覚える<small>${sqN?`ふるい分けの知らない語から・`:''}${bn}語を暗記 → テスト</small></b><span>›</span></button>`);
   if(on&&revN>0)sub.push(`<button id="go"><b>今日の復習だけ<small>テストだけ</small></b><span>${revN}語</span></button>`);
   if(on&&learned)sub.push(`<button id="goEndless"><b>ひたすらテスト<small>${endSub}</small></b><span>›</span></button>`);
   if(total>8)sub.push(`<button id="goMini"><b>少しだけ</b><span>10問</span></button>`);
@@ -18539,6 +18578,7 @@ function renderHome(){
       ${ltHTML}
       ${modes}
       ${cta}
+      ${sieveB}
       ${sub.length?`<details class="fold more" id="moreFold"><summary>ほかのやり方</summary><div class="in"><div class="brow"><span>1回に覚える語数</span><div class="seg" id="batch">${BATCHES.map(g=>`<button data-b="${g}" aria-pressed="${S.set.batch===g}">${g}</button>`).join('')}</div></div><div class="subrow">${sub.join('')}</div></div></details>`:''}
     </div>
   </section>
@@ -18593,6 +18633,7 @@ function renderHome(){
   const g=$('#go');if(g)g.onclick=()=>startStudy({revOnly:true});
   const gn=$('#goEndless');if(gn)gn.onclick=()=>startStudy({endless:true});
   const gbt=$('#goBatch');if(gbt)gbt.onclick=()=>startStudy({batch:true});
+  const gsv=$('#goSieve');if(gsv)gsv.onclick=startSieve;
   const gm=$('#goMini');if(gm)gm.onclick=()=>startStudy({mini:true});
   const gw=$('#goWeak');if(gw)gw.onclick=()=>startStudy({weak:true});
   const gs=$('#goStar');if(gs)gs.onclick=()=>startStudy({star:true});
@@ -19021,7 +19062,7 @@ function reviewKind(w){const b=CS()[w.key].b,r=Math.random();
   return r<.35?'flipr':r<.6?'flip':r<.8?'rev':(canListen()?'listen':'flip')}
 function startStudy(opt){
   if(mKey)closeCurve();{const gd=$('#guide');if(gd&&!gd.hidden){gd.hidden=true;document.body.style.overflow=''}}
-  sessCourse=null;clearTimeout(sumFxT);let q=[];const t=today();
+  sessCourse=null;sv=null;clearTimeout(sumFxT);let q=[];const t=today();
   if(opt.weak){q=shuffle(ALL.filter(w=>st(w)==='weak')).slice(0,30).map(w=>({w,kind:CS()[w.key].b>=2&&canCz(w)&&CS()[w.key].ld!==today()&&Math.random()<czRate(w)?'cloze':Math.random()<.5?'check':'rev',drill:true}))}
   else if(opt.batchKeys){q=opt.batchKeys.map(k=>BYKEY[k]).filter(Boolean).map(w=>({w,kind:'memo'}))}
   else if(opt.batch){q=batchPool().slice(0,Math.min(S.set.batch,opt.cap||Infinity)).map(w=>({w,kind:'memo'}))}
@@ -19091,7 +19132,7 @@ function nextAuto(){
   pool.sort((a,b)=>CS()[a.key].h-CS()[b.key].h);return{w:pool[0],kind:reviewKind(pool[0]),extra:true}}
 let cardDir='in';
 function showCombo(){const el=$('#combo'),n=sess?sess.combo||0:0;if(n>=3){el.textContent=n+'連続';el.hidden=false;el.style.animation='none';void el.offsetWidth;el.style.animation=''}else el.hidden=true}
-function endStudy(){if(!studying)return;const el=$('#study');studying=false;sessCourse=null;
+function endStudy(){if(!studying)return;const el=$('#study');studying=false;sessCourse=null;sv=null;
   clearTimeout(autoT);clearTimeout(flipT);clearTimeout(advT);clearTimeout(gradeT);clearTimeout(sumFxT);hideToast();undoSnap=null;
   document.body.style.overflow='';document.body.classList.remove('in-study');try{SS&&SS.cancel()}catch(e){}
   animateHome=true;homeDelay=RM.matches?0:360;rememberFolds();renderAll();
@@ -19452,6 +19493,7 @@ document.addEventListener('keydown',e=>{
   if(!studying||e.metaKey||e.ctrlKey||e.target.tagName==='TEXTAREA'||e.target.tagName==='INPUT')return;
   if((e.key==='Enter'||e.key===' ')&&e.target.closest&&e.target.closest('.exen'))return;
   if(e.key==='Escape'){endStudy();return}
+  if(sv){sieveKey(e);return}
   if(!cur){if(e.key==='Enter'&&$('#toTest')){if(e.target.tagName!=='BUTTON'||e.target.id==='toTest'){e.preventDefault();batchPhase('test')}return}
     if(e.key==='Enter'&&$('#cont')&&e.target.id!=='stopE'&&e.target.id!=='missR'){e.preventDefault();showItem();return}if(e.key==='Enter'&&$('#fin')&&e.target.id!=='missR'&&e.target.id!=='nextB'){e.preventDefault();endStudy()}return}
   const k=cur.kind;
@@ -19461,6 +19503,80 @@ document.addEventListener('keydown',e=>{
   else if(k==='flip'||k==='flipr'){if(e.target.closest&&e.target.closest('.grades,#rv')&&(e.key===' '||e.key==='Enter'))return;if(e.key===' '||e.key==='Enter'){e.preventDefault();reveal()}else if(cur.revealed&&/^[123]$/.test(e.key))selfGrade(+e.key-1)}
   else{if(/^[1-4]$/.test(e.key))pick(+e.key-1);else if((e.key==='Enter'||e.key===' ')&&cur.done&&(cur.ok||$('#nx'))){e.preventDefault();advance()}}
 });
+
+/* ================= 1語1秒のふるい分け ================= */
+/* Not-yet-learned words of the chosen book / levels, one at a time, word only (tap to peek at the meaning).
+   知ってる (right) = a card in this course, so the word is never taught as new; 知らない (left) = to the front of the
+   queue (S.sq) that まとめて覚える takes first. Each flick can be undone, back to the first of the round. */
+const SVROUND=50; // words per round (about a minute at one second a word)
+let sv=null;
+const sieveWords=()=>{const q=new Set(sqKeys());return newPool().filter(w=>!q.has(w.key))}; // book order, flicked 知らない words left out
+/* 「知ってる」: FSRS has no rating for "recognised in one second", so the word is treated as one successful first review
+   rated Easy: s = FW[3] ≈ 13.8 days and df = D0(Easy) ≈ 3.9, what the scheduler itself gives a word known at first sight.
+   A one-second self-judgement is weaker evidence than a real test, so its first check comes after at most 7 days (instead
+   of ~14 at the 90% target): answered right there, the stability grows as usual; missed, FSRS cuts it down (fDown) and the
+   word goes through the short reviews like any missed word. No short review (h), no pass (p = 0) and no "new word today":
+   nothing was learned today. ld = today, so a test later today does not count as a second review. */
+function sieveCard(){const t=today(),sd=firstSD(2,true),iv=Math.min(7,ivlDays(sd.s));return{b:bOf(iv),d:t+iv,l:0,n:1,t:Date.now(),ld:t,p:0,s:sd.s,df:sd.df}}
+function startSieve(){
+  if(studying||!laneOn(S.set.mode))return;const ws=sieveWords().slice(0,SVROUND);if(!ws.length)return;
+  if(mKey)closeCurve();{const gd=$('#guide');if(gd&&!gd.hidden){gd.hidden=true;document.body.style.overflow=''}}
+  sessCourse=S.set.mode;studying=true;sess=null;cur=null;Q=[];qi=0;undoSnap=null;
+  sv={ws,i:0,known:[],unk:[],undo:[],ms:[],at:0,peek:false,busy:false,done:false,course:S.set.mode};
+  clearTimeout(closeT);const el=$('#study');el.classList.remove('closing');el.classList.add('open');el.hidden=false;document.body.style.overflow='hidden';document.body.classList.add('in-study');
+  $('#combo').hidden=true;hideToast();showSieve('in');
+  try{if(document.activeElement&&!el.contains(document.activeElement))document.activeElement.blur()}catch(e){}}
+function showSieve(dir){
+  const w=sv.ws[sv.i];if(!w)return sieveEnd();
+  const n=sv.ws.length;sv.peek=false;sv.busy=false;sv.at=Date.now();
+  $('#sBar').style.width=(sv.i/n*100)+'%';$('#sCount').textContent=`${sv.i+1} / ${n}`;$('#sBody').classList.remove('low','leaving');$('#sFoot').classList.remove('leaving');
+  $('#sBody').innerHTML=`<div class="kind"><b>ふるい分け</b><span>${esc(srcName(w))}</span></div><div class="face sieve ${dir||'next'}" id="face"><div class="big" lang="en">${esc(w.en)}</div><div class="mean svmean" id="svm" aria-hidden="true">${esc(w.ja)}</div><div class="reveal-hint" id="svh">タップで意味をちら見</div></div>${sv.i===0&&!lsGet('tango-svswiped')?'<p class="swhint" aria-hidden="true">右へ = 知ってる・左へ = 知らない（ボタンでも）</p>':''}`;
+  $('#sFoot').innerHTML=`<div class="svbtns"><button class="svno" id="svNo"><span>知らない</span><small>← 次に覚える</small></button><button class="svyes" id="svYes"><span>知ってる</span><small>外す →</small></button></div><div class="svrow"><button class="link" id="svUndo"${sv.undo.length?'':' disabled'}>1つ戻す</button><span class="svtally num" aria-live="polite">知ってる ${sv.known.length}・知らない ${sv.unk.length}</span></div><div class="keys">→ 知ってる · ← 知らない · Space で意味 · Z で戻す</div>`;
+  $('#svYes').onclick=()=>sieveJudge(true);$('#svNo').onclick=()=>sieveJudge(false);$('#svUndo').onclick=sieveUndo;bindSieveSwipe($('#face'))}
+function sievePeek(){if(!sv||sv.done)return;const m=$('#svm'),h=$('#svh');if(!m)return;sv.peek=!sv.peek;m.classList.toggle('on',sv.peek);m.setAttribute('aria-hidden',String(!sv.peek));if(h)h.textContent=sv.peek?'もう一度タップで隠す':'タップで意味をちら見'}
+function sieveJudge(known){if(!sv||sv.done)return;if(sv.busy){clearTimeout(sv.tmr);showSieve('next');if(sv.done)return} // a fast second flick: finish the fly-out now, never drop the input
+  const w=sv.ws[sv.i];if(!w)return;
+  const k=w.key,cs=CS(),L=course(),q0=S.sq[L];
+  sv.undo.push({i:sv.i,k,known,card:cs[k]?JSON.parse(JSON.stringify(cs[k])):null,q:q0?JSON.parse(JSON.stringify(q0)):null});
+  sv.ms.push(Math.min(10000,Date.now()-sv.at)); // a long pause (phone down) must not swamp the pace
+  if(known){cs[k]=sieveCard();sv.known.push(k)}
+  else{const ks=(q0&&Array.isArray(q0.k)?q0.k:[]).filter(x=>x!==k);ks.splice(sv.unk.length,0,k);S.sq[L]={k:ks.slice(0,SQMAX),t:Date.now()};sv.unk.push(k)} // in flick order, ahead of older ones
+  save();sv.i++;sv.busy=true;
+  const f=$('#face');if(RM.matches||!f){showSieve('next');return}
+  f.classList.remove('in','next','back','fromL');f.classList.toggle('swipeR',known);f.classList.toggle('swipeL',!known);
+  f.style.transition='transform .13s cubic-bezier(.4,0,1,1),opacity .13s';f.style.opacity='0';f.style.transform=`translateX(${known?110:-110}%) rotate(${known?7:-7}deg)`;
+  sv.tmr=setTimeout(()=>{if(sv&&studying&&sv.busy)showSieve('next')},120)}
+function sieveUndo(){if(!sv||!sv.undo.length)return;clearTimeout(sv.tmr);const u=sv.undo.pop(),cs=CS(),L=course();
+  if(u.card)cs[u.k]=Object.assign(u.card,{t:Date.now()});else delete cs[u.k];
+  if(u.q)S.sq[L]=Object.assign(u.q,{t:Date.now()});else if(S.sq[L])S.sq[L]={k:[],t:Date.now()};
+  (u.known?sv.known:sv.unk).pop();sv.ms.pop();sv.i=u.i;sv.done=false;save();showSieve('back')}
+function sieveEnd(){sv.done=true;const nk=sv.known.length,nu=sv.unk.length,n=nk+nu,left=sieveWords().length,b=Math.min(nu,S.set.batch);
+  const avg=sv.ms.length?sv.ms.reduce((a,x)=>a+x,0)/sv.ms.length/1000:0;
+  $('#sBar').style.width='100%';$('#sCount').textContent='ふるい分けおわり';$('#sBody').classList.remove('low');
+  $('#sBody').innerHTML=`<div class="sum fin svend"><div class="svres"><div class="k"><b class="num" data-count="${nk}">${nk}</b><small>知ってる</small></div><div class="u"><b class="num" data-count="${nu}">${nu}</b><small>知らない</small></div></div>
+    <h3>${n}語をふるい分けました</h3>
+    ${n?`<p class="sumnote">1語あたり 平均 <b class="num">${Math.max(.1,avg).toFixed(1)}</b>秒${avg>0&&avg<=1.5?'・いいペースです':''}</p>`:''}
+    <ul class="svnote">${nk?`<li>知ってる ${nk}語は新しい語として出しません。7日後に確かめのテストに出ます</li>`:''}${nu?`<li>知らない ${nu}語は、まとめて覚えるで最初に出ます</li>`:''}</ul></div>`;
+  const sum=$('#sBody .sum');whenLive(()=>{if(!sum.isConnected)return;[...sum.children].forEach((el,i)=>{el.style.animation=`up .4s cubic-bezier(.2,.7,.2,1) ${i*60}ms backwards`});sum.querySelectorAll('[data-count]').forEach(el=>countUp(el,+el.dataset.count,600))});
+  $('#sFoot').innerHTML=`${nu?`<button class="primary" id="svLearn">知らない ${b}語をまとめて覚える<small>暗記 → テスト</small></button>`:''}${left?`<button class="primary${nu?' alt':''}" id="svMore">続けてふるい分け<small>あと ${left}語</small></button>`:''}<div class="svrow"><button class="link" id="svUndo"${sv.undo.length?'':' disabled'}>1つ戻す</button><button class="link" id="svHome">ホームへ</button></div>`;
+  const lb=$('#svLearn');if(lb)lb.onclick=()=>{const ks=sv.unk.slice(0,S.set.batch);startStudy({batchKeys:ks})};
+  const mb=$('#svMore');if(mb)mb.onclick=()=>{const ws=sieveWords().slice(0,SVROUND);if(!ws.length)return;Object.assign(sv,{ws,i:0,known:[],unk:[],undo:[],ms:[],done:false});showSieve('in')};
+  $('#svUndo').onclick=sieveUndo;$('#svHome').onclick=endStudy;const fb=lb||mb||$('#svHome');fb.focus({preventScroll:true})}
+function sieveKey(e){if(e.target.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;
+  if(sv.done){if(e.key==='Enter'){const b=$('#svLearn')||$('#svMore');if(b){e.preventDefault();b.click()}}else if(e.key==='z'||e.key==='Backspace'){e.preventDefault();sieveUndo()}return}
+  if(e.key==='ArrowRight'||e.key==='k'){e.preventDefault();sieveJudge(true)}else if(e.key==='ArrowLeft'||e.key==='j'){e.preventDefault();sieveJudge(false)}
+  else if(e.key===' '||e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sievePeek()}else if(e.key==='z'||e.key==='Backspace'){e.preventDefault();sieveUndo()}}
+function bindSieveSwipe(el){let x0=null,y0=0,dx=0,id=null,ax=null;
+  el.addEventListener('pointerdown',e=>{if(e.button>0)return;x0=e.clientX;y0=e.clientY;dx=0;id=e.pointerId;ax=null});
+  el.addEventListener('pointermove',e=>{if(x0===null||e.pointerId!==id)return;dx=e.clientX-x0;const dy=e.clientY-y0;
+    if(ax===null&&(Math.abs(dx)>8||Math.abs(dy)>8))ax=Math.abs(dx)>Math.abs(dy)?'x':'y';if(ax!=='x')return;
+    el.style.transition='none';el.style.transform=`translateX(${dx*.75}px) rotate(${dx*.02}deg)`;el.classList.toggle('swipeR',dx>60);el.classList.toggle('swipeL',dx<-60)});
+  const end=e=>{if(x0===null)return;const was=ax;x0=null;
+    if(was!=='x'){el.style.transform='';if(was===null&&e.type!=='pointercancel')sievePeek();return}
+    const go=e.type==='pointercancel'?0:dx>70?1:dx<-70?-1:0;
+    if(!go){el.style.transition='transform .2s var(--spring)';el.style.transform='';el.classList.remove('swipeR','swipeL');return}
+    try{localStorage.setItem('tango-svswiped','1')}catch(e){}sieveJudge(go>0)};
+  el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
 
 /* ================= first-run guide (3 cards on the real home) ================= */
 const GKEY='tango-guide';
