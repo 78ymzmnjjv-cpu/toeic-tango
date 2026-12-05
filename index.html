@@ -639,6 +639,15 @@ html,body{overscroll-behavior-y:none}
 .svnote{list-style:none;margin:0;padding:0;font-size:.82rem;color:var(--sub);text-align:left;display:flex;flex-direction:column;gap:4px}
 .svnote:empty{display:none}.svnote li{padding-left:1em;text-indent:-1em}.svnote li::before{content:"・"}
 #svLearn small,#svMore small{display:block;font-family:var(--ja);font-weight:500;font-size:.76rem;opacity:.85}
+/* よく出る組み合わせ: the pattern, the word blanked on the front */
+.copat{font-family:var(--en);font-weight:700;font-size:clamp(1.45rem,6.6vw,1.95rem);line-height:1.35;overflow-wrap:anywhere;color:var(--ink)}
+.copat i{font-style:normal;font-weight:600;color:var(--hint)}
+.copat b{color:var(--accent-text);font-weight:800}
+.cob{display:inline-block;min-width:4.2em;height:1em;vertical-align:-.12em;margin:0 .12em;border-bottom:3px solid var(--ink);border-radius:2px}
+.comean{font-family:var(--maru);font-weight:700;font-size:1.05rem;color:var(--sub);margin-top:10px}
+.face.rv .coq{display:none}
+.cofull{margin-top:2px}
+.comemo{margin-top:12px}.comemo span{font-size:1.05rem}.comemo i{font-style:normal;color:var(--hint)}.comemo b{font-family:inherit;font-size:inherit;color:var(--accent-text);font-weight:800}
 </style>
 </head>
 <body>
@@ -17995,6 +18004,286 @@ sv5:51,600:395,sv5:52,730:175,sv5:53,730:223,sv5:54,sv5:55,600:378,730:204,600:3
 730:139,860:9,730:123,s2:105,730:0,sv5:96,730:2,730:15,600:164,sv5:97,s5:18,860:3,730:43,730:57,sv5:98,730:72,860:18,sv5:99,730:52,730:77
 860:64,860:26,730:124,860:43,860:15,860:19,730:9,600:135,730:8,860:6,730:19,s1:26,860:54,730:33,730:45,730:89,730:49,sv5:100,730:47,sv5:101
 `;
+/* collocation per word, made by tools/collo.py from the example sentences: key|pattern with **word**|source sentence|how (A agreed / F fixed phrase / D hand-written) */
+const COLLO = `600:2|**refer** to ～|e0|A
+600:5|be **likely** to do|e2|A
+600:20|an **article** about ～|e0|A
+600:25|**opening** for ～|e0|A
+600:35|**charge** A for B|e1|A
+600:40|**budget** for ～|e0|A
+600:47|**award** for ～|e0|A
+600:55|a **concern** about ～|e0|A
+600:70|**resource** for ～|e0|A
+600:73|**rate** for ～|e0|A
+600:77|**allow** A to do|e0|A
+600:82|**register** for ～|e0|D
+600:83|**focus** on ～|e0|A
+600:87|be **promoted** to ～|e0|A
+600:89|**clothing** for ～|e0|A
+600:94|**reserve** A for B|e1|A
+600:95|be **pleased** to do|e0|A
+600:108|**deadline** for ～|e0|A
+600:115|**participate** in ～|e0|A
+600:117|**feedback** about ～|e2|A
+600:120|**encourage** A to do|e0|A
+600:125|**fund** for ～|e2|A
+600:130|**inform** A of B|e0|A
+600:131|**volunteer** to do|e0|A
+600:138|**remind** A to do|e1|A
+600:139|**estimate** for ～|e1|A
+600:148|an **invitation** to ～|e0|D
+600:150|**selection** of ～|e0|A
+600:154|**attach** A to B|e1|A
+600:157|be **supposed** to do|e0|A
+600:160|**respond** to ～|e0|A
+600:170|**intend** to do|e0|A
+600:182|**distribute** A to B|e0|A
+600:187|**apologize** for ～|e0|A
+600:189|a **solution** to ～|e0|A
+600:190|**range** of ～|e1|A
+600:203|**demand** for ～|e0|A
+600:207|**advise** A to do|e0|A
+600:212|**deal** with ～|e0|A
+600:215|a **complaint** about ～|e0|D
+600:222|be **responsible** for ～|e0|A
+600:238|**tip** for ～|e0|A
+600:239|**admission** to ～|e0|A
+600:246|**related** to ～|e0|A
+600:247|**entry** to ～|e1|A
+600:259|**reward** for ～|e2|A
+600:262|**approach** to ～|e2|A
+600:263|**content** of ～|e0|A
+600:264|a **flyer** for ～|e0|A
+600:272|be **willing** to do|e0|A
+600:277|**graduate** from ～|e0|A
+600:278|be **familiar** with ～|e1|A
+600:280|be **ideal** for ～|e0|A
+600:288|be **satisfied** with ～|e0|A
+600:298|be **suitable** for ～|e1|A
+600:311|be **aware** of ～|e1|D
+600:314|be **delighted** to do|e0|A
+600:316|**vote** on ～|e1|A
+600:322|**contribute** to ～|e0|A
+600:329|**prevent** A from B|e0|A
+600:331|**enable** A to do|e1|A
+600:339|**proof** of ～|e0|A
+600:342|**basis** for ～|e0|A
+600:348|**praise** A for B|e0|A
+600:350|**reputation** for ～|e0|A
+600:351|**aspect** of ～|e0|A
+600:361|be **eager** to do|e0|A
+600:363|a **lack** of ～|e0|A
+600:364|be **essential** for ～|e0|A
+600:373|**treatment** for ～|e0|A
+600:375|**proceed** to ～|e1|D
+600:380|**aim** to do|e0|A
+600:382|**attempt** to do|e0|A
+730:3|**associate** A with B|e0|A
+730:7|**cater** to ～|e2|D
+730:10|**specialize** in ～|e0|A
+730:16|**agenda** for ～|e2|A
+730:22|**fabric** for ～|e0|A
+730:25|**inquire** about ～|e0|A
+730:27|**lease** for ～|e1|A
+730:29|**assign** A to B|e0|A
+730:32|a **venue** for ～|e1|A
+730:44|**assembly** of ～|e0|A
+730:45|be **eligible** for ～|e0|A
+730:47|**itinerary** for ～|e0|A
+730:52|**enroll** in ～|e1|D
+730:62|be **qualified** for ～|e2|D
+730:88|**selection** of ～|e0|A
+730:102|**engage** in ～|e2|D
+730:103|**inspire** A to do|e1|A
+730:109|**restore** A to B|e0|A
+730:121|**motivate** A to do|e0|A
+730:126|be **accessible** by ～|e0|A
+730:128|**equip** A with B|e0|A
+730:133|**hesitate** to do|e0|A
+730:136|**input** on ～|e0|A
+730:154|be **committed** to ～|e0|A
+730:158|a **souvenir** for ～|e1|A
+730:164|**duplicate** of ～|e0|A
+730:168|be **thrilled** to do|e0|A
+730:171|**tailor** A to B|e1|A
+730:177|**adjustment** to ～|e0|A
+730:187|**convert** A into B|e1|A
+730:196|**remark** about ～|e1|A
+730:203|**portion** of ～|e0|A
+730:211|**collaborate** with ～|e0|A
+730:213|**consist** of ～|e2|D
+730:216|it is **crucial** to ～|e0|A
+730:217|**entitle** A to B|e0|A
+730:220|**scratch** on ～|e0|A
+730:221|**compensation** for ～|e0|A
+730:223|be **enthusiastic** about ～|e2|A
+730:225|**differ** from ～|e0|D
+730:238|a **shortage** of ～|e0|A
+730:243|**transform** A into B|e0|A
+730:245|**removal** of ～|e0|A
+730:246|**ownership** of ～|e0|A
+730:247|**interact** with ～|e1|A
+730:249|**strive** to do|e0|A
+730:251|**adapt** to ～|e2|A
+730:258|**gratitude** to ～|e0|A
+730:259|**exposure** to ～|e0|A
+730:265|**urge** A to do|e0|A
+730:271|**substitute** A for B|e0|A
+730:280|**persuade** A to do|e0|A
+730:282|**dispose** of ～|e0|A
+730:293|**concentrate** on ～|e0|A
+860:13|**reimburse** A for B|e0|A
+860:28|**overview** of ～|e0|A
+860:52|**bid** for ～|e0|A
+860:63|**incorporate** A into B|e0|A
+860:65|**closure** of ～|e0|A
+860:72|be **resistant** to ～|e0|A
+860:74|**dimension** of ～|e0|A
+860:76|a **fitting** for ～|e0|A
+860:83|**solicit** A from B|e0|A
+860:87|on the **conservation** of ～|e0|F
+860:100|be **instrumental** in ～|e0|A
+860:105|**convey** A to B|e0|A
+860:114|**excursion** to ～|e0|A
+860:115|**texture** of ～|e0|A
+860:120|**retrieve** A from B|e0|A
+860:123|**perspective** on ～|e0|A
+860:127|be **comparable** to ～|e2|D
+860:129|**correspond** with ～|e0|A
+860:131|**trip** to ～|e0|A
+860:135|be **vital** to ～|e1|A
+860:147|**refrain** from ～|e0|A
+860:148|**allocate** A to B|e0|A
+860:151|be **adjacent** to ～|e0|A
+860:155|an **assortment** of ～|e0|A
+860:160|be **optimistic** about ～|e0|A
+860:163|**adhere** to ～|e0|A
+860:173|**attribute** A to B|e1|A
+860:175|**breakdown** of ～|e1|A
+860:178|**outlook** for ～|e0|A
+860:179|**privilege** of ～|e0|A
+860:181|a **patent** on ～|e0|A
+860:189|a **fraction** of ～|e0|A
+860:196|be **transparent** about ～|e0|A
+990:20|**refill** of ～|e0|A
+990:22|**commemorate** A with B|e0|A
+990:26|be **compatible** with ～|e0|A
+990:27|be **composed** of ～|e2|D
+990:28|**Congratulations** on ～|e0|D
+990:31|**centerpiece** of ～|e0|A
+990:41|**anecdote** about ～|e0|A
+990:42|**attest** to ～|e0|A
+990:52|**advocate** of ～|e0|A
+990:60|be **slated** to do|e0|A
+990:63|in the **vicinity** of ～|e0|F
+990:69|be **eager** to do|e0|A
+990:70|**delegate** A to B|e0|A
+990:76|**embark** on ～|e0|A
+990:88|**repurpose** A as B|e1|A
+990:94|a **sequel** to ～|e0|A
+990:96|be **commensurate** with ～|e0|A
+s1:1|**advise** A to do|e0|A
+s1:4|**belong** to ～|e0|A
+s1:5|be **concerned** about ～|e0|A
+s1:11|**infer** A from B|e1|A
+s1:12|**intend** to do|e0|A
+s1:13|be **invited** to do|e0|A
+s1:20|**enable** A to do|e0|A
+s1:21|**warn** A about B|e0|A
+s1:24|a **misunderstanding** about ～|e0|A
+s2:4|**reach** for ～|e0|A
+s2:5|**hand** A to B|e0|A
+s2:7|**point** at ～|e0|A
+s2:12|be **laid out** on ～|e0|A
+s2:16|**remove** A from B|e1|A
+s2:17|**rest** on ～|e0|A
+s2:18|be **crowded** with ～|e0|A
+s2:21|a **row** of ～|e0|A
+s2:27|**pour** A into B|e0|A
+s2:36|**sweep** A from B|e0|A
+s2:37|**stock** A with B|e0|A
+s2:38|**glance** at ～|e0|A
+s2:44|**disembark** from ～|e0|A
+s2:50|**unload** A from B|e0|A
+s2:55|**lean** against ～|e0|A
+s2:57|**prop** A against B|e1|A
+s2:62|**display** of ～|e0|A
+s2:71|a **pile** of ～|e0|A
+s5:16|**nominate** A for B|e0|A
+s5:21|a **podcast** about ～|e1|A
+s6:11|**credit** for ～|e0|A
+s6:13|**direct** A to B|e0|A
+s6:17|**field** A from B|e0|A
+s6:28|**present** A to B|e0|A
+s6:34|be **subject** to ～|e0|A
+s7:10|**as a token of appreciation** for ～|e1|A
+s7:62|a **press release** about ～|e0|A
+s7:67|**sales pitch** to ～|e0|A
+s7:70|**stay tuned** for ～|e0|A
+s7:78|**turnaround time** for ～|e0|A
+sv1:3|**information** about ～|e0|A
+sv1:5|**need** to do|e0|A
+sv1:20|be **able** to do|e0|A
+sv1:28|be **different** from ～|e0|A
+sv1:29|be **close** to ～|e0|A
+sv1:33|be **interested** in ～|e0|A
+sv1:42|**hope** to do|e0|A
+sv1:46|**bring** A to B|e0|A
+sv1:56|**decide** to do|e2|A
+sv1:63|**piece** of ～|e0|A
+sv1:75|**spend** A on B|e0|A
+sv2:19|be **glad** to do|e0|A
+sv2:22|be **useful** for ～|e0|A
+sv2:28|be **proud** to do|e2|A
+sv2:34|**report** A to B|e1|A
+sv2:37|**cost** of ～|e2|A
+sv2:40|**experience** in ～|e0|A
+sv2:44|**tour** of ～|e0|A
+sv2:50|**copy** of ～|e0|A
+sv2:56|it is **possible** to do|e0|A
+sv2:63|**add** A to B|e0|A
+sv3:7|**activity** for ～|e0|A
+sv3:23|be **expensive** for ～|e0|A
+sv3:25|**share** A with B|e0|A
+sv3:32|**amount** of ～|e0|A
+sv3:36|**wish** to do|e0|A
+sv3:37|**arrangement** for ～|e0|A
+sv3:40|**agree** to ～|e2|A
+sv3:52|**reason** for ～|e0|A
+sv3:55|be **intended** to do|e1|A
+sv3:60|**value** of ～|e0|A
+sv4:2|be **unable** to do|e0|A
+sv4:10|be **surprised** by ～|e2|A
+sv4:14|**knowledge** of ～|e0|A
+sv4:17|**reply** to ～|e0|A
+sv4:32|at the **bottom** of ～|e0|F
+sv4:43|**length** of ～|e0|A
+sv4:69|**quality** of ～|e0|A
+sv4:73|**select** A from B|e1|A
+sv4:81|a **replacement** for ～|e0|A
+sv4:91|**description** of ～|e1|A
+sv4:92|a **variety** of ～|e0|A
+sv4:93|a **response** to ～|e0|A
+sv4:95|a **series** of ～|e1|A
+sv4:96|a **requirement** for ～|e0|A
+sv4:99|a **celebration** for ～|e0|A
+sv4:102|be **convenient** for ～|e2|A
+sv4:103|**exchange** A for B|e1|A
+sv4:107|be **missing** from ～|e1|A
+sv5:3|**quantity** of ～|e0|A
+sv5:6|**lecture** on ～|e0|A
+sv5:10|**edition** of ～|e0|A
+sv5:29|**challenge** for ～|e0|A
+sv5:31|be **involved** in ～|e0|A
+sv5:34|**recognition** for ～|e0|A
+sv5:41|**treat** A with B|e0|A
+sv5:58|**conflict** with ～|e1|A
+sv5:69|**guideline** for ～|e0|A
+sv5:82|an **inquiry** about ～|e0|A
+sv5:89|**nomination** for ～|e0|A
+sv5:93|**catering** for ～|e0|A
+sv5:101|**endeavor** to do|e1|A
+`;
 
 /* ================= data ================= */
 const DECKS=[];let _d=null;
@@ -18035,6 +18324,11 @@ const LP={},LS={},LF={},LH={};LN.split('\n').forEach(l=>{const a=l.split('|').ma
   else if(a[0]==='F'&&a.length===5){const m=a[2].match(/^(.*?)\{(.+?)\}(.*)$/);if(m&&a[3]&&a[4]&&m[2].toLowerCase()!==a[3].toLowerCase())LF[k]={pre:m[1],bad:m[2].trim(),post:m[3],ok:a[3],ja:a[4]}}
   else if(a[0]==='H'&&a[2])LH[k]=a.slice(2).join('|')});
 const canCz=w=>!!((CZD[w.key]&&EXK[w.key])||EX2X[w.key]);
+/* よく出る組み合わせ (tools/collo.py): CO[key] = {pre,form,post,n,how}; n = the example sentence shown on the back
+   (0 = EX, 1.. = EX2; a 言い換え sentence "p" falls back to EX, which has a Japanese line). Bad lines are skipped. */
+const CO={};COLLO.split('\n').forEach(l=>{const a=l.split('|').map(x=>x.trim());if(a.length!==4||!hasKey(BYKEY,a[0])||!/^(e\d|p)$/.test(a[2]))return;
+  const m=a[1].match(/^(.*?)\*\*(.+?)\*\*(.*)$/);if(!m||!m[2].trim())return;const n=a[2]==='p'?0:+a[2].slice(1);CO[a[0]]={pre:m[1],form:m[2],post:m[3],n:exAt(a[0],n)?n:0,how:a[3]}});
+const coWords=()=>(book()==='silver'?SILVER:GOLD).filter(w=>hasKey(CO,w.key)); // book order
 /* word parts: "#id|form|meaning|kind" defines a part (kind: 接頭辞 / 語根 / 接尾辞), "key|id,id|how the word is built" ties a
    word to its parts. PT[id] = {id,t,m,k}, PW[key] = {p:[ids],x}. Bad lines are skipped. */
 const PKINDS=['接頭辞','語根','接尾辞'],PT={},PW={};
@@ -18538,6 +18832,8 @@ function renderHome(){
   const sieveB=svN?`<button class="sieveb" id="goSieve"><span class="svi" aria-hidden="true"><i></i><i></i></span><b>1語1秒でふるい分け<small>知ってる語を先に外す・未学習 <span class="num">${svN}</span>語${sqN?`・知らない ${sqN}語は次に覚えます`:''}</small></b><span class="go" aria-hidden="true">›</span></button>`:'';
   const sub=[];
   if(on&&pool)sub.push(`<button id="goBatch"><b>まとめて覚える<small>${sqN?`ふるい分けの知らない語から・`:''}${bn}語を暗記 → テスト</small></b><span>›</span></button>`);
+  const coAll=on?coWords():[],coL=coAll.filter(w=>CS()[w.key]).length;
+  if(coAll.length)sub.push(`<button id="goCollo"><b>組み合わせで覚える<small lang="en">be eligible for ～ のような型で（${coAll.length}語）</small></b><span>${coL?`${Math.min(COLN,coL)}語`:'›'}</span></button>`);
   if(on&&revN>0)sub.push(`<button id="go"><b>今日の復習だけ<small>テストだけ</small></b><span>${revN}語</span></button>`);
   if(on&&learned)sub.push(`<button id="goEndless"><b>ひたすらテスト<small>${endSub}</small></b><span>›</span></button>`);
   if(total>8)sub.push(`<button id="goMini"><b>少しだけ</b><span>10問</span></button>`);
@@ -18634,6 +18930,7 @@ function renderHome(){
   const gn=$('#goEndless');if(gn)gn.onclick=()=>startStudy({endless:true});
   const gbt=$('#goBatch');if(gbt)gbt.onclick=()=>startStudy({batch:true});
   const gsv=$('#goSieve');if(gsv)gsv.onclick=startSieve;
+  const gco=$('#goCollo');if(gco)gco.onclick=()=>startStudy({collo:true});
   const gm=$('#goMini');if(gm)gm.onclick=()=>startStudy({mini:true});
   const gw=$('#goWeak');if(gw)gw.onclick=()=>startStudy({weak:true});
   const gs=$('#goStar');if(gs)gs.onclick=()=>startStudy({star:true});
@@ -19069,6 +19366,11 @@ function startStudy(opt){
   else if(opt.part){const ws=ptWords(opt.part).filter(w=>laneOK(w)||CS()[w.key]),nw=ws.filter(w=>!CS()[w.key]);
     q=nw.length?[...nw,...ws.filter(w=>CS()[w.key])].slice(0,S.set.batch).map(w=>({w,kind:'memo'})):testItems(shuffle(ws).slice(0,S.set.batch),S.set.mode)}
   else if(opt.star){q=testItems(shuffle(starList()).slice(0,STARMAX),S.set.mode)}
+  else if(opt.collo){ // 組み合わせ: words already learned in this course → test (due first, then the least remembered);
+    // none learned yet → new words that have a pattern, 暗記 (with the pattern) → テスト
+    const cs=CS(),now=Date.now(),lr=coWords().filter(w=>cs[w.key]);
+    if(lr.length){const due=lr.filter(w=>cs[w.key].d<=t||shortDue(cs[w.key],now));q=testItems([...due,...lr.filter(w=>!due.includes(w)).sort((a,b)=>recall(cs[a.key],now)-recall(cs[b.key],now))].slice(0,COLN),S.set.mode)}
+    else q=batchPool().filter(w=>hasKey(CO,w.key)).slice(0,Math.min(COLN,S.set.batch)).map(w=>({w,kind:'memo'}))}
   else if(opt.keys){q=testItems(opt.keys.map(k=>BYKEY[k]).filter(Boolean),S.set.mode)}
   else if(opt.later){const lt=laterNow();q=lt?testItems(lt.k.map(k=>BYKEY[k]),S.set.mode).map(x=>Object.assign(x,{lt:true})):[]}
   else if(!opt.endless){
@@ -19095,6 +19397,7 @@ function startStudy(opt){
   if(mode!=='en')wakeSpeech(); // inside the tap: lets iOS play the sounds that come later on their own
   sessCourse=mode;Q=q;qi=0;studying=true;af.paused=false;sess={batch:opt.batch||opt.batchKeys||(opt.part&&q[0].kind==='memo')?{keys:q.map(x=>x.w.key),phase:'memo',base:0,kind:opt.bk||(opt.part?'part':'set')}:opt.part?{keys:q.map(x=>x.w.key),phase:'test',base:0,kind:'partT'}:opt.star||opt.later||opt.keys?{keys:q.map(x=>x.w.key),phase:'test',base:0,kind:opt.bk||(opt.star?'star':opt.later?'later':'risk')}:null,n:0,ok:0,up:0,newn:0,q:0,tries:{},combo:0,mode,endless:!!opt.endless,later:[],st:{},brk:0,blk:{n:0,ok:0,newn:0},lateN:0,
     l0:learnedCount(),stage:sn.gi>=0?{id:STAGES[sn.gi],dn:sn.stats[sn.gi].dn}:null};undoSnap=null;cardDir='in';
+  if(opt.collo){sess.collo=true;sess.batch={keys:q.map(x=>x.w.key),phase:q[0].kind==='memo'?'memo':'test',base:0,kind:'collo'}} // every question is a pattern card
   clearTimeout(closeT);const el=$('#study');el.classList.remove('closing');el.classList.add('open');el.hidden=false;document.body.style.overflow='hidden';document.body.classList.add('in-study');showCombo();showItem();
   try{if(document.activeElement&&!el.contains(document.activeElement))document.activeElement.blur()}catch(e){} // Enter must not press the home button again
 }
@@ -19188,7 +19491,7 @@ function grade(item,g){ // 0 = 分からない/不正解, 1 = あやふや, 2 = 
   c.n++;c.t=now;save();
 }
 function memoLine(w){const m=S.memo[w.key];return m&&m.x?`<div class="memoline">メモ：${esc(m.x)}</div>`:''}
-function kindLabel(item){const map={memo:'覚える',intro:'新しい語',check:'意味を選ぶ',rev:'英語を選ぶ',listen:'聞いて選ぶ',flip:'意味を思い出す',flipr:'英語を思い出す',cloze:'空欄に入る語',para:'同じ意味の言い方',snd:'聞こえた語',fix:'まちがった語を直す'};
+function kindLabel(item){const map={collo:'組み合わせ',memo:'覚える',intro:'新しい語',check:'意味を選ぶ',rev:'英語を選ぶ',listen:'聞いて選ぶ',flip:'意味を思い出す',flipr:'英語を思い出す',cloze:'空欄に入る語',para:'同じ意味の言い方',snd:'聞こえた語',fix:'まちがった語を直す'};
   const c=CS()[item.w.key];
   const pre=item.round?'もう1周 · ':item.again?'確かめ · ':item.retry?'もう一度 · ':item.short?'短い復習 · ':item.extra?'見直し · ':item.isNew?'新しい語 · ':'';
   const sb=`<button class="wkb" id="wkb" aria-pressed="${starred(item.w.key)}" aria-label="苦手の印"${item.kind==='memo'||item.kind==='intro'?'':' hidden'}>${STAR}苦手</button>`;
@@ -19201,6 +19504,7 @@ function bumpBar(){if(sess.batch){const b=sess.batch;$('#sBar').style.width=Math
 const hintHTML=(w,force)=>{const c=CS()[w.key],h=LH[w.key];return h&&(force||c&&c.l>=2&&pOf(c)<2)?`<div class="hintl"><b>覚え方</b>${esc(h)}</div>`:''};
 // what the memo card adds in each lane, so the set is studied for the test that follows
 function laneMemo(w){const k=w.key,m=sess&&sess.mode;
+  if(sess&&sess.collo&&CO[k])return `<div class="lmemo comemo"><b>よく出る組み合わせ</b><span lang="en">${coPat(CO[k],true)}</span></div>`;
   if(m==='para'&&LP[k])return `<div class="lmemo"><b>言い換え</b><span lang="en">${esc(LP[k].form)} ＝ ${esc(LP[k].ok)}</span></div>`;
   if(m==='snd')return `<div class="lmemo"><b>似た音に注意</b><span lang="en">${esc(sndAlike(w).join(' / '))}</span></div>`;
   if(m==='fix'&&LF[k])return `<div class="lmemo"><b>まちがえやすい</b><span lang="en">${esc(LF[k].bad)} ではなく ${esc(LF[k].ok)}</span></div>`;
@@ -19223,7 +19527,7 @@ function showItem(){
     else{const more=sess.lateN<40?shortNowList().filter(w=>!Q.slice(qi-3).some(x=>x.w===w)):[]; // short reviews that came due during the session
       if(!more.length)return showSummary();sess.lateN+=more.length;Q.push(...more.map(w=>({w,kind:reviewKind(w),short:true})))}}
   progress();cur=Q[qi];
-  {const lk=LANES[sess.mode].k;if(cur.kind!=='memo'&&cur.kind!==lk){if(cur.kind==='intro')cur.isNew=true;cur.kind=lk}} // one lane, one kind of question: retries and rounds too
+  {const lk=sess.collo?'collo':LANES[sess.mode].k;if(cur.kind!=='memo'&&cur.kind!==lk){if(cur.kind==='intro')cur.isNew=true;cur.kind=lk}} // one lane, one kind of question: retries and rounds too
 const w=cur.w,body=$('#sBody'),foot=$('#sFoot');let k=cur.kind,cz=null;
   const seen=sess.exSeen||(sess.exSeen={}),cc=CS()[w.key];
   if(k==='cloze'){cz=clozeFor(w,seen)||clozeFor(w,{});if(!cz)cur.kind=k='check'} // all sentences seen in this run: one again; a word with no sentence at all (old record) gets 4 choices
@@ -19231,7 +19535,7 @@ const w=cur.w,body=$('#sBody'),foot=$('#sFoot');let k=cur.kind,cz=null;
   cur.cz=cz;
   const full=sess.mode!=='en';
   if(full&&k!=='memo'){if(cz)seen[cz.id]=1;else if(EXK[w.key])seen[w.key]=1} // every kind shows one sentence of this word (at once or after answering)
-  body.classList.toggle('low',k!=='intro'&&k!=='memo'&&k!=='flip'&&k!=='flipr');cur.xt='';
+  body.classList.toggle('low',k!=='intro'&&k!=='memo'&&k!=='flip'&&k!=='flipr'&&k!=='collo');cur.xt='';
   if(k==='memo'){ // set study, step 1: word and meaning together, no grading, back and forth freely
     body.innerHTML=kindLabel(cur)+`<div class="face ${dir}" id="face"><div class="big" lang="en">${esc(w.en)}</div><div class="mean">${esc(w.ja)}</div>${ptHTML(w)}${laneMemo(w)}${hintHTML(w)}${full?exHTML(w)+memoLine(w)+`<button class="say" id="say" aria-label="発音を聞く">${SPK}</button>`:memoLine(w)}</div>${qi===sess.batch.base&&!lsGet('tango-swiped')?'<p class="swhint" aria-hidden="true">右へスワイプで次の語へ（左で戻る・タップでも進みます）</p>':''}`;
     foot.innerHTML=afRowHTML()+`<div class="mrow"><button class="primary alt" id="bk"${qi<=sess.batch.base?' disabled':''}>戻る</button><button class="primary" id="nx">次へ</button></div><div class="keys">Enter・→ で次へ · ← で戻る</div>`;
@@ -19244,6 +19548,12 @@ const w=cur.w,body=$('#sBody'),foot=$('#sFoot');let k=cur.kind,cz=null;
     body.innerHTML=kindLabel(cur)+`<div class="face ${dir}"><div class="big" lang="en">${esc(w.en)}</div><div class="mean">${esc(w.ja)}</div>${ptHTML(w)}${full?exHTML(w)+memoLine(w)+`<button class="say" id="say" aria-label="発音を聞く">${SPK}</button>`:memoLine(w)}</div>`;
     foot.innerHTML=`<button class="primary" id="nx">${full?'覚えた、次へ':'次へ'}</button><div class="keys">Enter で次へ</div>`;
     $('#nx').onclick=next;if(full){$('#say').onclick=()=>speak(w.en,true);if(S.set.auto)speak(w.en)}
+  }else if(k==='collo'){ // 組み合わせ: the pattern with the word blanked + its meaning → recall the word, then grade yourself
+    const c=CO[w.key];cur.revealed=false;cur.graded=false;
+    body.innerHTML=kindLabel(cur)+`<div class="face ${dir}" id="face"><div class="copat coq" lang="en">${coPat(c,false)}</div><div id="ans" class="copat cofull pend" aria-hidden="true" lang="en">${coPat(c,true)}</div><div class="comean">${esc(w.ja)}</div>${exAt(w.key,c.n)?`<div id="exh" class="memohold pend" aria-hidden="true">${exHTML(w,c.n).replace('<button','<button tabindex="-1"')}</div>`:''}<div id="memo" class="memohold pend"></div>
+      <div class="reveal-hint" id="hint">空所に入る英語を思い浮かべてから、タップ</div></div>`;
+    foot.innerHTML=`<button class="primary" id="rv" style="height:68px">答えを見る</button><div class="keys">Space で答え · 1 2 3 で判定</div>`;
+    $('#rv').onclick=reveal;bindSwipe($('#face'));
   }else if(k==='flip'||k==='flipr'){
     const en=k==='flip';cur.revealed=false;cur.graded=false;
     body.innerHTML=kindLabel(cur)+`<div class="face ${dir}" id="face">${en?`<div class="big" lang="en">${esc(w.en)}</div>`:`<div class="bigja">${esc(w.ja)}</div>`}
@@ -19322,6 +19632,7 @@ $('#sBody').addEventListener('click',e=>{const b=e.target.closest&&e.target.clos
   setStar(cur.w.key,!starred(cur.w.key));save();wkShow()},true);
 function reveal(){if(!cur||cur.revealed)return;cur.revealed=true;const w=cur.w;wkShow();
   document.querySelectorAll('#face .pend').forEach(x=>x.classList.remove('pend'));
+  {const f=$('#face');if(f)f.classList.add('rv')}if(cur.kind==='collo'&&S.set.auto&&sess.mode!=='en')speak(coSay(CO[w.key]),true);
   const a=$('#ans');if(!a.textContent)a.textContent=cur.kind==='flip'?w.ja:w.en;a.classList.add('show');a.removeAttribute('aria-hidden');const mo=$('#memo');if(!mo.innerHTML)mo.innerHTML=memoLine(w)+hintHTML(w);mo.classList.add('on');const pl=$('#ptl');if(pl){pl.classList.add('on');pl.removeAttribute('aria-hidden')}const xh=$('#exh');if(xh){xh.classList.add('on');xh.removeAttribute('aria-hidden');const xb=xh.querySelector('.exen');if(xb)xb.removeAttribute('tabindex')}$('#hint').textContent='左右にスワイプでも判定できます';
   if(cur.kind==='flipr'&&$('#say')){$('#say').style.visibility='';if(S.set.auto)speak(w.en)}
   cur.cap=gradeCaps(w);cur.lock=Date.now()+400;
@@ -19500,9 +19811,16 @@ document.addEventListener('keydown',e=>{
   if(k==='memo'){if(e.target.tagName==='BUTTON'&&(e.key==='Enter'||e.key===' '))return;if(e.key==='Enter'||e.key===' '||e.key==='ArrowRight'){e.preventDefault();next()}else if(e.key==='ArrowLeft'){if(S.set.flip)afPause();memoBack()}return}
   if(k==='fix'&&cur.step===1&&!cur.done)return;
   if(k==='intro'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();next()}
-  else if(k==='flip'||k==='flipr'){if(e.target.closest&&e.target.closest('.grades,#rv')&&(e.key===' '||e.key==='Enter'))return;if(e.key===' '||e.key==='Enter'){e.preventDefault();reveal()}else if(cur.revealed&&/^[123]$/.test(e.key))selfGrade(+e.key-1)}
+  else if(k==='flip'||k==='flipr'||k==='collo'){if(e.target.closest&&e.target.closest('.grades,#rv')&&(e.key===' '||e.key==='Enter'))return;if(e.key===' '||e.key==='Enter'){e.preventDefault();reveal()}else if(cur.revealed&&/^[123]$/.test(e.key))selfGrade(+e.key-1)}
   else{if(/^[1-4]$/.test(e.key))pick(+e.key-1);else if((e.key==='Enter'||e.key===' ')&&cur.done&&(cur.ok||$('#nx'))){e.preventDefault();advance()}}
 });
+
+/* ================= よく出る組み合わせ ================= */
+const COLN=20; // one 組み合わせ session asks at most this many
+// the pattern as HTML: the word blanked (front) or in bold (back); ～ / A / B / do are the slots, drawn lighter
+const coSlots=h=>h.replace(/(～|\bA\b|\bB\b|\bdo\b)/g,'<i>$1</i>');
+const coPat=(c,filled)=>coSlots(esc(c.pre))+(filled?`<b>${esc(c.form)}</b>`:`<span class="cob"><span class="sr">blank</span></span>`)+coSlots(esc(c.post));
+const coSay=c=>(c.pre+c.form+c.post).replace(/～|\bA\b|\bB\b|\bdo\b/g,' ').replace(/\s+/g,' ').trim();
 
 /* ================= 1語1秒のふるい分け ================= */
 /* Not-yet-learned words of the chosen book / levels, one at a time, word only (tap to peek at the meaning).

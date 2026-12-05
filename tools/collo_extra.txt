@@ -1,0 +1,16 @@
+// Hand-written COLLO lines (marked D in the data) for words the scan in collo.py misses although one of their
+// sentences shows the pattern plainly. Keep this short; a scanned pattern always wins.  key|pattern with **word**|source
+600:311|be **aware** of ～|e1
+600:215|a **complaint** about ～|e0
+990:28|**Congratulations** on ～|e0
+600:148|an **invitation** to ～|e0
+730:213|**consist** of ～|e2
+730:225|**differ** from ～|e0
+730:52|**enroll** in ～|e1
+730:102|**engage** in ～|e2
+730:62|be **qualified** for ～|e2
+860:127|be **comparable** to ～|e2
+990:27|be **composed** of ～|e2
+730:7|**cater** to ～|e2
+600:82|**register** for ～|e0
+600:375|**proceed** to ～|e1
