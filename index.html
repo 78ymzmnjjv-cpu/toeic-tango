@@ -647,6 +647,9 @@ html,body{overscroll-behavior-y:none}
 .comean{font-family:var(--maru);font-weight:700;font-size:1.05rem;color:var(--sub);margin-top:10px}
 .face.rv .coq{display:none}
 .cofull{margin-top:2px}
+.coline{font-size:.86rem;line-height:1.5;color:var(--sub);margin-top:8px;display:flex;gap:8px;align-items:baseline;justify-content:center;flex-wrap:wrap;max-width:100%}
+.coline .cok{font-family:var(--maru);font-size:.72rem;font-weight:700;color:var(--hint);white-space:nowrap}
+.coline [lang="en"]{font-family:var(--en);font-weight:700;color:var(--ink);overflow-wrap:anywhere}.coline i{font-style:normal;font-weight:600;color:var(--hint)}.coline b{color:var(--accent-text);font-weight:800}
 .comemo{margin-top:12px}.comemo span{font-size:1.05rem}.comemo i{font-style:normal;color:var(--hint)}.comemo b{font-family:inherit;font-size:inherit;color:var(--accent-text);font-weight:800}
 </style>
 </head>
@@ -18832,8 +18835,8 @@ function renderHome(){
   const sieveB=svN?`<button class="sieveb" id="goSieve"><span class="svi" aria-hidden="true"><i></i><i></i></span><b>1語1秒でふるい分け<small>知ってる語を先に外す・未学習 <span class="num">${svN}</span>語${sqN?`・知らない ${sqN}語は次に覚えます`:''}</small></b><span class="go" aria-hidden="true">›</span></button>`:'';
   const sub=[];
   if(on&&pool)sub.push(`<button id="goBatch"><b>まとめて覚える<small>${sqN?`ふるい分けの知らない語から・`:''}${bn}語を暗記 → テスト</small></b><span>›</span></button>`);
-  const coAll=on?coWords():[],coL=coAll.filter(w=>CS()[w.key]).length;
-  if(coAll.length)sub.push(`<button id="goCollo"><b>組み合わせで覚える<small lang="en">be eligible for ～ のような型で（${coAll.length}語）</small></b><span>${coL?`${Math.min(COLN,coL)}語`:'›'}</span></button>`);
+  const coAll=on?coWords():[],coL=coAll.filter(w=>CS()[w.key]).length,coN=on&&coAll.length?coNewPool().length:0;
+  if(coAll.length)sub.push(`<button id="goCollo"><b>組み合わせで覚える<small>${coN?`新しい ${Math.min(COLN,S.set.batch,coN)}語を型で暗記 → テスト`:'覚えた語を型でテスト'}（<span lang="en">be eligible for ～</span> など）</small></b><span>${coN?'›':`${Math.min(COLN,coL)}語`}</span></button>`);
   if(on&&revN>0)sub.push(`<button id="go"><b>今日の復習だけ<small>テストだけ</small></b><span>${revN}語</span></button>`);
   if(on&&learned)sub.push(`<button id="goEndless"><b>ひたすらテスト<small>${endSub}</small></b><span>›</span></button>`);
   if(total>8)sub.push(`<button id="goMini"><b>少しだけ</b><span>10問</span></button>`);
@@ -19359,18 +19362,19 @@ function reviewKind(w){const b=CS()[w.key].b,r=Math.random();
   return r<.35?'flipr':r<.6?'flip':r<.8?'rev':(canListen()?'listen':'flip')}
 function startStudy(opt){
   if(mKey)closeCurve();{const gd=$('#guide');if(gd&&!gd.hidden){gd.hidden=true;document.body.style.overflow=''}}
-  sessCourse=null;sv=null;clearTimeout(sumFxT);let q=[];const t=today();
+  sessCourse=null;sv=null;clearTimeout(sumFxT);let q=[],coRev=[];const t=today();
   if(opt.weak){q=shuffle(ALL.filter(w=>st(w)==='weak')).slice(0,30).map(w=>({w,kind:CS()[w.key].b>=2&&canCz(w)&&CS()[w.key].ld!==today()&&Math.random()<czRate(w)?'cloze':Math.random()<.5?'check':'rev',drill:true}))}
   else if(opt.batchKeys){q=opt.batchKeys.map(k=>BYKEY[k]).filter(Boolean).map(w=>({w,kind:'memo'}))}
   else if(opt.batch){q=batchPool().slice(0,Math.min(S.set.batch,opt.cap||Infinity)).map(w=>({w,kind:'memo'}))}
   else if(opt.part){const ws=ptWords(opt.part).filter(w=>laneOK(w)||CS()[w.key]),nw=ws.filter(w=>!CS()[w.key]);
     q=nw.length?[...nw,...ws.filter(w=>CS()[w.key])].slice(0,S.set.batch).map(w=>({w,kind:'memo'})):testItems(shuffle(ws).slice(0,S.set.batch),S.set.mode)}
   else if(opt.star){q=testItems(shuffle(starList()).slice(0,STARMAX),S.set.mode)}
-  else if(opt.collo){ // 組み合わせ: words already learned in this course → test (due first, then the least remembered);
-    // none learned yet → new words that have a pattern, 暗記 (with the pattern) → テスト
-    const cs=CS(),now=Date.now(),lr=coWords().filter(w=>cs[w.key]);
-    if(lr.length){const due=lr.filter(w=>cs[w.key].d<=t||shortDue(cs[w.key],now));q=testItems([...due,...lr.filter(w=>!due.includes(w)).sort((a,b)=>recall(cs[a.key],now)-recall(cs[b.key],now))].slice(0,COLN),S.set.mode)}
-    else q=batchPool().filter(w=>hasKey(CO,w.key)).slice(0,Math.min(COLN,S.set.batch)).map(w=>({w,kind:'memo'}))}
+  else if(opt.collo){ // 組み合わせ: new words that have a pattern come first, 暗記 (with the pattern) → テスト, and the learned
+    // pattern words that are due join that test. No new pattern word left: a review test (due first, then the least remembered)
+    const cs=CS(),now=Date.now(),lr=coWords().filter(w=>cs[w.key]),due=lr.filter(w=>cs[w.key].d<=t||shortDue(cs[w.key],now));
+    const nw=coNewPool().slice(0,Math.min(COLN,S.set.batch));
+    if(nw.length){q=nw.map(w=>({w,kind:'memo'}));coRev=due.slice(0,COREV).map(w=>w.key)}
+    else q=testItems([...due,...lr.filter(w=>!due.includes(w)).sort((a,b)=>recall(cs[a.key],now)-recall(cs[b.key],now))].slice(0,COLN),S.set.mode)}
   else if(opt.keys){q=testItems(opt.keys.map(k=>BYKEY[k]).filter(Boolean),S.set.mode)}
   else if(opt.later){const lt=laterNow();q=lt?testItems(lt.k.map(k=>BYKEY[k]),S.set.mode).map(x=>Object.assign(x,{lt:true})):[]}
   else if(!opt.endless){
@@ -19397,7 +19401,7 @@ function startStudy(opt){
   if(mode!=='en')wakeSpeech(); // inside the tap: lets iOS play the sounds that come later on their own
   sessCourse=mode;Q=q;qi=0;studying=true;af.paused=false;sess={batch:opt.batch||opt.batchKeys||(opt.part&&q[0].kind==='memo')?{keys:q.map(x=>x.w.key),phase:'memo',base:0,kind:opt.bk||(opt.part?'part':'set')}:opt.part?{keys:q.map(x=>x.w.key),phase:'test',base:0,kind:'partT'}:opt.star||opt.later||opt.keys?{keys:q.map(x=>x.w.key),phase:'test',base:0,kind:opt.bk||(opt.star?'star':opt.later?'later':'risk')}:null,n:0,ok:0,up:0,newn:0,q:0,tries:{},combo:0,mode,endless:!!opt.endless,later:[],st:{},brk:0,blk:{n:0,ok:0,newn:0},lateN:0,
     l0:learnedCount(),stage:sn.gi>=0?{id:STAGES[sn.gi],dn:sn.stats[sn.gi].dn}:null};undoSnap=null;cardDir='in';
-  if(opt.collo){sess.collo=true;sess.batch={keys:q.map(x=>x.w.key),phase:q[0].kind==='memo'?'memo':'test',base:0,kind:'collo'}} // every question is a pattern card
+  if(opt.collo){const m=q[0].kind==='memo';sess.collo=true;sess.batch={keys:q.map(x=>x.w.key),rev:coRev,phase:m?'memo':'test',base:0,kind:m?'set':'collo'}} // every question is a pattern card; a taught set gets the 20-min retest like any set
   clearTimeout(closeT);const el=$('#study');el.classList.remove('closing');el.classList.add('open');el.hidden=false;document.body.style.overflow='hidden';document.body.classList.add('in-study');showCombo();showItem();
   try{if(document.activeElement&&!el.contains(document.activeElement))document.activeElement.blur()}catch(e){} // Enter must not press the home button again
 }
@@ -19537,7 +19541,7 @@ const w=cur.w,body=$('#sBody'),foot=$('#sFoot');let k=cur.kind,cz=null;
   if(full&&k!=='memo'){if(cz)seen[cz.id]=1;else if(EXK[w.key])seen[w.key]=1} // every kind shows one sentence of this word (at once or after answering)
   body.classList.toggle('low',k!=='intro'&&k!=='memo'&&k!=='flip'&&k!=='flipr'&&k!=='collo');cur.xt='';
   if(k==='memo'){ // set study, step 1: word and meaning together, no grading, back and forth freely
-    body.innerHTML=kindLabel(cur)+`<div class="face ${dir}" id="face"><div class="big" lang="en">${esc(w.en)}</div><div class="mean">${esc(w.ja)}</div>${ptHTML(w)}${laneMemo(w)}${hintHTML(w)}${full?exHTML(w)+memoLine(w)+`<button class="say" id="say" aria-label="発音を聞く">${SPK}</button>`:memoLine(w)}</div>${qi===sess.batch.base&&!lsGet('tango-swiped')?'<p class="swhint" aria-hidden="true">右へスワイプで次の語へ（左で戻る・タップでも進みます）</p>':''}`;
+    body.innerHTML=kindLabel(cur)+`<div class="face ${dir}" id="face"><div class="big" lang="en">${esc(w.en)}</div><div class="mean">${esc(w.ja)}</div>${ptHTML(w)}${laneMemo(w)}${sess.collo?'':coLine(w)}${hintHTML(w)}${full?exHTML(w)+memoLine(w)+`<button class="say" id="say" aria-label="発音を聞く">${SPK}</button>`:memoLine(w)}</div>${qi===sess.batch.base&&!lsGet('tango-swiped')?'<p class="swhint" aria-hidden="true">右へスワイプで次の語へ（左で戻る・タップでも進みます）</p>':''}`;
     foot.innerHTML=afRowHTML()+`<div class="mrow"><button class="primary alt" id="bk"${qi<=sess.batch.base?' disabled':''}>戻る</button><button class="primary" id="nx">次へ</button></div><div class="keys">Enter・→ で次へ · ← で戻る</div>`;
     $('#nx').onclick=next;$('#bk').onclick=()=>{if(S.set.flip)afPause();memoBack()};$('#face').onclick=e=>{if(e.target.closest('.say,.exen,.wkb')||Date.now()-memoSwAt<400)return;if(S.set.flip)afToggle();else next()};bindMemoSwipe($('#face'));
     $('#afT').onclick=()=>{S.set.flip=!S.set.flip;S.set.t=Date.now();save();af.paused=false;afReset()};
@@ -19612,15 +19616,15 @@ function afToggle(){if(!af.paused){afPause();return}af.paused=false;afPaint();if
 function memoBack(){if(!sess.batch||!cur||cur.kind!=='memo'||qi<=sess.batch.base)return;qi--;cardDir='back';showItem()}
 const GATE={en:'英語だけ見て意味を思い出し、めくって自分で判定します。',full:'例文の穴埋めだけで答えます。',para:'例文の色の語を、同じ意味の言い方に置きかえます。',snd:'音を聞いて、似た音の語の中から選びます。',fix:'例文の中のまちがった語を見つけて、正しく直します。'};
 function showGate(){ // between the two steps of set study
-  cur=null;const n=sess.batch.keys.length;$('#sBody').classList.remove('low');hideToast();$('#combo').hidden=true;$('#sBar').style.width='100%';$('#sCount').textContent='暗記おわり';
-  $('#sBody').innerHTML=`<div class="sum gate"><div class="gnum"><b class="num">${n}</b>語</div><h3>ひととおり見ました</h3><p>ここからテストです。${GATE[sess.mode]}<br>間違えた語も、最後に同じ形でもう一度出ます。</p></div>`;
-  $('#sFoot').innerHTML=`<button class="primary" id="toTest">テストを始める（${n}問）</button><button class="primary alt" id="reMemo">もう一度ながめる</button><button class="link" id="stopE">ここでやめる</button>`;
+  cur=null;const n=sess.batch.keys.length,nt=n+(sess.batch.rev||[]).length;$('#sBody').classList.remove('low');hideToast();$('#combo').hidden=true;$('#sBar').style.width='100%';$('#sCount').textContent='暗記おわり';
+  $('#sBody').innerHTML=`<div class="sum gate"><div class="gnum"><b class="num">${n}</b>語</div><h3>ひととおり見ました</h3><p>ここからテストです。${sess.collo?'型の空所に入る英語を思い出して、自分で判定します。':GATE[sess.mode]}${nt>n?`<br>復習の日が来た ${nt-n}語もいっしょに出ます。`:''}<br>間違えた語も、最後に同じ形でもう一度出ます。</p></div>`;
+  $('#sFoot').innerHTML=`<button class="primary" id="toTest">テストを始める（${nt}問）</button><button class="primary alt" id="reMemo">もう一度ながめる</button><button class="link" id="stopE">ここでやめる</button>`;
   $('#toTest').onclick=()=>batchPhase('test');$('#reMemo').onclick=()=>batchPhase('memo');$('#stopE').onclick=endStudy;$('#toTest').focus({preventScroll:true})}
 // a set test: 単語だけ = flip and grade yourself, 例文つき = 4 choices / cloze (same shape for 苦手 and 「さっきの」 tests)
 const testItems=(ws,mode)=>shuffle(ws).map(w=>({w,kind:LANES[mode].k,isNew:!CS()[w.key]}));
 function batchPhase(ph){const b=sess.batch;b.phase=ph;b.base=Q.length;const ws=b.keys.map(k=>BYKEY[k]);
   if(ph==='memo')Q.push(...ws.map(w=>({w,kind:'memo'})));
-  else Q.push(...testItems(ws,sess.mode));
+  else Q.push(...testItems([...ws,...(b.rev||[]).map(k=>BYKEY[k]).filter(Boolean)],sess.mode));
   cardDir='in';showItem()}
 function advance(){ // leave a 4-choice item: short fade, then the next card
   if(!studying||!cur||cur.leaving)return;cur.leaving=true;clearTimeout(autoT);if(RM.matches){next();return}
@@ -19816,10 +19820,12 @@ document.addEventListener('keydown',e=>{
 });
 
 /* ================= よく出る組み合わせ ================= */
-const COLN=20; // one 組み合わせ session asks at most this many
+const COLN=20,COREV=10; // one 組み合わせ session: at most 20 words; a teaching set also tests up to 10 due pattern words
 // the pattern as HTML: the word blanked (front) or in bold (back); ～ / A / B / do are the slots, drawn lighter
 const coSlots=h=>h.replace(/(～|\bA\b|\bB\b|\bdo\b)/g,'<i>$1</i>');
 const coPat=(c,filled)=>coSlots(esc(c.pre))+(filled?`<b>${esc(c.form)}</b>`:`<span class="cob"><span class="sr">blank</span></span>`)+coSlots(esc(c.post));
+const coLine=w=>hasKey(CO,w.key)?`<div class="coline"><span class="cok">よく出る形</span><span lang="en">${coPat(CO[w.key],true)}</span></div>`:'';
+const coNewPool=()=>batchPool().filter(w=>hasKey(CO,w.key)); // new words with a pattern: ふるい分けの知らない → the chosen book → the rest
 const coSay=c=>(c.pre+c.form+c.post).replace(/～|\bA\b|\bB\b|\bdo\b/g,' ').replace(/\s+/g,' ').trim();
 
 /* ================= 1語1秒のふるい分け ================= */
