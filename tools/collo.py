@@ -318,6 +318,69 @@ def candidates(key, en, ja, sents, verbs):
     return out
 
 
+SLOTS = {'～', 'A', 'B', 'do'}
+
+
+def is_verb_pattern(pat, en, ja):
+    """the pattern uses the word as a verb (allocate A to B, refer to ～, hope to do)"""
+    t = pat.replace('**', '').split()
+    if t[0] in {'be', 'it', 'a', 'an'} or t[0] in PREPS:
+        return False
+    if 'A' in t:
+        return True
+    w = re.search(r'\*\*(.+?)\*\*', pat)[1].lower()
+    rest = pat.split('**')[2].split()
+    prep = rest[0] if rest else ''
+    return (verb_only(ja) or verbish(ja)) and w not in NOUN_OK.get(prep, ()) and not adj_only(ja)
+
+
+def example_ok(pat, sent, en, ja, verbs):
+    """the example sentence really shows the pattern: its fixed words in order around the marked word (adjacent where
+    the pattern has no slot between them, 1-4 words for A), "to do" / "to ～" as in the pattern, "it" before an "it is"
+    pattern, and for a verb pattern the word used as a verb in that sentence"""
+    sp = split(sent)
+    if not sp:
+        return False
+    pre, form, post = sp
+    a, w, b = pat.split('**')
+    pt, qt = a.split(), b.split()
+    if is_verb_pattern(pat, en, ja) and not (verb_only(ja) or verb_use(pre, form, en)):
+        return False
+    # before the word: "it is" / "be" / "a(n)" loosely (inflected be, adverbs, adjectives between), fixed words adjacent
+    if pt[:2] == ['it', 'is']:
+        if 'it' not in pre[-4:]:
+            return False
+    elif pt and pt[0] not in {'be', 'a', 'an'}:
+        fixed = pt
+        if pre[-len(fixed):] != fixed:
+            return False
+    # after the word
+    i = 0
+    for n, t in enumerate(qt):
+        if t in {'～', 'B'}:
+            continue
+        if t == 'do':
+            if obj_slot(post, i, verbs) != 'do':
+                return False
+            continue
+        if t == 'A':
+            for g in range(1, 5):  # the object: 1-4 words, no punctuation, then the next fixed word
+                if i + g > len(post) or not post[i + g - 1][0].isalpha() and post[i + g - 1] != '#name':
+                    return False
+                if i + g < len(post) and n + 1 < len(qt) and post[i + g] == qt[n + 1]:
+                    i += g
+                    break
+            else:
+                return False
+            continue
+        if i >= len(post) or post[i] != t.lower():
+            return False
+        i += 1
+        if n + 1 < len(qt) and qt[n + 1] == '～' and t == 'to' and obj_slot(post, i, verbs) == 'do':
+            return False  # "to ～" in the pattern but "to + verb" in the sentence
+    return True
+
+
 def dict_form(en, form):
     return en if ' ' not in en else form
 
@@ -332,7 +395,9 @@ def build(key, en, ja, sents, verbs):
             continue
         strong = any(k == 'F' and p[0] == pat and p[1] for k, p, _, _ in cs)
         if n >= 2 or strong:
-            return pat, next(s for k, p, s, _ in cs if k == 'F' and p[0] == pat), 'F'
+            src = pick(pat, [s for k, p, s, _ in cs if k == 'F' and p[0] == pat], en, ja, sents, verbs)
+            if src:
+                return pat, src, 'F'
     # A and V: enough sentences must agree on the preposition
     best = None
     for kind in ('A', 'V'):
@@ -348,7 +413,6 @@ def build(key, en, ja, sents, verbs):
     if not best:
         return None
     n, kind, prep, hits = best
-    src = hits[0][1]
     if kind == 'A':
         be = sum(1 for p, _, _ in hits if p[0]) * 2 >= len(hits)  # "be convenient for" even if one sentence had no be
         slots = [p[2] for p, _, _ in hits]
@@ -358,11 +422,24 @@ def build(key, en, ja, sents, verbs):
         a = not be and hits[0][0][3] == 'noun' and sum(1 for p, _, _ in hits if p[4]) * 2 >= len(hits)  # "a range of"
         art = ('an ' if w[0].lower() in 'aeiou' else 'a ') if a else ''
         it = be and sum(1 for p, _, _ in hits if p[5]) * 2 >= len(hits)  # "It is possible to do", not "be possible to do"
-        pat = '%s**%s** %s %s' % ('it is ' if it else 'be ' if be else art, w, prep, slot)
+        # try the majority shape first, then the plainer ones; keep the first that a sentence really shows
+        tries = ['%s**%s** %s %s' % (h, w, prep, sl) for h in dict.fromkeys(['it is ' if it else 'be ' if be else art,
+                 'be ' if be else art]) for sl in dict.fromkeys([slot, 'do' if slot == '～' else '～'])]
     else:
         slot = Counter(p[1] for p, _, _ in hits).most_common(1)[0][0]
-        pat = '**%s** A %s %s' % (dict_form(en, hits[0][2]), prep, slot)
-    return pat, src, 'A'
+        tries = ['**%s** A %s %s' % (dict_form(en, hits[0][2]), prep, slot)]
+    for pat in tries:
+        src = pick(pat, [s for _, s, _ in hits], en, ja, sents, verbs)
+        if src:
+            return pat, src, 'A'
+    return None
+
+
+def pick(pat, srcs, en, ja, sents, verbs):
+    """the first of these sentences that really shows the pattern (example_ok), or None"""
+    text = dict(sents)
+    # only e0 / e1 / e2: the app shows a 言い換え ("p") source as e0, the one with a Japanese line
+    return next((s for s in dict.fromkeys(srcs) if s != 'p' and example_ok(pat, text[s], en, ja, verbs)), None)
 
 
 def read_extra(path, keys, done):
@@ -400,12 +477,22 @@ def main():
     ap.add_argument('--extra', default=os.path.join(HERE, 'tools', 'collo_extra.txt'))
     ap.add_argument('--dry-run', action='store_true', help='数えて見せるだけで書き換えない')
     ap.add_argument('--show', type=int, default=0, help='無作為に N 件を表示（毎回同じ並び）')
+    ap.add_argument('--check', action='store_true', help='いま index.html にある COLLO の例文を検査するだけ')
     o = ap.parse_args()
     with open(o.index, encoding='utf-8') as f:
         src = f.read()
     ws = words(src)
     sents = sentences(src, ws)
     verbs = COMMON_VERBS | {en.lower() for en, ja in ws.values() if ' ' not in en and verbish(ja)}
+    if o.check:
+        a, b = block(src, 'COLLO')
+        rows = [l.split('|') for l in src[a:b].split('\n') if l]
+        shown = lambda r: dict(sents.get(r[0], [])).get('e0' if r[2] == 'p' else r[2], '')  # what the app shows
+        bad = [r for r in rows if not example_ok(r[1], shown(r), *ws[r[0]], verbs)]
+        print('COLLO の例文検査: %d 行中 %d 行が型を含まない' % (len(rows), len(bad)))
+        for r in bad:
+            print('  %s  %s  [%s] %s' % (r[0], r[1].replace('**', ''), r[2], shown(r)))
+        return
     got = {}
     for k, (en, ja) in ws.items():
         r = build(k, en, ja, sents.get(k, []), verbs)
