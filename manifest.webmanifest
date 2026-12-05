@@ -1,13 +1,13 @@
 {
-  "name": "TOEIC 頻出単語帳",
-  "short_name": "単語帳",
-  "description": "TOEIC 頻出単語を毎日少しずつ覚える単語帳",
+  "name": "WordRise",
+  "short_name": "WordRise",
+  "description": "TOEIC 頻出単語を毎日少しずつ覚える",
   "lang": "ja",
   "id": "./",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#ffd9c7",
+  "background_color": "#ffffff",
   "theme_color": "#ffffff",
   "icons": [
     {
