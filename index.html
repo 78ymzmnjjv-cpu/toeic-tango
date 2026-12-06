@@ -586,11 +586,11 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .spark{animation:spark .55s cubic-bezier(.2,.7,.3,1) forwards}
 .grades button{animation:fade .12s linear backwards}
 #sBody.leaving .face{opacity:.4;transform:translateX(-14px);transition:opacity .12s linear,transform .12s ease-in}#sFoot.leaving{pointer-events:none}
-.study.vert #sBody.leaving .face{opacity:0;transform:translateY(-52px);transition:opacity .16s linear,transform .16s cubic-bezier(.4,0,1,1)}
-.study.vert #sFoot.leaving{opacity:0;transform:translateY(-36px);transition:opacity .14s linear,transform .16s cubic-bezier(.4,0,1,1)}
-.study.vert .face.next,.study.vert .face.in{animation:riseIn .36s cubic-bezier(.2,.8,.2,1)}
-.study.vert #sFoot .choices,.study.vert #sFoot .ftwrap{animation:riseIn .36s cubic-bezier(.2,.8,.2,1) .05s backwards}
-@keyframes riseIn{from{opacity:0;transform:translateY(72px)}to{opacity:1;transform:none}}
+.study.vert #sBody.leaving .face{opacity:0;transform:translateY(-52px);transition:opacity .12s linear,transform .12s cubic-bezier(.4,0,1,1)}
+.study.vert #sFoot.leaving{opacity:0;transform:translateY(-36px);transition:opacity .12s linear,transform .12s cubic-bezier(.4,0,1,1)}
+.study.vert .face.next,.study.vert .face.in{animation:riseIn .28s cubic-bezier(.2,.8,.2,1)}
+.study.vert #sFoot .choices,.study.vert #sFoot .ftwrap{animation:riseIn .28s cubic-bezier(.2,.8,.2,1) .05s backwards}
+@keyframes riseIn{from{opacity:.2;transform:translateY(48px)}to{opacity:1;transform:none}}
 .snd{border:0;background:rgba(255,255,255,.9);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--sub)}
 .snd svg{width:18px;height:18px}.snd[aria-pressed="false"]{color:var(--faint)}.snd[aria-pressed="false"] .wv{display:none}.snd[aria-pressed="true"] .ms{display:none}
 .qrow{max-width:560px;width:100%;margin:0 auto;display:flex;align-items:center;gap:10px;min-height:26px;padding:0 2px 2px;font-size:.72rem;color:var(--hint)}
@@ -598,8 +598,8 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .qdots{display:grid;grid-template-columns:auto repeat(10,9px);gap:3px 4px;align-items:center}
 .qdots em{font-style:normal;padding-right:4px;white-space:nowrap}
 .qdots i{width:9px;height:9px;border-radius:50%;background:rgba(27,36,64,.1)}
-.qdots i.g1{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(27,36,64,.3)}.qdots i.g0{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(27,36,64,.12)}
-.qdots i.t1{background:var(--c3)}.qdots i.t0{background:var(--c1);opacity:.55}.qdots i.pop{animation:chipPop .35s var(--bounce)}
+.qdots i.g1{background:rgba(47,174,116,.28)}.qdots i.g0{background:rgba(27,36,64,.06)}
+.qdots i.t1{background:var(--c3)}.qdots i.t0{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(27,36,64,.45)}.qdots i.pop{animation:chipPop .35s var(--bounce)}
 .qnote{margin-left:auto;background:#fff;border-radius:999px;padding:2px 10px;font-weight:700;color:var(--ink);animation:chipPop .35s var(--bounce) backwards}
 .qtoday{display:flex;flex-direction:column;align-items:center;line-height:1}.qtoday small{font-size:.86rem;color:var(--sub);font-weight:500;margin-bottom:8px}
 .qtoday b{font-family:var(--maru);font-size:4.6rem;font-weight:900;letter-spacing:-.02em}.qtoday b em{font-style:normal;font-size:1.3rem;font-weight:700;color:var(--sub);margin-left:4px}
@@ -607,7 +607,7 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .qpills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.qpills span{background:#fff;border-radius:999px;padding:5px 14px;font-size:.84rem;font-weight:700;box-shadow:0 1px 3px rgba(27,36,64,.08)}
 .qpills span.hot{background:linear-gradient(90deg,var(--c1),var(--c5));color:#fff}
 .qcmp{width:100%;background:#fff;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;align-items:center;gap:8px}.qcmp .qdots{grid-template-columns:auto repeat(10,11px)}.qcmp .qdots i{width:11px;height:11px}
-.qpeek{width:100%;border:2px dashed var(--faint);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.6)}
+.qpeek{width:100%;border:1px solid var(--faint);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.6)}
 .qpeek small{font-size:.76rem;color:var(--hint)}.qpeek b{font-size:1.5rem;font-family:var(--maru)}.qpeek span{font-size:.8rem;color:var(--sub)}
 .memohold{visibility:hidden;width:100%;display:flex;justify-content:center}.memohold.on{visibility:visible}
 .answerline.pre{visibility:hidden}
@@ -18494,7 +18494,7 @@ document.addEventListener('visibilitychange',()=>{
     flushMemos();if(mvUndo)hideToast();if(dbDoc&&ready){clearTimeout(pushT);push()}}
   else if(today()!==shownDay&&!studying){rememberFolds();renderAll()}
   else laterTick(); // back after 20 minutes: the 「さっきの」 button shows at once
-  if(!document.hidden&&hidAt&&Date.now()-hidAt>=10*MIN){hidAt=0;quickBoot()} // back after 10+ minutes: the first question is already up
+  if(!document.hidden&&hidAt&&Date.now()-hidAt>=30*MIN){hidAt=0;quickBoot()} // back after 30+ minutes: the first question is already up
 });
 
 /* ================= helpers ================= */
@@ -18934,7 +18934,7 @@ $('#home').addEventListener('click',e=>{
   if(e.target.closest('#guideAgain')){openGuide();return}
   const r=e.target.closest('#reset');
   if(r){const armedAt=+(r.dataset.armed||0);
-    if(armedAt&&Date.now()-armedAt>800){const keep=S.set;keep.cleared=[];S=fresh();S.set=keep;S.resetAt=Date.now();S.set.t=S.resetAt;save();rememberFolds();renderAll()}
+    if(armedAt&&Date.now()-armedAt>800){const keep=S.set;keep.cleared=[];S=fresh();S.set=keep;S.resetAt=Date.now();S.set.t=S.resetAt;[QK.peek,QK.ghost,QK.done].forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});save();rememberFolds();renderAll()}
     else if(!armedAt){r.dataset.armed=Date.now();r.classList.add('armed');r.textContent='本当に消しますか？もう一度押すと全端末から消えます';
       setTimeout(()=>{if(r.isConnected){delete r.dataset.armed;r.classList.remove('armed');r.textContent='学習の記録を消す'}},5000)}}
 });
@@ -19406,7 +19406,7 @@ const autoOn=()=>lsRaw(QK.auto)!=='0',sndOn=()=>lsRaw(QK.snd)!=='0';
 function quickKeys(now=Date.now()){ // up to 10: [the question left open last time] → the 3 best-remembered → the least remembered
   const cs=CS(),t=today(),learned=Object.keys(cs).filter(k=>own(BYKEY,k));
   const due=learned.filter(k=>cs[k].d<=t||shortDue(cs[k],now));
-  if(!due.length&&(peekDay().r>0||learned.length<3))return null; // nothing waiting and today is already done: stay on the home screen
+  if(due.length<3&&(peekDay().r>0||learned.length<3))return null; // (almost) nothing waiting and today is already done: stay on the home screen
   const pool=(due.length>=3?due:learned).map(k=>[recall(cs[k],now),k]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
   if(pool.length<3)return null;
   const easy=pool.slice(-3).reverse(),rest=pool.filter(k=>!easy.includes(k)).slice(0,QN-3);
@@ -19416,39 +19416,41 @@ function quickKeys(now=Date.now()){ // up to 10: [the question left open last ti
 function quickPlan(now=Date.now()){
   if(!laneOn(S.set.mode))return null;
   const fp=flowPlan(now); // a timed retest (20 minutes later / the morning after) keeps its place
-  if(fp&&(fp.opt.later||fp.opt.bk==='morning'))return Object.assign({},fp.opt,{quick:true});
+  if(fp&&(fp.opt.later||fp.opt.bk==='morning'))return fp.opt; // …and its own end screen
   const q=quickKeys(now);return q?{quickKeys:q.keys,peeked:q.peeked,bk:'quick',quick:true}:null}
 function quickBoot(){
   if(!autoOn()||studying||page!=='home'||(window.claude&&window.claude.use))return;
   if(lsRaw(QK.done)===dkey(today()))return; // 「今日はここまで」 was pressed today
-  if(document.querySelector('.msheet:not([hidden]),dialog[open]'))return;
+  if(document.querySelector('.msheet:not([hidden]),#guide:not([hidden])')||/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||''))return;
+  if(S.set.mode==='snd')return; // 音 needs a tap before iOS plays the first word
   const o=quickPlan();if(o)startStudy(o)}
 function sndBtn(){const b=$('#sSnd');if(b)b.setAttribute('aria-pressed',String(sndOn()))}
 $('#sSnd').onclick=()=>{lsSet(QK.snd,sndOn()?'0':'1');sndBtn();if(sndOn())tone('ok',3)};
 /* sounds: one soft note per answer, climbing the scale while the streak lasts (8 notes). Started inside the tap, as iOS needs. */
-let AC=null;const SCALE=[523.25,587.33,659.25,698.46,783.99,880,987.77,1046.5];
-function note(f,t,dur,vol,type){const o=AC.createOscillator(),g=AC.createGain();o.type=type||'triangle';o.frequency.value=f;
-  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+.02)}
+let AC=null;const SCALE=[392,440,493.88,523.25,587.33,659.25,739.99,783.99]; // G major from G4: stays under 800Hz on a phone speaker
+function note(f,t,dur,vol,type){const o=AC.createOscillator(),g=AC.createGain();o.type=type||'sine';o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+.02)}
 function tone(kind,n){if(!sndOn())return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;AC=AC||new A();if(AC.state==='suspended')AC.resume();const t=AC.currentTime+.01;
-  if(kind==='ok'){const f=SCALE[Math.min(Math.max(n||1,1),8)-1];note(f,t,.3,.2);note(f*2,t,.18,.05,'sine')}
-  else if(kind==='ng'){note(196,t,.24,.12,'sine')}
-  else if(kind==='win'){[0,2,4,7].forEach((i,j)=>note(SCALE[i],t+j*.09,.34,.16))}}catch(e){}}
+  if(kind==='ok'){const f=SCALE[Math.min(Math.max(n||1,1),8)-1];note(f,t,.2,.18);note(f*2,t,.12,.03)}
+  else if(kind==='ng'){note(220,t,.15,.14)}
+  else if(kind==='win'){[0,2,4,7].forEach((i,j)=>note(SCALE[i],t+j*.12,j===3?.5:.22,.16))}}catch(e){}}
 /* the row under the bar: today's dots over the previous self's (a thin ring = remembered last time) */
 function qDotsHTML(g,r,n){let a='<em>きょう</em>',b='<em>前回</em>';for(let i=0;i<n;i++){a+=`<i class="${i<r.length?'t'+r[i]:''}"></i>`;if(g)b+=`<i class="${i<g.r.length?'g'+g.r[i]:''}"></i>`}return `<div class="qdots">${a}${g?b:''}</div>`}
 function qRow(){const el=$('#qRow');if(!el)return;const st=$('#study');
   if(!studying||!sess||!sess.quick){el.hidden=true;return}
   const n=Math.min(QN,sess.batch?sess.batch.keys.length:QN),r=sess.res.slice(0,n),g=sess.ghost,first=qi===0&&sess.peeked&&Q[0]&&Q[0].w.key===sess.peeked;
   const lead=g&&r.length?r.reduce((a,b)=>a+b,0)-g.r.slice(0,r.length).reduce((a,b)=>a+b,0):0;
-  el.innerHTML=qDotsHTML(g,r,n)+(first?'<span class="qnote">前回のつづきから</span>':lead>0?`<span class="qnote">前回より +${lead}</span>`:'');el.hidden=false;
+  el.innerHTML=(r.length?qDotsHTML(g,r,n):'')+(first?'<span class="qnote">前回のつづきから</span>':lead>0?`<span class="qnote">前回より +${lead}</span>`:'');el.hidden=false;
   const last=el.querySelectorAll('.qdots i')[r.length-1];if(last&&r.length&&!RM.matches)last.classList.add('pop')}
 function peekNext(){ // the word shown (question only) on the end screen; the next quick start opens on it. An easy one: due by tomorrow, best remembered first
   const cs=CS(),now=Date.now(),t=today(),used=new Set(sess.batch?sess.batch.keys:[]),ks=Object.keys(cs).filter(k=>own(BYKEY,k)&&!used.has(k));
   const rk=a=>a.map(k=>[recall(cs[k],now),k]).sort((a,b)=>b[0]-a[0]);
   const soon=rk(ks.filter(k=>cs[k].d<=t+1)),any=soon.length?soon:rk(ks);return any.length?any[0][1]:null}
 function quickEnd(){
-  const D=peekDay(),tot=D.c||0,from=Math.min(sess.d0||0,tot),n=sess.batch?Math.min(QN,sess.batch.keys.length):sess.n,r=sess.res.slice(0,n),me=r.reduce((a,b)=>a+b,0);
+  const again=!!sess.end1;if(!again)sess.end1={ok:sess.ok,n:sess.n,newly:checkCleared()};const E=sess.end1;
+  const D=peekDay(),tot=D.c||0,from=again?tot:Math.min(sess.d0||0,tot),n=sess.batch?Math.min(QN,sess.batch.keys.length):sess.n,r=sess.res.slice(0,n),me=r.reduce((a,b)=>a+b,0);
   const g=sess.ghost,gs=g?g.r.slice(0,n).reduce((a,b)=>a+b,0):0,beat=!!g&&sess.batch&&sess.batch.kind==='quick'&&me>gs;
-  const newly=checkCleared(),l1=learnedCount(),mile=Math.floor(l1/50)>Math.floor((sess.l0||0)/50)?Math.floor(l1/50)*50:0,perfect=sess.n>=QN&&sess.ok===sess.n;
+  const newly=E.newly,l1=learnedCount(),mile=Math.floor(l1/50)>Math.floor((sess.l0||0)/50)?Math.floor(l1/50)*50:0,perfect=E.n>=QN&&E.ok===E.n;
   const sk=streak(),best=Math.max(0,...Object.keys(S.days).filter(k=>k!==dkey(today())).map(k=>S.days[k].c||0)),isBest=tot>best&&best>0;
   const notes=[...newly.map(id=>`${id}点マスター達成`),...(mile?[`学習した語が ${mile} 語を超えました`]:[])];
   if(sess.batch&&sess.batch.kind==='quick'&&!sess.saved){sess.saved=1;const G=lsJ(QK.ghost);G[course()]={r,d:dkey(today())};lsSet(QK.ghost,JSON.stringify(G));
@@ -19456,22 +19458,23 @@ function quickEnd(){
   const pw=sess.pk&&BYKEY[sess.pk];
   $('#qRow').hidden=true;
   $('#sBody').innerHTML=`<div class="sum fin">
-    <div class="qtoday" role="img" aria-label="今日 思い出せた ${tot}語"><small>今日 思い出せた</small><b class="num"><span id="qTot">${from}</span><em>語</em></b></div>
-    <p class="qthis">この回 <b class="num">${sess.ok}</b> / ${sess.n}${perfect?'・全問正解':''}</p>
+    ${tot?`<div class="qtoday" role="img" aria-label="今日 思い出せた ${tot}語"><small>今日 思い出せた</small><b class="num"><span id="qTot">${from}</span><em>語</em></b></div>
+    <p class="qthis">この回 <b class="num">${E.ok}</b> / ${E.n}${perfect?'・全問正解':''}</p>`:`<div class="qtoday" role="img" aria-label="今日 ${E.n}問に答えた"><small>今日 答えた</small><b class="num"><span id="qTot">${E.n}</span><em>問</em></b></div>`}
     <div class="qpills">${beat?'<span class="hot">前回の自分をこえた</span>':''}${sk>=2?`<span>${sk}日連続</span>`:''}${isBest?'<span>今日が自己ベスト</span>':''}</div>
-    ${g&&sess.batch&&sess.batch.kind==='quick'?`<div class="qcmp">${qDotsHTML(g,r,n)}<p class="qthis">前回 <b class="num">${gs}</b> → 今回 <b class="num">${me}</b></p></div>`:''}
+    ${beat?`<div class="qcmp">${qDotsHTML(g,r,n)}<p class="qthis">前回 <b class="num">${gs}</b> → 今回 <b class="num">${me}</b></p></div>`:''}
     ${notes.length?`<p class="sumnote">${notes.join('<br>')}</p>`:''}
-    ${pw?`<div class="qpeek"><small>次に開くと、この1問から</small><b lang="en">${esc(pw.en)}</b><span>意味は？</span></div>`:''}</div>`;
+    ${pw?`<div class="qpeek"><small>次に開くと、この1問から</small><b lang="en">${esc(pw.en)}</b></div>`:''}</div>`;
   const sum=$('#sBody .sum');
   whenLive(()=>{if(!sum.isConnected)return;[...sum.children].forEach((el,i)=>{el.style.animation=`up .4s cubic-bezier(.2,.7,.2,1) ${i*70}ms backwards`});
-    const el=$('#qTot');if(RM.matches||tot===from){el.textContent=tot;return}const t0=performance.now()+200,ms=900;
+    const el=$('#qTot');if(!tot)return;if(RM.matches||tot===from){el.textContent=tot;return}const t0=performance.now()+200,ms=900;
     const tick=now=>{if(!el.isConnected)return;const p=Math.min(1,Math.max(0,(now-t0)/ms));el.textContent=Math.round(from+(tot-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)});
-  if(beat||perfect)tone('win');
-  if(newly.length||mile||perfect||beat){clearTimeout(sumFxT);sumFxT=setTimeout(()=>{if(studying)confetti()},350)}
-  const more=quickPlan(),mb=missBtn().replace('class="primary"','class="primary alt"');
-  $('#sFoot').innerHTML=`<button class="primary" id="qDone">今日はここまで</button>${mb}${more?'<button class="link" id="qMore">もう10問だけ</button>':''}<button class="link" id="fin">ホームへ</button>`;
-  $('#qDone').onclick=()=>{lsSet(QK.done,dkey(today()));endStudy()};$('#fin').onclick=endStudy;if(mb)$('#missR').onclick=()=>startRound(true);
+  if(!again){if(beat)tone('win');else if(perfect)tone('ok',8)}
+  if(!again&&(newly.length||mile||perfect||beat)){clearTimeout(sumFxT);sumFxT=setTimeout(()=>{if(studying)confetti()},350)}
+  const more=quickPlan(),fp=more?null:flowPlan(),nw=fp&&fp.opt.batch?fp:null,mb=missBtn().replace('class="primary"','class="link"');
+  $('#sFoot').innerHTML=`<button class="primary" id="qDone">今日はここまで</button>${mb}${more?'<button class="link" id="qMore">もう10問だけ</button>':nw?`<button class="link" id="qNew">${esc(nw.label)}</button>`:''}`;
+  $('#qDone').onclick=()=>{lsSet(QK.done,dkey(today()));endStudy()};if(mb)$('#missR').onclick=()=>startRound(true);
   if(more)$('#qMore').onclick=()=>{const o=quickPlan();if(o)startStudy(o)};
+  if(nw)$('#qNew').onclick=()=>{const p=flowPlan();if(p)startStudy(p.opt)};
   $('#qDone').focus({preventScroll:true})}
 /* swipe up = next, once the question is answered (one swipe, one answer) */
 {let sy=0,sx=0,on=false;const st=$('#study');
@@ -19491,7 +19494,8 @@ $('#sClose').onclick=endStudy;
 function progress(){if(sess.batch){const b=sess.batch,len=Math.max(1,Q.length-b.base),i=qi-b.base;$('#sBar').style.width=(i/len*100)+'%';$('#sCount').textContent=`${b.phase==='memo'?'暗記':'テスト'} ${Math.min(i+1,len)} / ${len}`;return}
   if(sess.endless){const n=sess.q%20;$('#sBar').style.width=(n/20*100)+'%';$('#sCount').textContent=`${n} / 20`;return}
   $('#sBar').style.width=(qi/Q.length*100)+'%';$('#sCount').textContent=`${Math.min(qi+1,Q.length)} / ${Q.length}`}
-function requeue(item,gap){const k=item.w.key;sess.tries[k]=(sess.tries[k]||0)+1;if(sess.tries[k]>2)return;
+function requeue(item,gap){if(sess.quick&&sess.batch&&sess.batch.kind==='quick')return; // a quick start ends at 10: misses wait for 「もう1周」 or their next review
+  const k=item.w.key;sess.tries[k]=(sess.tries[k]||0)+1;if(sess.tries[k]>2)return;
   if(sess.batch){Q.push(item);return} // set study: missed words come back together at the end of the test
   if(sess.endless){sess.later.push({k,kind:item.kind,retry:!!item.retry,at:qi+1+gap});return} // keys only: sess is deep-copied for undo
   Q.splice(Math.min(qi+1+gap,Q.length),0,item)}
@@ -19671,7 +19675,7 @@ function batchPhase(ph){const b=sess.batch;b.phase=ph;b.base=Q.length;const ws=b
   cardDir='in';showItem()}
 function advance(){ // leave a 4-choice item: short fade, then the next card
   if(!studying||!cur||cur.leaving)return;cur.leaving=true;clearTimeout(autoT);if(RM.matches){next();return}
-  $('#sBody').classList.add('leaving');$('#sFoot').classList.add('leaving');const it=cur;advT=setTimeout(()=>{if(studying&&cur===it)next()},$('#study').classList.contains('vert')?170:120)}
+  $('#sBody').classList.add('leaving');$('#sFoot').classList.add('leaving');const it=cur;advT=setTimeout(()=>{if(studying&&cur===it)next()},$('#study').classList.contains('vert')?130:120)}
 const tapNext=e=>{if(!cur||!cur.ch||!cur.done||!cur.ok||e.target.closest('.choice,.say,#nx,.exen'))return;advance()};
 $('#sBody').addEventListener('click',tapNext);$('#sFoot').addEventListener('click',tapNext);
 function wkShow(){const b=$('#wkb');if(!b||!cur)return;b.hidden=false;b.setAttribute('aria-pressed',starred(cur.w.key))}
@@ -19727,7 +19731,8 @@ function fixTap(b){if(!cur||cur.kind!=='fix'||cur.step!==1||cur.done)return;cons
 function pick(i){if(!cur||cur.done||!cur.ch||!cur.ch[i])return;cur.done=true;undoSnap=null;hideToast();const w=cur.w,cz=cur.kind==='cloze',isOk=j=>typeof cur.ch[j].ok==='boolean'?cur.ch[j].ok:cur.ch[j]===w,ok=isOk(i);cur.ok=ok;
   $('#sFoot').querySelectorAll('.choice').forEach((b,j)=>{b.disabled=true;const mk=b.querySelector('.mk');
     if(isOk(j)){b.classList.add('right');mk.textContent='✓'}else if(j===i){b.classList.add('wrong');mk.textContent='✕'}else b.classList.add('dim')});
-  const c0=CS()[w.key],b0=(c0||{b:0}).b,p0=c0?pOf(c0):0;grade(cur,ok?2:0);tone(ok?'ok':'ng',sess.combo);if(sess.quick&&sess.mode!=='en')wakeSpeech();const b1=CS()[w.key].b,up=ok&&b1>b0,p1=pOf(CS()[w.key]);bumpBar();wkShow();
+  const c0=CS()[w.key],b0=(c0||{b:0}).b,p0=c0?pOf(c0):0;grade(cur,ok?2:0);tone(ok?'ok':'ng',sess.combo);if(sess.quick&&!sess.wk&&sess.mode!=='en'){sess.wk=1;woke=false;wakeSpeech()} // the session opened without a tap: wake speech inside this one
+  const b1=CS()[w.key].b,up=ok&&b1>b0,p1=pOf(CS()[w.key]);bumpBar();wkShow();
   if(cur.kind!=='check'||!S.set.auto)speak(cz?cur.ch.find(c=>c.ok).t:w.en);
   $('#aline').innerHTML=alineHTML(w,b1,up,passMsg(p0,p1)||(up?'記憶の強さ +1':b1<b0?'強さが下がりました':ok?'よく覚えています':laterTxt()),!ok,false,cz?cur.cz:null,whenNext(CS()[w.key]),cur.xt);
   const fc=$('#face');if(fc)fc.classList.add('done',ok?'ok':'ng',cur.kind==='listen'?'lis':'seen'); // tighter card so the answer fits without scrolling
@@ -19736,7 +19741,7 @@ function pick(i){if(!cur||cur.done||!cur.ch||!cur.ch[i])return;cur.done=true;und
   if(fc)fc.style.animation='none'; // a card still rising would read as overflowing below
   const sb=$('#sBody'),over=sb.scrollHeight>sb.clientHeight+1;
   $('#slot').innerHTML=`<button class="primary" id="nx">次へ${ok?'':'<small>'+laterTxt()+'</small>'}</button>`;$('#nx').onclick=advance;
-  if(ok){if(over)cur.manual=true;else autoT=setTimeout(()=>{if(studying&&cur&&cur.w===w&&cur.done&&!cur.manual)advance()},(up?700:450)+(EXK[w.key]&&!cz&&sess.mode!=='en'?700:0))}
+  if(ok){if(over)cur.manual=true;else autoT=setTimeout(()=>{if(studying&&cur&&cur.w===w&&cur.done&&!cur.manual)advance()},(sess.quick?(up?450:300):(up?700:450))+(EXK[w.key]&&!cz&&sess.mode!=='en'?700:0))}
   else{buzz([20,40,20]);$('#nx').focus({preventScroll:true})}
 }
 /* ---- cloze (TOEIC Part 5): blank out the **form** in the example; wrong options are forms used in other examples ---- */
