@@ -101,6 +101,8 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .bmbar span{display:block;height:100%;min-width:6px;border-radius:4px;background:var(--bk,#E0A514);transition:width .6s cubic-bezier(.2,.7,.2,1)}
 .bmw{font-size:.75rem;color:var(--sub);line-height:1.4}.bmw b{color:var(--ink);font-weight:700}
 .date{font-size:.85rem;color:#3A4560;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.date .est{font-weight:500;color:var(--ink);background:rgba(255,255,255,.7);border-radius:999px;padding:1px 10px;font-size:.78rem;border:0;font-family:inherit}.date .est b{font-family:var(--maru);font-weight:700;margin-left:4px}.date .est i{font-style:normal;color:var(--c3);font-weight:700;margin-left:6px}
+.estnote{font-size:.76rem;color:var(--sub);margin:6px 0 0;line-height:1.6}
 .date .streak{font-weight:700;color:var(--ink);background:rgba(255,255,255,.7);border-radius:999px;padding:1px 10px;font-size:.78rem}
 .headline{font-family:var(--maru);font-size:clamp(1.42rem,7.2vw,1.8rem);font-weight:900;line-height:1.45;margin:0;letter-spacing:.01em;white-space:nowrap}
 .headline .ph{display:inline-block}
@@ -18821,7 +18823,7 @@ function renderHome(){
     <div class="deco" aria-hidden="true"><i class="half"></i><i class="sun"></i></div>
     <div class="today">
       ${bmarkHTML(sn)}
-      <div class="date"><span>${now.getMonth()+1}月${now.getDate()}日（${wd}）</span>${sk?`<span class="streak">${sk}日連続</span>`:''}</div>
+      <div class="date"><span>${now.getMonth()+1}月${now.getDate()}日（${wd}）</span>${sk?`<span class="streak">${sk}日連続</span>`:''}${estHTML()}</div>${estOpen?'<p class="estnote">本番の点数ではなく、覚えている語の量から見た目安です。出発点（いまの点数）は「設定」で変えられます。</p>':''}
       <h1 class="headline">${head}</h1>
     </div>
     <div class="card float">
@@ -18877,6 +18879,8 @@ function renderHome(){
     <div class="srow"><span>覚えている目標</span><div class="seg" id="ret">${RETS.map(r=>`<button data-r="${r}" aria-pressed="${pct(target())===r}">${r}%</button>`).join('')}</div></div>
     <p class="setnote">高いほど忘れにくくなりますが、復習が増えます。次に答えた語から変わります。</p>
     <p class="setnote" id="fitNote">${fitText()}</p>
+    <div class="srow"><span>語彙の目安（点数）を出す</span><div class="seg" id="eston"><button data-a="1" aria-pressed="${estOn()}">オン</button><button data-a="0" aria-pressed="${!estOn()}">オフ</button></div></div>
+    <div class="srow"><span>目安の出発点（いまの点数）</span><select id="estBase" aria-label="目安の出発点">${[300,350,400,450,500,550,600,650,700,750,800].map(v=>`<option value="${v}"${v===estBase()?' selected':''}>${v}点</option>`).join('')}</select></div>
     <div class="srow"><span>開いたらすぐ1問目を出す</span><div class="seg" id="qauto"><button data-a="1" aria-pressed="${autoOn()}">オン</button><button data-a="0" aria-pressed="${!autoOn()}">オフ</button></div></div>
     <div class="srow"><span>英語を自動で読み上げ</span><div class="seg" id="auto"><button data-a="1" aria-pressed="${S.set.auto}">オン</button><button data-a="0" aria-pressed="${!S.set.auto}">オフ</button></div></div>
     <button class="link" id="guideAgain">使い方の案内をもう一度見る</button>
@@ -18929,12 +18933,14 @@ $('#home').addEventListener('click',e=>{
   const bb=e.target.closest('#batch button');if(bb){S.set.batch=+bb.dataset.b;S.set.t=Date.now();save();rememberFolds();renderHome();return}
   const gb=e.target.closest('#goal button');if(gb){S.set.goal=+gb.dataset.g;S.set.t=Date.now();save();rememberFolds();renderHome();return}
   const rb=e.target.closest('#ret button');if(rb){S.set.ret=+rb.dataset.r;S.set.t=Date.now();save();rememberFolds();renderHome();return}
+  if(e.target.closest('#estChip')){estOpen=!estOpen;rememberFolds();renderHome();return}
+  const eb=e.target.closest('#eston button');if(eb){lsSet(QK.son,eb.dataset.a);rememberFolds();renderHome();return}
   const qb=e.target.closest('#qauto button');if(qb){lsSet(QK.auto,qb.dataset.a);rememberFolds();renderHome();return}
   const ab=e.target.closest('#auto button');if(ab){S.set.auto=ab.dataset.a==='1';S.set.t=Date.now();save();rememberFolds();renderHome();return}
   if(e.target.closest('#guideAgain')){openGuide();return}
   const r=e.target.closest('#reset');
   if(r){const armedAt=+(r.dataset.armed||0);
-    if(armedAt&&Date.now()-armedAt>800){const keep=S.set;keep.cleared=[];S=fresh();S.set=keep;S.resetAt=Date.now();S.set.t=S.resetAt;[QK.peek,QK.ghost,QK.done].forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});save();rememberFolds();renderAll()}
+    if(armedAt&&Date.now()-armedAt>800){const keep=S.set;keep.cleared=[];S=fresh();S.set=keep;S.resetAt=Date.now();S.set.t=S.resetAt;[QK.peek,QK.ghost,QK.done,QK.score].forEach(k=>{try{localStorage.removeItem(k)}catch(x){}});save();rememberFolds();renderAll()}
     else if(!armedAt){r.dataset.armed=Date.now();r.classList.add('armed');r.textContent='本当に消しますか？もう一度押すと全端末から消えます';
       setTimeout(()=>{if(r.isConnected){delete r.dataset.armed;r.classList.remove('armed');r.textContent='学習の記録を消す'}},5000)}}
 });
@@ -19358,7 +19364,7 @@ function startStudy(opt){
   if(mode!=='en')wakeSpeech(); // inside the tap: lets iOS play the sounds that come later on their own
   sessCourse=mode;Q=q;qi=0;studying=true;af.paused=false;sess={batch:opt.batch||opt.batchKeys||(opt.part&&q[0].kind==='memo')?{keys:q.map(x=>x.w.key),phase:'memo',base:0,kind:opt.bk||(opt.part?'part':'set')}:opt.part?{keys:q.map(x=>x.w.key),phase:'test',base:0,kind:'partT'}:opt.star||opt.later||opt.keys||opt.quickKeys?{keys:q.map(x=>x.w.key),phase:'test',base:0,kind:opt.bk||(opt.star?'star':opt.later?'later':'risk')}:null,n:0,ok:0,up:0,newn:0,q:0,tries:{},combo:0,mode,endless:!!opt.endless,later:[],st:{},brk:0,blk:{n:0,ok:0,newn:0},lateN:0,
     l0:learnedCount(),stage:sn.gi>=0?{id:STAGES[sn.gi],dn:sn.stats[sn.gi].dn}:null};undoSnap=null;cardDir='in';
-  if(opt.quick){sess.quick=true;sess.res=[];sess.d0=peekDay().c||0;sess.peeked=opt.peeked||null;sess.ghost=opt.quickKeys?(lsJ(QK.ghost)[course()]||null):null}
+  if(opt.quick){sess.quick=true;sess.sc0=estNow();sess.res=[];sess.d0=peekDay().c||0;sess.peeked=opt.peeked||null;sess.ghost=opt.quickKeys?(lsJ(QK.ghost)[course()]||null):null}
   if(opt.collo){const m=q[0].kind==='memo';sess.collo=true;sess.batch={keys:q.map(x=>x.w.key),rev:coRev,phase:m?'memo':'test',base:0,kind:m?'set':'collo'}} // every question is a pattern card; a taught set gets the 20-min retest like any set
   clearTimeout(closeT);const el=$('#study');el.classList.remove('closing');el.classList.add('open');el.hidden=false;document.body.style.overflow='hidden';document.body.classList.add('in-study');showCombo();sndBtn();qRow();showItem();
   try{if(document.activeElement&&!el.contains(document.activeElement))document.activeElement.blur()}catch(e){} // Enter must not press the home button again
@@ -19396,9 +19402,28 @@ function nextAuto(){
   if(settled.length){const lo=settled.map(w=>[recall(CS()[w.key],now),w]).sort((a,b)=>a[0]-b[0]).slice(0,8);const p=lo[Math.random()*lo.length|0][1];return{w:p,kind:reviewKind(p),extra:true}}
   pool.sort((a,b)=>CS()[a.key].h-CS()[b.key].h);return{w:pool[0],kind:reviewKind(pool[0]),extra:true}}
 
+
+/* ================= 語彙の目安: one number from how many level words are remembered right now =================
+   Not a test score. Start B (what the learner scores today, a device setting) plus, per level, the share of its words
+   remembered (best recall over the lanes) times the points that level spans. 銀-only words count with the 600 level.
+   Shown as the mean of the last 7 daily marks (each day keeps its best), so a day of forgetting never shows as a drop. */
+const estOn=()=>lsRaw(QK.son)!=='0',estBase=()=>{const v=+lsRaw(QK.base);return v>=300&&v<=800?v:400};
+let estOpen=false;
+const EST=[[d=>d.id==='600'||isSilver(d.id),600],[d=>d.id==='730',730],[d=>d.id==='860',860],[d=>d.id==='990',990]].map(([f,hi])=>({ws:DECKS.filter(f).flatMap(d=>d.items),hi}));
+function estNow(now=Date.now()){const B=estBase();let sc=B,lo=B;
+  EST.forEach(({ws,hi})=>{const span=Math.max(0,hi-Math.max(lo,B));lo=hi;if(!span||!ws.length)return;
+    let r=0;ws.forEach(w=>{let m=0;STORES.forEach(st=>{const c=S[st]&&S[st][w.key];if(c){const x=recall(c,now);if(x>m)m=x}});r+=m});sc+=span*r/ws.length});
+  return Math.min(990,sc)}
+function estSnap(){const J=lsJ(QK.score),k=dkey(today()),v=Math.round(estNow()*10)/10;if(!(J[k]>=v)){J[k]=v;Object.keys(J).sort().slice(0,-60).forEach(x=>delete J[x]);lsSet(QK.score,JSON.stringify(J))}return J}
+function estView(){const J=estSnap(),t=today(),avg=(a,b)=>{let n=0,x=0;for(let i=a;i<=b;i++){const v=J[dkey(t-i)];if(typeof v==='number'){x+=v;n++}}return n?x/n:null};
+  const cur=avg(0,6),old=avg(7,13),d=old==null?0:cur-old;return{v:Math.round(cur),up:d>=.05?(d>=1?String(Math.round(d)):d.toFixed(1)):''}}
+function estHTML(){if(!estOn()||!MODES.some(m=>Object.keys(S[LANES[m].st]||{}).length))return'';const e=estView();
+  return `<button class="est" id="estChip" aria-expanded="${estOpen}" aria-label="語彙の目安 ${e.v}点${e.up?'、今週プラス'+e.up:''}。説明を${estOpen?'閉じる':'開く'}">語彙の目安<b class="num">${e.v}</b>${e.up?`<i>今週 +${e.up}</i>`:''}</button>`}
+$('#home').addEventListener('change',e=>{if(e.target.id!=='estBase')return;lsSet(QK.base,e.target.value);try{localStorage.removeItem(QK.score)}catch(x){} // marks made from another start would read as a jump
+  rememberFolds();renderHome()});
 /* ================= quick start: the first question is already up when the app opens =================
    Device-only state lives in its own localStorage keys so sync / import / merge never see it. */
-const QN=10,QK={peek:'wr-peek',ghost:'wr-ghost',snd:'wr-snd',auto:'wr-auto',done:'wr-done'};
+const QN=10,QK={peek:'wr-peek',ghost:'wr-ghost',snd:'wr-snd',auto:'wr-auto',done:'wr-done',base:'wr-base',score:'wr-score',son:'wr-scoreon'};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
 const lsRaw=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
 const lsJ=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}};
@@ -19451,6 +19476,7 @@ function quickEnd(){
   const D=peekDay(),tot=D.c||0,from=again?tot:Math.min(sess.d0||0,tot),n=sess.batch?Math.min(QN,sess.batch.keys.length):sess.n,r=sess.res.slice(0,n),me=r.reduce((a,b)=>a+b,0);
   const g=sess.ghost,gs=g?g.r.slice(0,n).reduce((a,b)=>a+b,0):0,beat=!!g&&sess.batch&&sess.batch.kind==='quick'&&me>gs;
   const newly=E.newly,l1=learnedCount(),mile=Math.floor(l1/50)>Math.floor((sess.l0||0)/50)?Math.floor(l1/50)*50:0,perfect=E.n>=QN&&E.ok===E.n;
+  const e1=estNow(),estUp=estOn()&&sess.sc0!=null&&e1-sess.sc0>=.05?(e1-sess.sc0).toFixed(1):'';estSnap();
   const sk=streak(),best=Math.max(0,...Object.keys(S.days).filter(k=>k!==dkey(today())).map(k=>S.days[k].c||0)),isBest=tot>best&&best>0;
   const notes=[...newly.map(id=>`${id}点マスター達成`),...(mile?[`学習した語が ${mile} 語を超えました`]:[])];
   if(sess.batch&&sess.batch.kind==='quick'&&!sess.saved){sess.saved=1;const G=lsJ(QK.ghost);G[course()]={r,d:dkey(today())};lsSet(QK.ghost,JSON.stringify(G));
@@ -19460,7 +19486,7 @@ function quickEnd(){
   $('#sBody').innerHTML=`<div class="sum fin">
     ${tot?`<div class="qtoday" role="img" aria-label="今日 思い出せた ${tot}語"><small>今日 思い出せた</small><b class="num"><span id="qTot">${from}</span><em>語</em></b></div>
     <p class="qthis">この回 <b class="num">${E.ok}</b> / ${E.n}${perfect?'・全問正解':''}</p>`:`<div class="qtoday" role="img" aria-label="今日 ${E.n}問に答えた"><small>今日 答えた</small><b class="num"><span id="qTot">${E.n}</span><em>問</em></b></div>`}
-    <div class="qpills">${beat?'<span class="hot">前回の自分をこえた</span>':''}${sk>=2?`<span>${sk}日連続</span>`:''}${isBest?'<span>今日が自己ベスト</span>':''}</div>
+    <div class="qpills">${beat?'<span class="hot">前回の自分をこえた</span>':''}${sk>=2?`<span>${sk}日連続</span>`:''}${isBest?'<span>今日が自己ベスト</span>':''}${estUp?`<span>語彙の目安 +${estUp}</span>`:''}</div>
     ${beat?`<div class="qcmp">${qDotsHTML(g,r,n)}<p class="qthis">前回 <b class="num">${gs}</b> → 今回 <b class="num">${me}</b></p></div>`:''}
     ${notes.length?`<p class="sumnote">${notes.join('<br>')}</p>`:''}
     ${pw?`<div class="qpeek"><small>次に開くと、この1問から</small><b lang="en">${esc(pw.en)}</b></div>`:''}</div>`;
