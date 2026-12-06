@@ -18633,7 +18633,7 @@ const RING_NONE='<svg viewBox="0 0 84 84" class="sring" aria-hidden="true"><circ
 function svStat(ws=SILVER){let dn=0,ln=0;ws.forEach(w=>{const x=st(w);if(x==='done')dn++;else if(x!=='new')ln++});const n=ws.length;return{n,dn,ln,nw:n-dn-ln,pct:n?dn/n:0}}
 function svChunks(){const out=[];for(let i=0;i<SILVER.length;i+=100){const ws=SILVER.slice(i,i+100);out.push(Object.assign(svStat(ws),{lbl:String(i+1).padStart(3,'0')+'–'+String(i+ws.length).padStart(3,'0'),from:i+1}))}return out}
 function bmarkHTML(sn){const sv=book()==='silver',ws=(sv?SILVER:GOLD).filter(w=>laneOK(w)),n=ws.length,l=ws.reduce((a,w)=>a+(CS()[w.key]?1:0),0),left=n-l;
-  if(!n)return '';const mine=fcPace(),pace=mine||S.set.batch,lvl=!sv&&sn.gi>=0?`<em>いま ${STAGES[sn.gi]}点</em>`:'';
+  if(!n)return '';const mine=fcPace(),pace=mine||S.set.batch,lvl=!sv&&sn.gi>=0?`<em>いま ${STAGES[sn.gi]}点レベル</em>`:'';
   const when=!left?'ひととおり学びました。あとは復習で定着させます':`${mine?'この調子で':`1日${pace}語なら`} <b class="num">${mvDate(dkey(today()+Math.ceil(left/pace)))}</b>ごろ学び終わり`;
   return `<button class="bmark" id="bmark" aria-label="${BOOKN[book()]} ${l} / ${n}語。いまの目標を見る"><span class="bmt"><i class="medal" aria-hidden="true"></i><b>${BOOKN[book()]}</b>${lvl}<span class="bmn num">${l}<small> / ${n}</small></span></span><span class="bmbar" aria-hidden="true"><span style="width:${(l/n*100).toFixed(1)}%"></span></span><span class="bmw">${when}</span></button>`}
 function stageHTML(sn,active){
@@ -18823,7 +18823,7 @@ function renderHome(){
     <div class="deco" aria-hidden="true"><i class="half"></i><i class="sun"></i></div>
     <div class="today">
       ${bmarkHTML(sn)}
-      <div class="date"><span>${now.getMonth()+1}月${now.getDate()}日（${wd}）</span>${sk?`<span class="streak">${sk}日連続</span>`:''}${estHTML()}</div>${estOpen?'<p class="estnote">本番の点数ではなく、覚えている語の量から見た目安です。出発点（いまの点数）は「設定」で変えられます。</p>':''}
+      <div class="date"><span>${now.getMonth()+1}月${now.getDate()}日（${wd}）</span>${sk?`<span class="streak">${sk}日連続</span>`:''}${estHTML()}</div>${estOpen&&estHTML()?'<p class="estnote" id="estNote">金・銀のフレーズの語をどれだけ覚えているかだけから出した目安です。聞き取り・文法・読む速さは入っていないので、本番の点数とはずれます。いまは出発点 '+estBase()+'点で計算しています（「設定」で変えられます）。</p>':''}
       <h1 class="headline">${head}</h1>
     </div>
     <div class="card float">
@@ -18933,7 +18933,7 @@ $('#home').addEventListener('click',e=>{
   const bb=e.target.closest('#batch button');if(bb){S.set.batch=+bb.dataset.b;S.set.t=Date.now();save();rememberFolds();renderHome();return}
   const gb=e.target.closest('#goal button');if(gb){S.set.goal=+gb.dataset.g;S.set.t=Date.now();save();rememberFolds();renderHome();return}
   const rb=e.target.closest('#ret button');if(rb){S.set.ret=+rb.dataset.r;S.set.t=Date.now();save();rememberFolds();renderHome();return}
-  if(e.target.closest('#estChip')){estOpen=!estOpen;rememberFolds();renderHome();return}
+  if(e.target.closest('#estChip')){estOpen=!estOpen;rememberFolds();renderHome();const c=$('#estChip');if(c)c.focus({preventScroll:true});return}
   const eb=e.target.closest('#eston button');if(eb){lsSet(QK.son,eb.dataset.a);rememberFolds();renderHome();return}
   const qb=e.target.closest('#qauto button');if(qb){lsSet(QK.auto,qb.dataset.a);rememberFolds();renderHome();return}
   const ab=e.target.closest('#auto button');if(ab){S.set.auto=ab.dataset.a==='1';S.set.t=Date.now();save();rememberFolds();renderHome();return}
@@ -19405,20 +19405,23 @@ function nextAuto(){
 
 /* ================= 語彙の目安: one number from how many level words are remembered right now =================
    Not a test score. Start B (what the learner scores today, a device setting) plus, per level, the share of its words
-   remembered (best recall over the lanes) times the points that level spans. 銀-only words count with the 600 level.
-   Shown as the mean of the last 7 daily marks (each day keeps its best), so a day of forgetting never shows as a drop. */
+   remembered (best recall over the lanes) times the points that level spans. Vocabulary only: no listening, grammar or speed.
+   A word counts by how likely it is to be remembered a week after its last answer, so the number moves only when
+   something is answered (a miss right now is not credit), never just because time passed.
+   Shown as the mean of the last 7 daily marks (each day keeps its best). */
 const estOn=()=>lsRaw(QK.son)!=='0',estBase=()=>{const v=+lsRaw(QK.base);return v>=300&&v<=800?v:400};
 let estOpen=false;
-const EST=[[d=>d.id==='600'||isSilver(d.id),600],[d=>d.id==='730',730],[d=>d.id==='860',860],[d=>d.id==='990',990]].map(([f,hi])=>({ws:DECKS.filter(f).flatMap(d=>d.items),hi}));
+const EST=['600','730','860','990'].map(id=>({ws:(DECKS.find(d=>d.id===id)||{items:[]}).items,hi:+id}));
 function estNow(now=Date.now()){const B=estBase();let sc=B,lo=B;
   EST.forEach(({ws,hi})=>{const span=Math.max(0,hi-Math.max(lo,B));lo=hi;if(!span||!ws.length)return;
-    let r=0;ws.forEach(w=>{let m=0;STORES.forEach(st=>{const c=S[st]&&S[st][w.key];if(c){const x=recall(c,now);if(x>m)m=x}});r+=m});sc+=span*r/ws.length});
+    const share=a=>{let r=0;a.forEach(w=>{let m=0;STORES.forEach(st=>{const c=S[st]&&S[st][w.key];if(c){const x=recall(c,(c.t||now)+7*DAY);if(x>m)m=x}});r+=m});return a.length?r/a.length:0};
+    sc+=span*(hi===600?Math.max(share(ws),share(SILVER)):share(ws))}); // the 600 span: 金の600点レベル or 銀の1000語, whichever is further along
   return Math.min(990,sc)}
 function estSnap(){const J=lsJ(QK.score),k=dkey(today()),v=Math.round(estNow()*10)/10;if(!(J[k]>=v)){J[k]=v;Object.keys(J).sort().slice(0,-60).forEach(x=>delete J[x]);lsSet(QK.score,JSON.stringify(J))}return J}
-function estView(){const J=estSnap(),t=today(),avg=(a,b)=>{let n=0,x=0;for(let i=a;i<=b;i++){const v=J[dkey(t-i)];if(typeof v==='number'){x+=v;n++}}return n?x/n:null};
-  const cur=avg(0,6),old=avg(7,13),d=old==null?0:cur-old;return{v:Math.round(cur),up:d>=.05?(d>=1?String(Math.round(d)):d.toFixed(1)):''}}
+function estView(){const J=estSnap(),wk=dkey(today()-6),ks=Object.keys(J).filter(k=>typeof J[k]==='number').sort(),mean=a=>a.length?a.reduce((x,k)=>x+J[k],0)/a.length:null;
+  const cur=mean(ks.slice(-7)),old=mean(ks.filter(k=>k<wk).slice(-7)),d=old==null?0:cur-old; /* the 7 latest marks against the 7 before this week */const u=Math.round(d*10)/10;return{v:Math.round(cur),up:u>=.1?(u>=1?String(Math.round(u)):u.toFixed(1)):''}}
 function estHTML(){if(!estOn()||!MODES.some(m=>Object.keys(S[LANES[m].st]||{}).length))return'';const e=estView();
-  return `<button class="est" id="estChip" aria-expanded="${estOpen}" aria-label="語彙の目安 ${e.v}点${e.up?'、今週プラス'+e.up:''}。説明を${estOpen?'閉じる':'開く'}">語彙の目安<b class="num">${e.v}</b>${e.up?`<i>今週 +${e.up}</i>`:''}</button>`}
+  return `<button class="est" id="estChip" aria-expanded="${estOpen}" aria-controls="estNote" aria-label="語彙の目安 ${e.v}点${e.up?'、先週よりプラス'+e.up:''}。説明を${estOpen?'閉じる':'開く'}">語彙の目安<b class="num">${e.v}点</b>${e.up?`<i>先週より +${e.up}</i>`:''}</button>`}
 $('#home').addEventListener('change',e=>{if(e.target.id!=='estBase')return;lsSet(QK.base,e.target.value);try{localStorage.removeItem(QK.score)}catch(x){} // marks made from another start would read as a jump
   rememberFolds();renderHome()});
 /* ================= quick start: the first question is already up when the app opens =================
@@ -19486,7 +19489,7 @@ function quickEnd(){
   $('#sBody').innerHTML=`<div class="sum fin">
     ${tot?`<div class="qtoday" role="img" aria-label="今日 思い出せた ${tot}語"><small>今日 思い出せた</small><b class="num"><span id="qTot">${from}</span><em>語</em></b></div>
     <p class="qthis">この回 <b class="num">${E.ok}</b> / ${E.n}${perfect?'・全問正解':''}</p>`:`<div class="qtoday" role="img" aria-label="今日 ${E.n}問に答えた"><small>今日 答えた</small><b class="num"><span id="qTot">${E.n}</span><em>問</em></b></div>`}
-    <div class="qpills">${beat?'<span class="hot">前回の自分をこえた</span>':''}${sk>=2?`<span>${sk}日連続</span>`:''}${isBest?'<span>今日が自己ベスト</span>':''}${estUp?`<span>語彙の目安 +${estUp}</span>`:''}</div>
+    <div class="qpills">${beat?'<span class="hot">前回の自分をこえた</span>':''}${sk>=2?`<span>${sk}日連続</span>`:''}${isBest?'<span>今日が自己ベスト</span>':''}${estUp?`<span>語彙の目安 +${estUp}点</span>`:''}</div>
     ${beat?`<div class="qcmp">${qDotsHTML(g,r,n)}<p class="qthis">前回 <b class="num">${gs}</b> → 今回 <b class="num">${me}</b></p></div>`:''}
     ${notes.length?`<p class="sumnote">${notes.join('<br>')}</p>`:''}
     ${pw?`<div class="qpeek"><small>次に開くと、この1問から</small><b lang="en">${esc(pw.en)}</b></div>`:''}</div>`;
