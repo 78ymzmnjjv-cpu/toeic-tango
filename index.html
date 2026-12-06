@@ -586,6 +586,29 @@ html[data-time="night"] .sun{right:26px;top:16px;width:70px;height:70px;backgrou
 .spark{animation:spark .55s cubic-bezier(.2,.7,.3,1) forwards}
 .grades button{animation:fade .12s linear backwards}
 #sBody.leaving .face{opacity:.4;transform:translateX(-14px);transition:opacity .12s linear,transform .12s ease-in}#sFoot.leaving{pointer-events:none}
+.study.vert #sBody.leaving .face{opacity:0;transform:translateY(-52px);transition:opacity .16s linear,transform .16s cubic-bezier(.4,0,1,1)}
+.study.vert #sFoot.leaving{opacity:0;transform:translateY(-36px);transition:opacity .14s linear,transform .16s cubic-bezier(.4,0,1,1)}
+.study.vert .face.next,.study.vert .face.in{animation:riseIn .36s cubic-bezier(.2,.8,.2,1)}
+.study.vert #sFoot .choices,.study.vert #sFoot .ftwrap{animation:riseIn .36s cubic-bezier(.2,.8,.2,1) .05s backwards}
+@keyframes riseIn{from{opacity:0;transform:translateY(72px)}to{opacity:1;transform:none}}
+.snd{border:0;background:rgba(255,255,255,.9);width:36px;height:36px;border-radius:50%;display:grid;place-items:center;flex:none;color:var(--sub)}
+.snd svg{width:18px;height:18px}.snd[aria-pressed="false"]{color:var(--faint)}.snd[aria-pressed="false"] .wv{display:none}.snd[aria-pressed="true"] .ms{display:none}
+.qrow{max-width:560px;width:100%;margin:0 auto;display:flex;align-items:center;gap:10px;min-height:26px;padding:0 2px 2px;font-size:.72rem;color:var(--hint)}
+.qrow[hidden]{display:none}
+.qdots{display:grid;grid-template-columns:auto repeat(10,9px);gap:3px 4px;align-items:center}
+.qdots em{font-style:normal;padding-right:4px;white-space:nowrap}
+.qdots i{width:9px;height:9px;border-radius:50%;background:rgba(27,36,64,.1)}
+.qdots i.g1{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(27,36,64,.3)}.qdots i.g0{background:transparent;box-shadow:inset 0 0 0 1.5px rgba(27,36,64,.12)}
+.qdots i.t1{background:var(--c3)}.qdots i.t0{background:var(--c1);opacity:.55}.qdots i.pop{animation:chipPop .35s var(--bounce)}
+.qnote{margin-left:auto;background:#fff;border-radius:999px;padding:2px 10px;font-weight:700;color:var(--ink);animation:chipPop .35s var(--bounce) backwards}
+.qtoday{display:flex;flex-direction:column;align-items:center;line-height:1}.qtoday small{font-size:.86rem;color:var(--sub);font-weight:500;margin-bottom:8px}
+.qtoday b{font-family:var(--maru);font-size:4.6rem;font-weight:900;letter-spacing:-.02em}.qtoday b em{font-style:normal;font-size:1.3rem;font-weight:700;color:var(--sub);margin-left:4px}
+.qthis{font-size:.9rem;color:var(--sub)}.qthis b{color:var(--ink);font-family:var(--maru)}
+.qpills{display:flex;flex-wrap:wrap;justify-content:center;gap:8px}.qpills span{background:#fff;border-radius:999px;padding:5px 14px;font-size:.84rem;font-weight:700;box-shadow:0 1px 3px rgba(27,36,64,.08)}
+.qpills span.hot{background:linear-gradient(90deg,var(--c1),var(--c5));color:#fff}
+.qcmp{width:100%;background:#fff;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;align-items:center;gap:8px}.qcmp .qdots{grid-template-columns:auto repeat(10,11px)}.qcmp .qdots i{width:11px;height:11px}
+.qpeek{width:100%;border:2px dashed var(--faint);border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;align-items:center;gap:2px;background:rgba(255,255,255,.6)}
+.qpeek small{font-size:.76rem;color:var(--hint)}.qpeek b{font-size:1.5rem;font-family:var(--maru)}.qpeek span{font-size:.8rem;color:var(--sub)}
 .memohold{visibility:hidden;width:100%;display:flex;justify-content:center}.memohold.on{visibility:visible}
 .answerline.pre{visibility:hidden}
 .grades button:active,.primary:active,.choice:not(:disabled):active{transform:scale(.975)}
@@ -681,7 +704,8 @@ html,body{overscroll-behavior-y:none}
 <div class="dock" id="dock" hidden><button class="dockb" id="dockGo" tabindex="-1"><span>つづける</span><small id="dockL"></small><i aria-hidden="true">›</i></button></div>
 
 <div class="study" id="study" hidden role="dialog" aria-label="学習">
-  <div class="s-top"><button class="x" id="sClose" aria-label="学習をやめる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="s-bar"><span id="sBar"></span></div><span class="combo" id="combo" hidden></span><span class="s-count" id="sCount"></span></div>
+  <div class="s-top"><button class="x" id="sClose" aria-label="学習をやめる"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></button><div class="s-bar"><span id="sBar"></span></div><span class="combo" id="combo" hidden></span><span class="s-count" id="sCount"></span><button class="snd" id="sSnd" aria-label="効果音" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="wv" d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11"/><path class="ms" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button></div>
+  <div class="qrow" id="qRow" hidden></div>
   <div class="s-body" id="sBody"></div>
   <div class="s-foot" id="sFoot"></div>
 </div>
@@ -18463,12 +18487,14 @@ function safeRender(){ // never redraw under the user's fingers
   const wait=introUntil-Date.now();if(wait>0){pendingRender=true;clearTimeout(srT);srT=setTimeout(()=>{if(pendingRender)safeRender()},wait+20);return}
   rememberFolds();renderAll()}
 document.addEventListener('focusout',()=>{if(pendingRender&&!studying)setTimeout(()=>{const a=document.activeElement;if(pendingRender&&!(a&&/TEXTAREA|INPUT/.test(a.tagName))){rememberFolds();renderAll()}},50)});
-let shownDay=today();
+let shownDay=today(),hidAt=0;
 document.addEventListener('visibilitychange',()=>{
+  if(document.hidden)hidAt=Date.now();
   if(document.hidden){if(studying&&cur&&cur.kind==='memo'&&S.set.flip)afPause(); // a locked phone must not flip through the set
     flushMemos();if(mvUndo)hideToast();if(dbDoc&&ready){clearTimeout(pushT);push()}}
   else if(today()!==shownDay&&!studying){rememberFolds();renderAll()}
   else laterTick(); // back after 20 minutes: the 「さっきの」 button shows at once
+  if(!document.hidden&&hidAt&&Date.now()-hidAt>=10*MIN){hidAt=0;quickBoot()} // back after 10+ minutes: the first question is already up
 });
 
 /* ================= helpers ================= */
@@ -18851,6 +18877,7 @@ function renderHome(){
     <div class="srow"><span>覚えている目標</span><div class="seg" id="ret">${RETS.map(r=>`<button data-r="${r}" aria-pressed="${pct(target())===r}">${r}%</button>`).join('')}</div></div>
     <p class="setnote">高いほど忘れにくくなりますが、復習が増えます。次に答えた語から変わります。</p>
     <p class="setnote" id="fitNote">${fitText()}</p>
+    <div class="srow"><span>開いたらすぐ1問目を出す</span><div class="seg" id="qauto"><button data-a="1" aria-pressed="${autoOn()}">オン</button><button data-a="0" aria-pressed="${!autoOn()}">オフ</button></div></div>
     <div class="srow"><span>英語を自動で読み上げ</span><div class="seg" id="auto"><button data-a="1" aria-pressed="${S.set.auto}">オン</button><button data-a="0" aria-pressed="${!S.set.auto}">オフ</button></div></div>
     <button class="link" id="guideAgain">使い方の案内をもう一度見る</button>
     <button class="link" id="reset">学習の記録を消す</button></div></details>
@@ -18902,6 +18929,7 @@ $('#home').addEventListener('click',e=>{
   const bb=e.target.closest('#batch button');if(bb){S.set.batch=+bb.dataset.b;S.set.t=Date.now();save();rememberFolds();renderHome();return}
   const gb=e.target.closest('#goal button');if(gb){S.set.goal=+gb.dataset.g;S.set.t=Date.now();save();rememberFolds();renderHome();return}
   const rb=e.target.closest('#ret button');if(rb){S.set.ret=+rb.dataset.r;S.set.t=Date.now();save();rememberFolds();renderHome();return}
+  const qb=e.target.closest('#qauto button');if(qb){lsSet(QK.auto,qb.dataset.a);rememberFolds();renderHome();return}
   const ab=e.target.closest('#auto button');if(ab){S.set.auto=ab.dataset.a==='1';S.set.t=Date.now();save();rememberFolds();renderHome();return}
   if(e.target.closest('#guideAgain')){openGuide();return}
   const r=e.target.closest('#reset');
@@ -19303,6 +19331,7 @@ function startStudy(opt){
     const nw=coNewPool().slice(0,Math.min(COLN,S.set.batch));
     if(nw.length){q=nw.map(w=>({w,kind:'memo'}));coRev=due.slice(0,COREV).map(w=>w.key)}
     else q=testItems([...due,...lr.filter(w=>!due.includes(w)).sort((a,b)=>recall(cs[a.key],now)-recall(cs[b.key],now))].slice(0,COLN),S.set.mode)}
+  else if(opt.quickKeys){q=opt.quickKeys.map(k=>BYKEY[k]).filter(Boolean).map(w=>({w,kind:LANES[S.set.mode].k,isNew:false}))} // quick start: the order is the point (easy first), so no shuffle
   else if(opt.keys){q=testItems(opt.keys.map(k=>BYKEY[k]).filter(Boolean),S.set.mode)}
   else if(opt.later){const lt=laterNow();q=lt?testItems(lt.k.map(k=>BYKEY[k]),S.set.mode).map(x=>Object.assign(x,{lt:true})):[]}
   else if(!opt.endless){
@@ -19327,10 +19356,11 @@ function startStudy(opt){
   if(!q.length&&!(opt.endless&&learnedCount()))return;
   const sn=stageNow();
   if(mode!=='en')wakeSpeech(); // inside the tap: lets iOS play the sounds that come later on their own
-  sessCourse=mode;Q=q;qi=0;studying=true;af.paused=false;sess={batch:opt.batch||opt.batchKeys||(opt.part&&q[0].kind==='memo')?{keys:q.map(x=>x.w.key),phase:'memo',base:0,kind:opt.bk||(opt.part?'part':'set')}:opt.part?{keys:q.map(x=>x.w.key),phase:'test',base:0,kind:'partT'}:opt.star||opt.later||opt.keys?{keys:q.map(x=>x.w.key),phase:'test',base:0,kind:opt.bk||(opt.star?'star':opt.later?'later':'risk')}:null,n:0,ok:0,up:0,newn:0,q:0,tries:{},combo:0,mode,endless:!!opt.endless,later:[],st:{},brk:0,blk:{n:0,ok:0,newn:0},lateN:0,
+  sessCourse=mode;Q=q;qi=0;studying=true;af.paused=false;sess={batch:opt.batch||opt.batchKeys||(opt.part&&q[0].kind==='memo')?{keys:q.map(x=>x.w.key),phase:'memo',base:0,kind:opt.bk||(opt.part?'part':'set')}:opt.part?{keys:q.map(x=>x.w.key),phase:'test',base:0,kind:'partT'}:opt.star||opt.later||opt.keys||opt.quickKeys?{keys:q.map(x=>x.w.key),phase:'test',base:0,kind:opt.bk||(opt.star?'star':opt.later?'later':'risk')}:null,n:0,ok:0,up:0,newn:0,q:0,tries:{},combo:0,mode,endless:!!opt.endless,later:[],st:{},brk:0,blk:{n:0,ok:0,newn:0},lateN:0,
     l0:learnedCount(),stage:sn.gi>=0?{id:STAGES[sn.gi],dn:sn.stats[sn.gi].dn}:null};undoSnap=null;cardDir='in';
+  if(opt.quick){sess.quick=true;sess.res=[];sess.d0=peekDay().c||0;sess.peeked=opt.peeked||null;sess.ghost=opt.quickKeys?(lsJ(QK.ghost)[course()]||null):null}
   if(opt.collo){const m=q[0].kind==='memo';sess.collo=true;sess.batch={keys:q.map(x=>x.w.key),rev:coRev,phase:m?'memo':'test',base:0,kind:m?'set':'collo'}} // every question is a pattern card; a taught set gets the 20-min retest like any set
-  clearTimeout(closeT);const el=$('#study');el.classList.remove('closing');el.classList.add('open');el.hidden=false;document.body.style.overflow='hidden';document.body.classList.add('in-study');showCombo();showItem();
+  clearTimeout(closeT);const el=$('#study');el.classList.remove('closing');el.classList.add('open');el.hidden=false;document.body.style.overflow='hidden';document.body.classList.add('in-study');showCombo();sndBtn();qRow();showItem();
   try{if(document.activeElement&&!el.contains(document.activeElement))document.activeElement.blur()}catch(e){} // Enter must not press the home button again
 }
 /* 「ひたすら覚える」: no fixed list. Each time the next item is picked:
@@ -19365,9 +19395,92 @@ function nextAuto(){
   const settled=pool.filter(w=>!shortLive(CS()[w.key],now));
   if(settled.length){const lo=settled.map(w=>[recall(CS()[w.key],now),w]).sort((a,b)=>a[0]-b[0]).slice(0,8);const p=lo[Math.random()*lo.length|0][1];return{w:p,kind:reviewKind(p),extra:true}}
   pool.sort((a,b)=>CS()[a.key].h-CS()[b.key].h);return{w:pool[0],kind:reviewKind(pool[0]),extra:true}}
+
+/* ================= quick start: the first question is already up when the app opens =================
+   Device-only state lives in its own localStorage keys so sync / import / merge never see it. */
+const QN=10,QK={peek:'wr-peek',ghost:'wr-ghost',snd:'wr-snd',auto:'wr-auto',done:'wr-done'};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+const lsRaw=k=>{try{return localStorage.getItem(k)}catch(e){return null}};
+const lsJ=k=>{try{return JSON.parse(localStorage.getItem(k))||{}}catch(e){return{}}};
+const autoOn=()=>lsRaw(QK.auto)!=='0',sndOn=()=>lsRaw(QK.snd)!=='0';
+function quickKeys(now=Date.now()){ // up to 10: [the question left open last time] → the 3 best-remembered → the least remembered
+  const cs=CS(),t=today(),learned=Object.keys(cs).filter(k=>own(BYKEY,k));
+  const due=learned.filter(k=>cs[k].d<=t||shortDue(cs[k],now));
+  if(!due.length&&(peekDay().r>0||learned.length<3))return null; // nothing waiting and today is already done: stay on the home screen
+  const pool=(due.length>=3?due:learned).map(k=>[recall(cs[k],now),k]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+  if(pool.length<3)return null;
+  const easy=pool.slice(-3).reverse(),rest=pool.filter(k=>!easy.includes(k)).slice(0,QN-3);
+  let keys=[...easy,...rest],peeked=null;const pk=lsJ(QK.peek)[course()];
+  if(pk&&cs[pk]&&own(BYKEY,pk)){peeked=pk;keys=[pk,...keys.filter(k=>k!==pk)].slice(0,QN)}
+  return{keys,peeked}}
+function quickPlan(now=Date.now()){
+  if(!laneOn(S.set.mode))return null;
+  const fp=flowPlan(now); // a timed retest (20 minutes later / the morning after) keeps its place
+  if(fp&&(fp.opt.later||fp.opt.bk==='morning'))return Object.assign({},fp.opt,{quick:true});
+  const q=quickKeys(now);return q?{quickKeys:q.keys,peeked:q.peeked,bk:'quick',quick:true}:null}
+function quickBoot(){
+  if(!autoOn()||studying||page!=='home'||(window.claude&&window.claude.use))return;
+  if(lsRaw(QK.done)===dkey(today()))return; // 「今日はここまで」 was pressed today
+  if(document.querySelector('.msheet:not([hidden]),dialog[open]'))return;
+  const o=quickPlan();if(o)startStudy(o)}
+function sndBtn(){const b=$('#sSnd');if(b)b.setAttribute('aria-pressed',String(sndOn()))}
+$('#sSnd').onclick=()=>{lsSet(QK.snd,sndOn()?'0':'1');sndBtn();if(sndOn())tone('ok',3)};
+/* sounds: one soft note per answer, climbing the scale while the streak lasts (8 notes). Started inside the tap, as iOS needs. */
+let AC=null;const SCALE=[523.25,587.33,659.25,698.46,783.99,880,987.77,1046.5];
+function note(f,t,dur,vol,type){const o=AC.createOscillator(),g=AC.createGain();o.type=type||'triangle';o.frequency.value=f;
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+dur);o.connect(g);g.connect(AC.destination);o.start(t);o.stop(t+dur+.02)}
+function tone(kind,n){if(!sndOn())return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;AC=AC||new A();if(AC.state==='suspended')AC.resume();const t=AC.currentTime+.01;
+  if(kind==='ok'){const f=SCALE[Math.min(Math.max(n||1,1),8)-1];note(f,t,.3,.2);note(f*2,t,.18,.05,'sine')}
+  else if(kind==='ng'){note(196,t,.24,.12,'sine')}
+  else if(kind==='win'){[0,2,4,7].forEach((i,j)=>note(SCALE[i],t+j*.09,.34,.16))}}catch(e){}}
+/* the row under the bar: today's dots over the previous self's (a thin ring = remembered last time) */
+function qDotsHTML(g,r,n){let a='<em>きょう</em>',b='<em>前回</em>';for(let i=0;i<n;i++){a+=`<i class="${i<r.length?'t'+r[i]:''}"></i>`;if(g)b+=`<i class="${i<g.r.length?'g'+g.r[i]:''}"></i>`}return `<div class="qdots">${a}${g?b:''}</div>`}
+function qRow(){const el=$('#qRow');if(!el)return;const st=$('#study');
+  if(!studying||!sess||!sess.quick){el.hidden=true;return}
+  const n=Math.min(QN,sess.batch?sess.batch.keys.length:QN),r=sess.res.slice(0,n),g=sess.ghost,first=qi===0&&sess.peeked&&Q[0]&&Q[0].w.key===sess.peeked;
+  const lead=g&&r.length?r.reduce((a,b)=>a+b,0)-g.r.slice(0,r.length).reduce((a,b)=>a+b,0):0;
+  el.innerHTML=qDotsHTML(g,r,n)+(first?'<span class="qnote">前回のつづきから</span>':lead>0?`<span class="qnote">前回より +${lead}</span>`:'');el.hidden=false;
+  const last=el.querySelectorAll('.qdots i')[r.length-1];if(last&&r.length&&!RM.matches)last.classList.add('pop')}
+function peekNext(){ // the word shown (question only) on the end screen; the next quick start opens on it. An easy one: due by tomorrow, best remembered first
+  const cs=CS(),now=Date.now(),t=today(),used=new Set(sess.batch?sess.batch.keys:[]),ks=Object.keys(cs).filter(k=>own(BYKEY,k)&&!used.has(k));
+  const rk=a=>a.map(k=>[recall(cs[k],now),k]).sort((a,b)=>b[0]-a[0]);
+  const soon=rk(ks.filter(k=>cs[k].d<=t+1)),any=soon.length?soon:rk(ks);return any.length?any[0][1]:null}
+function quickEnd(){
+  const D=peekDay(),tot=D.c||0,from=Math.min(sess.d0||0,tot),n=sess.batch?Math.min(QN,sess.batch.keys.length):sess.n,r=sess.res.slice(0,n),me=r.reduce((a,b)=>a+b,0);
+  const g=sess.ghost,gs=g?g.r.slice(0,n).reduce((a,b)=>a+b,0):0,beat=!!g&&sess.batch&&sess.batch.kind==='quick'&&me>gs;
+  const newly=checkCleared(),l1=learnedCount(),mile=Math.floor(l1/50)>Math.floor((sess.l0||0)/50)?Math.floor(l1/50)*50:0,perfect=sess.n>=QN&&sess.ok===sess.n;
+  const sk=streak(),best=Math.max(0,...Object.keys(S.days).filter(k=>k!==dkey(today())).map(k=>S.days[k].c||0)),isBest=tot>best&&best>0;
+  const notes=[...newly.map(id=>`${id}点マスター達成`),...(mile?[`学習した語が ${mile} 語を超えました`]:[])];
+  if(sess.batch&&sess.batch.kind==='quick'&&!sess.saved){sess.saved=1;const G=lsJ(QK.ghost);G[course()]={r,d:dkey(today())};lsSet(QK.ghost,JSON.stringify(G));
+    const P=lsJ(QK.peek),pk=peekNext();if(pk)P[course()]=pk;else delete P[course()];lsSet(QK.peek,JSON.stringify(P));sess.pk=pk}
+  const pw=sess.pk&&BYKEY[sess.pk];
+  $('#qRow').hidden=true;
+  $('#sBody').innerHTML=`<div class="sum fin">
+    <div class="qtoday" role="img" aria-label="今日 思い出せた ${tot}語"><small>今日 思い出せた</small><b class="num"><span id="qTot">${from}</span><em>語</em></b></div>
+    <p class="qthis">この回 <b class="num">${sess.ok}</b> / ${sess.n}${perfect?'・全問正解':''}</p>
+    <div class="qpills">${beat?'<span class="hot">前回の自分をこえた</span>':''}${sk>=2?`<span>${sk}日連続</span>`:''}${isBest?'<span>今日が自己ベスト</span>':''}</div>
+    ${g&&sess.batch&&sess.batch.kind==='quick'?`<div class="qcmp">${qDotsHTML(g,r,n)}<p class="qthis">前回 <b class="num">${gs}</b> → 今回 <b class="num">${me}</b></p></div>`:''}
+    ${notes.length?`<p class="sumnote">${notes.join('<br>')}</p>`:''}
+    ${pw?`<div class="qpeek"><small>次に開くと、この1問から</small><b lang="en">${esc(pw.en)}</b><span>意味は？</span></div>`:''}</div>`;
+  const sum=$('#sBody .sum');
+  whenLive(()=>{if(!sum.isConnected)return;[...sum.children].forEach((el,i)=>{el.style.animation=`up .4s cubic-bezier(.2,.7,.2,1) ${i*70}ms backwards`});
+    const el=$('#qTot');if(RM.matches||tot===from){el.textContent=tot;return}const t0=performance.now()+200,ms=900;
+    const tick=now=>{if(!el.isConnected)return;const p=Math.min(1,Math.max(0,(now-t0)/ms));el.textContent=Math.round(from+(tot-from)*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(tick)};requestAnimationFrame(tick)});
+  if(beat||perfect)tone('win');
+  if(newly.length||mile||perfect||beat){clearTimeout(sumFxT);sumFxT=setTimeout(()=>{if(studying)confetti()},350)}
+  const more=quickPlan(),mb=missBtn().replace('class="primary"','class="primary alt"');
+  $('#sFoot').innerHTML=`<button class="primary" id="qDone">今日はここまで</button>${mb}${more?'<button class="link" id="qMore">もう10問だけ</button>':''}<button class="link" id="fin">ホームへ</button>`;
+  $('#qDone').onclick=()=>{lsSet(QK.done,dkey(today()));endStudy()};$('#fin').onclick=endStudy;if(mb)$('#missR').onclick=()=>startRound(true);
+  if(more)$('#qMore').onclick=()=>{const o=quickPlan();if(o)startStudy(o)};
+  $('#qDone').focus({preventScroll:true})}
+/* swipe up = next, once the question is answered (one swipe, one answer) */
+{let sy=0,sx=0,on=false;const st=$('#study');
+  st.addEventListener('touchstart',e=>{on=e.touches.length===1&&!!cur&&!!cur.done&&st.classList.contains('vert');if(on){sy=e.touches[0].clientY;sx=e.touches[0].clientX}},{passive:true});
+  st.addEventListener('touchend',e=>{if(!on||!cur||!cur.done)return;on=false;const t=e.changedTouches[0],dy=t.clientY-sy,dx=t.clientX-sx,sb=$('#sBody');
+    if(dy<-48&&Math.abs(dy)>Math.abs(dx)*1.5&&sb.scrollHeight<=sb.clientHeight+1)advance()},{passive:true})}
 let cardDir='in';
 function showCombo(){const el=$('#combo'),n=sess?sess.combo||0:0;if(n>=3){el.textContent=n+'連続';el.hidden=false;el.style.animation='none';void el.offsetWidth;el.style.animation=''}else el.hidden=true}
-function endStudy(){if(!studying)return;const el=$('#study');studying=false;sessCourse=null;sv=null;
+function endStudy(){if(!studying)return;const el=$('#study');studying=false;$('#qRow').hidden=true;el.classList.remove('vert');sessCourse=null;sv=null;
   clearTimeout(autoT);clearTimeout(flipT);clearTimeout(advT);clearTimeout(gradeT);clearTimeout(sumFxT);hideToast();undoSnap=null;
   document.body.style.overflow='';document.body.classList.remove('in-study');try{SS&&SS.cancel()}catch(e){}
   animateHome=true;homeDelay=RM.matches?0:360;rememberFolds();renderAll();
@@ -19389,6 +19502,7 @@ function grade(item,g){ // 0 = 分からない/不正解, 1 = あやふや, 2 = 
   D.a=(D.a||0)+1;sess.q=(sess.q||0)+1;
   if(sess.st)sess.st[w.key]=g===2?(sess.st[w.key]||0)+1:0;
   if(g<2)(sess.miss||(sess.miss={}))[w.key]=1; // for 「間違えた語だけもう1周」
+  if(sess.res&&!item.retry&&!item.again)sess.res.push(g===2?1:0);
   if(!item.retry||item.round){D.r++;sess.n++;if(g===2){D.c++;sess.ok++;sess.combo=(sess.combo||0)+1}else sess.combo=0;showCombo()}
   let c=CS()[w.key],isNew=false;
   if(c&&c.h&&!shortLive(c,now)){delete c.h;delete c.hs}
@@ -19458,8 +19572,9 @@ function showItem(){
     if(sess.endless){const it=nextAuto();if(!it)return showSummary();Q.push(it)}
     else{const more=sess.lateN<40?shortNowList().filter(w=>!Q.slice(qi-3).some(x=>x.w===w)):[]; // short reviews that came due during the session
       if(!more.length)return showSummary();sess.lateN+=more.length;Q.push(...more.map(w=>({w,kind:reviewKind(w),short:true})))}}
-  progress();cur=Q[qi];
+  progress();cur=Q[qi];qRow();
   {const lk=sess.collo?'collo':LANES[sess.mode].k;if(cur.kind!=='memo'&&cur.kind!==lk){if(cur.kind==='intro')cur.isNew=true;cur.kind=lk}} // one lane, one kind of question: retries and rounds too
+  $('#study').classList.toggle('vert',!['memo','flip','intro'].includes(cur.kind)); // answered questions leave upward, the next one rises
 const w=cur.w,body=$('#sBody'),foot=$('#sFoot');let k=cur.kind,cz=null;
   const seen=sess.exSeen||(sess.exSeen={}),cc=CS()[w.key];
   if(k==='cloze'){cz=clozeFor(w,seen)||clozeFor(w,{});if(!cz)cur.kind=k='check'} // all sentences seen in this run: one again; a word with no sentence at all (old record) gets 4 choices
@@ -19556,7 +19671,7 @@ function batchPhase(ph){const b=sess.batch;b.phase=ph;b.base=Q.length;const ws=b
   cardDir='in';showItem()}
 function advance(){ // leave a 4-choice item: short fade, then the next card
   if(!studying||!cur||cur.leaving)return;cur.leaving=true;clearTimeout(autoT);if(RM.matches){next();return}
-  $('#sBody').classList.add('leaving');$('#sFoot').classList.add('leaving');const it=cur;advT=setTimeout(()=>{if(studying&&cur===it)next()},120)}
+  $('#sBody').classList.add('leaving');$('#sFoot').classList.add('leaving');const it=cur;advT=setTimeout(()=>{if(studying&&cur===it)next()},$('#study').classList.contains('vert')?170:120)}
 const tapNext=e=>{if(!cur||!cur.ch||!cur.done||!cur.ok||e.target.closest('.choice,.say,#nx,.exen'))return;advance()};
 $('#sBody').addEventListener('click',tapNext);$('#sFoot').addEventListener('click',tapNext);
 function wkShow(){const b=$('#wkb');if(!b||!cur)return;b.hidden=false;b.setAttribute('aria-pressed',starred(cur.w.key))}
@@ -19582,7 +19697,7 @@ const gradeCaps=w=>CS()[w.key]?[laterTxt(),'約20分後にもう一度',nextLabe
 const shortCap=t=>t.replace('にもう一度','');
 function snapshot(){const k=cur.w.key,dk=dkey(today());return{qi,Q:Q.slice(),k,wk:WK()[k]?Object.assign({},WK()[k]):null,card:CS()[k]?JSON.parse(JSON.stringify(CS()[k])):null,day:S.days[dk]?Object.assign({},S.days[dk]):null,dk,fk:LTK(),fit:S.fit[LTK()]?JSON.parse(JSON.stringify(S.fit[LTK()])):null,sess:JSON.parse(JSON.stringify(sess))}}
 function selfGrade(g){if(!cur||!cur.revealed||cur.graded||Date.now()<(cur.lock||0))return;cur.graded=true;if(g===0)buzz(30);
-  const item=cur,face=$('#face'),snap=snapshot();grade(item,g);bumpBar(); // B4: recorded at once; only the card change waits
+  const item=cur,face=$('#face'),snap=snapshot();grade(item,g);if(g!==1)tone(g?'ok':'ng',sess.combo);bumpBar(); // B4: recorded at once; only the card change waits
   const done=()=>{if(!studying||cur!==item)return;qi++;cardDir='next';showItem();if(studying&&qi<Q.length){undoSnap=snap;showToast(['分からない','あやふや','分かった'][g],item.cap?item.cap[g]:whenNext(CS()[item.w.key]))}};
   if(RM.matches||!face){done();return}
   face.classList.remove('in','back','next','fromL');face.classList.toggle('swipeR',g===2);face.classList.toggle('swipeL',g===0);
@@ -19604,7 +19719,7 @@ function fixTap(b){if(!cur||cur.kind!=='fix'||cur.step!==1||cur.done)return;cons
   if(bad){cur.step=2;$('#fh').textContent='正しい形は？';cur.ch=shuffle([{t:LF[w.key].ok,ok:true},...fixAlts(w).map(t=>({t,ok:false}))]);
     $('#sFoot').innerHTML=`<div class="choices">${cur.ch.map((c,i)=>`<button class="choice enc" data-i="${i}"><span class="k">${i+1}</span><span class="t" lang="en">${esc(c.t)}</span><span class="mk"></span></button>`).join('')}</div><div class="slot" id="slot"></div>`;
     $('#sFoot').querySelectorAll('.choice').forEach(x=>x.onclick=()=>pick(+x.dataset.i));return}
-  b.classList.add('wrong');cur.done=true;cur.ok=false;undoSnap=null;hideToast();const c0=CS()[w.key],p0=c0?pOf(c0):0;grade(cur,0);bumpBar();wkShow();
+  b.classList.add('wrong');cur.done=true;cur.ok=false;undoSnap=null;hideToast();const c0=CS()[w.key],p0=c0?pOf(c0):0;grade(cur,0);tone('ng');bumpBar();wkShow();
   $('#fh').textContent='まちがっていたのは色の語です';
   $('#aline').innerHTML=alineHTML(w,CS()[w.key].b,false,laterTxt(),true,false,null,whenNext(CS()[w.key]),cur.xt);
   const fc=$('#face');if(fc)fc.classList.add('done','ng','seen');buzz([20,40,20]);
@@ -19612,12 +19727,13 @@ function fixTap(b){if(!cur||cur.kind!=='fix'||cur.step!==1||cur.done)return;cons
 function pick(i){if(!cur||cur.done||!cur.ch||!cur.ch[i])return;cur.done=true;undoSnap=null;hideToast();const w=cur.w,cz=cur.kind==='cloze',isOk=j=>typeof cur.ch[j].ok==='boolean'?cur.ch[j].ok:cur.ch[j]===w,ok=isOk(i);cur.ok=ok;
   $('#sFoot').querySelectorAll('.choice').forEach((b,j)=>{b.disabled=true;const mk=b.querySelector('.mk');
     if(isOk(j)){b.classList.add('right');mk.textContent='✓'}else if(j===i){b.classList.add('wrong');mk.textContent='✕'}else b.classList.add('dim')});
-  const c0=CS()[w.key],b0=(c0||{b:0}).b,p0=c0?pOf(c0):0;grade(cur,ok?2:0);const b1=CS()[w.key].b,up=ok&&b1>b0,p1=pOf(CS()[w.key]);bumpBar();wkShow();
+  const c0=CS()[w.key],b0=(c0||{b:0}).b,p0=c0?pOf(c0):0;grade(cur,ok?2:0);tone(ok?'ok':'ng',sess.combo);if(sess.quick&&sess.mode!=='en')wakeSpeech();const b1=CS()[w.key].b,up=ok&&b1>b0,p1=pOf(CS()[w.key]);bumpBar();wkShow();
   if(cur.kind!=='check'||!S.set.auto)speak(cz?cur.ch.find(c=>c.ok).t:w.en);
   $('#aline').innerHTML=alineHTML(w,b1,up,passMsg(p0,p1)||(up?'記憶の強さ +1':b1<b0?'強さが下がりました':ok?'よく覚えています':laterTxt()),!ok,false,cz?cur.cz:null,whenNext(CS()[w.key]),cur.xt);
   const fc=$('#face');if(fc)fc.classList.add('done',ok?'ok':'ng',cur.kind==='listen'?'lis':'seen'); // tighter card so the answer fits without scrolling
   if(ok)sparkle(document.querySelectorAll('#sFoot .choice')[i]);
   if(cz)czFill(cur.ch.findIndex(c=>c.ok));
+  if(fc)fc.style.animation='none'; // a card still rising would read as overflowing below
   const sb=$('#sBody'),over=sb.scrollHeight>sb.clientHeight+1;
   $('#slot').innerHTML=`<button class="primary" id="nx">次へ${ok?'':'<small>'+laterTxt()+'</small>'}</button>`;$('#nx').onclick=advance;
   if(ok){if(over)cur.manual=true;else autoT=setTimeout(()=>{if(studying&&cur&&cur.w===w&&cur.done&&!cur.manual)advance()},(up?700:450)+(EXK[w.key]&&!cz&&sess.mode!=='en'?700:0))}
@@ -19707,6 +19823,7 @@ function showSummary(){
   {const b=sess.batch;if(b&&b.phase==='test'&&!b.rec){b.rec=1;if(b.kind==='set'||b.kind==='part'){recordLater(b.keys);save()}else if(b.kind==='later'){clearLater();save()}
     else if(b.kind==='night'){const n=Date.now();S.nt[course()]={k:b.keys.slice(0,50),at:n,t:n};save()}else if(b.kind==='morning'){S.nt[course()]={t:Date.now()};save()}}}
   cur=null;$('#sBody').classList.remove('low');hideToast();$('#combo').hidden=true;$('#sBar').style.width='100%';$('#sCount').textContent='完了';
+  if(sess.quick)return quickEnd();
   const sg=sess.stage,dn1=sg?deckStat(sg.id).dn:0;
   const newly=checkCleared(),l1=learnedCount(),mile=Math.floor(l1/50)>Math.floor((sess.l0||0)/50)?Math.floor(l1/50)*50:0;
   const perfect=sess.n>=10&&sess.ok===sess.n;
@@ -19857,7 +19974,7 @@ $('#guide').addEventListener('click',e=>{if(e.target.closest('#gcard'))return;co
 document.addEventListener('keydown',e=>{if($('#guide').hidden)return;if(e.key==='Escape'){e.preventDefault();closeGuide()}},true);
 
 renderAll();
-if(guideNeeded())setTimeout(()=>{if(!studying&&page==='home')openGuide()},500);
+if(guideNeeded())setTimeout(()=>{if(!studying&&page==='home')openGuide()},500);else quickBoot();
 </script>
 <script>
 // PWA only: offline cache + auto-reload when a new version takes over. Failure must never affect the app.
